@@ -499,17 +499,53 @@ const SUBJECTS = [
 const LESSONS = [];
 const UNITS = [];
 </script>
-<script src="data-arabic.js?v=6"></script>
-<script src="data-math.js?v=6"></script>
-<script src="data-biology.js?v=6"></script>
-<script src="data-physics.js?v=6"></script>
-<script src="data-chemistry.js?v=6"></script>
-<script src="data-ict.js?v=6"></script>
-<script src="data-social.js?v=6"></script>
-<script src="data-islamic.js?v=6"></script>
-<script src="data-science.js?v=6"></script>
-<script src="data-english.js?v=6"></script>
-<script src="data-lifeskills.js?v=6"></script>
+<script>
+const DATA_FILES = [
+  "data-arabic.js?v=6",
+  "data-math.js?v=6",
+  "data-biology.js?v=6",
+  "data-physics.js?v=6",
+  "data-chemistry.js?v=6",
+  "data-ict.js?v=6",
+  "data-social.js?v=6",
+  "data-islamic.js?v=6",
+  "data-science.js?v=6",
+  "data-english.js?v=6",
+  "data-lifeskills.js?v=6"
+];
+window.__DATA_READY = false;
+window.__DATA_FAILED = [];
+function loadScriptWithRetry(src, tries){
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = tries < 3 ? (src + "&r=" + tries) : src;
+    s.onload = () => resolve(true);
+    s.onerror = () => {
+      s.remove();
+      if (tries > 1) setTimeout(() => loadScriptWithRetry(src, tries - 1).then(resolve), 900);
+      else resolve(false);
+    };
+    document.head.appendChild(s);
+  });
+}
+async function loadAllData(onStep){
+  let done = 0;
+  window.__DATA_FAILED = [];
+  // Load in small concurrent waves (3 at a time) so mobile Chrome never drops connections
+  const queue = DATA_FILES.slice();
+  async function worker(){
+    while (queue.length) {
+      const f = queue.shift();
+      const ok = await loadScriptWithRetry(f, 3);
+      if (!ok) window.__DATA_FAILED.push(f);
+      done++;
+      if (onStep) onStep(done, DATA_FILES.length);
+    }
+  }
+  await Promise.all([worker(), worker(), worker()]);
+  window.__DATA_READY = true;
+}
+</script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -1384,7 +1420,17 @@ function route(){
 window.addEventListener("hashchange", route);
 try {
   applySettings();
-  route();
+  view.innerHTML = '<div style="padding:64px 24px;text-align:center"><h2 style="font-family:var(--f-display);margin:0 0 8px">جاري تحميل دروس المنصة الحديثة...</h2><p id="ldp" style="color:var(--muted);margin:0 0 16px">٠ / ١١</p><div class="meter" style="max-width:260px;margin:0 auto"><i id="ldb" style="width:6%;transition:width .2s"></i></div></div>';
+  loadAllData((done, total) => {
+    const p = document.getElementById("ldp"), b = document.getElementById("ldb");
+    if (p) p.textContent = ar(done) + " / " + ar(total);
+    if (b) b.style.width = Math.round((done / total) * 100) + "%";
+  }).then(() => {
+    route();
+    if (window.__DATA_FAILED && window.__DATA_FAILED.length) {
+      toast("تعذّر تحميل " + ar(window.__DATA_FAILED.length) + " ملفات بسبب الشبكة — حدّث الصفحة");
+    }
+  });
 } catch (err) {
   view.innerHTML = '<div style="padding:28px;text-align:center;color:#ffb02e;font-family:sans-serif"><h3>حدث خطأ في تحميل البيانات</h3><p style="direction:ltr;color:#ff9aa5">' + esc(err && err.message ? err.message : err) + '</p></div>';
 }
