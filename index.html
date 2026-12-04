@@ -373,7 +373,10 @@
   .cont b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.45rem;line-height:1.3;margin:2px 0}
   .cont .play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3b2600;display:grid;place-items:center}
   .cont .play svg.g{width:30px;height:30px;stroke-width:2.2}
-  .goal{margin:12px 20px 0;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px 16px}
+  .cbar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:12px;overflow:hidden;position:relative}.cbar i{display:block;height:100%;background:#fff;border-radius:99px}.cpct{display:block;margin-top:6px;opacity:.9;position:relative}
+.pl{font-size:1.1rem;margin:18px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}.pq{margin:12px 0;break-inside:avoid}.po{list-style:none;padding:0;margin:6px 0 0 0}.po li{margin:3px 0}.po2{margin:6px 0}.pln{border-bottom:1px solid var(--muted);height:28px}.phd{display:flex;justify-content:space-between;color:var(--muted)}.pfld{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 6px}.pk{padding-inline-start:0;list-style:none}.pk li{margin:6px 0}
+@media print{body{background:#fff!important;color:#000!important}.noprint,.tabnav,#mpc,.toast{display:none!important}.sheet{max-width:none;padding:0!important}.sheet *{color:#000!important}.pbrk{break-before:page}}
+.goal{margin:12px 20px 0;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px 16px}
   .goal svg.ring{width:56px;height:56px;flex:none;transform:rotate(-90deg)}
   .goal .gt{flex:1;min-width:0}
   .goal b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.05rem;line-height:1.3}
@@ -531,7 +534,6 @@ function loadScriptWithRetry(src, tries){
 async function loadAllData(onStep){
   let done = 0;
   window.__DATA_FAILED = [];
-  // Load in small concurrent waves (3 at a time) so mobile Chrome never drops connections
   const queue = DATA_FILES.slice();
   async function worker(){
     while (queue.length) {
@@ -647,7 +649,7 @@ function home(){
   const st = PG.streak(), L = PG.level(), g = PG.goalState(), done = g.paid ? 2 : (g.lesson ? 1 : 0) + (g.quiz ? 1 : 0);
   const last = LESSONS.find(l => l.id === PG.d.lastLesson);
   const cont = last
-    ? { k: "كمّل من حيث وقفت", t: last.title, m: subjOf(last.subject).name + " · " + gradeOf(last.grade).name, h: "#/lesson/" + last.id }
+    ? { k: "كمّل من حيث وقفت", t: last.title, m: subjOf(last.subject).name + " · " + gradeOf(last.grade).name, h: "#/lesson/" + last.id, pct: (function(){ try { const p = (JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {})[last.id]; if (!p || !p.total) return -1; return p.done ? 100 : Math.max(0, Math.min(99, Math.round(p.t / p.total * 100))); } catch (e) { return -1; } })() }
     : { k: "ابدأ الآن", t: "اختر أول درس لك", m: "من " + GRADES[0].name + " إلى " + GRADES[GRADES.length - 1].name, h: "#/grades" };
   const have = new Set(LESSONS.map(l => l.subject));
   const subs = SUBJECTS.filter(s => have.has(s.id)).map(s => {
@@ -674,9 +676,10 @@ function home(){
     <label class="sbar">${sv("search")}<input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="ابحث عن درس" placeholder="ابحث عن درس أو مادة"></label>
     <div class="sres" id="sres" aria-live="polite"></div>
     <a class="cont" href="${esc(cont.h)}"><span class="d1"></span><span class="d2"></span>
-      <span class="cr"><span class="ct"><small>${esc(cont.k)}</small><b>${esc(cont.t)}</b><small>${esc(cont.m)}</small></span><span class="play">${sv("play")}</span></span></a>
+      <span class="cr"><span class="ct"><small>${esc(cont.k)}</small><b>${esc(cont.t)}</b><small>${esc(cont.m)}</small></span><span class="play">${sv("play")}</span></span>${cont.pct >= 0 ? `<span class="cbar" role="progressbar" aria-label="تقدّمك في الدرس" aria-valuenow="${cont.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${cont.pct}%"></i></span><small class="cpct">${cont.pct >= 100 ? "أنهيت مشاهدة الدرس" : "شاهدت " + ar(cont.pct) + "٪"}</small>` : ""}</a>
     <div class="goal"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke-width="6" style="stroke:var(--line)"/><circle cx="28" cy="28" r="23" fill="none" stroke="#ffb02e" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="${144.5 * (1 - done / 2)}"/></svg>
       <div class="gt"><b>${goalTitle}</b><small>${goalSub}</small><small>${g.lesson || g.paid ? "✓" : "–"} فتح درس · ${g.quiz || g.paid ? "✓" : "–"} إنهاء نشاط</small></div><div class="gn">${ar(done)} / ${ar(2)}</div></div>
+    ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}
     <div class="sh"><b>المواد</b><a href="#/grades">عرض الكل</a></div>
     <div class="subs" role="list" aria-label="المواد">${subs}</div>
     <div class="qt2">${tiles}</div>
@@ -757,6 +760,7 @@ function lesson(id){
   if (l.page) bar.push(`<a class="mainbtn" href="${esc(l.page)}">ابدأ الدرس التفاعلي</a>`);
   const small = [];
   if (hasLv(l) && !SETTINGS.hideDiff) small.push(`<button class="pill orange" onclick="location.hash='#/diff/lesson/${esc(l.id)}'">${diffLbl}</button>`);
+  if (hasLv(l)) small.push(`<button class="pill" onclick="location.hash='#/print/${esc(l.id)}/all'">ورقة عمل للطباعة</button>`);
   if (l.pdf) small.push(`<a class="pill" href="${esc(l.pdf)}" target="_blank" rel="noopener">ملف التحضير</a>`);
   if (small.length) bar.push(`<div class="pills">${small.join("")}</div>`);
   view.innerHTML = barHtml(subjOf(l.subject).name) + `<div class="page lesson"><article>
@@ -824,7 +828,7 @@ function startTimer(seconds, onEnd){
 
 function runSession(cfg){
   const qs = cfg.questions;
-  let i = 0, score = 0;
+  let i = 0, score = 0, fixed = 0;
   view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
   window.scrollTo(0, 0);
   const prog = () => { $("#qbar").innerHTML = qs.map((_, k) => `<i class="${k < i ? "done" : ""}"></i>`).join(""); };
@@ -834,7 +838,16 @@ function runSession(cfg){
     track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length });
     const msg = pct === 1 ? "ممتاز، كل إجاباتك صحيحة!" : pct >= 0.6 ? "جيد، راجع الأسئلة التي أخطأت فيها." : "راجع الدرس وحاول مرة أخرى.";
     let reward = "";
-    try {
+    if (cfg.review) {
+      const gain = fixed * 2; PG.d.pts += gain; PG.touch();
+      const bonus = score > 0 ? PG.goalTick("quiz") : false;
+      const nb = PG.earn(); PG.save();
+      const left = PG.d.wrong.length;
+      reward = `<div class="reward"><div>${sv("star")}<span>${gain ? "+" + ar(gain) + " نقطة على الأخطاء التي صحّحتها" : "لا نقاط هذه المرة. أعد المحاولة غدًا."}</span></div>
+        ${bonus ? `<div>${sv("star")}<span>أنجزت هدف اليوم: +١٠ نقاط</span></div>` : ""}
+        ${nb.map(b => `<div>${sv("star")}<span>شارة جديدة: ${esc(b.t)}</span></div>`).join("")}
+        <div>${sv("flag")}<span>${left ? "متبقٍ " + ar(left) + " سؤال للمراجعة" : "لا أخطاء متبقية. أحسنت!"}</span></div></div>`;
+    } else try {
       const tg = findTarget(cfg.kind === "test" ? "unit" : cfg.kind, cfg.targetId) || {};
       const lvn = (LEVELS.find(x => x.id === cfg.levelId) || {}).name || "اختبار الوحدة";
       reward = rewardHtml(PG.award({ key: cfg.kind + ":" + cfg.targetId + ":" + (cfg.levelId || ""), score, total: qs.length,
@@ -842,7 +855,7 @@ function runSession(cfg){
     } catch (e) {}
     $("#qbox").innerHTML = `<div class="qcard"><div class="score"><b>${ar(score)} / ${ar(qs.length)}</b><span>${msg}</span></div>${reward}
       <div><button class="btn2 solid" id="again">إعادة المحاولة</button>${cfg.extra || ""}</div></div>`;
-    $("#again").onclick = () => { i = 0; score = 0; show(); };
+    $("#again").onclick = () => { i = 0; score = 0; fixed = 0; show(); };
   }
 
   function show(){
@@ -861,7 +874,8 @@ function runSession(cfg){
     function finish(ok, msg){
       if (done) return;
       done = true; stopTimer();
-      if (ok) score++;
+      if (ok) { score++; if (PG.fix(q)) fixed++; }
+      else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject }); } catch (e) {} }
       const last = i === qs.length - 1;
       $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why">${esc(q.why)}</p>` : ""}</div>
         <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>`;
@@ -962,15 +976,65 @@ function runLevel(kind, id, levelId){
   if (!qs || !qs.length) { location.hash = "#/diff"; return; }
   const back = kind === "lesson" ? `<button class="btn2" onclick="location.hash='#/lesson/${esc(t.id)}'">العودة إلى الدرس</button>` : "";
   runSession({
-    title: "المستوى " + lv.name, sub: t.title, questions: qs, seconds: lv.seconds, targetId: t.id, levelId: lv.id, kind: kind,
+    title: "المستوى " + lv.name, sub: t.title, subject: t.subject, questions: qs, seconds: lv.seconds, targetId: t.id, levelId: lv.id, kind: kind,
     extra: `<button class="btn2" onclick="location.hash='#/diff/${kind}/${esc(t.id)}'">مستوى آخر</button>${back}`,
   });
 }
 function runTest(id){
   const u = UN.find(x => x.id === id);
   if (!u || !u.test || !u.test.length) { location.hash = "#/tests"; return; }
-  runSession({ title: SITE.quizLabel || "اختبار", sub: u.title, questions: u.test, seconds: 0, targetId: u.id, kind: "test",
+  runSession({ title: SITE.quizLabel || "اختبار", sub: u.title, subject: u.subject, questions: u.test, seconds: 0, targetId: u.id, kind: "test",
     extra: `<button class="btn2" onclick="location.hash='#/tests'">كل الاختبارات</button>` });
+}
+
+/* ---------- ورقة عمل للطباعة ---------- */
+function printView(id, lv, ans){
+  const l = LESSONS.find(x => x.id === id);
+  if (!l || !hasLv(l)) { location.hash = "#/lesson/" + (id || ""); return; }
+  lv = lv || "all"; const withAns = ans === "ans";
+  document.title = "ورقة عمل — " + l.title;
+  const lvls = LEVELS.filter(x => l.levels[x.id] && l.levels[x.id].length && (lv === "all" || lv === x.id));
+  const base = "#/print/" + l.id + "/";
+  const chip = (v, t) => `<button class="${lv === v ? "on" : ""}" aria-pressed="${lv === v}" onclick="location.replace('${base}${v}${withAns ? "/ans" : ""}')">${t}</button>`;
+  let n = 0; const key = [];
+  const body = lvls.map(L => `<h2 class="pl">${esc("المستوى " + L.name)}</h2>` + l.levels[L.id].map(q => {
+    n++; let h = `<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div>`, a = "";
+    if (q.type === "mcq") {
+      h += `<ul class="po">${q.options.map((o, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(o)}</li>`).join("")}</ul>`;
+      a = (LETTERS[q.answer] || ar(q.answer + 1)) + ") " + q.options[q.answer];
+    } else if (q.type === "tf") {
+      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div>`; a = q.answer ? "صح" : "خطأ";
+    } else if (q.type === "tfr") {
+      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div><ul class="po">${q.reasons.map((r, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(r)}</li>`).join("")}</ul>`;
+      a = (q.answer ? "صح" : "خطأ") + " — السبب: " + (LETTERS[q.reason] || ar(q.reason + 1)) + ") " + q.reasons[q.reason];
+    } else { h += `<div class="pln"></div><div class="pln"></div>`; a = q.model || ""; }
+    key.push(`<li><b>${ar(n)}.</b> ${esc(a)}</li>`);
+    return h + "</div>";
+  }).join("")).join("");
+  view.innerHTML = `<div class="noprint">${barHtml("ورقة عمل")}<div class="page" style="padding-bottom:0">
+    <div class="chips3" role="group" aria-label="المستوى">${chip("all", "كل المستويات")}${LEVELS.filter(x => l.levels[x.id] && l.levels[x.id].length).map(x => chip(x.id, esc(x.name))).join("")}</div>
+    <label class="chk"><input type="checkbox" id="pans" ${withAns ? "checked" : ""}> إضافة ورقة الإجابات (للمعلم)</label>
+    <button class="cta" id="pgo" style="margin-top:8px">طباعة أو حفظ PDF</button></div></div>
+    <div class="page sheet"><div class="phd"><b>${esc(SITE.name)}</b><span>${esc(gradeOf(l.grade).name)} · ${esc(subjOf(l.subject).name)}</span></div>
+    <h1 class="ltitle" style="margin-top:6px">${esc(l.title)}</h1>
+    <div class="pfld"><span>الاسم: ................................</span><span>الصف: ..........</span><span>التاريخ: ..........</span></div>
+    ${body}
+    ${withAns ? `<div class="pbrk"><h2 class="pl">ورقة الإجابات</h2><ol class="pk">${key.join("")}</ol></div>` : ""}</div>`;
+  $("#pans").onchange = e => location.replace(base + lv + (e.target.checked ? "/ans" : ""));
+  $("#pgo").onclick = () => window.print();
+}
+
+/* ---------- مراجعة الأخطاء ---------- */
+function reviewView(){
+  document.title = "مراجعة الأخطاء — " + SITE.name;
+  const w = PG.d.wrong;
+  if (!w.length) {
+    view.innerHTML = barHtml("مراجعة الأخطاء") + `<div class="page"><div class="empty">لا توجد أسئلة للمراجعة. الأسئلة التي تخطئ فيها في الأنشطة والاختبارات تُحفظ هنا لتعيد حلها.</div><a class="cta" href="#/diff">ابدأ نشاطًا</a></div>`;
+    return;
+  }
+  const pick = w.slice().sort(() => Math.random() - 0.5).slice(0, 5);
+  runSession({ title: "مراجعة الأخطاء", sub: "أعد حل أسئلة أخطأت فيها سابقًا", questions: pick.map(x => x.q), seconds: 0, review: true,
+    extra: `<button class="btn2" onclick="location.hash='#/'">الرئيسية</button>` });
 }
 
 /* ---------- الأسئلة الشائعة ---------- */
@@ -1074,7 +1138,7 @@ const PG = {
     try { j = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
     j = j && typeof j === "object" ? j : {};
     this.d = { pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
-      opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null };
+      opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [] };
   },
   save(){ try { localStorage.setItem(PKEY, JSON.stringify(this.d)); } catch (e) {} },
   touch(){ const t = dayKey(new Date()); if (!this.d.days.includes(t)) { this.d.days.push(t); this.d.days = this.d.days.slice(-400); } },
@@ -1144,6 +1208,18 @@ const PG = {
     const nb = this.earn(); this.save();
     const lv = this.level();
     return { gain, bonus, badges: nb, up: lv.cur.n > before ? lv.cur : null };
+  },
+  qid(q){ let h = 0; const t = String(q.q || ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return "q" + (h >>> 0).toString(36); },
+  miss(o){
+    const id = this.qid(o.q); this.d.wrong = this.d.wrong.filter(w => w.id !== id);
+    this.d.wrong.push({ id, q: o.q, title: o.title || "", subject: o.subject || "", ts: Date.now() });
+    this.d.wrong = this.d.wrong.slice(-60); this.save();
+  },
+  fix(q){
+    const id = this.qid(q), n = this.d.wrong.length;
+    this.d.wrong = this.d.wrong.filter(w => w.id !== id);
+    if (this.d.wrong.length !== n) { this.save(); return true; }
+    return false;
   },
   addNote(o){
     this.d.notes.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), lesson: o.lesson || "", title: o.title || "",
@@ -1402,6 +1478,8 @@ function route(){
   if (p === "me") meView(a);
   else if (p === "notes") notesView(a);
   else if (p === "card") cardView();
+  else if (p === "review") reviewView();
+  else if (p === "print" && a) printView(a, b, c);
   else if (p === "grades") grades("lessons");
   else if (p === "grade" && a) grade("lessons", a);
   else if (p === "list" && a && b && c) list("lessons", a, b, c);
@@ -1414,7 +1492,7 @@ function route(){
   else if (p === "subject" && a) subjectView(a);
   else home();
   const navKey = { me: "me", card: "me", notes: "notes", grades: "grades", subject: "grades" }[p];
-  const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz"].indexOf(p) >= 0;
+  const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz", "review", "print"].indexOf(p) >= 0;
   if (!noNav) navMount(navKey || "home");
 }
 window.addEventListener("hashchange", route);
