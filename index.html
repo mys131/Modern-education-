@@ -374,7 +374,7 @@
   .cont .play{flex:none;width:64px;height:64px;border-radius:50%;background:var(--gold);color:#3b2600;display:grid;place-items:center}
   .cont .play svg.g{width:30px;height:30px;stroke-width:2.2}
   .cbar{display:block;height:6px;border-radius:99px;background:rgba(255,255,255,.28);margin-top:12px;overflow:hidden;position:relative}.cbar i{display:block;height:100%;background:#fff;border-radius:99px}.cpct{display:block;margin-top:6px;opacity:.9;position:relative}
-.pl{font-size:1.1rem;margin:18px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}.pq{margin:12px 0;break-inside:avoid}.po{list-style:none;padding:0;margin:6px 0 0 0}.po li{margin:3px 0}.po2{margin:6px 0}.pln{border-bottom:1px solid var(--muted);height:28px}.phd{display:flex;justify-content:space-between;color:var(--muted)}.pfld{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 6px}.pk{padding-inline-start:0;list-style:none}.pk li{margin:6px 0}
+.pl{font-size:1.1rem;margin:18px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}.pq{margin:12px 0;break-inside:avoid}.po{list-style:none;padding:0;margin:6px 0 0 0}.po li{margin:3px 0}.po2{margin:6px 0}.pln{border-bottom:1px solid var(--muted);height:28px}.phd2{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px}.plogo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#f4a400;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.plogo svg{width:26px;height:26px;stroke:#3b2600;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pbrand{flex:1;display:flex;flex-direction:column;min-width:0}.pbrand b{font-size:1.15rem}.pbrand span,.pbrand small{color:var(--muted);font-size:.8rem}.pbrand small{overflow-wrap:anywhere}.pqr{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}.pqr svg{display:block;border:1px solid var(--line);border-radius:6px}.pqr small{font-size:.65rem;color:var(--muted)}.pfld{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 6px}.pk{padding-inline-start:0;list-style:none}.pk li{margin:6px 0}
 @media print{body{background:#fff!important;color:#000!important}.noprint,.tabnav,#mpc,.toast{display:none!important}.sheet{max-width:none;padding:0!important}.sheet *{color:#000!important}.pbrk{break-before:page}}
 .goal{margin:12px 20px 0;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px 16px}
   .goal svg.ring{width:56px;height:56px;flex:none;transform:rotate(-90deg)}
@@ -412,6 +412,35 @@
   .tabnav a.on{color:var(--accent);font-weight:700;background:color-mix(in srgb,var(--accent) 16%,transparent)}
   .tabnav svg.g{width:23px;height:23px}
   .tabnav a.on svg.g{transform:translateY(-1px)}
+  .tabnav.n5{max-width:480px}.tabnav.n5{grid-template-columns:repeat(5,1fr)}.tabnav.n5 a{font-size:.68rem}
+  #splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 90% at 50% 30%,#2f55d8 0%,#16256b 70%);color:#fff;transition:opacity .45s ease,visibility .45s}
+  #splash.out{opacity:0;visibility:hidden}
+  #splash .sp-ring{position:absolute;width:150px;height:150px;border-radius:50%;border:2px solid rgba(255,255,255,.35);animation:spring 1.5s .25s ease-out both}
+  #splash .sp-tile{display:grid;place-items:center;width:96px;height:96px;border-radius:30px;background:#f4a400;box-shadow:0 14px 40px rgba(0,0,0,.35);animation:spop .8s cubic-bezier(.2,1.4,.4,1) both}
+  #splash .sp-tile svg{width:52px;height:52px;stroke:#3b2600;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #splash h1{margin:6px 0 0;font-size:2rem;color:#fff;clip-path:inset(0 0 0 100%);animation:sreveal .7s .55s cubic-bezier(.3,.7,.2,1) forwards}
+  #splash p{margin:0;color:#c9d6ff;opacity:0;animation:sfade .6s 1.1s ease forwards}
+  #splash .sp-bar{position:absolute;bottom:12vh;width:120px;height:4px;border-radius:9px;background:rgba(255,255,255,.2);overflow:hidden}
+  #splash .sp-bar i{display:block;height:100%;width:100%;background:#f4a400;transform-origin:right;transform:scaleX(0);animation:sbar 1.9s .3s ease-in-out forwards}
+  @keyframes spop{0%{transform:scale(.3) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+  @keyframes spring{0%{transform:scale(.6);opacity:.8}100%{transform:scale(2.6);opacity:0}}
+  @keyframes sreveal{to{clip-path:inset(0 0 0 0)}}
+  @keyframes sfade{to{opacity:1}}
+  @keyframes sbar{to{transform:scaleX(1)}}
+  @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01s!important;animation-delay:0s!important}}
+  .set-card{display:flex;align-items:center;gap:14px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);border-radius:22px;padding:16px;margin-top:6px}
+  .set-av{flex:none;width:60px;height:60px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem}
+  .set-card input,.set-card select{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+  .set-card .f{display:grid;gap:8px;flex:1;min-width:0}
+  .setrow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;background:var(--surface);color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit;text-align:start;cursor:pointer;text-decoration:none}
+  .setrow:last-child{border-bottom:0}.setrow svg.g{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .setrow b{flex:1;font-weight:700}.setrow small{display:block;color:var(--muted);font-weight:400;font-size:.8rem}
+  .setrow.danger,.setrow.danger svg.g{color:#d1343f;stroke:#d1343f}
+  .sw{flex:none;width:48px;height:28px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+  .sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:inset-inline-start .15s}
+  .sw.on{background:var(--btn)}.sw.on::after{inset-inline-start:23px}
+  .seg{display:flex;gap:6px}.seg button{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;min-height:36px}
+  .seg button.on{background:var(--btn);border-color:var(--btn);color:#fff;font-weight:700}
   .sjhead{display:flex;align-items:center;gap:12px;padding:16px 16px 8px;font-family:var(--f-display);font-weight:700}
   .sjrow{border-bottom:1px solid var(--line)}
   .sjrow:last-child{border-bottom:0}
@@ -550,6 +579,7 @@ async function loadAllData(onStep){
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
 const view = $("#view");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const AR = "٠١٢٣٤٥٦٧٨٩";
@@ -666,7 +696,7 @@ function home(){
   view.innerHTML = `
   <header class="h2">
     <span class="logo">${I('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>')}</span>
-    <div class="tt"><h1>${esc(SITE.name)}</h1><p class="hsub">${esc(SITE.tagline)}</p></div>
+    <div class="tt"><h1>${esc(SITE.name)}</h1><p class="hsub">${PREF.load().name.trim() ? "أهلًا " + esc(PREF.load().name.trim()) : esc(SITE.tagline)}</p></div>
     <a class="hchip fl" href="#/me/streak" aria-label="${esc(streakText(st))}">${sv("flame")}${ar(st)}</a>
     <a class="hchip gold" href="#/me/path" aria-label="مستواك: ${esc(L.cur.name)}">${sv("cup")}${ar(L.cur.n)}</a>
     <button class="hchip" id="themeBtn" type="button"></button>
@@ -873,7 +903,8 @@ function runSession(cfg){
     function finish(ok, msg){
       if (done) return;
       done = true; stopTimer();
-      if (ok) { score++; if (PG.fix(q)) fixed++; }
+      if (ok) { score++; SFX.ok(); vib(25); if (PG.fix(q)) fixed++; } else { SFX.bad(); vib([40, 50, 40]); }
+      if (ok) {}
       else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject }); } catch (e) {} }
       const last = i === qs.length - 1;
       $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why">${esc(q.why)}</p>` : ""}</div>
@@ -986,6 +1017,60 @@ function runTest(id){
     extra: `<button class="btn2" onclick="location.hash='#/tests'">كل الاختبارات</button>` });
 }
 
+/* مولّد رمز QR مبسّط (وضع البايت، مستوى تصحيح M، الإصدارات 1–10) */
+function qrMatrix(text){
+  const data = Array.from(new TextEncoder().encode(text));
+  const ECC = [0,10,16,26,18,24,16,18,22,22,26], BLK = [0,1,1,1,2,2,4,4,4,5,5];
+  const raw = v => { let r = (16*v+128)*v+64; if (v >= 2) { const a = Math.floor(v/7)+2; r -= (25*a-10)*a-55; if (v >= 7) r -= 36; } return r; };
+  let ver = 0, cap = 0;
+  for (let v = 1; v <= 10; v++) { cap = Math.floor(raw(v)/8) - ECC[v]*BLK[v]; const cb = v < 10 ? 8 : 16; if (data.length*8 + 4 + cb <= cap*8) { ver = v; break; } }
+  if (!ver) return null;
+  const size = ver*4+17, bits = [];
+  const put = (val, n) => { for (let i = n-1; i >= 0; i--) bits.push((val >>> i) & 1); };
+  put(4, 4); put(data.length, ver < 10 ? 8 : 16); data.forEach(b => put(b, 8));
+  put(0, Math.min(4, cap*8 - bits.length)); while (bits.length % 8) bits.push(0);
+  for (let p = 0xEC; bits.length < cap*8; p ^= 0xEC ^ 0x11) put(p, 8);
+  const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i+8).join(""), 2));
+  // Reed–Solomon
+  const exp = [], log = []; let x = 1; for (let i = 0; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x & 256) x ^= 0x11D; }
+  const mul = (a, b) => a && b ? exp[(log[a] + log[b]) % 255] : 0;
+  const rs = (d, n) => { let g = [1]; for (let i = 0; i < n; i++) { const ng = new Array(g.length+1).fill(0); g.forEach((c, j) => { ng[j] ^= c; ng[j+1] ^= mul(c, exp[i]); }); g = ng; }
+    const r = new Array(n).fill(0); d.forEach(b => { const f = b ^ r.shift(); r.push(0); for (let i = 0; i < n; i++) r[i] ^= mul(g[i+1], f); }); return r; };
+  const nb = BLK[ver], ne = ECC[ver], rc = Math.floor(raw(ver)/8), ns = nb - rc % nb, sl = Math.floor(rc/nb);
+  const blocks = []; let k = 0;
+  for (let i = 0; i < nb; i++) { const dl = sl - ne + (i < ns ? 0 : 1); const d = cw.slice(k, k+dl); k += dl; blocks.push({ d, e: rs(d, ne) }); }
+  const out = [];
+  for (let i = 0; i < blocks[nb-1].d.length; i++) blocks.forEach((b, j) => { if (i < b.d.length) out.push(b.d[i]); });
+  for (let i = 0; i < ne; i++) blocks.forEach(b => out.push(b.e[i]));
+  // matrix
+  const m = Array.from({ length: size }, () => new Array(size).fill(false)), fn = Array.from({ length: size }, () => new Array(size).fill(false));
+  const set = (xx, yy, d) => { m[yy][xx] = d; fn[yy][xx] = true; };
+  for (let i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+  const finder = (cx, cy) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), xx = cx+dx, yy = cy+dy; if (xx >= 0 && xx < size && yy >= 0 && yy < size) set(xx, yy, d !== 2 && d !== 4); } };
+  finder(3, 3); finder(size-4, 3); finder(3, size-4);
+  const al = []; if (ver > 1) { const n = Math.floor(ver/7)+2, step = Math.floor((ver*8+n*3+5)/(n*4-4))*2; for (let p = size-7; al.length < n-1; p -= step) al.unshift(p); al.unshift(6); }
+  al.forEach((cx, i) => al.forEach((cy, j) => { if ((i === 0 && j === 0) || (i === 0 && j === al.length-1) || (i === al.length-1 && j === 0)) return;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(cx+dx, cy+dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1); }));
+  const fmt = mask => { const d = (0 << 3) | mask; let r = d; for (let i = 0; i < 10; i++) r = (r << 1) ^ ((r >>> 9) * 0x537); const b = ((d << 10) | r) ^ 0x5412, bt = i => ((b >>> i) & 1) === 1;
+    for (let i = 0; i <= 5; i++) set(8, i, bt(i)); set(8, 7, bt(6)); set(8, 8, bt(7)); set(7, 8, bt(8)); for (let i = 9; i < 15; i++) set(14-i, 8, bt(i));
+    for (let i = 0; i < 8; i++) set(size-1-i, 8, bt(i)); for (let i = 8; i < 15; i++) set(8, size-15+i, bt(i)); set(8, size-8, true); };
+  fmt(0);
+  if (ver >= 7) { let r = ver; for (let i = 0; i < 12; i++) r = (r << 1) ^ ((r >>> 11) * 0x1F25); const b = (ver << 12) | r;
+    for (let i = 0; i < 18; i++) { const c = ((b >>> i) & 1) === 1, a = size-11 + i % 3, bb = Math.floor(i/3); set(a, bb, c); set(bb, a, c); } }
+  let i = 0;
+  for (let right = size-1; right >= 1; right -= 2) { if (right === 6) right = 5;
+    for (let v = 0; v < size; v++) for (let j = 0; j < 2; j++) { const xx = right-j, up = ((right+1) & 2) === 0, yy = up ? size-1-v : v;
+      if (!fn[yy][xx] && i < out.length*8) { m[yy][xx] = ((out[i >>> 3] >>> (7 - (i & 7))) & 1) === 1; i++; } } }
+  for (let yy = 0; yy < size; yy++) for (let xx = 0; xx < size; xx++) if (!fn[yy][xx] && (xx+yy) % 2 === 0) m[yy][xx] = !m[yy][xx];
+  return m;
+}
+function qrSvg(text, px, color){
+  const m = qrMatrix(text); if (!m) return "";
+  const n = m.length, q = 4; let d = "";
+  m.forEach((row, y) => { let x = 0; while (x < n) { if (row[x]) { let w = 1; while (x+w < n && row[x+w]) w++; d += `M${x+q} ${y+q}h${w}v1h-${w}z`; x += w; } else x++; } });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n+q*2} ${n+q*2}" width="${px}" height="${px}" role="img" aria-label="رمز QR لفتح المنصة" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="${color || "#000"}"/></svg>`;
+}
+
 /* ---------- ورقة عمل للطباعة ---------- */
 function printView(id, lv, ans){
   const l0 = LESSONS.find(x => x.id === id) || UN.find(x => x.id === id);
@@ -997,6 +1082,8 @@ function printView(id, lv, ans){
   document.title = "ورقة عمل — " + l.title;
   const lvls = ALL.filter(x => l.levels[x.id] && l.levels[x.id].length && (lv === "all" || lv === x.id));
   const base = "#/print/" + l.id + "/";
+  const base0 = location.href.split("#")[0].replace(/index\.html$/, "").replace(/\?.*$/, "");
+  const qrUrl = base0 + (LESSONS.some(x => x.id === id) ? "#/lesson/" + l.id : (l0.test && l0.test.length ? "#/test/" + l.id : "#/diff/unit/" + l.id));
   const chip = (v, t) => `<button class="${lv === v ? "on" : ""}" aria-pressed="${lv === v}" onclick="location.replace('${base}${v}${withAns ? "/ans" : ""}')">${t}</button>`;
   let n = 0; const key = [];
   const body = lvls.map(L => `<h2 class="pl">${esc("المستوى " + L.name)}</h2>` + l.levels[L.id].map(q => {
@@ -1017,7 +1104,9 @@ function printView(id, lv, ans){
     <div class="chips3" role="group" aria-label="المستوى">${chip("all", "كل المستويات")}${ALL.filter(x => l.levels[x.id] && l.levels[x.id].length).map(x => chip(x.id, esc(x.name))).join("")}</div>
     <label class="chk"><input type="checkbox" id="pans" ${withAns ? "checked" : ""}> إضافة ورقة الإجابات (للمعلم)</label>
     <button class="cta" id="pgo" style="margin-top:8px">طباعة أو حفظ PDF</button><p class="lead" style="font-size:.85rem;margin-top:8px">إن لم تفتح نافذة الطباعة، افتح الموقع في متصفح كروم أو سفاري (وليس من داخل واتساب أو تطبيق آخر)، ثم اختر «حفظ كملف PDF».</p></div></div>
-    <div class="page sheet"><div class="phd"><b>${esc(SITE.name)}</b><span>${esc(gradeOf(l.grade).name)} · ${esc(subjOf(l.subject).name)}</span></div>
+    <div class="page sheet"><div class="phd2"><span class="plogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
+      <div class="pbrand"><b>${esc(SITE.name)}</b><span>${esc(gradeOf(l.grade).name)} · ${esc(subjOf(l.subject).name)}</span><small dir="ltr">${esc(base0.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</small></div>
+      <div class="pqr">${qrSvg(qrUrl, 84)}<small>امسح الرمز لفتح المنصة</small></div></div>
     <h1 class="ltitle" style="margin-top:6px">${esc(l.title)}</h1>
     <div class="pfld"><span>الاسم: ................................</span><span>الصف: ..........</span><span>التاريخ: ..........</span></div>
     ${body}
@@ -1037,6 +1126,50 @@ function reviewView(){
   const pick = w.slice().sort(() => Math.random() - 0.5).slice(0, 5);
   runSession({ title: "مراجعة الأخطاء", sub: "أعد حل أسئلة أخطأت فيها سابقًا", questions: pick.map(x => x.q), seconds: 0, review: true,
     extra: `<button class="btn2" onclick="location.hash='#/'">الرئيسية</button>` });
+}
+
+/* ---------- الإعدادات ---------- */
+function settingsView(){
+  document.title = "الإعدادات — " + SITE.name;
+  const P = PREF.load(), t = getTheme();
+  const nm = P.name.trim(), initial = nm ? nm.charAt(0) : "؟";
+  const row = (id, ic, title, sub) => `<button class="setrow" id="${id}" type="button">${sv(ic)}<b>${title}${sub ? `<small>${sub}</small>` : ""}</b>`;
+  view.innerHTML = `<div class="bar patterned"><h2>الإعدادات</h2></div><div class="page">
+    <div class="set-card"><span class="set-av" id="setav" aria-hidden="true">${esc(initial)}</span>
+      <div class="f"><input id="setname" maxlength="24" autocomplete="off" placeholder="اسمك (اختياري)" aria-label="اسمك" value="${esc(P.name)}">
+      <select id="setgrade" aria-label="صفك"><option value="">اختر صفك</option>${GRADES.map(g => `<option value="${esc(g.id)}"${g.id === P.grade ? " selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div></div>
+    <p class="lead" style="font-size:.85rem;margin:8px 4px 0">يُحفظ اسمك وصفك في هذا الجهاز فقط.</p>
+    <div class="list" style="margin-top:16px">
+      <div class="setrow" style="cursor:default">${sv("moon")}<b>المظهر</b><span class="seg" id="setseg">${[["auto", "تلقائي"], ["light", "فاتح"], ["dark", "غامق"]].map(x => `<button type="button" data-t="${x[0]}" class="${t === x[0] ? "on" : ""}" aria-pressed="${t === x[0]}">${x[1]}</button>`).join("")}</span></div>
+      ${row("setsnd", "vol", "الصوت", "نغمة البداية وأصوات الإجابة")}<span class="sw${P.sound ? " on" : ""}" role="switch" aria-checked="${P.sound}" aria-hidden="true"></span></button>
+      ${row("setvib", "vib", "الاهتزاز", "عند الإجابة (على الهواتف التي تدعمه)")}<span class="sw${P.vib ? " on" : ""}" role="switch" aria-checked="${P.vib}" aria-hidden="true"></span></button>
+      ${row("setreload", "refresh", "إعادة تحميل المحتوى", "حدّث الدروس إلى آخر نسخة")}</button>
+    </div>
+    <div class="list" style="margin-top:16px">
+      <a class="setrow" href="#/faq">${sv("help")}<b>الأسئلة الشائعة</b></a>
+      <a class="setrow" href="#/privacy">${sv("shield")}<b>سياسة الخصوصية</b></a>
+      ${row("setreset", "trash", "مسح تقدّمي", "يحذف النقاط والشارات والمذكرات من هذا الجهاز")}</button>
+    </div></div>`;
+  $("#setreset").classList.add("danger");
+  const nameEl = $("#setname");
+  nameEl.oninput = () => { PREF.set("name", nameEl.value.slice(0, 24)); const v = nameEl.value.trim(); $("#setav").textContent = v ? v.charAt(0) : "؟"; };
+  $("#setgrade").onchange = e => PREF.set("grade", e.target.value);
+  $("#setseg").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return;
+    try { localStorage.setItem(THEME_KEY, b.dataset.t); } catch (x) {} applyTheme(b.dataset.t);
+    $$("#setseg button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); };
+  const tog = (id, key, after) => { $(id).onclick = () => { const v = !PREF.load()[key]; PREF.set(key, v);
+    const sw = $(id + " .sw"); sw.classList.toggle("on", v); sw.setAttribute("aria-checked", v); if (after) after(v); }; };
+  tog("#setsnd", "sound", v => { if (v) SFX.ok(); });
+  tog("#setvib", "vib", v => { if (v) vib(30); else toast("تم إيقاف الاهتزاز"); });
+  $("#setreload").onclick = async () => {
+    toast("جارٍ التحديث…");
+    try { const src = $$("script[src]").map(x => x.getAttribute("src")).filter(x => /^data-.*\.js/.test(x));
+      await Promise.all(src.map(u => fetch(u, { cache: "reload" }).catch(() => {})));
+      if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {}
+    setTimeout(() => location.reload(), 300);
+  };
+  $("#setreset").onclick = () => { if (confirm("سيُحذف تقدّمك من هذا الجهاز (النقاط والشارات والمذكرات وأسئلة المراجعة). هل أنت متأكد؟")) {
+    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
 }
 
 /* ---------- الأسئلة الشائعة ---------- */
@@ -1102,6 +1235,13 @@ const IC = {
   sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19",
   moon: "M20 14a8 8 0 1 1-9-11 6 6 0 0 0 9 11z",
   auto: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18",
+  gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+  vol: "M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13",
+  vib: "M8 4h8v16H8zM3 9v6M21 9v6",
+  refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
+  shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01",
+  trash: "M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3",
   openbook: "M4 5h7a3 3 0 0 1 3 3v12a3 3 0 0 0-3-3H4zM20 5h-4a2 2 0 0 0-2 2v13",
   globe: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18",
   spark: "M12 3v4M12 17v4M3 12h4M17 12h4M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3",
@@ -1390,6 +1530,25 @@ async function cardShare(save){
 }
 
 /* ---------- المظهر: تلقائي / فاتح / غامق ---------- */
+const PREF = {
+  d: null,
+  load(){ if (this.d) return this.d; let j = {}; try { j = JSON.parse(localStorage.getItem("mp_prefs_v1") || "{}") || {}; } catch (e) {}
+    this.d = { sound: j.sound !== false, vib: j.vib !== false, name: String(j.name || "").slice(0, 24), grade: j.grade || "" }; return this.d; },
+  set(k, v){ this.load()[k] = v; try { localStorage.setItem("mp_prefs_v1", JSON.stringify(this.d)); } catch (e) {} }
+};
+const SFX = {
+  ctx: null,
+  get(){ if (!PREF.load().sound) return null; try { if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)(); return this.ctx; } catch (e) { return null; } },
+  tone(f, t0, dur, vol){ const c = this.ctx; if (!c) return; const o = c.createOscillator(), g = c.createGain();
+    o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+    g.gain.exponentialRampToValueAtTime(vol, c.currentTime + t0 + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+    o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + 0.05); },
+  play(list){ const c = this.get(); if (!c) return false; if (c.state === "suspended") { try { c.resume(); } catch (e) {} } list.forEach(n => this.tone(n[0], n[1], n[2], n[3])); return c.state === "running"; },
+  chime(){ return this.play([[523.25, 0, 1.1, .07], [659.25, .16, 1.1, .07], [783.99, .32, 1.3, .07], [1046.5, .48, 1.6, .05]]); },
+  ok(){ return this.play([[659.25, 0, .25, .06], [880, .09, .35, .06]]); },
+  bad(){ return this.play([[300, 0, .3, .05], [240, .12, .35, .05]]); }
+};
+function vib(p){ try { if (PREF.load().vib && navigator.vibrate) navigator.vibrate(p); } catch (e) {} }
 const THEME_KEY = "mp_theme";
 const getTheme = () => { try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; } };
 function applyTheme(t){
@@ -1454,8 +1613,8 @@ function subjectView(sid){
 
 /* ---------- شريط التنقل السفلي ---------- */
 function navMount(active){
-  const it = [["home", "#/", "الرئيسية", "home"], ["grades", "#/grades", "الدروس", "cap"], ["me", "#/me", "إنجازاتي", "star"], ["notes", "#/notes", "مذكراتي", "book"]];
-  view.insertAdjacentHTML("beforeend", `<nav class="tabnav" aria-label="التنقل">` + it.map(x =>
+  const it = [["home", "#/", "الرئيسية", "home"], ["grades", "#/grades", "الدروس", "cap"], ["me", "#/me", "إنجازاتي", "star"], ["notes", "#/notes", "مذكراتي", "book"], ["settings", "#/settings", "الإعدادات", "gear"]];
+  view.insertAdjacentHTML("beforeend", `<nav class="tabnav n5" aria-label="التنقل">` + it.map(x =>
     `<a href="${x[1]}"${x[0] === active ? ' class="on" aria-current="page"' : ""}>${sv(x[3])}${x[2]}</a>`).join("") + `</nav>`);
 }
 
@@ -1481,6 +1640,7 @@ function route(){
   else if (p === "notes") notesView(a);
   else if (p === "card") cardView();
   else if (p === "review") reviewView();
+  else if (p === "settings") settingsView();
   else if (p === "print" && a) printView(a, b, c);
   else if (p === "grades") grades("lessons");
   else if (p === "grade" && a) grade("lessons", a);
@@ -1493,13 +1653,26 @@ function route(){
   else if (p === "quiz" && a) location.replace("#/diff/lesson/" + a);
   else if (p === "subject" && a) subjectView(a);
   else home();
-  const navKey = { me: "me", card: "me", notes: "notes", grades: "grades", subject: "grades" }[p];
+  const navKey = { me: "me", card: "me", notes: "notes", grades: "grades", subject: "grades", settings: "settings" }[p];
   const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz", "review", "print"].indexOf(p) >= 0;
   if (!noNav) navMount(navKey || "home");
+}
+function splash(){
+  let seen = false; try { seen = sessionStorage.getItem("mp_splash") === "1"; sessionStorage.setItem("mp_splash", "1"); } catch (e) {}
+  if (seen) return;
+  const el = document.createElement("div"); el.id = "splash"; el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<span class="sp-ring"></span><span class="sp-tile"><svg viewBox="0 0 24 24"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span><h1>${esc(SITE.name)}</h1><p>${esc(SITE.tagline)}</p><span class="sp-bar"><i></i></span>`;
+  document.body.appendChild(el);
+  let done = false, played = SFX.chime();
+  const retry = () => { if (!played && !done) played = SFX.chime(); };
+  ["pointerdown", "keydown", "touchstart"].forEach(ev => window.addEventListener(ev, retry, { once: true, passive: true }));
+  const close = () => { if (done) return; done = true; el.classList.add("out"); setTimeout(() => el.remove(), 500); };
+  el.addEventListener("click", close); setTimeout(close, 2600);
 }
 window.addEventListener("hashchange", route);
 try {
   applySettings();
+  splash();
   view.innerHTML = '<div style="padding:64px 24px;text-align:center"><h2 style="font-family:var(--f-display);margin:0 0 8px">جاري تحميل دروس المنصة الحديثة...</h2><p id="ldp" style="color:var(--muted);margin:0 0 16px">٠ / ١١</p><div class="meter" style="max-width:260px;margin:0 auto"><i id="ldb" style="width:6%;transition:width .2s"></i></div></div>';
   loadAllData((done, total) => {
     const p = document.getElementById("ldp"), b = document.getElementById("ldb");
