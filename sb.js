@@ -1,4 +1,4 @@
-/* عميل Supabase مبسّط (حسابات المدارس). المفتاح هنا عام ومخصص للواجهات. */
+/* عميل Supabase مبسّط (حسابات المدارس والباص). المفتاح هنا عام ومخصص للواجهات. */
 (function () {
   var URL_ = "https://lndadvmvyvzltbafkzwc.supabase.co", KEY = "sb_publishable_dyrl6qR8c8H92PMDATaTAw_79LrylrZ";
   var DOM = "users.modern.local", SK = "mp_sb_session";
@@ -23,12 +23,15 @@
     if (Date.now() > s.exp) { try { s = await tok("refresh_token", { refresh_token: s.refresh }); } catch (e) { save(null); return null; } }
     return s;
   }
-  async function rest(path) {
+  async function call(method, path, body) {
     var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
-    var r = await fetch(URL_ + "/rest/v1/" + path, { headers: { apikey: KEY, Authorization: "Bearer " + s.access } });
+    var h = { apikey: KEY, Authorization: "Bearer " + s.access };
+    if (body !== undefined) { h["Content-Type"] = "application/json"; h.Prefer = "return=representation"; }
+    var r = await fetch(URL_ + "/rest/v1/" + path, { method: method, headers: h, body: body !== undefined ? JSON.stringify(body) : undefined });
     var j = await r.json().catch(function () { return []; });
-    if (!r.ok) throw new Error(msg(j, "تعذّر تحميل البيانات")); return j;
+    if (!r.ok) throw new Error(msg(j, "تعذّر تنفيذ الطلب")); return j;
   }
+  function rest(path) { return call("GET", path); }
   window.SB = {
     ready: true,
     has: function () { return !!load(); },
@@ -38,6 +41,9 @@
     team: function () { return rest("profiles?select=id,username,display_name,role,active&order=role.asc,username.asc"); },
     schools: function () { return rest("schools?select=*&order=created_at.desc"); },
     principals: function () { return rest("profiles?select=id,username,display_name,school_id,active&role=eq.principal"); },
+    get: rest,
+    insert: function (table, row) { return call("POST", table, row); },
+    update: function (pathWithFilter, row) { return call("PATCH", pathWithFilter, row); },
     fn: async function (body) {
       var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
       var r = await fetch(URL_ + "/functions/v1/manage-user", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify(body) });
