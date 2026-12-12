@@ -67,7 +67,11 @@
     var s = r[0].exists ? r[0].data() : {};
     window.SITE_SETTINGS = s;
     if (typeof window.onSettings === "function") window.onSettings(s);
-    if (r[1].exists) overlay("تم تعليق الوصول", "تم إيقاف الوصول من هذا الجهاز. تواصل مع المسؤول إن كان هذا بالخطأ.");
+    var b = r[1].exists ? (r[1].data() || {}) : null;
+    var until = b && b.until && b.until.toDate ? b.until.toDate() : null;  // فارغ = حظر دائم
+    if (b && (!until || until > new Date())) overlay("تم تعليق الوصول",
+      "تم إيقاف الوصول من هذا الجهاز" + (until ? " حتى " + until.toLocaleDateString("ar-OM", { day: "numeric", month: "long", year: "numeric" }) : "") + "." +
+      (b.reason ? " السبب: " + String(b.reason).slice(0, 140) + "." : "") + " تواصل مع المسؤول إن كان هذا بالخطأ.");
     else if (s.maintenance) overlay("نعود قريبًا", "الموقع تحت الصيانة الآن. شكرًا لصبرك.");
   }).catch(function () {});
   }
