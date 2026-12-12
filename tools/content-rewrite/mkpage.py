@@ -133,7 +133,7 @@ def build(tpl, l, unit_title):
         out.append(note_scene(i + 2, n))
     if ex:
         k = len(notes) + 2
-        lines = ['نشاط: ' + e for e in ex]
+        lines = [e if re.match(r'[A-Za-z]', e) else 'نشاط: ' + e for e in ex]
         caps, _ = caps_for(lines)
         out.append(scene('نشاط تطبيقي', ar(k), lines,
                          '<div class="body">' + ''.join('<div class="callout" data-t="%d">%s</div>' % (c[0], h(e))
@@ -164,6 +164,8 @@ def build(tpl, l, unit_title):
                   'شرح قصير لدرس «%s»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.' % h(title) + m.group(4),
                   page, count=1, flags=re.S)
     page = page.replace('<html>', '<html lang="ar" dir="rtl">', 1) if '<html>' in page[:200] else page
+    # English (or mixed) lines must keep their own direction inside the RTL player.
+    page = page.replace('</head>', '<style>#stage *,#caption,#chap{unicode-bidi:plaintext}</style>\n</head>', 1)
     return MARK + '\n' + page if not page.startswith('<!doctype') else page.replace('<!doctype html>', '<!doctype html>\n' + MARK, 1)
 
 
