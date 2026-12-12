@@ -1,9 +1,12 @@
 /* إحصاءات مجهولة للمنصة (لا تبدأ إلا بعد موافقة الزائر أو وليّ أمره): لا اسم ولا IP ولا إيميل. معرّف عشوائي + الصفحة + النتيجة + الدولة من المنطقة الزمنية + نوع الجهاز. */
 (function () {
   window.track = function () {};
+  window.mpCanTrack = false;   // false: no Firebase config or «عدم التتبّع» is on, so nothing can be sent
+  window.mpReport = function () { return Promise.reject(new Error("tracking off")); };
   var cfg = window.FIREBASE_CONFIG;
   if (!cfg || !/^AIza/.test(cfg.apiKey || "")) return;
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
+  window.mpCanTrack = true;
 
   function start() {
   var TZ = {
@@ -58,6 +61,14 @@
       ["score", "total"].forEach(function (k) { if (typeof data[k] === "number") ev[k] = data[k]; });
       return db.collection("events").add(ev);
     }).catch(function () {});
+  };
+  /* بلاغ عن سؤال: يُرجع وعدًا يفشل إن لم يُحفظ، حتى لا نشكر الطالب على بلاغ لم يصل */
+  window.mpReport = function (data) {
+    return dbp.then(function (db) {
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, 120); });
+      return db.collection("events").add(ev);
+    });
   };
   window.addEventListener("error", function (e) { window.track("error", { msg: e.message }); });
 
