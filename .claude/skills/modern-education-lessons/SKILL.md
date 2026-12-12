@@ -94,8 +94,13 @@ python3 -I tools/content-rewrite/merge2.py data-<subject>.js <subj>j
 W=/tmp/cr G=g7 node tools/content-rewrite/load.js >/dev/null && W=/tmp/cr G=g7 node tools/content-rewrite/check.js
 python3 -I tools/content-rewrite/mkpage.py data-<subject>.js g7     # missing lesson pages only
 python3 -I tools/content-rewrite/addmeta.py                          # preview tags + sitemap.xml
+python3 -I tools/build-data.py                                       # REQUIRED: rebuild d/ (what the site loads)
 rm -rf tools/content-rewrite/__pycache__
 timeout 150 node tools/content-rewrite/spot.js /lesson/<id> /test/<unitId>   # expect: errors []
 ```
+The site does not load data-*.js directly: it loads `d/<subject>.js` (lessons without questions)
+and `d/q-<grade>-<subject>.js` on demand. Always run `tools/build-data.py` after changing
+data-*.js and commit `d/` and `index.html` with it; `python3 -I tools/build-data.py --check` must pass.
+
 Commit one subject (or term) per commit, push the working branch, and record the subject in
 PROGRESS.md. Never merge to main unless the user asks.

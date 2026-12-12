@@ -548,21 +548,24 @@ const SUBJECTS = [
 
 const LESSONS = [];
 const UNITS = [];
+const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
 <script src="sb.js?v=2" onerror="window.SB=null"></script>
 <script src="bus-ui.js?v=1" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
-<script src="data-arabic.js?v=6"></script>
-<script src="data-math.js?v=6"></script>
-<script src="data-biology.js?v=6"></script>
-<script src="data-physics.js?v=6"></script>
-<script src="data-chemistry.js?v=6"></script>
-<script src="data-ict.js?v=6"></script>
-<script src="data-social.js?v=6"></script>
-<script src="data-islamic.js?v=6"></script>
-<script src="data-science.js?v=6"></script>
-<script src="data-english.js?v=6"></script>
-<script src="data-lifeskills.js?v=6"></script>
+<!-- data:start -->
+<script src="d/arabic.js?v=3fbe392096"></script>
+<script src="d/math.js?v=a696201bed"></script>
+<script src="d/biology.js?v=ac585f37b0"></script>
+<script src="d/physics.js?v=a1daec686d"></script>
+<script src="d/chemistry.js?v=2de386fccf"></script>
+<script src="d/ict.js?v=5a65103595"></script>
+<script src="d/social.js?v=9c1278c928"></script>
+<script src="d/islamic.js?v=ec9ea22a28"></script>
+<script src="d/science.js?v=75289f0f1f"></script>
+<script src="d/english.js?v=25109448ad"></script>
+<script src="d/lifeskills.js?v=744432316b"></script>
+<!-- data:end -->
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -621,8 +624,40 @@ const TYPE_LABEL = { mcq: "اختيار من متعدد", tf: "صح وخطأ", t
 const typesOf = qs => Object.keys(TYPE_LABEL).filter(t => qs.some(q => q.type === t)).map(t => TYPE_LABEL[t]).join("، ");
 
 /* ---------- المحتوى حسب القسم ---------- */
-const hasLv = x => !!x.levels && Object.keys(x.levels).some(k => (x.levels[k] || []).length);
-const lvNames = x => LEVELS.filter(lv => (x.levels[lv.id] || []).length).map(lv => lv.name).join("، ");
+const lvCount = (x, id) => x.levels ? (x.levels[id] || []).length : ((x.lv || {})[id] || 0);
+const hasLv = x => x.levels ? Object.keys(x.levels).some(k => (x.levels[k] || []).length) : !!x.lv && Object.values(x.lv).some(n => n > 0);
+const lvNames = x => LEVELS.filter(lv => lvCount(x, lv.id)).map(lv => lv.name).join("، ");
+const tCount = u => u.test ? u.test.length : (u.tn || 0);
+
+/* ---------- تحميل الأسئلة عند الحاجة ----------
+   d/<subject>.js تحمل الدروس بلا أسئلة، وأسئلة كل صف ومادة في d/q-<grade>-<subject>.js
+   تُحمَّل فقط عند فتح الأنشطة أو الاختبار أو ورقة العمل (انظر tools/build-data.py). */
+let BYID = null;
+const QLOADING = {};
+function byId(id){ if (!BYID) { BYID = new Map(); LESSONS.forEach(x => BYID.set(x.id, x)); UN.forEach(x => BYID.set(x.id, x)); } return BYID.get(id); }
+function QADD(map){ for (const id in map) { const t = byId(id); if (t) Object.assign(t, map[id]); } }
+const qMissing = t => !!t && !t.levels && !t.test && !!(t.lv || t.tn);
+function loadQ(t){
+  if (!qMissing(t)) return Promise.resolve();
+  const key = t.grade + "-" + t.subject;
+  if (!QLOADING[key]) QLOADING[key] = new Promise((res, rej) => {
+    const s = document.createElement("script");
+    s.src = "d/q-" + key + ".js?v=" + (QV[key] || "");
+    s.onload = res;
+    s.onerror = () => { delete QLOADING[key]; s.remove(); rej(new Error("load " + key)); };
+    document.head.appendChild(s);
+  });
+  return QLOADING[key];
+}
+/* إن لم تكن أسئلة هذا الدرس محمّلة: اعرض «جارٍ التحميل» وحمّلها ثم أعد رسم الصفحة */
+function needQ(t, again){
+  if (!qMissing(t)) return false;
+  const h = location.hash;
+  view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">جارٍ تحميل الأسئلة…</div></div>`;
+  loadQ(t).then(() => { if (location.hash === h) again(); },
+    () => { if (location.hash === h) view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">تعذّر تحميل الأسئلة. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2" style="margin-top:12px" onclick="location.reload()">أعد المحاولة</button></div></div>`; });
+  return true;
+}
 function entries(mode){
   const out = [];
   if (mode === "lessons") {
@@ -632,7 +667,7 @@ function entries(mode){
     LESSONS.filter(hasLv).sort((a, b) => (a.unit || 0) - (b.unit || 0) || (a.no || 0) - (b.no || 0)).forEach(l => out.push({ grade: l.grade, subject: l.subject, term: l.term, title: l.title, sub: lvNames(l), href: "#/diff/lesson/" + l.id }));
     UN.filter(hasLv).forEach(u => out.push({ grade: u.grade, subject: u.subject, term: u.term, title: u.title, sub: "أنشطة نهاية الوحدة: " + lvNames(u), href: "#/diff/unit/" + u.id }));
   } else if (mode === "tests") {
-    UN.filter(u => u.test && u.test.length).forEach(u => out.push({ grade: u.grade, subject: u.subject, term: u.term, title: u.title, sub: "اختبار نهاية الوحدة، " + cnt("q", u.test.length), href: "#/test/" + u.id }));
+    UN.filter(u => tCount(u)).forEach(u => out.push({ grade: u.grade, subject: u.subject, term: u.term, title: u.title, sub: "اختبار نهاية الوحدة، " + cnt("q", tCount(u)), href: "#/test/" + u.id }));
   }
   return out;
 }
@@ -813,6 +848,7 @@ const findTarget = (kind, id) => kind === "unit" ? UN.find(x => x.id === id) : L
 function picker(kind, id){
   const t = findTarget(kind, id);
   if (!t || !hasLv(t)) { location.hash = "#/diff"; return; }
+  if (needQ(t, () => picker(kind, id))) return;
   view.innerHTML = barHtml(modeTitle("diff")) + `<div class="page">
     <h1 class="ltitle" style="font-size:1.4rem">${esc(t.title)}</h1>
     <p class="lsum" style="margin-bottom:16px">${kind === "unit" ? "أنشطة نهاية الوحدة. " : ""}اختر المستوى الذي يناسبك.</p>` +
@@ -994,6 +1030,7 @@ function runSession(cfg){
 
 function runLevel(kind, id, levelId){
   const t = findTarget(kind, id), lv = LEVELS.find(x => x.id === levelId);
+  if (needQ(t, () => runLevel(kind, id, levelId))) return;
   const qs = t && lv && t.levels && t.levels[lv.id];
   if (!qs || !qs.length) { location.hash = "#/diff"; return; }
   const back = kind === "lesson" ? `<button class="btn2" onclick="location.hash='#/lesson/${esc(t.id)}'">العودة إلى الدرس</button>` : "";
@@ -1004,6 +1041,7 @@ function runLevel(kind, id, levelId){
 }
 function runTest(id){
   const u = UN.find(x => x.id === id);
+  if (needQ(u, () => runTest(id))) return;
   if (!u || !u.test || !u.test.length) { location.hash = "#/tests"; return; }
   runSession({ title: SITE.quizLabel || "اختبار", sub: u.title, subject: u.subject, questions: u.test, seconds: 0, targetId: u.id, kind: "test", printId: u.id, printLv: "test",
     extra: `<button class="btn2" onclick="location.hash='#/tests'">كل الاختبارات</button>` });
@@ -1066,7 +1104,8 @@ function qrSvg(text, px, color){
 /* ---------- ورقة عمل للطباعة ---------- */
 function printView(id, lv, ans){
   const l0 = LESSONS.find(x => x.id === id) || UN.find(x => x.id === id);
-  if (!l0 || !(hasLv(l0) || (l0.test && l0.test.length))) { location.hash = ""; return; }
+  if (!l0 || !(hasLv(l0) || tCount(l0))) { location.hash = ""; return; }
+  if (needQ(l0, () => printView(id, lv, ans))) return;
   const l = Object.assign({}, l0, { levels: Object.assign({}, l0.levels || {}) });
   if (l0.test && l0.test.length) l.levels.test = l0.test;
   const ALL = LEVELS.concat(l0.test && l0.test.length ? [{ id: "test", name: "اختبار الوحدة" }] : []);
@@ -1260,7 +1299,7 @@ function settingsView(){
   tog("#setvib", "vib", v => { if (v) vib(30); else toast("تم إيقاف الاهتزاز"); });
   $("#setreload").onclick = async () => {
     toast("جارٍ التحديث…");
-    try { const src = $$("script[src]").map(x => x.getAttribute("src")).filter(x => /^data-.*\.js/.test(x));
+    try { const src = $$("script[src]").map(x => x.getAttribute("src")).filter(x => /^d\/.*\.js/.test(x));
       await Promise.all(src.map(u => fetch(u, { cache: "reload" }).catch(() => {})));
       if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {}
     setTimeout(() => location.reload(), 300);
