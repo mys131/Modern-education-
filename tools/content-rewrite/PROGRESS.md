@@ -23,4 +23,6 @@ Order: grades 1 → 10. Grade 9 is done.
 - science: done (36 lessons)
 - ict: done (16 lessons)
 - social: done (16 lessons)
+- lifeskills: done (8 lessons)
+Grade 2 complete: 284 lessons, check.js clean (SUSPECT_TOKEN hits are "nan" inside English words like banana).
 (filled in as work goes)
