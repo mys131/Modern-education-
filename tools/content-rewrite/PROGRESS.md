@@ -21,4 +21,5 @@ Order: grades 1 → 10. Grade 9 is done.
 - english: done (64 lessons)
 - islamic: done (48 lessons)
 - science: done (36 lessons)
+- ict: done (16 lessons)
 (filled in as work goes)
