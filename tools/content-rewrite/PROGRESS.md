@@ -39,4 +39,16 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 - math, arabic, islamic, english, ict, lifeskills: rewritten
 - science, social: already good quality, kept as is
 - no missing lesson pages
-(filled in as work goes)
+
+## Grade 5 subjects
+- math, arabic: fixed earlier
+- islamic: done (54 lessons)
+- social: done (18 lessons)
+- lifeskills: done (8 lessons)
+- ict: done (25 lessons)
+- science: done (46 lessons)
+- english: done (64 lessons)
+- no missing lesson pages
+
+## Grade 6 subjects
+(filled in as work goes; all 8 subjects templated, 99 pages missing)
