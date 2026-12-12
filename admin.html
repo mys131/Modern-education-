@@ -278,9 +278,10 @@ function describe(e){
   if (e.type === "quiz_done") return (e.kind === "test" ? "أنهى الاختبار" : "أنهى المستوى " + (LV[e.level]||"")) + " (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + lessonTitle(e.lesson);
   if (e.type === "share") return "مشاركة رابط الموقع";
   if (e.type === "error") return "خطأ: " + (e.msg||"");
+  if (e.type === "report") return "بلاغ عن سؤال: " + lessonTitle(e.lesson) + (LV[e.level] ? " · " + LV[e.level] : e.level === "test" ? " · اختبار" : "") + " · " + (e.path||"") + " ← " + (e.msg||"");
   return e.type;
 }
-const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a"};
+const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00"};
 const bars = (rows, colors) => rows.length ? rows.map((r,i) => `<div class="rw"><span class="l">${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.p,3)}%;background:${colors[i%colors.length]}"></i></div><b>${ar(r.p)}٪</b></div>`).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
 
 /* ---------- التبويبات ---------- */
@@ -333,7 +334,7 @@ function students(){
   }
   return `<div class="head"><div class="t"><h1>الطلاب</h1><p>${ar(list.length)} زائرًا في آخر الأحداث المحمّلة</p></div><button class="btn" id="rf">تحديث</button></div><div class="split"><div class="cd">${rows}</div>${side}</div>`;
 }
-const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["error","أخطاء"],["admin","إجراءات الإدارة"]];
+const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["error","أخطاء"],["report","بلاغات الأسئلة"],["admin","إجراءات الإدارة"]];
 function logTab(){
   let body;
   if (S.filter === "admin") {

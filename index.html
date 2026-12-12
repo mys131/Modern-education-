@@ -936,8 +936,19 @@ function runSession(cfg){
       else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject }); } catch (e) {} }
       const last = i === qs.length - 1;
       $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why">${esc(q.why)}</p>` : ""}</div>
-        <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>`;
+        <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>
+        <button type="button" id="rep" style="display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer">بلّغ عن خطأ في هذا السؤال</button>`;
       $("#nxt").onclick = () => { i++; show(); window.scrollTo(0, 0); };
+      $("#rep").onclick = () => {
+        if (!window.mpConsentState || mpConsentState() !== "yes") {
+          if (confirm("لإرسال البلاغ نحتاج موافقتك على الإحصاءات المجهولة. هل تريد فتح سياسة الخصوصية لتغيير اختيارك؟")) location.hash = "#/privacy";
+          return;
+        }
+        const note = prompt("ما الخطأ في هذا السؤال؟ (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
+        if (note === null) return;
+        track("report", { lesson: cfg.targetId || "", level: cfg.levelId || cfg.kind || "", path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" });
+        const r = $("#rep"); r.disabled = true; r.style.textDecoration = "none"; r.textContent = "شكرًا، وصل بلاغك وسنراجع السؤال";
+      };
       $("#nxt").scrollIntoView({ block: "nearest" });
     }
     const OK = "إجابة صحيحة، أحسنت!", BAD = "إجابة غير صحيحة", TIME = "انتهى الوقت";
