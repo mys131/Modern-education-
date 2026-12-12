@@ -17,4 +17,5 @@ Order: grades 1 → 10. Grade 9 is done.
 
 ## Grade 2 subjects
 - math: done (48 lessons)
+- arabic: done (48 lessons)
 (filled in as work goes)
