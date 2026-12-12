@@ -33,3 +33,8 @@ Write the questions in this order:
 - hard: `M W T M W T M W T W`
 
 An `M` line must not contain `>>` before `||`.
+
+## Missing lesson pages
+`python3 -I tools/content-rewrite/mkpage.py data-<subject>.js <grade>` writes every missing lesson page of that grade.
+It uses `lesson-absolute-object.html` as the player and builds the scenes from the lesson's summary, notes and exercises, plus four quiz scenes from its easy questions.
+Rewrite the lesson content first, because the page is built from it. `--all` rebuilds pages this script made before.
