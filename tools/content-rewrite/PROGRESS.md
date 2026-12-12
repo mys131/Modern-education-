@@ -16,4 +16,5 @@ Order: grades 1 → 10. Grade 9 is done.
 | g10 | todo |
 
 ## Grade 2 subjects
+- math: done (48 lessons)
 (filled in as work goes)
