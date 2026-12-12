@@ -20,4 +20,5 @@ Order: grades 1 → 10. Grade 9 is done.
 - arabic: done (48 lessons)
 - english: done (64 lessons)
 - islamic: done (48 lessons)
+- science: u1-u3 done (18 lessons); u4-u6 next
 (filled in as work goes)
