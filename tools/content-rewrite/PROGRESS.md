@@ -51,4 +51,6 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 - no missing lesson pages
 
 ## Grade 6 subjects
-(filled in as work goes; all 8 subjects templated, 99 pages missing)
+- all 8 subjects rewritten: science, arabic, english, lifeskills, social, ict, islamic (54), math (62)
+- 99 missing lesson pages generated (45 islamic, 54 math)
+- check.js: only SUSPECT_TOKEN false positives remain ("nan" in banana etc.)
