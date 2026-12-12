@@ -155,14 +155,14 @@ def build(tpl, l, unit_title):
     page = head + ''.join(out) + '  /* ---------- engine ---------- */' + engine
 
     eyebrow = 'الصف %s · %s · الوحدة %s' % (GRADES[grade], SUBJ.get(subj, subj), UNITS[l['unit']] if l['unit'] < len(UNITS) else ar(l['unit']))
-    page = re.sub(r'<title>[^<]*</title>', '<title>%s | المنصة الحديثة</title>' % h(title), page, 1)
-    page = re.sub(r'<div class="eyebrow">[^<]*</div>', '<div class="eyebrow">%s</div>' % h(eyebrow), page, 1)
-    page = re.sub(r'<h1>[^<]*</h1>', '<h1>%s</h1>' % h(title), page, 1)
+    page = re.sub(r'<title>[^<]*</title>', '<title>%s | المنصة الحديثة</title>' % h(title), page, count=1)
+    page = re.sub(r'<div class="eyebrow">[^<]*</div>', '<div class="eyebrow">%s</div>' % h(eyebrow), page, count=1)
+    page = re.sub(r'<h1>[^<]*</h1>', '<h1>%s</h1>' % h(title), page, count=1)
     start_eq = h(unit_title or title)
     page = re.sub(r'(<div class="start" id="start">\s*<div class="eq" aria-hidden="true">)[^<]*(</div>\s*<h2>)[^<]*(</h2>\s*<p>)[^<]*(</p>)',
                   lambda m: m.group(1) + h(SUBJ.get(subj, subj)) + m.group(2) + h(title) + m.group(3) +
                   'شرح قصير لدرس «%s»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.' % h(title) + m.group(4),
-                  page, 1, re.S)
+                  page, count=1, flags=re.S)
     page = page.replace('<html>', '<html lang="ar" dir="rtl">', 1) if '<html>' in page[:200] else page
     return MARK + '\n' + page if not page.startswith('<!doctype') else page.replace('<!doctype html>', '<!doctype html>\n' + MARK, 1)
 
