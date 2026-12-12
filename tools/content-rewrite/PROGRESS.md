@@ -1,0 +1,37 @@
+# Progress
+
+Order: grades 1 → 10. Grade 9 is done.
+
+| Grade | Status |
+|---|---|
+| g1 | done: all 8 subjects rewritten |
+| g2 | done |
+| g3 | done; 176 missing lesson pages added |
+| g4 | next |
+| g5 | todo |
+| g6 | todo; also has missing lesson pages |
+| g7 | todo |
+| g8 | todo; also has missing lesson pages |
+| g9 | done |
+| g10 | todo |
+
+## Grade 2 subjects
+- math: done (48 lessons)
+- arabic: done (48 lessons)
+- english: done (64 lessons)
+- islamic: done (48 lessons)
+- science: done (36 lessons)
+- ict: done (16 lessons)
+- social: done (16 lessons)
+- lifeskills: done (8 lessons)
+Grade 2 complete: 284 lessons, check.js clean (SUSPECT_TOKEN hits are "nan" inside English words like banana).
+
+## Grade 3 subjects
+- math, arabic, english: done
+- islamic: done (48 lessons, 48 pages added)
+- science: done (36 lessons)
+- ict: done (16 lessons, 16 pages added)
+- social: done (16 lessons)
+- lifeskills: done (8 lessons)
+Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
+(filled in as work goes)
