@@ -185,6 +185,9 @@ async function loadAll(){
     q("events", 1000), q("adminLog", 100),
     S.db.doc("settings/site").get(), S.db.collection("blocked").get().catch(()=>({docs:[]}))
   ]);
+  // البلاغات تُجلب وحدها حتى لا تضيع بين آخر ١٠٠٠ حدث (بلا orderBy لتجنّب الحاجة إلى فهرس مركّب)
+  const rp = await S.db.collection("events").where("type","==","report").limit(300).get().catch(() => ({docs:[]}));
+  S.reports = rp.docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d);
   S.events = ev; S.adminLog = lg; S.settings = st.exists ? st.data() : {};
   S.blockInfo = new Map(bl.docs.map(x => [x.id, x.data() || {}]));
   S.blocked = new Set([...S.blockInfo].filter(([, d]) => banActive(d)).map(([id]) => id));
@@ -340,7 +343,7 @@ function logTab(){
   if (S.filter === "admin") {
     body = S.adminLog.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>المشرف</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${S.adminLog.map(a => `<tr><td>${fmtFull(a.d)}</td><td dir="ltr" style="text-align:right">${esc(a.by)}</td><td><span class="tg" style="background:#ffe9bd;color:#4a3000">${esc(a.action)}</span></td><td>${esc(a.detail)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد إجراءات إدارة مسجلة</div>`;
   } else {
-    const ev = S.events.filter(e => S.filter === "all" || e.type === S.filter).slice(0, 300);
+    const ev = (S.filter === "report" ? (S.reports || []) : S.events.filter(e => S.filter === "all" || e.type === S.filter)).slice(0, 300);
     body = ev.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>الحدث</th><th>الطالب</th><th>الموقع</th><th>الجهاز</th></tr></thead><tbody>${ev.map(e => `<tr><td>${fmtFull(e.d)}</td><td><span class="dt" style="display:inline-block;background:${COLOR[e.type]||"#999"};margin-inline-end:8px"></span>${esc(describe(e))}</td><td>${vname(e.sid)}</td><td>${esc(cn(e.country))}</td><td>${e.dev==="mobile"?"موبايل":"كمبيوتر"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد أحداث</div>`;
   }
   return `<div class="head"><div class="t"><h1>سجل النشاط</h1><p>يعرض أحدث ٣٠٠ حدث</p></div><button class="btn" id="rf">تحديث</button><button class="btn p" id="csv">تصدير CSV</button></div>

@@ -654,8 +654,9 @@ function needQ(t, again){
   if (!qMissing(t)) return false;
   const h = location.hash;
   view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">جارٍ تحميل الأسئلة…</div></div>`;
-  loadQ(t).then(() => { if (location.hash === h) again(); },
-    () => { if (location.hash === h) view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">تعذّر تحميل الأسئلة. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2" style="margin-top:12px" onclick="location.reload()">أعد المحاولة</button></div></div>`; });
+  const fail = () => { if (location.hash === h) view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">تعذّر تحميل الأسئلة. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2" style="margin-top:12px" onclick="location.reload()">أعد المحاولة</button></div></div>`; };
+  // بعد التحميل: إن بقيت الأسئلة ناقصة (ملفات غير متطابقة) نعرض الخطأ بدل إعادة المحاولة بلا نهاية
+  loadQ(t).then(() => { if (location.hash !== h) return; if (qMissing(t)) fail(); else again(); }, fail);
   return true;
 }
 function entries(mode){
@@ -933,21 +934,24 @@ function runSession(cfg){
       done = true; stopTimer();
       if (ok) { score++; SFX.ok(); vib(25); if (PG.fix(q)) fixed++; } else { SFX.bad(); vib([40, 50, 40]); }
       if (ok) {}
-      else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject }); } catch (e) {} }
+      else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject, lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "" }); } catch (e) {} }
       const last = i === qs.length - 1;
       $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why">${esc(q.why)}</p>` : ""}</div>
         <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>
         <button type="button" id="rep" style="display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer">بلّغ عن خطأ في هذا السؤال</button>`;
       $("#nxt").onclick = () => { i++; show(); window.scrollTo(0, 0); };
       $("#rep").onclick = () => {
+        if (!window.mpCanTrack) { alert("لا يمكن إرسال البلاغ من هذا المتصفح لأن خاصية «عدم التتبّع» مفعّلة. أرسل ملاحظتك من نافذة الدردشة."); return; }
         if (!window.mpConsentState || mpConsentState() !== "yes") {
           if (confirm("لإرسال البلاغ نحتاج موافقتك على الإحصاءات المجهولة. هل تريد فتح سياسة الخصوصية لتغيير اختيارك؟")) location.hash = "#/privacy";
           return;
         }
-        const note = prompt("ما الخطأ في هذا السؤال؟ (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
+        const note = prompt("ما الخطأ في هذا السؤال؟ اكتب باختصار (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
         if (note === null) return;
-        track("report", { lesson: cfg.targetId || "", level: cfg.levelId || cfg.kind || "", path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" });
-        const r = $("#rep"); r.disabled = true; r.style.textDecoration = "none"; r.textContent = "شكرًا، وصل بلاغك وسنراجع السؤال";
+        const r = $("#rep"); r.disabled = true; r.textContent = "جارٍ إرسال البلاغ…";
+        mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
+          .then(() => { r.style.textDecoration = "none"; r.textContent = "شكرًا، وصل بلاغك وسنراجع السؤال"; },
+                () => { r.disabled = false; r.textContent = "تعذّر إرسال البلاغ. تحقّق من الاتصال واضغط للمحاولة مرة أخرى"; });
       };
       $("#nxt").scrollIntoView({ block: "nearest" });
     }
@@ -1166,7 +1170,7 @@ function reviewView(){
     return;
   }
   const pick = w.slice().sort(() => Math.random() - 0.5).slice(0, 5);
-  runSession({ title: "مراجعة الأخطاء", sub: "أعد حل أسئلة أخطأت فيها سابقًا", questions: pick.map(x => x.q), seconds: 0, review: true,
+  runSession({ title: "مراجعة الأخطاء", sub: "أعد حل أسئلة أخطأت فيها سابقًا", questions: pick.map(x => Object.assign({}, x.q, { _lid: x.lesson || "", _lv: x.level || "" })), seconds: 0, review: true,
     extra: `<button class="btn2" onclick="location.hash='#/'">الرئيسية</button>` });
 }
 
@@ -1519,7 +1523,7 @@ const PG = {
   qid(q){ let h = 0; const t = String(q.q || ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return "q" + (h >>> 0).toString(36); },
   miss(o){
     const id = this.qid(o.q); this.d.wrong = this.d.wrong.filter(w => w.id !== id);
-    this.d.wrong.push({ id, q: o.q, title: o.title || "", subject: o.subject || "", ts: Date.now() });
+    this.d.wrong.push({ id, q: o.q, title: o.title || "", subject: o.subject || "", lesson: o.lesson || "", level: o.level || "", ts: Date.now() });
     this.d.wrong = this.d.wrong.slice(-60); this.save();
   },
   fix(q){
