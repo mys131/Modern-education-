@@ -48,7 +48,6 @@ Rewrite the lesson content first, because the page is built from it. `--all` reb
 ## Lesson page tags and sitemap
 `python3 -I tools/content-rewrite/addmeta.py` adds a description and link-preview tags to lesson pages that lack them and rebuilds `sitemap.xml`. Run it after `mkpage.py`.
 
-The full lesson-writing guide for Claude is the project skill `.claude/skills/modern-education-lessons/SKILL.md`.
 
 ## Publishing data changes
 The site loads `d/<subject>.js` and, on demand, `d/q-<grade>-<subject>.js`, not `data-*.js`.
