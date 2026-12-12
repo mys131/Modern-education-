@@ -7,8 +7,8 @@ Order: grades 1 → 10. Grade 9 is done.
 | g1 | done: all 8 subjects rewritten |
 | g2 | done |
 | g3 | done; 176 missing lesson pages added |
-| g4 | next |
-| g5 | todo |
+| g4 | done |
+| g5 | next |
 | g6 | todo; also has missing lesson pages |
 | g7 | todo |
 | g8 | todo; also has missing lesson pages |
@@ -34,4 +34,9 @@ Grade 2 complete: 284 lessons, check.js clean (SUSPECT_TOKEN hits are "nan" insi
 - social: done (16 lessons)
 - lifeskills: done (8 lessons)
 Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
+
+## Grade 4 subjects
+- math, arabic, islamic, english, ict, lifeskills: rewritten
+- science, social: already good quality, kept as is
+- no missing lesson pages
 (filled in as work goes)
