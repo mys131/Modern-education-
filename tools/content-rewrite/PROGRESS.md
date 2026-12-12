@@ -18,5 +18,5 @@ Order: grades 1 → 10. Grade 9 is done.
 ## Grade 2 subjects
 - math: done (48 lessons)
 - arabic: done (48 lessons)
-- english: u1-u4 done (32 lessons); u5-u8 next (sources in scratch g2/english)
+- english: done (64 lessons)
 (filled in as work goes)
