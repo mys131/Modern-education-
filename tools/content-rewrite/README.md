@@ -38,3 +38,14 @@ An `M` line must not contain `>>` before `||`.
 `python3 -I tools/content-rewrite/mkpage.py data-<subject>.js <grade>` writes every missing lesson page of that grade.
 It uses `lesson-absolute-object.html` as the player and builds the scenes from the lesson's summary, notes and exercises, plus four quiz scenes from its easy questions.
 Rewrite the lesson content first, because the page is built from it. `--all` rebuilds pages this script made before.
+
+## Quality checks
+- `python3 -I tools/content-rewrite/templated.py g7` counts template lessons per subject (run `load.js` first is not needed; it reads `data-*.js`).
+- `python3 -I tools/content-rewrite/dupopt.py FILE.txt` lists M lines with repeated options or not exactly 4 options.
+- `python3 -I tools/content-rewrite/lenbias.py FILE.txt` flags questions whose correct option is clearly the longest, and prints the share per file (keep M under 35%, T under 45%). `--data g6 --list` measures merged data.
+- Math sources: write Western digits, then `python3 -I tools/content-rewrite/mconv.py aN.txt uN.txt` converts to Arabic digits and checks simple equations; `python3 -I tools/content-rewrite/mdupval.py aN.txt` lists options with equal values.
+
+## Lesson page tags and sitemap
+`python3 -I tools/content-rewrite/addmeta.py` adds a description and link-preview tags to lesson pages that lack them and rebuilds `sitemap.xml`. Run it after `mkpage.py`.
+
+The full lesson-writing guide for Claude is the project skill `.claude/skills/modern-education-lessons/SKILL.md`.

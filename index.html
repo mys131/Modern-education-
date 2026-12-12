@@ -6,6 +6,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2457d6">
 <title>المنصة الحديثة</title>
+<meta name="description" content="منصة تعليمية مجانية للمنهج العماني من الصف الأول إلى العاشر: دروس تفاعلية مشروحة، وأنشطة تمايز، واختبارات، وأوراق عمل للطباعة.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="المنصة الحديثة">
+<meta property="og:title" content="المنصة الحديثة — دروس المنهج العماني مجانًا">
+<meta property="og:description" content="منصة تعليمية مجانية للمنهج العماني من الصف الأول إلى العاشر: دروس تفاعلية مشروحة، وأنشطة تمايز، واختبارات، وأوراق عمل للطباعة.">
+<meta property="og:url" content="https://mys131.github.io/Modern-education-/">
+<meta property="og:image" content="https://mys131.github.io/Modern-education-/icon-512.png">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -1230,6 +1239,7 @@ function settingsView(){
       ${row("setsnd", "vol", "الصوت", "نغمة البداية وأصوات الإجابة")}<span class="sw${P.sound ? " on" : ""}" role="switch" aria-checked="${P.sound}" aria-hidden="true"></span></button>
       ${row("setvib", "vib", "الاهتزاز", "عند الإجابة (على الهواتف التي تدعمه)")}<span class="sw${P.vib ? " on" : ""}" role="switch" aria-checked="${P.vib}" aria-hidden="true"></span></button>
       ${row("setreload", "refresh", "إعادة تحميل المحتوى", "حدّث الدروس إلى آخر نسخة")}</button>
+      ${isInstalled() ? "" : row("setinstall", "home", "ثبّت المنصة على جهازك", "افتحها من الشاشة الرئيسية مثل التطبيق") + "</button>"}
     </div>
     <div class="list" style="margin-top:16px">
       ${(() => { const a = accGet(); return `<a class="setrow" href="#/school">${sv("user")}<b>${a ? esc(a.name || "حسابي") : "تسجيل الدخول"}<small>${a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "للمشتركين من المدارس"}</small></b></a>`; })()}
@@ -1255,8 +1265,21 @@ function settingsView(){
       if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.delete(k))); } } catch (e) {}
     setTimeout(() => location.reload(), 300);
   };
+  if ($("#setinstall")) $("#setinstall").onclick = installApp;
   $("#setreset").onclick = () => { if (confirm("سيُحذف تقدّمك من هذا الجهاز (النقاط والشارات والمذكرات وأسئلة المراجعة). هل أنت متأكد؟")) {
     try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
+}
+
+/* ---------- تثبيت المنصة على الشاشة الرئيسية ---------- */
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; toast("تم تثبيت المنصة"); });
+function isInstalled(){ return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true; }
+async function installApp(){
+  if (installEvt) { installEvt.prompt(); try { await installEvt.userChoice; } catch (e) {} installEvt = null; return; }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  alert(ios ? "على آيفون: افتح المنصة في سفاري، ثم اضغط زر المشاركة ⬆️ واختر «إضافة إلى الشاشة الرئيسية»."
+            : "من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».");
 }
 
 /* ---------- الأسئلة الشائعة ---------- */
@@ -1285,6 +1308,8 @@ function privacy(){
     <h2>موافقتك</h2>
     <p>لا نسجّل أي شيء قبل أن تضغط «أوافق» في الشريط الذي يظهر عند أول زيارة. وإذا كان عمرك أقل من ١٨ سنة فنطلب منك الرجوع إلى وليّ أمرك قبل الموافقة. وإذا اخترت «لا أوافق» فيبقى الموقع يعمل بكل دروسه ولا نسجّل شيئًا.</p>
     <p><button type="button" id="mpreset" style="font:700 1rem Tajawal,sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--btn);cursor:pointer">تغيير اختيارك</button></p>
+    <h2>ما الذي يُحفظ على جهازك فقط؟</h2>
+    <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. هذه البيانات لا تُرسل إلينا، وتستطيع حذفها من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
     <h2>ما الذي لا نسجّله؟</h2>
     <ul>
       <li>لا نطلب اسمك ولا بريدك ولا رقم هاتفك.</li>
