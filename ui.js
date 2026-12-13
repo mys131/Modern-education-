@@ -20,6 +20,7 @@
 .u-pill.f{background:var(--gold-soft);color:var(--on-gold)}
 .u-pill.p{background:color-mix(in srgb,var(--btn) 14%,var(--surface));color:var(--accent)}
 .u-sec{padding:16px 16px 0;display:flex;flex-direction:column;gap:10px}
+.u-plan .goal{margin:0}
 .u-sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .u-sh h2{margin:0;font-family:var(--f-display);font-size:1.12rem}
 .u-sh a,.u-sh span{font-size:.88rem;font-weight:700;color:var(--accent)}
@@ -336,77 +337,6 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     };
   }
 
-  /* ---------- الرئيسية ---------- */
-  function home() {
-    document.title = SITE.name;
-    const P = PREF.load(), g = P.grade;
-    let welcomed = false; try { welcomed = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {}
-    if (!g && !welcomed) { location.replace("#/welcome"); return; }
-    const h = new Date().getHours(), hello = h < 12 ? "صباح الخير" : "مساء الخير";
-    const name = P.name.trim(), stk = PG.streak(), L = PG.level(), goal = PG.goalState(), nn = NOTI.count();
-    const last = byId(PG.d.lastLesson);
-    let cont = "";
-    if (last && last.title) {
-      const ls = lessonsOf(last.grade, last.subject, last.term), k = ls.indexOf(last), p = pos(last.id);
-      cont = `<a class="u-cont" href="#/lesson/${esc(last.id)}"><small>كمّل من حيث وقفت</small><b>${esc(last.title)}</b><small>${esc(subjOf(last.subject).name)} · ${esc(termName(last.term))} · الدرس ${ar(k + 1)} من ${ar(ls.length)}</small>
-        <span class="r"><span class="m" role="progressbar" aria-label="تقدّمك في الدرس" aria-valuenow="${Math.max(0, p)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.max(0, p)}%"></i></span><b style="font-size:.9rem;margin:0">${p >= 0 ? ar(p) + "٪" : ""}</b><span class="pl">${sv("play")}</span></span></a>`;
-    } else if (g) {
-      const first = sortL(LESSONS.filter(l => l.grade === g))[0];
-      cont = `<a class="u-cont" href="${first ? "#/lesson/" + esc(first.id) : "#/grade/" + esc(g)}"><small>ابدأ دلوقتي</small><b>افتح أول درس ليك</b><small>${esc(gradeOf(g).name)}</small><span class="r"><span class="m"></span><span class="pl">${sv("play")}</span></span></a>`;
-    }
-    // عدّاد الامتحانات (من إعدادات لوحة التحكم إن وُجد)، وإلا ترويج لاختبارات الترم
-    let exam = "";
-    const ed = SETTINGS.examDate && new Date(SETTINGS.examDate + "T08:00:00");
-    const days = ed && !isNaN(ed) ? Math.ceil((ed - Date.now()) / 864e5) : -1;
-    if (days > 0) exam = `<a class="u-row gold" href="#/exams${g ? "/" + esc(g) : ""}"><span class="ic" style="flex-direction:column;line-height:1"><b style="font-family:var(--f-display);font-size:1.25rem">${ar(days)}</b><small style="font-size:.7rem">${days === 1 || days > 10 ? "يوم" : "أيام"}</small></span><span class="tx"><b>${esc(SETTINGS.examLabel || "باقي على الامتحانات")}</b><small>جرّب نموذج امتحان النهاردة</small></span><span aria-hidden="true">‹</span></a>`;
-    else if (window.EXAMS) exam = `<a class="u-row gold" href="#/exams${g ? "/" + esc(g) : ""}"><span class="ic">${sv("flag")}</span><span class="tx"><b>اختبارات الترم</b><small>نماذج امتحانات لكل المواد، وإنت تختار الوقت</small></span><span aria-hidden="true">‹</span></a>`;
-    // خطة النهاردة
-    const wr = PG.d.wrong.length;
-    const plan = [
-      { ok: goal.lesson || goal.paid, t: "افتح درس", h: last ? "#/lesson/" + last.id : (g ? "#/grade/" + g : "#/grades"), go: "افتح" },
-      { ok: goal.quiz || goal.paid, t: "خلّص نشاط في أي درس", h: last ? "#/diff/lesson/" + last.id : "#/diff", go: "ابدأ" },
-      wr ? { ok: false, t: "صحّح " + ar(Math.min(wr, 5)) + " أسئلة غلطت فيها", h: "#/review", go: "راجع" }
-         : { ok: false, t: "اقرأ ملخص وحدة", h: "#/summaries", go: "اقرأ" }
-    ];
-    const nDone = plan.filter(x => x.ok).length;
-    const planHtml = plan.map(x => x.ok
-      ? `<div class="u-li strike"><span class="u-dot ok">${sv("check")}</span><span class="tx"><b>${esc(x.t)}</b></span></div>`
-      : `<a class="u-li" href="${esc(x.h)}"><span class="u-dot"></span><span class="tx"><b>${esc(x.t)}</b></span><span class="go">${x.go}</span></a>`).join("");
-    // موادي
-    let subs = "";
-    if (g) subs = subjectsOfGrade(g).map(s => {
-      const u = SUBJ_UI[s.id] || SUBJ_UI._, ls = lessonsOf(g, s.id), op = ls.filter(l => state(l) !== "new").length, pc = ls.length ? Math.round(100 * op / ls.length) : 0;
-      return `<a class="u-sub" href="#/list/${esc(g)}/${esc(s.id)}/1"><span class="t"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span><b style="font-size:.88rem;color:var(--accent)">${ar(pc)}٪</b></span><b>${esc(s.name)}</b><span class="u-meter"><i style="width:${pc}%"></i></span><small>${op ? "فتحت " + ar(op) + " من " + ar(ls.length) : "ابدأ أول درس"}</small></a>`;
-    }).join("");
-    const acc = (() => { const a = accGet(); if (!a) return ""; const T = [];
-      if (a.ok && (a.role === "driver" || a.role === "principal")) T.push(["bus", "الباص المدرسي", a.role === "driver" ? "ابدأ رحلتك" : "تتبّع كل الباصات", "#/bus"]);
-      T.push(["user", a.role === "principal" ? "حسابات المدرسة" : "حساب المدرسة", a.role === "principal" ? "المعلمون وحسابات الباصات" : (ROLE_AR[a.role] || ""), "#/school"]);
-      return `<div class="u-sec"><div class="u-sh"><h2>مدرستي${a.school ? " · " + esc(a.school) : ""}</h2></div><div class="u-box u-list">${T.map(t => `<a class="u-li" href="${t[3]}"><span class="sq" style="background:var(--gold-soft);color:var(--on-gold)">${sv(t[0])}</span><span class="tx"><b>${esc(t[1])}</b><small>${esc(t[2])}</small></span><span class="chev">‹</span></a>`).join("")}</div></div>`; })();
-    const tool = (h, ic, bg, fg, t) => `<a class="u-tool" href="${h}"><span style="background:${bg};color:${fg}">${sv(ic)}</span>${t}</a>`;
-    view.innerHTML = `<header class="u-top"><div class="who"><span>${hello}</span><h1>${name ? "أهلًا يا " + esc(name) : "أهلًا بيك"}</h1></div>
-        <a class="u-chipbtn" href="#/welcome" aria-label="غيّر الصف">${g ? esc(gradeOf(g).name) : "اختار صفك"}</a>
-        <button class="u-chipbtn" id="themeBtn" type="button" aria-label="المظهر"></button>
-        <a class="u-chipbtn" href="#/notices" aria-label="${nn ? "الإشعارات، " + nn + " جديد" : "الإشعارات"}">${sv("bell")}${nn ? `<span class="nbdg">${ar(nn)}</span>` : ""}</a></header>
-      <a class="u-searchbar" href="#/search">${sv("search")}<span>ابحث عن درس أو ملخص أو اختبار</span></a>
-      <div class="u-pills"><a class="u-pill f" href="#/me/streak">${sv("flame")}${stk ? ar(stk) + (stk === 1 ? " يوم" : stk === 2 ? " يومين" : stk <= 10 ? " أيام" : " يوم") + " ورا بعض" : "ابدأ سلسلتك النهاردة"}</a><a class="u-pill p" href="#/me/path">${sv("star")}${ar(PG.d.pts)} نقطة · مستوى ${ar(L.cur.n)}</a><a class="u-pill g" href="#/me">${sv("cup")}${ar(BADGES.filter(x => PG.d.badges[x.id]).length)} شارة</a></div>
-      <div class="u-home">
-      ${cont ? `<div class="u-sec">${cont}</div>` : ""}
-      ${exam ? `<div class="u-sec">${exam}</div>` : ""}
-      <div class="u-sec half"><div class="u-sh"><h2>خطتك النهاردة</h2><span>${ar(nDone)} من ${ar(plan.length)}</span></div><div class="u-box u-list">${planHtml}</div></div>
-      <div class="u-sec half"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">ذاكر بطريقتك</h2><div class="u-tools">
-        ${tool("#/exams", "flag", "#2457d6", "#fff", "اختبارات")}${tool("#/summaries", "openbook", "#7be0a8", "#0b3a22", "ملخصات")}${tool("#/diff", "bars", "#ffb02e", "#3b2600", "أنشطة")}${tool("#/review", "refresh", "#ff8fb1", "#4a0a22", "غلطاتي")}${tool("#/notes", "book", "#e8eeff", "#1a3fa0", "مذكراتي")}${tool("#/card", "cup", "#fff3dc", "#7a4a00", "بطاقة نتيجتي")}</div></div>
-      <div class="u-sec half"><a class="u-lvl" href="#/me/path"><span class="ic">${sv("cup")}</span><span class="tx"><b>${esc(L.cur.name)} · المستوى ${ar(L.cur.n)}</b><span class="u-meter"><i style="width:${L.pct}%"></i></span><small>${ar(PG.d.pts)} نقطة${L.nxt ? " · باقي " + ar(L.left) + " للمستوى " + ar(L.nxt.n) : " · أعلى مستوى"}</small></span></a></div>
-      ${g ? `<div class="u-sec"><div class="u-sh"><h2>موادي</h2><a href="#/grade/${esc(g)}">كل المواد</a></div><div class="u-subs">${subs}</div></div>`
-          : `<div class="u-sec"><a class="u-btn" href="#/welcome">اختار صفك عشان نوريك موادك</a></div>`}
-      ${acc}
-      </div>
-      <div class="u-sec"><div class="u-pair">${SITE.faqLabel ? `<a class="u-big mint" href="#/faq">${sv("help")}${esc(SITE.faqLabel)}</a>` : ""}<button class="u-big line" id="shareBtn" type="button">${sv("share")}شارك المنصة</button></div></div>
-      <div class="u-foot"><a href="#/privacy">سياسة الخصوصية</a></div>
-      <p class="foot" style="margin:0 0 8px;font-size:.85rem">${esc(SITE.footerText || "")}</p>`;
-    document.getElementById("shareBtn").onclick = share;
-    const tb = document.getElementById("themeBtn"); if (tb) { tb.onclick = cycleTheme; paintTheme(); }
-  }
-
   /* ---------- مواد الصف ---------- */
   function gradePage(gid) {
     const subs = subjectsOfGrade(gid);
@@ -518,6 +448,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     view.innerHTML = `<div class="u-band dark"><div class="r1"><span class="u-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><span class="ttl" style="padding-inline-start:8px"><h1>${nm ? esc(nm) : "حسابي"}</h1><span>${P.grade ? esc(gradeOf(P.grade).name) + " · " : ""}مستوى ${ar(L.cur.n)}: ${esc(L.cur.name)}</span></span><a class="u-chipbtn" style="background:rgba(255,255,255,.14);color:#fff;box-shadow:none" href="#/settings">تعديل</a></div>
       <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px"><span>${ar(PG.d.pts)} نقطة</span><span style="opacity:.85">${L.nxt ? "باقي " + ar(L.left) + " للمستوى " + ar(L.nxt.n) : "أعلى مستوى"}</span></div><div class="meter2" role="progressbar" aria-label="التقدم للمستوى التالي" aria-valuenow="${L.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${L.pct}%"></i></div></div>
       <div class="u-stats"><div><b>${ar(stk)}</b><small>أيام ورا بعض</small></div><div><b>${ar(opened)}</b><small>درس فتحته</small></div><div><b>${ar(got.length)}</b><small>شارة من ${ar(BADGES.length)}</small></div></div></div>
+      ${typeof goalHTML === "function" ? `<div class="u-sec u-plan"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">خطتك النهاردة</h2>${goalHTML()}</div>` : ""}
       <div class="u-sec"><div class="u-sh"><h2>شاراتي</h2><a href="#/me">كل الإنجازات</a></div><div class="u-badges">${badges || `<a class="lk" href="#/me"><span>${sv("star")}</span>افتح أول درس وخد أول شارة</a>`}</div></div>
       <div class="u-sec"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">مذاكرتي</h2><div class="u-box u-list">
         <a class="u-li" href="#/review"><span class="sq" style="background:#ffd3de;color:#5a1030">${sv("refresh")}</span><span class="tx"><b>أسئلة غلطت فيها</b></span><b style="color:var(--bad)">${ar(PG.d.wrong.length)}</b></a>
@@ -625,8 +556,14 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   /* ---------- الربط مع route() ---------- */
   window.UI = {
     navMount, navKey: p => NAV_OF[p || ""],
+    /* نسبة الدروس اللي خلصها الطالب في مادة من صفه */
+    pct(g, sid) { const ls = lessonsOf(g, sid); return ls.length ? Math.round(ls.filter(l => state(l) === "done").length / ls.length * 100) : -1; },
     route(p, a, b, c) {
-      if (!p) { home(); return true; }
+      if (!p) {
+        let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {}
+        if (!PREF.load().grade && !w) { location.replace("#/welcome"); return true; }
+        return false;
+      }
       if (p === "welcome") { welcome(a); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }
