@@ -561,7 +561,7 @@ const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
 <script src="sb.js?v=2" onerror="window.SB=null"></script>
-<script src="bus-ui.js?v=3" onerror="window.BusUI=null"></script>
+<script src="bus-ui.js?v=4" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
 <script src="d/arabic.js?v=756dd925ce"></script>
@@ -577,7 +577,7 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=5eee78a677"></script>
 <!-- data:end -->
 <script src="exams.js?v=4" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=3" onerror="window.UI=null"></script>
+<script src="ui.js?v=4" onerror="window.UI=null"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -1311,7 +1311,7 @@ function schoolLogin(err){
 /* ---------- الإعدادات ---------- */
 function settingsView(){
   document.title = "الإعدادات — " + SITE.name;
-  const P = PREF.load(), t = getTheme();
+  const P = PREF.load();
   const nm = P.name.trim(), initial = nm ? nm.charAt(0) : "؟";
   const row = (id, ic, title, sub) => `<button class="setrow" id="${id}" type="button">${sv(ic)}<b>${title}${sub ? `<small>${sub}</small>` : ""}</b>`;
   view.innerHTML = `<div class="bar patterned"><h2>الإعدادات</h2></div><div class="page">
@@ -1320,7 +1320,6 @@ function settingsView(){
       <select id="setgrade" aria-label="صفك"><option value="">اختر صفك</option>${GRADES.map(g => `<option value="${esc(g.id)}"${g.id === P.grade ? " selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div></div>
     <p class="lead" style="font-size:.85rem;margin:8px 4px 0">يُحفظ اسمك وصفك في هذا الجهاز فقط.</p>
     <div class="list" style="margin-top:16px">
-      <div class="setrow" style="cursor:default">${sv("moon")}<b>المظهر</b><span class="seg" id="setseg">${[["auto", "تلقائي"], ["light", "فاتح"], ["dark", "غامق"]].map(x => `<button type="button" data-t="${x[0]}" class="${t === x[0] ? "on" : ""}" aria-pressed="${t === x[0]}">${x[1]}</button>`).join("")}</span></div>
       ${row("setsnd", "vol", "الصوت", "نغمة البداية وأصوات الإجابة")}<span class="sw${P.sound ? " on" : ""}" role="switch" aria-checked="${P.sound}" aria-hidden="true"></span></button>
       ${row("setvib", "vib", "الاهتزاز", "عند الإجابة (على الهواتف التي تدعمه)")}<span class="sw${P.vib ? " on" : ""}" role="switch" aria-checked="${P.vib}" aria-hidden="true"></span></button>
       ${row("setreload", "refresh", "إعادة تحميل المحتوى", "حدّث الدروس إلى آخر نسخة")}</button>
@@ -1336,9 +1335,6 @@ function settingsView(){
   const nameEl = $("#setname");
   nameEl.oninput = () => { PREF.set("name", nameEl.value.slice(0, 24)); const v = nameEl.value.trim(); $("#setav").textContent = v ? v.charAt(0) : "؟"; };
   $("#setgrade").onchange = e => PREF.set("grade", e.target.value);
-  $("#setseg").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return;
-    try { localStorage.setItem(THEME_KEY, b.dataset.t); } catch (x) {} applyTheme(b.dataset.t);
-    $$("#setseg button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); };
   const tog = (id, key, after) => { $(id).onclick = () => { const v = !PREF.load()[key]; PREF.set(key, v);
     const sw = $(id + " .sw"); sw.classList.toggle("on", v); sw.setAttribute("aria-checked", v); if (after) after(v); }; };
   tog("#setsnd", "sound", v => { if (v) SFX.ok(); });
