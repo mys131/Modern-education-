@@ -24,9 +24,14 @@ def tags(page, title):
             f'<meta property="og:title" content="{t}">\n'
             f'<meta property="og:description" content="{desc}">\n'
             f'<meta property="og:url" content="{SITE}{page}">\n'
-            f'<meta property="og:image" content="{SITE}icon-512.png">\n'
+            f'<meta property="og:image" content="{SITE}og-image.png">'
+            f'<meta property="og:image:secure_url" content="{SITE}og-image.png">'
+            '<meta property="og:image:type" content="image/png">'
+            '<meta property="og:image:width" content="1200">'
+            '<meta property="og:image:height" content="630">'
+            '<meta property="og:image:alt" content="المنصة الحديثة: دروس المنهج العماني مجانًا">\n'
             f'<meta property="og:locale" content="ar_AR">\n'
-            f'<meta name="twitter:card" content="summary">\n')
+            f'<meta name="twitter:card" content="summary_large_image">\n')
 
 
 def add_tags():
