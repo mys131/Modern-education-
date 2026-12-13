@@ -405,7 +405,7 @@
       else if (q.type === "tfr") {
         const v = a && a.v, r = a && a.r;
         body = `<div class="grid2"><button class="opt tfb${v === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${v === false ? " pick" : ""}" data-v="0">خطأ</button></div>
-          <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${esc(rs)}</span></button>`).join("")}`;
+          <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${esc(rsn(q, k))}</span></button>`).join("")}`;
       }
       else if (q.type === "essay") body = `<textarea class="ex-essay" id="exTxt" rows="5" aria-label="اكتب إجابتك" placeholder="اكتب إجابتك هنا…">${esc(a || "")}</textarea><p class="note" style="margin:6px 0 0;font-size:.85rem;color:var(--muted)">بعد ما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>`;
       const nav = qs.map((_, k) => `<button class="${answered(k) ? "a" : ""}${flag[k] ? " f" : ""}${k === i ? " c" : ""}" data-n="${k}" aria-label="السؤال ${ar(k + 1)}">${ar(k + 1)}</button>`).join("");
@@ -468,12 +468,12 @@
     if (q.type === "mcq") return q.options[a];
     if (q.type === "tf") return a ? "صح" : "خطأ";
     const v = a.v === undefined ? "—" : a.v ? "صح" : "خطأ";
-    return v + (a.r !== undefined ? "، لأن " + q.reasons[a.r].replace(/^لأن\s*/, "") : "");
+    return v + (a.r !== undefined ? "، لأن " + rsn(q, a.r).replace(/^لأن\s*/, "") : "");
   }
   function rightText(q) {
     if (q.type === "mcq") return q.options[q.answer];
     if (q.type === "tf") return q.answer ? "صح" : "خطأ";
-    return (q.answer ? "صح" : "خطأ") + "، لأن " + q.reasons[q.reason].replace(/^لأن\s*/, "");
+    return (q.answer ? "صح" : "خطأ") + "، لأن " + rsn(q, q.reason).replace(/^لأن\s*/, "");
   }
 
   /* ---------- ٤) النتيجة ---------- */

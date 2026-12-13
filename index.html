@@ -576,7 +576,7 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/english.js?v=2742ce4a40"></script>
 <script src="d/lifeskills.js?v=5eee78a677"></script>
 <!-- data:end -->
-<script src="exams.js?v=4" onerror="window.EXAMS=null"></script>
+<script src="exams.js?v=5" onerror="window.EXAMS=null"></script>
 <script src="ui.js?v=4" onerror="window.UI=null"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -584,6 +584,18 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const view = $("#view");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* سبب صح/خطأ يُعرض بلا كلمة «صحيح،/خطأ،» في أوله حتى لا يكشف الإجابة؛ والسبب الذي كان الكلمة وحدها يُعرض بصيغة محايدة */
+const RSN_PRE = /^\s*(?:صحيح|صح|خطأ|خاطئ|خاطئة|true|false)(?:\s*[.،,:؛!]+\s*|\s+(?=لأن|لأنه|لأنها|لأنهم|because)|\s*$)/i;
+function rsn(q, k) {
+  const r = String((q.reasons || [])[k] == null ? "" : q.reasons[k]);
+  const c = r.replace(RSN_PRE, "").trim();
+  if (c.length >= 3) return c;
+  if (!RSN_PRE.test(r)) return r;
+  const w = String(q.why || "").replace(RSN_PRE, "").trim();
+  if (w.length >= 3) return w;
+  const en = /^[\s\x00-\x7f]*$/.test(String(q.q || ""));
+  return /^\s*(?:صحيح|صح|true)/i.test(r) ? (en ? "Because the sentence is correct as it is." : "لأن العبارة صحيحة كما وردت.") : (en ? "Because the sentence needs correcting." : "لأن العبارة تحتاج إلى تصحيح.");
+}
 const AR = "٠١٢٣٤٥٦٧٨٩";
 const ar = n => String(n).replace(/\d/g, d => AR[+d]);
 const gradeOf = id => GRADES.find(g => g.id === id) || {name: ""};
@@ -1017,7 +1029,7 @@ function runSession(cfg){
 
     } else if (q.type === "tfr") {
       body.innerHTML = `<div class="grid2"><button class="opt tfb" data-v="true">صح</button><button class="opt tfb" data-v="false">خطأ</button></div>
-        <div id="rsn" hidden><p class="step">اختر السبب</p>${q.reasons.map((r, k) => `<button class="opt" data-r="${k}"><span>${esc(r)}</span></button>`).join("")}</div>`;
+        <div id="rsn" hidden><p class="step">اختر السبب</p>${q.reasons.map((r, k) => `<button class="opt" data-r="${k}"><span>${esc(rsn(q, k))}</span></button>`).join("")}</div>`;
       const tfb = [...body.querySelectorAll(".tfb")], rb = [...body.querySelectorAll("[data-r]")];
       let choice = null, chosenBtn = null;
       const lockAll = () => { tfb.forEach(b => b.disabled = true); rb.forEach(b => b.disabled = true); };
@@ -1171,8 +1183,8 @@ function printView(id, lv, ans){
     } else if (q.type === "tf") {
       h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div>`; a = q.answer ? "صح" : "خطأ";
     } else if (q.type === "tfr") {
-      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div><ul class="po">${q.reasons.map((r, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(r)}</li>`).join("")}</ul>`;
-      a = (q.answer ? "صح" : "خطأ") + " — السبب: " + (LETTERS[q.reason] || ar(q.reason + 1)) + ") " + q.reasons[q.reason];
+      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div><ul class="po">${q.reasons.map((r, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(rsn(q, k))}</li>`).join("")}</ul>`;
+      a = (q.answer ? "صح" : "خطأ") + " — السبب: " + (LETTERS[q.reason] || ar(q.reason + 1)) + ") " + rsn(q, q.reason);
     } else { h += `<div class="pln"></div><div class="pln"></div>`; a = q.model || ""; }
     key.push(`<li><b>${ar(n)}.</b> ${esc(a)}</li>`);
     if (keyOnly) return `<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div><div class="pka"><b>الحل:</b> ${esc(a)}</div>${q.why ? `<div class="pkw">${esc(q.why)}</div>` : ""}</div>`;
