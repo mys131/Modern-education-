@@ -13,7 +13,7 @@ Order: grades 1 → 10. Grade 9 is done.
 | g7 | done |
 | g8 | done; 69 missing lesson pages added |
 | g9 | done |
-| g10 | done 2026-12-13: lifeskills (16 lessons) and english (80 lessons + 8 unit items); no template lessons left |
+| g10 | in progress: lifeskills and english done (2026-12-13); arabic term 1 done; arabic term 2, math, physics, chemistry, biology, islamic (23), social, ict still template |
 
 ## Grade 2 subjects
 - math: done (48 lessons)
@@ -69,3 +69,9 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 ## Grade 10 subjects
 - lifeskills: done (16 lessons, 24 items incl. unit tests); lenbias M ≤22%, T ≤33% per file
 - english: done (80 lessons, 88 items incl. unit tests); lenbias per file M ≤30%, T ≤40%
+
+
+## Old template lesson pages
+Many lesson pages still use the old generic scenes («المفهوم / الضابط / التطبيق», «نقطة أساسية ١»).
+After rewriting a subject, rebuild its pages from the new content:
+`python3 -I tools/content-rewrite/mkpage.py data-<subject>.js <grade> --template --only=<id prefix>`
