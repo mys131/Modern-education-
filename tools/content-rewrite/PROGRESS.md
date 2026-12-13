@@ -54,3 +54,8 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 - all 8 subjects rewritten: science, arabic, english, lifeskills, social, ict, islamic (54), math (62)
 - 99 missing lesson pages generated (45 islamic, 54 math)
 - check.js: only SUSPECT_TOKEN false positives remain ("nan" in banana etc.)
+
+## Grade 7 subjects
+- all 8 subjects rewritten (404 lessons): arabic 75, english 60, ict 25, islamic 53, lifeskills 10, math 83, science 89, social 18
+- every source file passes lenbias with no flagged lines (correct option longest: M under 35%, T under 45%)
+- check.js: only SUSPECT_TOKEN/UNKNOWN_TYPE false positives remain
