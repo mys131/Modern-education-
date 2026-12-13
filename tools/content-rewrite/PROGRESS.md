@@ -8,12 +8,12 @@ Order: grades 1 → 10. Grade 9 is done.
 | g2 | done |
 | g3 | done; 176 missing lesson pages added |
 | g4 | done |
-| g5 | next |
-| g6 | todo; also has missing lesson pages |
-| g7 | todo |
-| g8 | todo; also has missing lesson pages |
+| g5 | done |
+| g6 | done; 99 missing lesson pages added |
+| g7 | done |
+| g8 | done; 69 missing lesson pages added |
 | g9 | done |
-| g10 | todo |
+| g10 | next |
 
 ## Grade 2 subjects
 - math: done (48 lessons)
@@ -59,3 +59,9 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 - all 8 subjects rewritten (404 lessons): arabic 75, english 60, ict 25, islamic 53, lifeskills 10, math 83, science 89, social 18
 - every source file passes lenbias with no flagged lines (correct option longest: M under 35%, T under 45%)
 - check.js: only SUSPECT_TOKEN/UNKNOWN_TYPE false positives remain
+
+## Grade 8 subjects
+- all 8 subjects rewritten (377 lessons): arabic 57, english 66, ict 22, islamic 55, lifeskills 11, math 67, science 79, social 20
+- 69 missing lesson pages added (math 67, islamic 2)
+- every source file passes lenbias with no flagged lines (correct option longest: M under 35%, T under 45%)
+- check.js: only DUP_TITLE remains (g8-arabic-2-u12-5 and g8-arabic-1-u5-5 are both "عرض شفوي", as in the book)
