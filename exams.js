@@ -701,7 +701,6 @@
 
   /* ---------- الربط مع route() ---------- */
   window.EXAMS = {
-    unitsOf, lessonsOf,
     route(p, a, b, c, d) {
       if (p === "exams") { if (a && b && c) examsSubject(a, +b, c); else examsHome(a, b); return true; }
       if (p === "summaries") { summariesHome(a, b, c, d); return true; }
