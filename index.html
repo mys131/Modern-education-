@@ -393,6 +393,7 @@
 .pl{font-size:1.1rem;margin:18px 0 6px;border-bottom:2px solid var(--line);padding-bottom:4px}.pq{margin:12px 0;break-inside:avoid}.mem button.dng,.setrow.dng,.setrow.dng b{color:#e0525e}.pka{margin:4px 0 0;padding:6px 10px;border-inline-start:3px solid var(--brand,#2457d6);background:rgba(36,87,214,.08);border-radius:6px}.pkw{font-size:.9rem;margin:3px 0 0;opacity:.85}.po{list-style:none;padding:0;margin:6px 0 0 0}.po li{margin:3px 0}.po2{margin:6px 0}.pln{border-bottom:1px solid var(--muted);height:28px}.phd2{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--line);padding-bottom:10px}.plogo{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:#f4a400;flex:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.plogo svg{width:26px;height:26px;stroke:#3b2600;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pbrand{flex:1;display:flex;flex-direction:column;min-width:0}.pbrand b{font-size:1.15rem}.pbrand span,.pbrand small{color:var(--muted);font-size:.8rem}.pbrand small{overflow-wrap:anywhere}.pqr{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}.pqr svg{display:block;border:1px solid var(--line);border-radius:6px}.pqr small{font-size:.65rem;color:var(--muted)}.pfld{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 6px}.pk{padding-inline-start:0;list-style:none}.pk li{margin:6px 0}
 @media print{body{background:#fff!important;color:#000!important}.noprint,.tabnav,#mpc,.toast{display:none!important}.sheet{max-width:none;padding:0!important}.sheet *{color:#000!important}.pbrk{break-before:page}}
 .goal{margin:12px 20px 0;display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:12px 16px}
+  .mplan{display:flex;flex-direction:column;gap:10px;margin-bottom:14px}.mplan > b{font-family:var(--f-display);font-size:1.1rem}.mplan .goal{margin:0}
   .goal svg.ring{width:56px;height:56px;flex:none;transform:rotate(-90deg)}
   .goal .gt{flex:1;min-width:0}
   .goal b{display:block;font-family:var(--f-display);font-weight:900;font-size:1.05rem;line-height:1.3}
@@ -403,6 +404,14 @@
   .sh a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent)}
   .subs{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 4px;scrollbar-width:none}
   .subs::-webkit-scrollbar{display:none}
+  .cdn{margin:12px 20px 0;display:flex;align-items:center;gap:12px;background:var(--gold-soft);color:var(--on-gold);border-radius:22px;padding:14px;text-decoration:none}
+  .cdn .cdd{flex:none;width:58px;height:58px;border-radius:16px;background:var(--gold);color:#3b2600;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-display);line-height:1}
+  .cdn .cdd b{font-size:1.5rem}.cdn .cdd small{font-size:.72rem}
+  .cdn .cdt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .cdn .cdt b{font-family:var(--f-display);font-size:1.05rem}.cdn .cdt small{font-size:.85rem}
+  .sub .spct{display:block;height:6px;margin:8px 6px 0;border-radius:6px;background:var(--line);overflow:hidden}
+  .sub .spct i{display:block;height:100%;background:var(--btn);border-radius:6px}
+  .sub .spn{display:block;margin-top:4px;font-size:.75rem;color:var(--accent);font-weight:700}
   .sub{flex:none;width:92px;border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:12px 6px;text-align:center;font-weight:700;font-size:.88rem;line-height:1.3}
   .sub .si{width:48px;height:48px;margin:0 auto 6px;border-radius:16px;display:grid;place-items:center}
   .sub .si svg.g{width:26px;height:26px}
@@ -552,7 +561,7 @@ const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
 <script src="sb.js?v=2" onerror="window.SB=null"></script>
-<script src="bus-ui.js?v=2" onerror="window.BusUI=null"></script>
+<script src="bus-ui.js?v=3" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
 <script src="d/arabic.js?v=756dd925ce"></script>
@@ -568,7 +577,7 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=5eee78a677"></script>
 <!-- data:end -->
 <script src="exams.js?v=4" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=2" onerror="window.UI=null"></script>
+<script src="ui.js?v=3" onerror="window.UI=null"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -582,6 +591,7 @@ const subjOf = id => SUBJECTS.find(s => s.id === id) || {name: ""};
 const termName = t => t == 2 ? "الفصل الثاني" : "الفصل الأول";
 const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
 let SETTINGS = window.SITE_SETTINGS || {};
+const EXAM_DATE_DEFAULT = "2026-12-25"; // بداية امتحانات الترم الأول لو لوحة التحكم مفيهاش تاريخ
 function applySettings(){
   const b = document.getElementById("banner");
   if (SETTINGS.announcement) { b.textContent = SETTINGS.announcement; b.hidden = false; } else { b.hidden = true; }
@@ -683,8 +693,20 @@ const MODES = {
 const modeTitle = m => m === "diff" ? (SITE.diffLabel || "أنشطة التمايز") : m === "tests" ? (SITE.quizLabel || "اختبارات") : "اختر صفك";
 
 /* ---------- الشاشة الرئيسية ---------- */
+/* خطتك النهاردة: هدف اليوم + مراجعة الغلطات (بتظهر في حسابي وإنجازاتي) */
+function goalHTML(){
+  const g = PG.goalState(), done = g.paid ? 2 : (g.lesson ? 1 : 0) + (g.quiz ? 1 : 0);
+  const goalTitle = g.paid ? "أنجزت هدف اليوم" : "هدف اليوم";
+  const goalSub = g.paid ? "ربحت ١٠ نقاط. عُد غدًا لهدف جديد." : "افتح درسًا وأنهِ نشاطًا لتربح ١٠ نقاط";
+  return `<div class="goal"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke-width="6" style="stroke:var(--line)"/><circle cx="28" cy="28" r="23" fill="none" stroke="#ffb02e" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="${144.5 * (1 - done / 2)}"/></svg>
+      <div class="gt"><b>${goalTitle}</b><small>${goalSub}</small><small>${g.lesson || g.paid ? "✓" : "–"} فتح درس · ${g.quiz || g.paid ? "✓" : "–"} إنهاء نشاط</small></div><div class="gn">${ar(done)} / ${ar(2)}</div></div>
+    ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}`;
+}
+
 function home(){
   document.title = SITE.name;
+  const PF = PREF.load(), myG = PF.grade && GRADES.some(x => x.id === PF.grade) ? PF.grade : "";
+  if (window.UI && !myG) { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.replace("#/welcome"); return; } }
   const hasDiff = entries("diff").length > 0;
   const hasTests = entries("tests").length > 0;
   const hasFaq = SITE.faqLabel && typeof FAQ !== "undefined" && FAQ.length;
@@ -701,7 +723,7 @@ function home(){
   if (SITE.rateLink)    rows.push(`<a class="cell row white" href="${esc(SITE.rateLink)}" target="_blank" rel="noopener">${I(P.star)}<b>قيّم التطبيق</b></a>`);
   if (SITE.contactLink) rows.push(`<a class="cell row white" href="${esc(SITE.contactLink)}" target="_blank" rel="noopener">${I(P.chat)}<b>${esc(SITE.contactText)}</b></a>`);
 
-  const st = PG.streak(), L = PG.level(), g = PG.goalState(), done = g.paid ? 2 : (g.lesson ? 1 : 0) + (g.quiz ? 1 : 0);
+  const st = PG.streak();
   const last = LESSONS.find(l => l.id === PG.d.lastLesson);
   const cont = last
     ? { k: "كمّل من حيث وقفت", t: last.title, m: subjOf(last.subject).name + " · " + gradeOf(last.grade).name, h: "#/lesson/" + last.id, pct: (function(){ try { const p = (JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {})[last.id]; if (!p || !p.total) return -1; return p.done ? 100 : Math.max(0, Math.min(99, Math.round(p.t / p.total * 100))); } catch (e) { return -1; } })() }
@@ -709,7 +731,8 @@ function home(){
   const have = new Set(LESSONS.map(l => l.subject));
   const subs = SUBJECTS.filter(s => have.has(s.id)).map(s => {
     const u = SUBJ_UI[s.id] || SUBJ_UI._;
-    return `<a class="sub" href="#/subject/${esc(s.id)}"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span>${esc(s.name)}</a>`;
+    const pc = myG && window.UI && UI.pct ? UI.pct(myG, s.id) : -1;
+    return `<a class="sub" href="#/subject/${esc(s.id)}"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span>${esc(s.name)}${pc >= 0 ? `<span class="spct" role="progressbar" aria-label="خلصت ${pc}٪ من ${esc(s.name)}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></span><small class="spn">خلصت ${ar(pc)}٪</small>` : ""}</a>`;
   }).join("");
   const tiles = [
     window.EXAMS && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
@@ -719,14 +742,20 @@ function home(){
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
     ["m", "book", "مذكراتي", "ملاحظاتك ومراجعتك", "#/notes"]
   ].filter(Boolean).map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("");
-  const goalTitle = g.paid ? "أنجزت هدف اليوم" : "هدف اليوم";
-  const goalSub = g.paid ? "ربحت ١٠ نقاط. عُد غدًا لهدف جديد." : "افتح درسًا وأنهِ نشاطًا لتربح ١٠ نقاط";
+  // عدّاد امتحانات الترم: التاريخ من لوحة التحكم، وإلا ميعاد الترم الأول الافتراضي
+  const ed = new Date((SETTINGS.examDate || EXAM_DATE_DEFAULT) + "T08:00:00");
+  const days = isNaN(ed) ? -1 : Math.ceil((ed - Date.now()) / 864e5);
+  const exG = myG ? "/" + esc(myG) : "";
+  const countdown = days > 0
+    ? `<a class="cdn" href="#/exams${exG}"><span class="cdd"><b>${ar(days)}</b><small>${days === 1 || days > 10 ? "يوم" : "أيام"}</small></span><span class="cdt"><b>${esc(SETTINGS.examLabel || "باقي على امتحانات الترم الأول")}</b><small>جرّب نموذج امتحان النهاردة</small></span><span aria-hidden="true">‹</span></a>`
+    : "";
+  const nm = PF.name.trim();
+  const hsub = myG ? (nm ? "أهلًا " + esc(nm) + " · " : "") + `<a href="#/welcome">${esc(gradeOf(myG).name.replace(/^الصف\s+/, ""))} ⌄</a>` : (nm ? "أهلًا " + esc(nm) : esc(SITE.tagline));
   view.innerHTML = `
   <header class="h2">
     <span class="logo">${I('<path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/>')}</span>
-    <div class="tt"><h1>${esc(SITE.name)}</h1><p class="hsub">${PREF.load().name.trim() ? "أهلًا " + esc(PREF.load().name.trim()) : esc(SITE.tagline)}</p></div>
+    <div class="tt"><h1>${esc(SITE.name)}</h1><p class="hsub">${hsub}</p></div>
     <a class="hchip fl" href="#/me/streak" aria-label="${esc(streakText(st))}">${sv("flame")}${ar(st)}</a>
-    <a class="hchip gold" href="#/me/path" aria-label="مستواك: ${esc(L.cur.name)}">${sv("cup")}${ar(L.cur.n)}</a>
     <button class="hchip" id="themeBtn" type="button"></button>
   </header>
   <main>
@@ -734,20 +763,15 @@ function home(){
     <div class="sres" id="sres" aria-live="polite"></div>
     <a class="cont" href="${esc(cont.h)}"><span class="d1"></span><span class="d2"></span>
       <span class="cr"><span class="ct"><small>${esc(cont.k)}</small><b>${esc(cont.t)}</b><small>${esc(cont.m)}</small></span><span class="play">${sv("play")}</span></span>${cont.pct >= 0 ? `<span class="cbar" role="progressbar" aria-label="تقدّمك في الدرس" aria-valuenow="${cont.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${cont.pct}%"></i></span><small class="cpct">${cont.pct >= 100 ? "أنهيت مشاهدة الدرس" : "شاهدت " + ar(cont.pct) + "٪"}</small>` : ""}</a>
-    <div class="goal"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke-width="6" style="stroke:var(--line)"/><circle cx="28" cy="28" r="23" fill="none" stroke="#ffb02e" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="${144.5 * (1 - done / 2)}"/></svg>
-      <div class="gt"><b>${goalTitle}</b><small>${goalSub}</small><small>${g.lesson || g.paid ? "✓" : "–"} فتح درس · ${g.quiz || g.paid ? "✓" : "–"} إنهاء نشاط</small></div><div class="gn">${ar(done)} / ${ar(2)}</div></div>
-    ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}
+    ${countdown}
     ${(() => { const a = accGet(); if (!a) return ""; const T = [];
       if (a.ok && (a.role === "driver" || a.role === "principal")) T.push(["o", "bus", "الباص المدرسي", a.role === "driver" ? "ابدأ رحلتك" : "تتبّع كل الباصات", "#/bus"]);
       if (a.role === "principal") T.push(["p", "user", "حسابات المدرسة", "المعلمون وحسابات الباصات", "#/school"]);
       else T.push(["b", "user", "حسابي", ROLE_AR[a.role] || "", "#/school"]);
       return `<div class="sh"><b>مدرستي${a.school ? " · " + esc(a.school) : ""}</b></div><div class="qt2">${T.map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("")}</div>`; })()}
-    <div class="sh"><b>المواد</b><a href="#/grades">عرض الكل</a></div>
-    <div class="subs" role="list" aria-label="المواد">${subs}</div>
+    <div class="sh"><b>موادي</b><a href="#/grades">عرض الكل</a></div>
+    <div class="subs" role="list" aria-label="موادي">${subs}</div>
     <div class="qt2">${tiles}</div>
-    <a class="lvl2" href="#/me"><span class="ico">${sv("cup")}</span><span class="lt"><b>${esc(L.cur.name)} · المستوى ${ar(L.cur.n)}</b>
-      <div class="meter" role="progressbar" aria-label="التقدم نحو المستوى التالي" aria-valuenow="${L.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${L.pct}%"></i></div>
-      <small>${ar(PG.d.pts)} نقطة · ${L.nxt ? "تبقّى " + ar(L.left) + " للمستوى التالي" : "أعلى مستوى"}</small></span></a>
     <div class="home2-rows"><div class="bento">${rows.join("")}</div>
     <p class="foot">${esc(SITE.footerText)}</p>
     <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a></p></div>
@@ -1594,7 +1618,7 @@ function meView(tab){
       return `<div class="lvrow ${state}"><span class="no">${ar(l.n)}</span><span class="tt"><b>${esc(l.name)}</b><small>${ar(l.min)} نقطة</small></span><span class="st">${state === "ok" ? "✓ تم" : state === "now" ? "أنت هنا" : "مقفل"}</span></div>`;
     }).join("") + `<div class="tip" style="margin-top:12px">تكسب ٥ نقاط عن كل إجابة صحيحة، و١٠ نقاط إضافية عند الدرجة الكاملة، ونقطتين عند فتح درس جديد.</div>`;
   }
-  view.innerHTML = barHtml("إنجازاتي") + `<div class="page">${pcardHtml(false)}<div class="tabs">${tabs}</div>${body}</div>`;
+  view.innerHTML = barHtml("إنجازاتي") + `<div class="page"><div class="mplan"><b>خطتك النهاردة</b>${goalHTML()}</div>${pcardHtml(false)}<div class="tabs">${tabs}</div>${body}</div>`;
 }
 
 function noteSave(){
@@ -1835,7 +1859,6 @@ function route(){
   else if (p === "privacy") privacy();
   else if (p === "quiz" && a) location.replace("#/diff/lesson/" + a);
   else if (p === "subject" && a) subjectView(a);
-  else if (window.UI) UI.route("");
   else home();
   if (window.UI) {
     const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "search", "notices", "summary", "bus"].indexOf(p) >= 0
