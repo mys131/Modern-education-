@@ -212,6 +212,23 @@
 .ex-es .model{background:var(--ok-bg);border-radius:12px;padding:10px}
 .ex-es.ok{border-color:var(--ok)}
 .ex-es.no{border-color:var(--bad)}
+.mm{max-width:720px;margin:0 auto;display:flex;flex-direction:column}
+.mm-root{align-self:flex-start;background:var(--ink);color:var(--surface);border-radius:20px;padding:12px 18px;font-family:var(--f-display);font-weight:900;font-size:1.15rem;line-height:1.5;display:flex;flex-direction:column;gap:2px}
+.mm-root small{font-family:inherit;font-weight:400;font-size:.85rem;opacity:.8}
+.mm-trunk{margin-right:24px;padding:4px 22px 0 0;border-right:3px solid var(--line)}
+.mm-b{position:relative;margin:14px 0}
+.mm-b::before{content:"";position:absolute;right:-25px;top:21px;width:22px;height:3px;background:var(--c)}
+.mm-l{display:inline-flex;align-items:center;gap:8px;border:0;background:var(--c);color:#fff;border-radius:14px;padding:9px 14px;font-family:var(--f-display);font-weight:900;font-size:1rem;line-height:1.5;text-align:right;max-width:100%;box-sizing:border-box}
+.mm-l i{font-style:normal;background:rgba(255,255,255,.25);border-radius:8px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;flex:none}
+.mm-l::after{content:"−";margin-right:auto;padding-right:6px;opacity:.8}
+.mm-b.shut .mm-l::after{content:"+"}
+.mm-b.shut .mm-leaves{display:none}
+.mm-leaves{list-style:none;margin:8px 14px 0 0;padding:0 18px 0 0;border-right:2px dashed var(--c);display:flex;flex-direction:column;gap:7px}
+.mm-leaves li{position:relative;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--c);border-radius:12px;padding:7px 11px;font-size:.92rem;line-height:1.65}
+.mm-leaves li::before{content:"";position:absolute;right:-20px;top:50%;width:18px;height:2px;background:var(--c)}
+.mm-leaves li b{color:var(--c)}
+.mm-tools{display:flex;gap:8px;justify-content:flex-end}
+@media print{.mm-l,.mm-b::before,.mm-leaves li::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}.mm-b.shut .mm-leaves{display:flex}.mm-b{break-inside:avoid}}
 .ex-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px;height:48px}
 .ex-search svg.g{width:20px;height:20px;color:#4a5878}
 .ex-search input{flex:1;border:0;outline:0;background:none;font:inherit;color:#14213d;min-width:0}
@@ -571,7 +588,48 @@
   /* ---------- ٥) الملخصات ---------- */
   const realSummary = l => l.summary && !/^شرح متحرك/.test(l.summary) ? l.summary : "";
 
-  function summariesHome(g, t, s) {
+  /* الخريطة الذهنية: اسم الوحدة ← الدروس ← أهم النقاط */
+  const MM_COL = ["#2457d6", "#d9822b", "#1f9d55", "#d6336c", "#7048e8", "#0c8599"];
+  function leaf(n) {
+    const m = n.match(/^([^:：]{1,40})[:：]\s*(.+)$/);
+    if (m && m[1].trim().split(/\s+/).length <= 5) return `<b>${esc(m[1].trim())}:</b> ${esc(m[2])}`;
+    return esc(n);
+  }
+  function tabs(g, t, s, n, on) {
+    return `<div class="ex-seg ex-noprint" style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--line)" role="group" aria-label="طريقة العرض">${[["sum", "الملخص", String(n)], ["map", "الخريطة الذهنية", "map-" + n]].map(x =>
+      `<button class="${x[0] === on ? "on" : ""}" style="${x[0] === on ? "background:var(--btn);color:#fff" : "color:var(--ink)"}" aria-pressed="${x[0] === on}" onclick="location.hash='${H(["summary", g, String(t), s, x[2]])}'">${x[1]}</button>`).join("")}</div>`;
+  }
+  function mindMap(g, t, s, un, units) {
+    const u = units.find(x => String(x.n) === String(un));
+    if (!u) { location.hash = H(["summaries", g, String(t), s]); return; }
+    document.title = "خريطة ذهنية: " + (u.short || u.title) + " · " + SITE.name;
+    const idx = units.indexOf(u), nextU = units[idx + 1];
+    const branches = u.lessons.map((l, k) => `<div class="mm-b" style="--c:${MM_COL[k % MM_COL.length]}">
+        <button class="mm-l" aria-expanded="true"><i>${ar(k + 1)}</i><span>${esc(l.title)}</span></button>
+        <ul class="mm-leaves">${(l.notes || []).map(n => `<li>${leaf(n)}</li>`).join("")}</ul></div>`).join("");
+    view.innerHTML = barHtml("خريطة ذهنية") +
+      `<div class="page" style="display:flex;flex-direction:column;gap:12px">
+        <p class="lead" style="margin:0">${esc(subjOf(s).name)} · ${esc(gradeOf(g).name)} · ${termName(t)}</p>
+        ${tabs(g, t, s, u.n, "map")}
+        <div class="mm-tools ex-noprint"><button class="ex-chip" id="mmAll">اقفل الكل</button><button class="ex-chip" onclick="window.print()">اطبع</button></div>
+        <div class="mm"><div class="mm-root">${esc(u.short || u.title)}<small>${esc(u.title !== u.short ? u.title.replace(/\s*[:：-].*$/, "") + " · " : "")}${u.lessons.length === 1 ? "درس واحد" : ar(u.lessons.length) + (u.lessons.length > 10 ? " درس" : " دروس")}</small></div>
+          <div class="mm-trunk">${branches}</div></div>
+        <div class="ex-row2 ex-noprint">${nextU ? `<a class="ex-go" href="${H(["summary", g, String(t), s, "map-" + nextU.n])}">خريطة الوحدة التالية</a>` : ""}<a class="ex-go line" href="${H(["summaries", g, String(t), s, "map"])}">كل الخرائط</a></div>
+      </div>`;
+    const B = [...view.querySelectorAll(".mm-b")], all = document.getElementById("mmAll");
+    B.forEach(b => b.querySelector(".mm-l").onclick = () => {
+      const shut = b.classList.toggle("shut"); b.querySelector(".mm-l").setAttribute("aria-expanded", String(!shut));
+      all.textContent = B.every(x => x.classList.contains("shut")) ? "افتح الكل" : "اقفل الكل";
+    });
+    all.onclick = () => {
+      const shut = all.textContent === "اقفل الكل";
+      B.forEach(b => { b.classList.toggle("shut", shut); b.querySelector(".mm-l").setAttribute("aria-expanded", String(!shut)); });
+      all.textContent = shut ? "افتح الكل" : "اقفل الكل";
+    };
+  }
+
+  function summariesHome(g, t, s, mode) {
+    mode = mode === "map" ? "map" : "sum";
     css();
     const gs = gradesWith();
     t = t == 2 ? 2 : 1;
@@ -587,12 +645,12 @@
         `<label class="ex-search">${sv("search")}<input id="exQ" type="search" autocomplete="off" aria-label="دور على ملخص" placeholder="دور على ملخص… مثلًا: الكثافة"></label>`) +
       `<div id="exSRes"></div><div id="exSMain">` +
       `<div class="ex-sec"><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["summaries", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div>
-        <div class="ex-chips">${[1, 2].map(x => `<button class="ex-chip${t == x ? " on" : ""}" aria-pressed="${t == x}" onclick="location.hash='${H(["summaries", g, String(x), s || ""])}'">${termName(x)}</button>`).join("")}</div>
-        <div class="ex-chips">${subs.map(x => `<button class="ex-chip${x.id === s ? " on" : ""}" aria-pressed="${x.id === s}" onclick="location.hash='${H(["summaries", g, String(t), x.id])}'">${esc(x.name)}</button>`).join("")}</div></div>` +
+        <div class="ex-chips">${[1, 2].map(x => `<button class="ex-chip${t == x ? " on" : ""}" aria-pressed="${t == x}" onclick="location.hash='${H(["summaries", g, String(x), s || ""].concat(mode === "map" ? ["map"] : []))}'">${termName(x)}</button>`).join("")}</div>
+        <div class="ex-chips">${subs.map(x => `<button class="ex-chip${x.id === s ? " on" : ""}" aria-pressed="${x.id === s}" onclick="location.hash='${H(["summaries", g, String(t), x.id].concat(mode === "map" ? ["map"] : []))}'">${esc(x.name)}</button>`).join("")}</div></div>` +
       (s ? `<div class="ex-sec"><a class="ex-wide" style="background:#ffb02e;color:#3b2600;box-shadow:none" href="${H(["summary", g, String(t), s, "all"])}"><span class="ic2" style="background:rgba(255,255,255,.5)">${sv("openbook")}</span><span class="tx"><b>ملخص ${esc(subjOf(s).name)} ${esc(termName(t))} كامل</b><small style="color:#3b2600">${ar(units.length)} ${units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"} في صفحة واحدة، تقدر تطبعها أو تحفظها PDF</small></span></a>
         <a class="ex-wide" href="${H(["summary", g, String(t), s, "night"])}"><span class="ic2" style="background:#14213d;color:#fff">${sv("moon")}</span><span class="tx"><b>مراجعة ليلة الامتحان</b><small>أهم النقاط بس، من كل الوحدات</small></span></a>
-        <h2 style="margin-top:6px">ملخصات الوحدات</h2>
-        ${units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, String(u.n)])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes || []).length, 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
+        <div class="ex-seg" style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);margin-top:6px" role="group" aria-label="نوع الملخص">${[["sum", "ملخص الوحدات"], ["map", "الخرائط الذهنية"]].map(x => `<button class="${x[0] === mode ? "on" : ""}" style="${x[0] === mode ? "background:var(--btn);color:#fff" : "color:var(--ink)"}" aria-pressed="${x[0] === mode}" onclick="location.replace('${H(["summaries", g, String(t), s].concat(x[0] === "map" ? ["map"] : []))}')">${x[1]}</button>`).join("")}</div>
+        ${units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, (mode === "map" ? "map-" : "") + u.n])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes || []).length, 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
       `</div><div style="height:24px"></div>`;
     const qi = document.getElementById("exQ"), sr = document.getElementById("exSRes"), main = document.getElementById("exSMain");
     qi.oninput = () => {
@@ -612,6 +670,7 @@
     css();
     const units = unitsOf(g, s, t);
     if (!units.length) { location.hash = H(["summaries", g, String(t)]); return; }
+    if (/^map-/.test(un)) return mindMap(g, t, s, un.slice(4), units);
     const night = un === "night", all = un === "all" || night;
     const list = all ? units : units.filter(u => String(u.n) === String(un));
     if (!list.length) { location.hash = H(["summaries", g, String(t), s]); return; }
@@ -626,6 +685,7 @@
     view.innerHTML = barHtml(title) +
       `<div class="page" style="display:flex;flex-direction:column;gap:12px">
         <p class="lead" style="margin:0">${esc(subjOf(s).name)} · ${esc(gradeOf(g).name)} · ${termName(t)}${!all ? " · " + esc(u0.title) : ""}</p>
+        ${!all ? tabs(g, t, s, u0.n, "sum") : ""}
         <div class="ex-row2 ex-noprint"><button class="ex-go line" onclick="window.print()">اطبع أو احفظ PDF</button>${!night ? `<button class="ex-go" id="exTry">اختبر نفسك</button>` : ""}</div>
         ${body}
         <div class="ex-row2 ex-noprint">${nextU ? `<a class="ex-go" href="${H(["summary", g, String(t), s, String(nextU.n)])}">الوحدة التالية</a>` : ""}<a class="ex-go line" href="${H(["summaries", g, String(t), s])}">كل الملخصات</a></div>
@@ -643,7 +703,7 @@
   window.EXAMS = {
     route(p, a, b, c, d) {
       if (p === "exams") { if (a && b && c) examsSubject(a, +b, c); else examsHome(a, b); return true; }
-      if (p === "summaries") { summariesHome(a, b, c); return true; }
+      if (p === "summaries") { summariesHome(a, b, c, d); return true; }
       if (p === "summary" && a && b && c && d) { summaryView(a, +b, c, d); return true; }
       return false;
     }
