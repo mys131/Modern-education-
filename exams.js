@@ -13,7 +13,8 @@
   const MODEL_NAMES = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"];
   const UNIT_ORD = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
     "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة"];
-  const GOOD = ["mcq", "tf", "tfr"];              // أنواع تُصحَّح آليًا؛ المقالي يبقى في الأنشطة
+  const GOOD = ["mcq", "tf", "tfr", "essay"];     // ترتيب ورقة الامتحان: اختيار من متعدد، صح وخطأ، صح وخطأ مع السبب، مقالي
+  const ESSAY_SHARE = 0.15;                      // نسبة الأسئلة المقالية في كل اختبار
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const gNum = gid => +String(gid).replace(/\D/g, "");
@@ -73,6 +74,7 @@
           if (GOOD.indexOf(q.type) < 0) return;
           if (q.type === "mcq" && !(q.options && q.options[q.answer] != null)) return;
           if (q.type === "tfr" && !(q.reasons && q.reasons[q.reason] != null)) return;
+          if (q.type === "essay" && !q.model) return;
           out.push({ q, lid: l.id, lt: l.title, lv: k, unit: u.n, ut: u.short || u.title, subject: s, key: l.id + ":" + k + ":" + i });
         }));
       });
@@ -82,6 +84,14 @@
 
   /* يختار count سؤال موزّعة على الوحدات بالتناسب. level: mixed | easy | hard */
   function pick(pool, count, seed, level) {
+    const essays = pool.filter(x => x.q.type === "essay"), obj = pool.filter(x => x.q.type !== "essay");
+    const nE = Math.min(essays.length, Math.round(Math.min(count, pool.length) * ESSAY_SHARE));
+    const a = pickFrom(obj, Math.min(count, pool.length) - nE, seed, level);
+    const b = pickFrom(essays, nE + Math.max(0, Math.min(count, pool.length) - nE - a.length), seed + "-e", level);
+    return a.concat(b);
+  }
+  function pickFrom(pool, count, seed, level) {
+    if (count <= 0 || !pool.length) return [];
     const r = rng(seed);
     const byUnit = new Map();
     pool.forEach(x => { const k = x.subject + "|" + x.unit; if (!byUnit.has(k)) byUnit.set(k, []); byUnit.get(k).push(x); });
@@ -101,7 +111,7 @@
     }
     const chosen = [];
     groups.forEach((gr, i) => chosen.push(...gr.slice(0, take[i])));
-    // ترتيب ورقة الامتحان: اختيار من متعدد، ثم صح وخطأ، ثم صح وخطأ مع السبب
+    // ترتيب ورقة الامتحان حسب نوع السؤال
     shuffle(chosen, r);
     chosen.sort((a, b) => GOOD.indexOf(a.q.type) - GOOD.indexOf(b.q.type));
     return chosen;
@@ -195,6 +205,13 @@
 .ex-wrong .y{color:var(--bad)}
 .ex-wrong .k{color:var(--ok);font-weight:700}
 .ex-wrong .w{color:var(--muted);font-size:.9rem}
+.ex-essay{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit;line-height:1.7;background:var(--surface);color:var(--ink);resize:vertical}
+.ex-essay:focus{outline:0;border-color:var(--btn)}
+.ex-es{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;line-height:1.7}
+.ex-es .mine{background:var(--paper);border-radius:12px;padding:10px;white-space:pre-wrap}
+.ex-es .model{background:var(--ok-bg);border-radius:12px;padding:10px}
+.ex-es.ok{border-color:var(--ok)}
+.ex-es.no{border-color:var(--bad)}
 .ex-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px;height:48px}
 .ex-search svg.g{width:20px;height:20px;color:#4a5878}
 .ex-search input{flex:1;border:0;outline:0;background:none;font:inherit;color:#14213d;min-width:0}
@@ -357,7 +374,7 @@
     window.scrollTo(0, 0);
     view.innerHTML = `<div class="ex-run-top"><div class="r1"><button class="x" id="exX" aria-label="إنهاء الاختبار">✕</button><div class="mid"><b>${esc(S.title)}</b><small id="exPos"></small></div>${S.minutes ? `<div class="ex-clock" id="exClock" role="timer" aria-label="الوقت المتبقي">${fmtTime(S.minutes * 60)}</div>` : ""}</div><div class="ex-bar"><i id="exProg" style="width:0"></i></div></div>
       <div class="page" style="display:flex;flex-direction:column;gap:14px" id="exBody"></div>`;
-    const answered = k => ans[k] !== null && (qs[k].q.type !== "tfr" || (ans[k].v !== undefined && ans[k].r !== undefined));
+    const answered = k => ans[k] !== null && (qs[k].q.type === "essay" ? !!String(ans[k]).trim() : qs[k].q.type !== "tfr" || (ans[k].v !== undefined && ans[k].r !== undefined));
     const nAnswered = () => ans.filter((_, k) => answered(k)).length;
 
     function paint() {
@@ -373,6 +390,7 @@
         body = `<div class="grid2"><button class="opt tfb${v === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${v === false ? " pick" : ""}" data-v="0">خطأ</button></div>
           <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${esc(rs)}</span></button>`).join("")}`;
       }
+      else if (q.type === "essay") body = `<textarea class="ex-essay" id="exTxt" rows="5" aria-label="اكتب إجابتك" placeholder="اكتب إجابتك هنا…">${esc(a || "")}</textarea><p class="note" style="margin:6px 0 0;font-size:.85rem;color:var(--muted)">بعد ما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>`;
       const nav = qs.map((_, k) => `<button class="${answered(k) ? "a" : ""}${flag[k] ? " f" : ""}${k === i ? " c" : ""}" data-n="${k}" aria-label="السؤال ${ar(k + 1)}">${ar(k + 1)}</button>`).join("");
       document.getElementById("exBody").innerHTML = `
         <div class="ex-qmeta"><span>${esc(x.ut || "")}</span><span>${esc(TYPE_LABEL[q.type] || "")}</span></div>
@@ -391,6 +409,11 @@
         if (q.type === "tf") ans[i] = v; else ans[i] = Object.assign({}, ans[i] || {}, { v });
         paint();
       });
+      const tx = document.getElementById("exTxt");
+      if (tx) tx.oninput = () => {
+        const was = answered(i); ans[i] = tx.value || null;
+        if (was !== answered(i)) { const nb = B.querySelector(`[data-n="${i}"]`); if (nb) nb.classList.toggle("a", answered(i)); document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%"; }
+      };
       B.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { ans[i] = Object.assign({}, ans[i] || {}, { r: +b.dataset.r }); paint(); });
       B.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { i = +b.dataset.n; paint(); window.scrollTo(0, 0); });
       const go = d => { i = Math.max(0, Math.min(N - 1, i + d)); paint(); window.scrollTo(0, 0); };
@@ -439,35 +462,47 @@
   /* ---------- ٤) النتيجة ---------- */
   function result(S, ans, secs, timeUp) {
     const qs = S.qs, N = qs.length;
-    const ok = qs.map((x, k) => isRight(x.q, ans[k]));
-    const score = ok.filter(Boolean).length, pct = Math.round(100 * score / N);
-    const label = pct >= 90 ? "ممتاز" : pct >= 80 ? "جيد جدًا" : pct >= 65 ? "جيد" : pct >= 50 ? "مقبول" : "محتاج مراجعة";
-    // أفضل نتيجة لكل نموذج
-    const best = lsGet(EXKEY, {}), prev = best[S.key];
-    if (!prev || score / N > prev.s / prev.n) { best[S.key] = { s: score, n: N, at: Date.now() }; lsSet(EXKEY, best); }
-    track("exam_done", { key: S.key, score, total: N, secs, timeUp: timeUp ? 1 : 0 });
-    let reward = "";
-    try {
-      reward = rewardHtml(PG.award({ key: "exam:" + S.key + ":" + N, score, total: N, title: S.title, grade: gradeOf(S.o.g).name,
-        subject: S.o.s === "all" ? "كل المواد" : subjOf(S.o.s).name, level: "اختبار الترم" }));
-      qs.forEach((x, k) => { if (!ok[k]) PG.miss({ q: x.q, title: x.lt, subject: x.subject, lesson: x.lid, level: x.lv }); else PG.fix(x.q); });
-    } catch (e) {}
-    // الدرجة لكل وحدة (أو مادة في الاختبار الشامل)
-    const groups = new Map();
-    qs.forEach((x, k) => {
-      const gk = S.o.s === "all" ? x.subject : x.unit;
-      if (!groups.has(gk)) groups.set(gk, { name: S.o.s === "all" ? subjOf(x.subject).name : x.ut, ok: 0, n: 0, subject: x.subject, unit: x.unit, lessons: {} });
-      const gr = groups.get(gk); gr.n++; if (ok[k]) gr.ok++; else gr.lessons[x.lid] = (gr.lessons[x.lid] || 0) + 1;
-    });
-    const G = [...groups.values()];
-    const bars = G.map(gr => {
-      const p = gr.ok / gr.n, c = p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--btn)" : "var(--bad)";
-      return `<div class="ex-ub"><div class="r"><span>${esc(gr.name)}</span><b style="${p < 0.5 ? "color:var(--bad)" : ""}">${ar(gr.ok)} / ${ar(gr.n)}</b></div><div class="m"><i style="width:${Math.round(p * 100)}%;background:${c}"></i></div></div>`;
-    }).join("");
-    // أضعف دروس: من المجموعات اللي أقل من ٧٠٪
-    const weak = G.filter(gr => gr.ok / gr.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 2);
-    let tip = "";
-    if (weak.length) {
+    const isE = k => qs[k].q.type === "essay";
+    const self = {};                               // تقييم الطالب لإجاباته المقالية: true | false
+    const ok = k => isE(k) ? self[k] === true : isRight(qs[k].q, ans[k]);
+    const essays = qs.map((x, k) => k).filter(isE);
+    track("exam_done", { key: S.key, total: N, secs, timeUp: timeUp ? 1 : 0, essays: essays.length });
+    try { qs.forEach((x, k) => { if (isE(k)) return; if (!ok(k)) PG.miss({ q: x.q, title: x.lt, subject: x.subject, lesson: x.lid, level: x.lv }); else PG.fix(x.q); }); } catch (e) {}
+    const subjName = S.o.s === "all" ? "كل المواد" : subjOf(S.o.s).name;
+
+    function save() {                              // تُستدعى أول مرة ثم بعد كل تقييم لسؤال مقالي
+      const score = qs.filter((_, k) => ok(k)).length;
+      const best = lsGet(EXKEY, {}), prev = best[S.key];
+      if (!prev || score / N > prev.s / prev.n) { best[S.key] = { s: score, n: N, at: Date.now() }; lsSet(EXKEY, best); }
+      try { return PG.award({ key: "exam:" + S.key + ":" + N, score, total: N, title: S.title, grade: gradeOf(S.o.g).name, subject: subjName, level: "اختبار الترم" }); } catch (e) { return null; }
+    }
+    function head() {
+      const score = qs.filter((_, k) => ok(k)).length, pct = Math.round(100 * score / N);
+      const label = pct >= 90 ? "ممتاز" : pct >= 80 ? "جيد جدًا" : pct >= 65 ? "جيد" : pct >= 50 ? "مقبول" : "محتاج مراجعة";
+      const left = essays.filter(k => self[k] === undefined).length, deg = Math.round(360 * score / N);
+      return `<span style="opacity:.92">${esc(S.title)}</span>
+        <div class="ex-ring" style="background:conic-gradient(#ffb02e 0 ${deg}deg, rgba(255,255,255,.22) ${deg}deg 360deg)"><div><b>${ar(score)}</b><span>من ${ar(N)}</span></div></div>
+        <h1>${label} · ${ar(pct)}٪</h1><p>${ar(score)} صح · ${ar(N - score - left)} غلط${left ? " · " + ar(left) + " مقالي لسه ماقيّمتهوش" : ""} · ${timeUp ? "انتهى الوقت" : "خلصت في " + ar(Math.max(1, Math.round(secs / 60))) + " دقيقة"}</p>`;
+    }
+    function groupsNow() {                          // الدرجة لكل وحدة (أو مادة في الاختبار الشامل)؛ المقالي يُحسب بعد تقييمه
+      const groups = new Map();
+      qs.forEach((x, k) => {
+        if (isE(k) && self[k] === undefined) return;
+        const gk = S.o.s === "all" ? x.subject : x.unit;
+        if (!groups.has(gk)) groups.set(gk, { name: S.o.s === "all" ? subjOf(x.subject).name : x.ut, ok: 0, n: 0, subject: x.subject, unit: x.unit, lessons: {} });
+        const gr = groups.get(gk); gr.n++; if (ok(k)) gr.ok++; else gr.lessons[x.lid] = (gr.lessons[x.lid] || 0) + 1;
+      });
+      return [...groups.values()];
+    }
+    function bars(G) {
+      return `<h3>${S.o.s === "all" ? "درجتك في كل مادة" : "درجتك في كل وحدة"}</h3>` + G.map(gr => {
+        const p = gr.ok / gr.n, c = p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--btn)" : "var(--bad)";
+        return `<div class="ex-ub"><div class="r"><span>${esc(gr.name)}</span><b style="${p < 0.5 ? "color:var(--bad)" : ""}">${ar(gr.ok)} / ${ar(gr.n)}</b></div><div class="m"><i style="width:${Math.round(p * 100)}%;background:${c}"></i></div></div>`;
+      }).join("");
+    }
+    function tip(G) {                               // أضعف دروس: من المجموعات اللي أقل من ٧٠٪
+      const weak = G.filter(gr => gr.ok / gr.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 2);
+      if (!weak.length) return "";
       const links = [];
       weak.forEach(gr => {
         const lid = Object.keys(gr.lessons).sort((a, b) => gr.lessons[b] - gr.lessons[a])[0];
@@ -476,25 +511,49 @@
         if (S.o.s !== "all") links.push(`<a href="${H(["summary", S.o.g, String(S.o.t), gr.subject, String(gr.unit)])}">ملخص ${esc(gr.name)}<small>اقرأ الملخص</small></a>`);
         else links.push(`<a href="${H(["summaries", S.o.g, String(S.o.t), gr.subject])}">ملخصات ${esc(gr.name)}<small>اقرأ الملخص</small></a>`);
       });
-      tip = `<div class="ex-tip"><h3>ذاكر دول قبل الامتحان</h3><p style="margin:0;line-height:1.6">أغلب غلطك في: ${weak.map(w => esc(w.name)).join(" و")}</p>${links.join("")}</div>`;
+      return `<div class="ex-tip"><h3>ذاكر دول قبل الامتحان</h3><p style="margin:0;line-height:1.6">أغلب غلطك في: ${weak.map(w => esc(w.name)).join(" و")}</p>${links.join("")}</div>`;
     }
-    const wrongs = qs.map((x, k) => ({ x, k })).filter(o => !ok[o.k]);
+    function repaint() {
+      const G = groupsNow();
+      document.getElementById("exHead").innerHTML = head();
+      document.getElementById("exBars").innerHTML = bars(G);
+      document.getElementById("exTip").innerHTML = tip(G);
+    }
+    const esHtml = k => {
+      const q = qs[k].q, mine = String(ans[k] || "").trim(), m = self[k];
+      return `<div class="ex-es${m === true ? " ok" : m === false ? " no" : ""}" data-es="${k}"><b>السؤال ${ar(k + 1)}: ${esc(q.q)}</b>
+        <small style="color:var(--muted)">إجابتك</small><div class="mine">${mine ? esc(mine) : "ماكتبتش إجابة"}</div>
+        <small style="color:var(--muted)">الإجابة النموذجية</small><div class="model">${esc(q.model)}</div>
+        ${mine ? `<div class="ex-row2"><button class="ex-chip${m === true ? " on" : ""}" data-self="1">إجابتي صح</button><button class="ex-chip${m === false ? " on" : ""}" data-self="0">إجابتي غلط</button></div>` : ""}</div>`;
+    };
+    essays.forEach(k => { if (!String(ans[k] || "").trim()) self[k] = false; });
+    const reward = save();
+    const objWrong = qs.map((x, k) => ({ x, k })).filter(o => !isE(o.k) && !ok(o.k));
     const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${esc(o.x.q.q)}</b><span class="y">إجابتك: ${esc(ansText(o.x.q, ans[o.k]))}</span><span class="k">الصح: ${esc(rightText(o.x.q))}</span>${o.x.q.why ? `<span class="w">${esc(o.x.q.why)}</span>` : ""}</div>`;
-    const deg = Math.round(360 * score / N);
-    view.innerHTML = `<div class="ex-res"><span style="opacity:.92">${esc(S.title)}</span>
-        <div class="ex-ring" style="background:conic-gradient(#ffb02e 0 ${deg}deg, rgba(255,255,255,.22) ${deg}deg 360deg)"><div><b>${ar(score)}</b><span>من ${ar(N)}</span></div></div>
-        <h1>${label} · ${ar(pct)}٪</h1><p>${ar(score)} صح · ${ar(N - score)} غلط · ${timeUp ? "انتهى الوقت" : "خلصت في " + ar(Math.max(1, Math.round(secs / 60))) + " دقيقة"}</p></div>
+    const G0 = groupsNow();
+    view.innerHTML = `<div class="ex-res" id="exHead">${head()}</div>
       <div class="page" style="display:flex;flex-direction:column;gap:14px">
-        ${reward}
-        <div class="ex-box"><h3>${S.o.s === "all" ? "درجتك في كل مادة" : "درجتك في كل وحدة"}</h3>${bars}</div>
-        ${tip}
-        ${wrongs.length ? `<div class="ex-box"><h3>راجع غلطك</h3><div id="exWr" style="display:flex;flex-direction:column;gap:10px">${wrongs.slice(0, 3).map(wrongHtml).join("")}</div>${wrongs.length > 3 ? `<button class="ex-go line" id="exAllWr">شوف كل الأسئلة الغلط (${ar(wrongs.length)})</button>` : ""}</div>` : `<div class="ex-box"><h3>كل إجاباتك صح. ممتاز!</h3></div>`}
+        <div id="exRw">${reward ? rewardHtml(reward) : ""}</div>
+        ${essays.length ? `<div class="ex-box"><h3>قيّم إجاباتك المقالية</h3><p class="note" style="margin:-6px 0 0">قارن إجابتك بالنموذجية، ولو فيها نفس الفكرة اختار «إجابتي صح». درجتك هتتحدث على طول.</p><div id="exEs" style="display:flex;flex-direction:column;gap:10px">${essays.map(esHtml).join("")}</div></div>` : ""}
+        <div class="ex-box" id="exBars">${bars(G0)}</div>
+        <div id="exTip">${tip(G0)}</div>
+        ${objWrong.length ? `<div class="ex-box"><h3>راجع غلطك</h3><div id="exWr" style="display:flex;flex-direction:column;gap:10px">${objWrong.slice(0, 3).map(wrongHtml).join("")}</div>${objWrong.length > 3 ? `<button class="ex-go line" id="exAllWr">شوف كل الأسئلة الغلط (${ar(objWrong.length)})</button>` : ""}</div>` : `<div class="ex-box"><h3>كل إجابات الاختيار والصح والخطأ صح. ممتاز!</h3></div>`}
         <div class="ex-row2"><button class="ex-go" id="exAgain">${S.o.model && S.o.model < MODELS ? "النموذج التالي" : "اختبار جديد"}</button><button class="ex-go line" id="exShare">شارك النتيجة</button></div>
         <button class="ex-go line" id="exBack">رجوع للاختبارات</button>
       </div>`;
     window.scrollTo(0, 0);
+    const es = document.getElementById("exEs");
+    if (es) es.onclick = e => {
+      const b = e.target.closest("[data-self]"); if (!b) return;
+      const card = b.closest("[data-es]"), k = +card.dataset.es;
+      self[k] = b.dataset.self === "1";
+      card.outerHTML = esHtml(k);
+      const r = save();
+      if (r && (r.gain || r.bonus || r.up || r.badges.length)) document.getElementById("exRw").innerHTML = rewardHtml(r);
+      repaint();
+    };
     const aw = document.getElementById("exAllWr");
-    if (aw) aw.onclick = () => { document.getElementById("exWr").innerHTML = wrongs.map(wrongHtml).join(""); aw.remove(); };
+    if (aw) aw.onclick = () => { document.getElementById("exWr").innerHTML = objWrong.map(wrongHtml).join(""); aw.remove(); };
     document.getElementById("exAgain").onclick = () => {
       const o = Object.assign({}, S.o);
       if (o.model && o.model < MODELS) o.model++;
@@ -502,6 +561,7 @@
     };
     document.getElementById("exBack").onclick = () => { location.hash = S.back; route(); };
     document.getElementById("exShare").onclick = async () => {
+      const score = qs.filter((_, k) => ok(k)).length;
       const txt = "جبت " + score + " من " + N + " في " + S.title + " على " + SITE.name;
       const url = location.origin + location.pathname + "#/exams";
       try { if (navigator.share) { await navigator.share({ title: SITE.name, text: txt, url }); return; } await navigator.clipboard.writeText(txt + "\n" + url); toast("تم نسخ النتيجة"); } catch (e) {}
