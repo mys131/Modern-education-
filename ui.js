@@ -20,7 +20,8 @@
 .u-pill.f{background:var(--gold-soft);color:var(--on-gold)}
 .u-pill.p{background:color-mix(in srgb,var(--btn) 14%,var(--surface));color:var(--accent)}
 .u-sec{padding:16px 16px 0;display:flex;flex-direction:column;gap:10px}
-.u-plan .goal{margin:0}
+.u-cnt{margin-inline-start:auto;font-weight:800;color:var(--muted)}
+.u-nm{font-family:var(--f-display);font-size:1.25rem}
 .u-sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .u-sh h2{margin:0;font-family:var(--f-display);font-size:1.12rem}
 .u-sh a,.u-sh span{font-size:.88rem;font-weight:700;color:var(--accent)}
@@ -439,31 +440,27 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   /* ---------- حسابي ---------- */
   function account() {
     document.title = "حسابي · " + SITE.name;
-    const P = PREF.load(), L = PG.level(), nm = P.name.trim(), stk = PG.streak();
-    const opened = Object.keys(PG.d.opened).length;
-    const got = BADGES.filter(b => PG.d.badges[b.id]), next = BADGES.find(b => !PG.d.badges[b.id]);
-    const badges = got.slice(-3).map(b => `<a href="#/me"><span>${sv(b.ic)}</span>${esc(b.t)}</a>`).join("") + (next ? `<a class="lk" href="#/me"><span>${sv("dash")}</span>جاية: ${esc(next.t)}</a>` : "");
-    const t = getTheme();
-    const a = accGet();
-    view.innerHTML = `<div class="u-band dark"><div class="r1"><span class="u-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><span class="ttl" style="padding-inline-start:8px"><h1>${nm ? esc(nm) : "حسابي"}</h1><span>${P.grade ? esc(gradeOf(P.grade).name) + " · " : ""}مستوى ${ar(L.cur.n)}: ${esc(L.cur.name)}</span></span><a class="u-chipbtn" style="background:rgba(255,255,255,.14);color:#fff;box-shadow:none" href="#/settings">تعديل</a></div>
-      <div><div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:6px"><span>${ar(PG.d.pts)} نقطة</span><span style="opacity:.85">${L.nxt ? "باقي " + ar(L.left) + " للمستوى " + ar(L.nxt.n) : "أعلى مستوى"}</span></div><div class="meter2" role="progressbar" aria-label="التقدم للمستوى التالي" aria-valuenow="${L.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${L.pct}%"></i></div></div>
-      <div class="u-stats"><div><b>${ar(stk)}</b><small>أيام ورا بعض</small></div><div><b>${ar(opened)}</b><small>درس فتحته</small></div><div><b>${ar(got.length)}</b><small>شارة من ${ar(BADGES.length)}</small></div></div></div>
-      ${typeof goalHTML === "function" ? `<div class="u-sec u-plan"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">خطتك النهاردة</h2>${goalHTML()}</div>` : ""}
-      <div class="u-sec"><div class="u-sh"><h2>شاراتي</h2><a href="#/me">كل الإنجازات</a></div><div class="u-badges">${badges || `<a class="lk" href="#/me"><span>${sv("star")}</span>افتح أول درس وخد أول شارة</a>`}</div></div>
-      <div class="u-sec"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">مذاكرتي</h2><div class="u-box u-list">
-        <a class="u-li" href="#/review"><span class="sq" style="background:#ffd3de;color:#5a1030">${sv("refresh")}</span><span class="tx"><b>أسئلة غلطت فيها</b></span><b style="color:var(--bad)">${ar(PG.d.wrong.length)}</b></a>
-        <a class="u-li" href="#/notes"><span class="sq" style="background:color-mix(in srgb,var(--btn) 14%,var(--surface));color:var(--accent)">${sv("book")}</span><span class="tx"><b>مذكراتي وملاحظاتي</b></span><b style="color:var(--muted)">${ar(PG.d.notes.length)}</b></a>
-        <a class="u-li" href="#/card"><span class="sq" style="background:#d7f5e4;color:#0b3a22">${sv("card")}</span><span class="tx"><b>بطاقة نتيجتي</b><small>شاركها مع أهلك</small></span><span class="chev">‹</span></a>
-        <a class="u-li" href="#/me/streak"><span class="sq" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flame")}</span><span class="tx"><b>السلسلة والمستويات</b></span><span class="chev">‹</span></a></div></div>
-      <div class="u-sec"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">الإعدادات</h2><div class="u-box u-list">
-        <div class="u-li"><span class="tx"><b>المظهر</b></span><span class="u-segs" id="aTheme">${[["auto", "تلقائي"], ["light", "فاتح"], ["dark", "غامق"]].map(x => `<button type="button" data-t="${x[0]}" class="${t === x[0] ? "on" : ""}" aria-pressed="${t === x[0]}">${x[1]}</button>`).join("")}</span></div>
-        <a class="u-li" href="#/welcome"><span class="tx"><b>الصف</b><small>${P.grade ? esc(gradeOf(P.grade).name) : "لسه مااخترتش"}</small></span><span class="chev">‹</span></a>
-        <a class="u-li" href="#/settings"><span class="tx"><b>كل الإعدادات</b><small>الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم</small></span><span class="chev">‹</span></a>
-        <a class="u-li" href="#/school"><span class="tx"><b>${a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين"}</b>${a ? `<small>${esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : ""))}</small>` : ""}</span><span class="chev">‹</span></a></div></div>
-      <div class="u-foot">${SITE.faqLabel ? `<a href="#/faq">${esc(SITE.faqLabel)}</a>` : ""}<a href="#/privacy">الخصوصية</a></div>`;
-    document.getElementById("aTheme").onclick = e => { const b = e.target.closest("button[data-t]"); if (!b) return;
-      try { localStorage.setItem(THEME_KEY, b.dataset.t); } catch (x) {} applyTheme(b.dataset.t);
-      document.querySelectorAll("#aTheme button").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); }); };
+    const P = PREF.load(), nm = P.name.trim(), a = accGet();
+    const gname = P.grade ? esc(gradeOf(P.grade).name) : "لسه مااخترتش";
+    const r = (h, ic, t, sub, end) => `<a class="setrow" href="${h}">${sv(ic)}<b>${t}${sub ? `<small>${sub}</small>` : ""}</b>${end || ""}</a>`;
+    const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
+    view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
+      <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${gname}</small></div></div>
+      <div style="margin-top:14px">${pcardHtml(true)}</div>
+      ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
+      <div class="list" style="margin-top:16px">
+        ${r("#/me", "star", "إنجازاتي", "الشارات والسلسلة والمستويات")}
+        ${r("#/review", "refresh", "أسئلة غلطت فيها", "", cnt(PG.d.wrong.length))}
+        ${r("#/notes", "book", "مذكراتي وملاحظاتي", "", cnt(PG.d.notes.length))}
+        ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
+      </div>
+      <div class="list" style="margin-top:16px">
+        ${r("#/welcome", "cap", "الصف", gname)}
+        ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
+        ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}
+        ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
+        ${r("#/privacy", "shield", "سياسة الخصوصية", "")}
+      </div><div style="height:16px"></div></div>`;
   }
 
   /* ---------- غلطاتي ---------- */
