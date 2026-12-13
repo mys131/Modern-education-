@@ -1,0 +1,651 @@
+/* اختبارات الترم والملخصات
+   تعتمد على دوال index.html العامة (view, barHtml, esc, ar, LESSONS, UN, loadQ, SUBJ_UI, sv, PG, track…)،
+   وتُستدعى من route() فقط، فلا تلمس أي متغير من index.html وقت التحميل. */
+(function () {
+  "use strict";
+
+  /* ---------- أدوات ---------- */
+  const EXKEY = "mp_exam_v1", EXPREF = "mp_exam_pref_v1";
+  const COUNTS = [20, 40, 60];
+  const TIMES = [30, 60, 90, 120, 180];          // بالدقائق، و0 = من غير وقت
+  const PER_Q = 3;                              // الوقت الافتراضي: ٣ دقائق لكل سؤال
+  const MODELS = 5;
+  const MODEL_NAMES = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس"];
+  const UNIT_ORD = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
+    "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة"];
+  const GOOD = ["mcq", "tf", "tfr", "essay"];     // ترتيب ورقة الامتحان: اختيار من متعدد، صح وخطأ، صح وخطأ مع السبب، مقالي
+  const ESSAY_SHARE = 0.15;                      // نسبة الأسئلة المقالية في كل اختبار
+  const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const gNum = gid => +String(gid).replace(/\D/g, "");
+  const H = s => "#/" + s.map(encodeURIComponent).join("/");
+
+  function rng(seed) {                           // مولّد ثابت حتى يبقى «النموذج الأول» هو نفسه في كل مرة
+    let h = 1779033703 ^ seed.length;
+    for (let i = 0; i < seed.length; i++) { h = Math.imul(h ^ seed.charCodeAt(i), 3432918353); h = h << 13 | h >>> 19; }
+    return function () {
+      h = Math.imul(h ^ h >>> 16, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909);
+      return ((h ^= h >>> 16) >>> 0) / 4294967296;
+    };
+  }
+  function shuffle(a, r) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  const lessonsOf = (g, s, t) => LESSONS.filter(l => l.grade === g && l.subject === s && l.term == t)
+    .sort((a, b) => (a.unit || 0) - (b.unit || 0) || (a.no || 0) - (b.no || 0));
+  const subjectsOf = (g, t) => SUBJECTS.filter(s => LESSONS.some(l => l.grade === g && l.subject === s.id && l.term == t));
+  const gradesWith = () => GRADES.filter(g => LESSONS.some(l => l.grade === g.id));
+
+  function unitsOf(g, s, t) {
+    const map = new Map();
+    lessonsOf(g, s, t).forEach(l => {
+      const n = l.unit || 0;
+      if (!map.has(n)) {
+        const u = byId(l.id.replace(/-\d+$/, ""));
+        const title = u && u.subject === s && u.grade === g ? u.title : "الوحدة " + (UNIT_ORD[n - 1] || ar(n));
+        map.set(n, { n, title, short: title.replace(/^الوحدة\s+\S+(\s+عشرة)?\s*[:：-]\s*/, ""), lessons: [] });
+      }
+      map.get(n).lessons.push(l);
+    });
+    return [...map.values()];
+  }
+
+  /* حمّل أسئلة المادة (ملف واحد لكل صف ومادة) */
+  function loadSubject(g, s, t) {
+    const ls = lessonsOf(g, s, t);
+    return ls.length ? loadQ(ls[0]).then(() => ls) : Promise.resolve(ls);
+  }
+  function loading(title, p, again) {
+    const h = location.hash;
+    view.innerHTML = barHtml(title) + `<div class="page"><div class="empty">جارٍ تحميل الأسئلة…</div></div>`;
+    p.then(() => { if (location.hash === h) again(); }, () => {
+      if (location.hash !== h) return;
+      view.innerHTML = barHtml(title) + `<div class="page"><div class="empty">تعذّر تحميل الأسئلة. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2 solid" onclick="route()">إعادة المحاولة</button></div></div>`;
+    });
+  }
+
+  /* بنك الأسئلة: كل الأسئلة التي تُصحَّح آليًا في الوحدات المختارة */
+  function bank(g, s, t, unitNs) {
+    const out = [];
+    unitsOf(g, s, t).forEach(u => {
+      if (unitNs && unitNs.indexOf(u.n) < 0) return;
+      u.lessons.forEach(l => {
+        const lv = l.levels || {};
+        Object.keys(lv).forEach(k => (lv[k] || []).forEach((q, i) => {
+          if (GOOD.indexOf(q.type) < 0) return;
+          if (q.type === "mcq" && !(q.options && q.options[q.answer] != null)) return;
+          if (q.type === "tfr" && !(q.reasons && q.reasons[q.reason] != null)) return;
+          if (q.type === "essay" && !q.model) return;
+          out.push({ q, lid: l.id, lt: l.title, lv: k, unit: u.n, ut: u.short || u.title, subject: s, key: l.id + ":" + k + ":" + i });
+        }));
+      });
+    });
+    return out;
+  }
+
+  /* يختار count سؤال موزّعة على الوحدات بالتناسب. level: mixed | easy | hard */
+  function pick(pool, count, seed, level) {
+    const essays = pool.filter(x => x.q.type === "essay"), obj = pool.filter(x => x.q.type !== "essay");
+    const nE = Math.min(essays.length, Math.round(Math.min(count, pool.length) * ESSAY_SHARE));
+    const a = pickFrom(obj, Math.min(count, pool.length) - nE, seed, level);
+    const b = pickFrom(essays, nE + Math.max(0, Math.min(count, pool.length) - nE - a.length), seed + "-e", level);
+    return a.concat(b);
+  }
+  function pickFrom(pool, count, seed, level) {
+    if (count <= 0 || !pool.length) return [];
+    const r = rng(seed);
+    const byUnit = new Map();
+    pool.forEach(x => { const k = x.subject + "|" + x.unit; if (!byUnit.has(k)) byUnit.set(k, []); byUnit.get(k).push(x); });
+    const order = { easy: ["easy", "medium", "hard"], hard: ["hard", "medium", "easy"] }[level];
+    const groups = [...byUnit.values()].map(arr => {
+      shuffle(arr, r);
+      if (order) arr.sort((a, b) => order.indexOf(a.lv) - order.indexOf(b.lv));
+      return arr;
+    });
+    const n = Math.min(count, pool.length), take = groups.map(() => 0);
+    let left = n;
+    // توزيع متناسب، ثم نكمل الباقي بالتناوب
+    groups.forEach((gr, i) => { const k = Math.min(gr.length, Math.floor(n * gr.length / pool.length)); take[i] = k; left -= k; });
+    for (let guard = 0; left > 0 && guard < 10000; guard++) {
+      const i = guard % groups.length;
+      if (take[i] < groups[i].length) { take[i]++; left--; }
+    }
+    const chosen = [];
+    groups.forEach((gr, i) => chosen.push(...gr.slice(0, take[i])));
+    // ترتيب ورقة الامتحان حسب نوع السؤال
+    shuffle(chosen, r);
+    chosen.sort((a, b) => GOOD.indexOf(a.q.type) - GOOD.indexOf(b.q.type));
+    return chosen;
+  }
+
+  const pref = () => Object.assign({ count: 40, time: -1 }, lsGet(EXPREF, {}));
+  const timeFor = (p, count) => p.time >= 0 ? p.time : count * PER_Q;
+  const minTxt = m => m === 0 ? "من غير وقت" : m >= 60 && m % 60 === 0 ? (m === 60 ? "ساعة" : m === 120 ? "ساعتين" : ar(m / 60) + " ساعات") : ar(m) + " دقيقة";
+
+  /* ---------- CSS ---------- */
+  function css() {
+    if (document.getElementById("ex-css")) return;
+    const st = document.createElement("style"); st.id = "ex-css";
+    st.textContent = `
+.ex-band{background:var(--band);color:var(--on-band);border-radius:0 0 28px 28px;padding:16px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.ex-band.mint{background:#7be0a8;color:#0b3a22}
+.ex-band .ex-top{display:flex;align-items:center;gap:8px}
+.ex-band .ex-top button{width:44px;height:44px;border:0;background:none;color:inherit;font-size:1.4rem}
+.ex-band h1{flex:1;margin:0;text-align:center;font-family:var(--f-display);font-weight:900;font-size:1.45rem}
+.ex-band p{margin:0;text-align:center;line-height:1.6;opacity:.95}
+.ex-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.18);padding:5px;border-radius:16px}
+.ex-band.mint .ex-seg{background:rgba(11,58,34,.12)}
+.ex-seg button{height:44px;border:0;border-radius:12px;background:none;color:inherit;font-family:var(--f-display);font-weight:700;font-size:1rem}
+.ex-seg button.on{background:#fff;color:#14213d}
+.ex-band.mint .ex-seg button.on{color:#0b3a22}
+.ex-sec{padding:16px 16px 0;display:flex;flex-direction:column;gap:10px}
+.ex-sec h2{margin:0;font-family:var(--f-display);font-size:1.05rem}
+.ex-sec .note{margin:0;font-size:.85rem;color:var(--muted);line-height:1.6}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ex-chip{min-width:48px;height:44px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-display);font-weight:700;font-size:1rem}
+.ex-chip.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.ex-chip:disabled{opacity:.45}
+.ex-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ex-card{display:flex;flex-direction:column;gap:6px;min-height:108px;padding:14px;border-radius:20px;text-decoration:none;box-sizing:border-box}
+.ex-card svg.g{width:28px;height:28px}
+.ex-card b{font-family:var(--f-display);font-weight:900;font-size:1.05rem;line-height:1.35}
+.ex-card small{font-size:.85rem;opacity:.9}
+.ex-wide{display:flex;gap:12px;align-items:center;padding:14px;border-radius:20px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink);text-decoration:none;width:100%;text-align:right;border:0;box-sizing:border-box;font:inherit}
+.ex-wide .ic2{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.3rem}
+.ex-wide .ic2 svg.g{width:26px;height:26px}
+.ex-wide .tx{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ex-wide .tx b{font-family:var(--f-display);font-size:1rem}
+.ex-wide .tx small{color:var(--muted);font-size:.85rem;line-height:1.5}
+.ex-wide .tag{flex:none;font-size:.85rem;font-weight:700;padding:6px 10px;border-radius:10px;background:var(--paper);color:var(--accent);box-shadow:inset 0 0 0 1px var(--line)}
+.ex-wide .tag.ok{background:var(--ok-bg);color:var(--ok)}
+.ex-wide.dash{box-shadow:inset 0 0 0 2px var(--btn)}
+.ex-box{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.ex-box h3{margin:0;font-family:var(--f-display);font-size:1rem}
+.ex-lbl{font-size:.9rem;font-weight:700}
+.ex-go{display:flex;align-items:center;justify-content:center;height:50px;border:0;border-radius:16px;background:var(--btn);color:#fff;font-family:var(--f-display);font-weight:900;font-size:1.05rem;width:100%;text-decoration:none}
+.ex-go.line{background:none;box-shadow:inset 0 0 0 2px var(--btn);color:var(--accent)}
+.ex-run-top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:2px solid var(--line);padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.ex-run-top .r1{display:flex;align-items:center;gap:10px}
+.ex-run-top .x{width:44px;height:44px;border-radius:12px;border:0;background:var(--paper);color:var(--ink);font-size:1.2rem}
+.ex-run-top .mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.ex-run-top .mid b{font-family:var(--f-display);font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ex-run-top .mid small{color:var(--muted);font-size:.85rem}
+.ex-clock{flex:none;display:flex;align-items:center;gap:6px;background:var(--gold-soft);color:var(--on-gold);padding:8px 12px;border-radius:12px;font-family:var(--f-display);font-weight:900;font-size:1.05rem;min-width:64px;justify-content:center}
+.ex-clock.hot{background:var(--bad);color:#fff}
+.ex-bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden}
+.ex-bar i{display:block;height:100%;background:var(--btn);border-radius:8px;transition:width .2s}
+.ex-qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.85rem;color:var(--muted)}
+.ex-qmeta span:first-child{font-weight:700;color:var(--accent);background:var(--paper);padding:5px 10px;border-radius:10px}
+.ex-qt{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.7;margin:0}
+.ex-nav{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.ex-nav button{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700;font-size:.95rem}
+.ex-nav button.a{background:var(--btn);border-color:var(--btn);color:#fff}
+.ex-nav button.f{background:var(--gold-soft);border:2px solid var(--gold);color:var(--on-gold)}
+.ex-nav button.c{outline:3px solid var(--ink);outline-offset:1px}
+.ex-legend{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.ex-legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-left:6px}
+.ex-row2{display:flex;gap:10px}
+.ex-row2 > *{flex:1}
+.ex-flag{flex:none !important;height:50px;padding:0 14px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--f-display);font-weight:700}
+.ex-flag.on{border-color:var(--gold);background:var(--gold-soft);color:var(--on-gold)}
+.ex-res{background:var(--band);color:var(--on-band);border-radius:0 0 28px 28px;padding:20px 16px 24px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.ex-ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center}
+.ex-ring > div{width:120px;height:120px;border-radius:50%;background:var(--band);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ex-ring b{font-family:var(--f-display);font-weight:900;font-size:2.3rem;line-height:1.1}
+.ex-res h1{margin:0;font-family:var(--f-display);font-weight:900;font-size:1.4rem}
+.ex-res p{margin:0;opacity:.92}
+.ex-ub{display:flex;flex-direction:column;gap:6px}
+.ex-ub .r{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}
+.ex-ub .m{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.ex-ub .m i{display:block;height:100%;border-radius:10px}
+.ex-tip{background:var(--gold-soft);color:var(--on-gold);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.ex-tip h3{margin:0;font-family:var(--f-display);font-weight:900;font-size:1.05rem}
+.ex-tip a{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;color:#14213d;border-radius:14px;padding:12px;font-weight:700;text-decoration:none}
+.ex-tip a small{color:#2457d6;font-weight:700;flex:none}
+.ex-wrong{border:2px solid rgba(192,47,58,.3);background:var(--bad-bg);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;line-height:1.6}
+.ex-wrong .y{color:var(--bad)}
+.ex-wrong .k{color:var(--ok);font-weight:700}
+.ex-wrong .w{color:var(--muted);font-size:.9rem}
+.ex-essay{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit;line-height:1.7;background:var(--surface);color:var(--ink);resize:vertical}
+.ex-essay:focus{outline:0;border-color:var(--btn)}
+.ex-es{border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;line-height:1.7}
+.ex-es .mine{background:var(--paper);border-radius:12px;padding:10px;white-space:pre-wrap}
+.ex-es .model{background:var(--ok-bg);border-radius:12px;padding:10px}
+.ex-es.ok{border-color:var(--ok)}
+.ex-es.no{border-color:var(--bad)}
+.ex-search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;padding:0 14px;height:48px}
+.ex-search svg.g{width:20px;height:20px;color:#4a5878}
+.ex-search input{flex:1;border:0;outline:0;background:none;font:inherit;color:#14213d;min-width:0}
+.ex-sum{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;break-inside:avoid}
+.ex-sum h3{margin:0;font-family:var(--f-display);font-size:1.05rem;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ex-sum h3 a{font-size:.85rem;font-weight:700;flex:none}
+.ex-sum p{margin:0;line-height:1.8}
+.ex-sum ul{margin:0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:6px;line-height:1.8}
+.ex-sum li::marker{color:var(--btn)}
+.ex-uh{font-family:var(--f-display);font-weight:900;font-size:1.15rem;margin:8px 0 0;color:var(--accent)}
+@media print{
+  .bar,.ex-band,.ex-noprint,nav,#navdock,.dock{display:none !important}
+  body{background:#fff !important}
+  .ex-sum{box-shadow:none;border:1px solid #bbb}
+}`;
+    document.head.appendChild(st);
+  }
+
+  function header(title, sub, band, back, extra) {
+    return `<div class="ex-band${band ? " " + band : ""}"><div class="ex-top"><button onclick="${back ? `location.hash='${back}'` : "history.length>1?history.back():(location.hash='')"}" aria-label="رجوع">→</button><h1>${esc(title)}</h1><span style="width:44px"></span></div>${sub ? `<p>${esc(sub)}</p>` : ""}${extra || ""}</div>`;
+  }
+  const termSeg = (cur, href) => `<div class="ex-seg" role="group" aria-label="الفصل الدراسي">${[1, 2].map(t => `<button class="${cur == t ? "on" : ""}" aria-pressed="${cur == t}" onclick="location.hash='${href(t)}'">${termName(t)}</button>`).join("")}</div>`;
+
+  /* ---------- ١) اختيار الصف والمادة ---------- */
+  function examsHome(g, t) {
+    css();
+    const gs = gradesWith();
+    t = t == 2 ? 2 : 1;
+    const saved = lsGet(EXPREF, {});
+    if (!g || !gs.some(x => x.id === g)) g = (saved.grade && gs.some(x => x.id === saved.grade)) ? saved.grade : (gs[gs.length - 1] || {}).id;
+    lsSet(EXPREF, Object.assign(saved, { grade: g }));
+    document.title = "اختبارات الترم · " + SITE.name;
+    const subs = subjectsOf(g, t);
+    const cards = subs.map(s => {
+      const u = SUBJ_UI[s.id] || SUBJ_UI._, ls = lessonsOf(g, s.id, t), un = unitsOf(g, s.id, t).length;
+      return `<a class="ex-card" style="background:${u.bg};color:${u.fg}" href="${H(["exams", g, String(t), s.id])}">${sv(u.ic)}<b>${esc(s.name)}</b><small>${MODELS ? ar(MODELS) + " نماذج" : ""} · ${ar(un)} ${un > 10 || un === 1 ? "وحدة" : "وحدات"} · ${ar(ls.length)} درس</small></a>`;
+    }).join("");
+    view.innerHTML = header("اختبارات الترم", "نماذج اختبارات نهاية الفصل لكل المواد، وتختار عدد الأسئلة والوقت بنفسك", "", "#/", termSeg(t, x => H(["exams", g, String(x)]))) +
+      `<div class="ex-sec"><h2>الصف</h2><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["exams", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div></div>` +
+      `<div class="ex-sec"><h2>مواد ${esc(gradeOf(g).name)} · ${termName(t)}</h2>${subs.length ? `<div class="ex-grid">${cards}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`}</div>` +
+      (subs.length > 1 ? `<div class="ex-sec"><a class="ex-wide dash" href="${H(["exams", g, String(t), "all"])}"><span class="ic2" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار شامل لكل المواد</b><small>أسئلة من كل مواد ${termName(t)}، يوريك أضعف مادة عندك قبل الامتحانات</small></span></a></div>` : "") +
+      `<div style="height:24px"></div>`;
+  }
+
+  /* اختيار عدد الأسئلة والوقت (مشترك بين صفحة المادة والاختبار الشامل) */
+  function setupBox(max) {
+    const p = pref();
+    const counts = COUNTS.map(c => `<button class="ex-chip${p.count === c ? " on" : ""}" data-c="${c}" ${c > max && c !== COUNTS[0] ? "disabled" : ""}>${ar(c)}</button>`).join("");
+    const t = timeFor(p, p.count);
+    const times = TIMES.concat([0]).map(m => `<button class="ex-chip${t === m ? " on" : ""}" data-t="${m}">${m ? ar(m) : "بدون"}</button>`).join("");
+    return `<div class="ex-box" id="exSetup"><h3>إعدادات الاختبار</h3>
+      <div class="ex-lbl">عدد الأسئلة</div><div class="ex-chips" id="exCounts">${counts}</div>
+      <div class="ex-lbl">الوقت بالدقائق <small style="font-weight:400;color:var(--muted)" id="exTimeTxt">(${minTxt(t)})</small></div><div class="ex-chips" id="exTimes">${times}</div>
+      <p class="note">الوقت المقترح ${ar(PER_Q)} دقائق لكل سؤال، وتقدر تغيّره.</p></div>`;
+  }
+  function wireSetup() {
+    const box = document.getElementById("exSetup"); if (!box) return;
+    box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => {
+      const p = pref(); p.count = +b.dataset.c; lsSet(EXPREF, p);
+      box.querySelectorAll("[data-c]").forEach(x => x.classList.toggle("on", x === b));
+      paintTime();
+    });
+    box.querySelectorAll("[data-t]").forEach(b => b.onclick = () => {
+      const p = pref(); p.time = +b.dataset.t; lsSet(EXPREF, p); paintTime();
+    });
+    function paintTime() {
+      const p = pref(), t = timeFor(p, p.count);
+      box.querySelectorAll("[data-t]").forEach(x => x.classList.toggle("on", +x.dataset.t === t));
+      document.getElementById("exTimeTxt").textContent = "(" + minTxt(t) + ")";
+    }
+  }
+
+  /* ---------- ٢) صفحة المادة: النماذج + اعمل اختبارك ---------- */
+  function examsSubject(g, t, s) {
+    css();
+    if (s === "all") return examsAll(g, t);
+    const ls = lessonsOf(g, s, t);
+    if (!ls.length) { location.hash = H(["exams", g, String(t)]); return; }
+    if (qMissing(ls[0])) return loading(subjOf(s).name, loadSubject(g, s, t), () => examsSubject(g, t, s));
+    const units = unitsOf(g, s, t), pool = bank(g, s, t);
+    const best = lsGet(EXKEY, {});
+    document.title = "اختبارات " + subjOf(s).name + " · " + SITE.name;
+    const colors = [["#2457d6", "#fff"], ["#ffb02e", "#3b2600"], ["#7be0a8", "#0b3a22"], ["#ff8fb1", "#4a0a22"], ["#14213d", "#fff"]];
+    const models = Array.from({ length: MODELS }, (_, k) => {
+      const key = [g, s, t, "m" + (k + 1)].join("-"), b = best[key];
+      return `<button class="ex-wide" data-m="${k + 1}"><span class="ic2" style="background:${colors[k][0]};color:${colors[k][1]}">${ar(k + 1)}</span><span class="tx"><b>النموذج ${MODEL_NAMES[k]}${k === MODELS - 1 ? " · صعب" : ""}</b><small>${k === MODELS - 1 ? "أسئلة المستوى الصعب أولًا، للطالب المتفوق" : "كل الوحدات، بنفس توزيع ورقة الامتحان"}</small></span><span class="tag${b ? " ok" : ""}">${b ? ar(b.s) + " / " + ar(b.n) : "ابدأ"}</span></button>`;
+    }).join("");
+    view.innerHTML = header(subjOf(s).name, gradeOf(g).name + " · " + termName(t) + " · " + ar(units.length) + " " + (units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"), "", H(["exams", g, String(t)])) +
+      `<div class="ex-sec">${setupBox(pool.length)}</div>` +
+      `<div class="ex-sec"><h2>نماذج الاختبار</h2><p class="note">كل نموذج زي ورقة امتحان نهاية الفصل: أسئلة من كل الوحدات، والتصحيح في الآخر.</p>${models}</div>` +
+      `<div class="ex-sec"><div class="ex-box"><h3>اعمل اختبارك بنفسك</h3><p class="note" style="margin-top:-6px">من بنك أسئلة الفصل: ${ar(pool.length)} سؤال. كل مرة أسئلة مختلفة.</p>
+        <div class="ex-lbl">الوحدات</div><div class="ex-chips" id="exUnits"><button class="ex-chip on" data-u="all">كل الوحدات</button>${units.map(u => `<button class="ex-chip" data-u="${u.n}" title="${esc(u.title)}">${esc(u.short || u.title)}</button>`).join("")}</div>
+        <div class="ex-lbl">المستوى</div><div class="ex-chips" id="exLevel"><button class="ex-chip" data-l="easy">سهل</button><button class="ex-chip on" data-l="mixed">مختلط</button><button class="ex-chip" data-l="hard">صعب</button></div>
+        <button class="ex-go" id="exCustom">ابدأ الاختبار</button></div></div>` +
+      `<div class="ex-sec ex-noprint"><div class="ex-grid"><a class="ex-wide" href="${H(["summaries", g, String(t), s])}"><span class="tx"><b>ملخص المادة</b><small>راجع قبل الاختبار</small></span></a><a class="ex-wide" href="#/tests/list/${esc(g)}/${esc(s)}/${t}"><span class="tx"><b>اختبارات الوحدات</b><small>اختبار لكل وحدة</small></span></a></div></div><div style="height:24px"></div>`;
+    wireSetup();
+    view.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start({ g, t, s, model: +b.dataset.m }));
+    let sel = ["all"], lvl = "mixed";
+    const ub = [...view.querySelectorAll("[data-u]")];
+    ub.forEach(b => b.onclick = () => {
+      const u = b.dataset.u;
+      if (u === "all") sel = ["all"];
+      else { sel = sel.filter(x => x !== "all"); sel = sel.indexOf(u) >= 0 ? sel.filter(x => x !== u) : sel.concat(u); if (!sel.length) sel = ["all"]; }
+      ub.forEach(x => x.classList.toggle("on", sel.indexOf(x.dataset.u) >= 0));
+    });
+    const lb = [...view.querySelectorAll("[data-l]")];
+    lb.forEach(b => b.onclick = () => { lvl = b.dataset.l; lb.forEach(x => x.classList.toggle("on", x === b)); });
+    document.getElementById("exCustom").onclick = () => start({ g, t, s, units: sel[0] === "all" ? null : sel.map(Number), level: lvl });
+  }
+
+  /* الاختبار الشامل: كل مواد الصف في الفصل */
+  function examsAll(g, t) {
+    const subs = subjectsOf(g, t);
+    const missing = subs.map(s => lessonsOf(g, s.id, t)[0]).filter(l => l && qMissing(l));
+    if (missing.length) return loading("اختبار شامل", Promise.all(missing.map(l => loadQ(l))), () => examsAll(g, t));
+    const pool = [].concat(...subs.map(s => bank(g, s.id, t)));
+    view.innerHTML = header("اختبار شامل لكل المواد", gradeOf(g).name + " · " + termName(t) + " · " + ar(subs.length) + " مواد", "", H(["exams", g, String(t)])) +
+      `<div class="ex-sec">${setupBox(pool.length)}</div>
+      <div class="ex-sec"><p class="note">الأسئلة بتتوزع على كل المواد بالتساوي تقريبًا، وفي الآخر تشوف درجتك في كل مادة.</p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
+    wireSetup();
+    document.getElementById("exAll").onclick = () => start({ g, t, s: "all" });
+  }
+
+  /* ---------- ٣) تشغيل الاختبار ---------- */
+  function start(o) {
+    const p = pref(), count = p.count, minutes = timeFor(p, count);
+    let pool, seed, title, level = o.level || "mixed", key;
+    if (o.s === "all") {
+      const subs = subjectsOf(o.g, o.t);
+      pool = [].concat(...subs.map(s => bank(o.g, s.id, o.t)));
+      // كل مادة كأنها وحدة واحدة حتى يتوزع العدد على المواد
+      pool = pool.map(x => Object.assign({}, x, { unit: 0, ut: subjOf(x.subject).name }));
+      seed = "all-" + Date.now(); title = "اختبار شامل"; key = [o.g, "all", o.t].join("-");
+    } else {
+      pool = bank(o.g, o.s, o.t, o.units);
+      if (o.model) {
+        seed = [o.g, o.s, o.t, "model", o.model].join("-");
+        if (o.model === MODELS) level = "hard";
+        title = subjOf(o.s).name + " · النموذج " + MODEL_NAMES[o.model - 1];
+        key = [o.g, o.s, o.t, "m" + o.model].join("-");
+      } else {
+        seed = "custom-" + Date.now(); title = subjOf(o.s).name + " · اختبارك";
+        key = [o.g, o.s, o.t, "custom"].join("-");
+      }
+    }
+    const qs = pick(pool, count, seed, level);
+    if (!qs.length) { toast("لا توجد أسئلة كافية"); return; }
+    if (qs.length < count) toast("المتاح " + ar(qs.length) + " سؤال فقط في الوحدات المختارة");
+    track("exam_start", { grade: o.g, subject: o.s, term: o.t, model: o.model || 0, n: qs.length, min: minutes });
+    run({ o, qs, title, minutes, key, back: location.hash });
+  }
+
+  function run(S) {
+    css();
+    const qs = S.qs, N = qs.length;
+    const ans = new Array(N).fill(null), flag = new Array(N).fill(false);
+    let i = 0, finished = false;
+    const t0 = Date.now(), total = S.minutes * 60000;
+    stopTimer();
+    window.scrollTo(0, 0);
+    view.innerHTML = `<div class="ex-run-top"><div class="r1"><button class="x" id="exX" aria-label="إنهاء الاختبار">✕</button><div class="mid"><b>${esc(S.title)}</b><small id="exPos"></small></div>${S.minutes ? `<div class="ex-clock" id="exClock" role="timer" aria-label="الوقت المتبقي">${fmtTime(S.minutes * 60)}</div>` : ""}</div><div class="ex-bar"><i id="exProg" style="width:0"></i></div></div>
+      <div class="page" style="display:flex;flex-direction:column;gap:14px" id="exBody"></div>`;
+    const answered = k => ans[k] !== null && (qs[k].q.type === "essay" ? !!String(ans[k]).trim() : qs[k].q.type !== "tfr" || (ans[k].v !== undefined && ans[k].r !== undefined));
+    const nAnswered = () => ans.filter((_, k) => answered(k)).length;
+
+    function paint() {
+      const x = qs[i], q = x.q;
+      document.getElementById("exPos").textContent = "السؤال " + ar(i + 1) + " من " + ar(N);
+      document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%";
+      const a = ans[i];
+      let body = "";
+      if (q.type === "mcq") body = q.options.map((op, k) => `<button class="opt${a === k ? " pick" : ""}" data-k="${k}"><span class="l">${LETTERS[k] || ar(k + 1)}</span><span>${esc(op)}</span></button>`).join("");
+      else if (q.type === "tf") body = `<div class="grid2"><button class="opt tfb${a === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${a === false ? " pick" : ""}" data-v="0">خطأ</button></div>`;
+      else if (q.type === "tfr") {
+        const v = a && a.v, r = a && a.r;
+        body = `<div class="grid2"><button class="opt tfb${v === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${v === false ? " pick" : ""}" data-v="0">خطأ</button></div>
+          <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${esc(rs)}</span></button>`).join("")}`;
+      }
+      else if (q.type === "essay") body = `<textarea class="ex-essay" id="exTxt" rows="5" aria-label="اكتب إجابتك" placeholder="اكتب إجابتك هنا…">${esc(a || "")}</textarea><p class="note" style="margin:6px 0 0;font-size:.85rem;color:var(--muted)">بعد ما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>`;
+      const nav = qs.map((_, k) => `<button class="${answered(k) ? "a" : ""}${flag[k] ? " f" : ""}${k === i ? " c" : ""}" data-n="${k}" aria-label="السؤال ${ar(k + 1)}">${ar(k + 1)}</button>`).join("");
+      document.getElementById("exBody").innerHTML = `
+        <div class="ex-qmeta"><span>${esc(x.ut || "")}</span><span>${esc(TYPE_LABEL[q.type] || "")}</span></div>
+        <div class="qcard"><p class="ex-qt">${esc(q.q)}</p></div>
+        <div>${body}</div>
+        <p class="note" style="margin:0;text-align:center;color:var(--muted);font-size:.85rem">التصحيح بيظهر في الآخر، زي الامتحان الحقيقي</p>
+        <div class="ex-row2">${i > 0 ? `<button class="ex-go line" id="exPrev">السابق</button>` : ""}<button class="ex-flag${flag[i] ? " on" : ""}" id="exFlag" aria-pressed="${flag[i]}">${flag[i] ? "متعلّم للمراجعة" : "علّم للمراجعة"}</button>${i < N - 1 ? `<button class="ex-go" id="exNext">التالي</button>` : `<button class="ex-go" id="exEnd2">سلّم الاختبار</button>`}</div>
+        <div class="ex-box"><div style="display:flex;justify-content:space-between;align-items:center"><h3>كل الأسئلة</h3><small style="color:var(--muted)">اتحل ${ar(nAnswered())} من ${ar(N)}${flag.some(Boolean) ? " · للمراجعة " + ar(flag.filter(Boolean).length) : ""}</small></div>
+          <div class="ex-nav">${nav}</div>
+          <div class="ex-legend"><span><i style="background:var(--btn)"></i>اتحل</span><span><i style="background:var(--gold-soft);border:2px solid var(--gold);box-sizing:border-box"></i>للمراجعة</span><span><i style="background:var(--paper);border:1px solid var(--line);box-sizing:border-box"></i>لسه</span></div>
+          <button class="ex-go line" id="exEnd">سلّم الاختبار</button></div>`;
+      const B = document.getElementById("exBody");
+      B.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { ans[i] = +b.dataset.k; paint(); });
+      B.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
+        const v = b.dataset.v === "1";
+        if (q.type === "tf") ans[i] = v; else ans[i] = Object.assign({}, ans[i] || {}, { v });
+        paint();
+      });
+      const tx = document.getElementById("exTxt");
+      if (tx) tx.oninput = () => {
+        const was = answered(i); ans[i] = tx.value || null;
+        if (was !== answered(i)) { const nb = B.querySelector(`[data-n="${i}"]`); if (nb) nb.classList.toggle("a", answered(i)); document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%"; }
+      };
+      B.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { ans[i] = Object.assign({}, ans[i] || {}, { r: +b.dataset.r }); paint(); });
+      B.querySelectorAll("[data-n]").forEach(b => b.onclick = () => { i = +b.dataset.n; paint(); window.scrollTo(0, 0); });
+      const go = d => { i = Math.max(0, Math.min(N - 1, i + d)); paint(); window.scrollTo(0, 0); };
+      const pv = document.getElementById("exPrev"); if (pv) pv.onclick = () => go(-1);
+      const nx = document.getElementById("exNext"); if (nx) nx.onclick = () => go(1);
+      document.getElementById("exFlag").onclick = () => { flag[i] = !flag[i]; paint(); };
+      document.getElementById("exEnd").onclick = submit;
+      const e2 = document.getElementById("exEnd2"); if (e2) e2.onclick = submit;
+    }
+    function submit() {
+      const left = N - nAnswered();
+      if (left && !confirm("فيه " + ar(left) + " سؤال لسه ماحلّيتهوش. تسلّم الاختبار؟")) return;
+      done(false);
+    }
+    document.getElementById("exX").onclick = () => { if (confirm("تخرج من الاختبار؟ إجاباتك مش هتتحفظ.")) { stopTimer(); location.hash = S.back; route(); } };
+    if (S.minutes) {
+      const clock = document.getElementById("exClock");
+      timerHandle = setInterval(() => {
+        const rem = Math.max(0, total - (Date.now() - t0));
+        clock.textContent = fmtTime(Math.ceil(rem / 1000));
+        clock.classList.toggle("hot", rem <= 60000);
+        if (rem <= 0) { stopTimer(); toast("انتهى الوقت"); done(true); }
+      }, 500);
+    }
+    function done(timeUp) {
+      if (finished) return; finished = true; stopTimer();
+      result(S, ans, Math.round((Date.now() - t0) / 1000), timeUp);
+    }
+    paint();
+  }
+
+  const isRight = (q, a) => a !== null && (q.type === "mcq" ? a === q.answer : q.type === "tf" ? a === q.answer : !!a && a.v === q.answer && a.r === q.reason);
+  function ansText(q, a) {
+    if (a === null || a === undefined) return "ماجاوبتش";
+    if (q.type === "mcq") return q.options[a];
+    if (q.type === "tf") return a ? "صح" : "خطأ";
+    const v = a.v === undefined ? "—" : a.v ? "صح" : "خطأ";
+    return v + (a.r !== undefined ? "، لأن " + q.reasons[a.r].replace(/^لأن\s*/, "") : "");
+  }
+  function rightText(q) {
+    if (q.type === "mcq") return q.options[q.answer];
+    if (q.type === "tf") return q.answer ? "صح" : "خطأ";
+    return (q.answer ? "صح" : "خطأ") + "، لأن " + q.reasons[q.reason].replace(/^لأن\s*/, "");
+  }
+
+  /* ---------- ٤) النتيجة ---------- */
+  function result(S, ans, secs, timeUp) {
+    const qs = S.qs, N = qs.length;
+    const isE = k => qs[k].q.type === "essay";
+    const self = {};                               // تقييم الطالب لإجاباته المقالية: true | false
+    const ok = k => isE(k) ? self[k] === true : isRight(qs[k].q, ans[k]);
+    const essays = qs.map((x, k) => k).filter(isE);
+    track("exam_done", { key: S.key, total: N, secs, timeUp: timeUp ? 1 : 0, essays: essays.length });
+    try { qs.forEach((x, k) => { if (isE(k)) return; if (!ok(k)) PG.miss({ q: x.q, title: x.lt, subject: x.subject, lesson: x.lid, level: x.lv }); else PG.fix(x.q); }); } catch (e) {}
+    const subjName = S.o.s === "all" ? "كل المواد" : subjOf(S.o.s).name;
+
+    function save() {                              // تُستدعى أول مرة ثم بعد كل تقييم لسؤال مقالي
+      const score = qs.filter((_, k) => ok(k)).length;
+      const best = lsGet(EXKEY, {}), prev = best[S.key];
+      if (!prev || score / N > prev.s / prev.n) { best[S.key] = { s: score, n: N, at: Date.now() }; lsSet(EXKEY, best); }
+      try { return PG.award({ key: "exam:" + S.key + ":" + N, score, total: N, title: S.title, grade: gradeOf(S.o.g).name, subject: subjName, level: "اختبار الترم" }); } catch (e) { return null; }
+    }
+    function head() {
+      const score = qs.filter((_, k) => ok(k)).length, pct = Math.round(100 * score / N);
+      const label = pct >= 90 ? "ممتاز" : pct >= 80 ? "جيد جدًا" : pct >= 65 ? "جيد" : pct >= 50 ? "مقبول" : "محتاج مراجعة";
+      const left = essays.filter(k => self[k] === undefined).length, deg = Math.round(360 * score / N);
+      return `<span style="opacity:.92">${esc(S.title)}</span>
+        <div class="ex-ring" style="background:conic-gradient(#ffb02e 0 ${deg}deg, rgba(255,255,255,.22) ${deg}deg 360deg)"><div><b>${ar(score)}</b><span>من ${ar(N)}</span></div></div>
+        <h1>${label} · ${ar(pct)}٪</h1><p>${ar(score)} صح · ${ar(N - score - left)} غلط${left ? " · " + ar(left) + " مقالي لسه ماقيّمتهوش" : ""} · ${timeUp ? "انتهى الوقت" : "خلصت في " + ar(Math.max(1, Math.round(secs / 60))) + " دقيقة"}</p>`;
+    }
+    function groupsNow() {                          // الدرجة لكل وحدة (أو مادة في الاختبار الشامل)؛ المقالي يُحسب بعد تقييمه
+      const groups = new Map();
+      qs.forEach((x, k) => {
+        if (isE(k) && self[k] === undefined) return;
+        const gk = S.o.s === "all" ? x.subject : x.unit;
+        if (!groups.has(gk)) groups.set(gk, { name: S.o.s === "all" ? subjOf(x.subject).name : x.ut, ok: 0, n: 0, subject: x.subject, unit: x.unit, lessons: {} });
+        const gr = groups.get(gk); gr.n++; if (ok(k)) gr.ok++; else gr.lessons[x.lid] = (gr.lessons[x.lid] || 0) + 1;
+      });
+      return [...groups.values()];
+    }
+    function bars(G) {
+      return `<h3>${S.o.s === "all" ? "درجتك في كل مادة" : "درجتك في كل وحدة"}</h3>` + G.map(gr => {
+        const p = gr.ok / gr.n, c = p >= 0.8 ? "var(--ok)" : p >= 0.5 ? "var(--btn)" : "var(--bad)";
+        return `<div class="ex-ub"><div class="r"><span>${esc(gr.name)}</span><b style="${p < 0.5 ? "color:var(--bad)" : ""}">${ar(gr.ok)} / ${ar(gr.n)}</b></div><div class="m"><i style="width:${Math.round(p * 100)}%;background:${c}"></i></div></div>`;
+      }).join("");
+    }
+    function tip(G) {                               // أضعف دروس: من المجموعات اللي أقل من ٧٠٪
+      const weak = G.filter(gr => gr.ok / gr.n < 0.7).sort((a, b) => a.ok / a.n - b.ok / b.n).slice(0, 2);
+      if (!weak.length) return "";
+      const links = [];
+      weak.forEach(gr => {
+        const lid = Object.keys(gr.lessons).sort((a, b) => gr.lessons[b] - gr.lessons[a])[0];
+        const l = lid && byId(lid);
+        if (l) links.push(`<a href="#/lesson/${esc(l.id)}">${esc(l.title)}<small>افتح الدرس</small></a>`);
+        if (S.o.s !== "all") links.push(`<a href="${H(["summary", S.o.g, String(S.o.t), gr.subject, String(gr.unit)])}">ملخص ${esc(gr.name)}<small>اقرأ الملخص</small></a>`);
+        else links.push(`<a href="${H(["summaries", S.o.g, String(S.o.t), gr.subject])}">ملخصات ${esc(gr.name)}<small>اقرأ الملخص</small></a>`);
+      });
+      return `<div class="ex-tip"><h3>ذاكر دول قبل الامتحان</h3><p style="margin:0;line-height:1.6">أغلب غلطك في: ${weak.map(w => esc(w.name)).join(" و")}</p>${links.join("")}</div>`;
+    }
+    function repaint() {
+      const G = groupsNow();
+      document.getElementById("exHead").innerHTML = head();
+      document.getElementById("exBars").innerHTML = bars(G);
+      document.getElementById("exTip").innerHTML = tip(G);
+    }
+    const esHtml = k => {
+      const q = qs[k].q, mine = String(ans[k] || "").trim(), m = self[k];
+      return `<div class="ex-es${m === true ? " ok" : m === false ? " no" : ""}" data-es="${k}"><b>السؤال ${ar(k + 1)}: ${esc(q.q)}</b>
+        <small style="color:var(--muted)">إجابتك</small><div class="mine">${mine ? esc(mine) : "ماكتبتش إجابة"}</div>
+        <small style="color:var(--muted)">الإجابة النموذجية</small><div class="model">${esc(q.model)}</div>
+        ${mine ? `<div class="ex-row2"><button class="ex-chip${m === true ? " on" : ""}" data-self="1">إجابتي صح</button><button class="ex-chip${m === false ? " on" : ""}" data-self="0">إجابتي غلط</button></div>` : ""}</div>`;
+    };
+    essays.forEach(k => { if (!String(ans[k] || "").trim()) self[k] = false; });
+    const reward = save();
+    const objWrong = qs.map((x, k) => ({ x, k })).filter(o => !isE(o.k) && !ok(o.k));
+    const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${esc(o.x.q.q)}</b><span class="y">إجابتك: ${esc(ansText(o.x.q, ans[o.k]))}</span><span class="k">الصح: ${esc(rightText(o.x.q))}</span>${o.x.q.why ? `<span class="w">${esc(o.x.q.why)}</span>` : ""}</div>`;
+    const G0 = groupsNow();
+    view.innerHTML = `<div class="ex-res" id="exHead">${head()}</div>
+      <div class="page" style="display:flex;flex-direction:column;gap:14px">
+        <div id="exRw">${reward ? rewardHtml(reward) : ""}</div>
+        ${essays.length ? `<div class="ex-box"><h3>قيّم إجاباتك المقالية</h3><p class="note" style="margin:-6px 0 0">قارن إجابتك بالنموذجية، ولو فيها نفس الفكرة اختار «إجابتي صح». درجتك هتتحدث على طول.</p><div id="exEs" style="display:flex;flex-direction:column;gap:10px">${essays.map(esHtml).join("")}</div></div>` : ""}
+        <div class="ex-box" id="exBars">${bars(G0)}</div>
+        <div id="exTip">${tip(G0)}</div>
+        ${objWrong.length ? `<div class="ex-box"><h3>راجع غلطك</h3><div id="exWr" style="display:flex;flex-direction:column;gap:10px">${objWrong.slice(0, 3).map(wrongHtml).join("")}</div>${objWrong.length > 3 ? `<button class="ex-go line" id="exAllWr">شوف كل الأسئلة الغلط (${ar(objWrong.length)})</button>` : ""}</div>` : `<div class="ex-box"><h3>كل إجابات الاختيار والصح والخطأ صح. ممتاز!</h3></div>`}
+        <div class="ex-row2"><button class="ex-go" id="exAgain">${S.o.model && S.o.model < MODELS ? "النموذج التالي" : "اختبار جديد"}</button><button class="ex-go line" id="exShare">شارك النتيجة</button></div>
+        <button class="ex-go line" id="exBack">رجوع للاختبارات</button>
+      </div>`;
+    window.scrollTo(0, 0);
+    const es = document.getElementById("exEs");
+    if (es) es.onclick = e => {
+      const b = e.target.closest("[data-self]"); if (!b) return;
+      const card = b.closest("[data-es]"), k = +card.dataset.es;
+      self[k] = b.dataset.self === "1";
+      card.outerHTML = esHtml(k);
+      const r = save();
+      if (r && (r.gain || r.bonus || r.up || r.badges.length)) document.getElementById("exRw").innerHTML = rewardHtml(r);
+      repaint();
+    };
+    const aw = document.getElementById("exAllWr");
+    if (aw) aw.onclick = () => { document.getElementById("exWr").innerHTML = objWrong.map(wrongHtml).join(""); aw.remove(); };
+    document.getElementById("exAgain").onclick = () => {
+      const o = Object.assign({}, S.o);
+      if (o.model && o.model < MODELS) o.model++;
+      start(o);
+    };
+    document.getElementById("exBack").onclick = () => { location.hash = S.back; route(); };
+    document.getElementById("exShare").onclick = async () => {
+      const score = qs.filter((_, k) => ok(k)).length;
+      const txt = "جبت " + score + " من " + N + " في " + S.title + " على " + SITE.name;
+      const url = location.origin + location.pathname + "#/exams";
+      try { if (navigator.share) { await navigator.share({ title: SITE.name, text: txt, url }); return; } await navigator.clipboard.writeText(txt + "\n" + url); toast("تم نسخ النتيجة"); } catch (e) {}
+    };
+  }
+
+  /* ---------- ٥) الملخصات ---------- */
+  const realSummary = l => l.summary && !/^شرح متحرك/.test(l.summary) ? l.summary : "";
+
+  function summariesHome(g, t, s) {
+    css();
+    const gs = gradesWith();
+    t = t == 2 ? 2 : 1;
+    const saved = lsGet(EXPREF, {});
+    if (!g || !gs.some(x => x.id === g)) g = (saved.grade && gs.some(x => x.id === saved.grade)) ? saved.grade : (gs[gs.length - 1] || {}).id;
+    lsSet(EXPREF, Object.assign(saved, { grade: g }));
+    const subs = subjectsOf(g, t);
+    if (!s || !subs.some(x => x.id === s)) s = (subs[0] || {}).id;
+    document.title = "الملخصات · " + SITE.name;
+    const units = s ? unitsOf(g, s, t) : [];
+    const ucol = [["#2457d6", "#fff"], ["#ffb02e", "#3b2600"], ["#7be0a8", "#0b3a22"], ["#ff8fb1", "#4a0a22"]];
+    view.innerHTML = header("الملخصات", "ملخص لكل وحدة تقراه في دقايق، أو تطبعه وتذاكر منه", "mint", "#/",
+        `<label class="ex-search">${sv("search")}<input id="exQ" type="search" autocomplete="off" aria-label="دور على ملخص" placeholder="دور على ملخص… مثلًا: الكثافة"></label>`) +
+      `<div id="exSRes"></div><div id="exSMain">` +
+      `<div class="ex-sec"><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["summaries", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div>
+        <div class="ex-chips">${[1, 2].map(x => `<button class="ex-chip${t == x ? " on" : ""}" aria-pressed="${t == x}" onclick="location.hash='${H(["summaries", g, String(x), s || ""])}'">${termName(x)}</button>`).join("")}</div>
+        <div class="ex-chips">${subs.map(x => `<button class="ex-chip${x.id === s ? " on" : ""}" aria-pressed="${x.id === s}" onclick="location.hash='${H(["summaries", g, String(t), x.id])}'">${esc(x.name)}</button>`).join("")}</div></div>` +
+      (s ? `<div class="ex-sec"><a class="ex-wide" style="background:#ffb02e;color:#3b2600;box-shadow:none" href="${H(["summary", g, String(t), s, "all"])}"><span class="ic2" style="background:rgba(255,255,255,.5)">${sv("openbook")}</span><span class="tx"><b>ملخص ${esc(subjOf(s).name)} ${esc(termName(t))} كامل</b><small style="color:#3b2600">${ar(units.length)} ${units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"} في صفحة واحدة، تقدر تطبعها أو تحفظها PDF</small></span></a>
+        <a class="ex-wide" href="${H(["summary", g, String(t), s, "night"])}"><span class="ic2" style="background:#14213d;color:#fff">${sv("moon")}</span><span class="tx"><b>مراجعة ليلة الامتحان</b><small>أهم النقاط بس، من كل الوحدات</small></span></a>
+        <h2 style="margin-top:6px">ملخصات الوحدات</h2>
+        ${units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, String(u.n)])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes || []).length, 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
+      `</div><div style="height:24px"></div>`;
+    const qi = document.getElementById("exQ"), sr = document.getElementById("exSRes"), main = document.getElementById("exSMain");
+    qi.oninput = () => {
+      const q = qi.value.trim();
+      if (!q) { sr.innerHTML = ""; main.hidden = false; return; }
+      main.hidden = true;
+      const hits = [];
+      gs.forEach(gr => [1, 2].forEach(tt => subjectsOf(gr.id, tt).forEach(sj => unitsOf(gr.id, sj.id, tt).forEach(u => {
+        const inU = u.title.indexOf(q) >= 0, ls = u.lessons.filter(l => l.title.indexOf(q) >= 0);
+        if (inU || ls.length) hits.push({ g: gr.id, t: tt, s: sj.id, u, sub: inU ? "" : ls.map(l => l.title).join("، ") });
+      }))));
+      sr.innerHTML = `<div class="ex-sec">${hits.length ? hits.slice(0, 30).map(h => `<a class="ex-wide" href="${H(["summary", h.g, String(h.t), h.s, String(h.u.n)])}"><span class="tx"><b>${esc(h.u.short || h.u.title)}</b><small>${esc(subjOf(h.s).name)} · ${esc(gradeOf(h.g).name)} · ${termName(h.t)}${h.sub ? " · " + esc(h.sub) : ""}</small></span></a>`).join("") : `<div class="empty" style="padding:20px">لا توجد نتائج. جرّب كلمة أخرى.</div>`}</div>`;
+    };
+  }
+
+  function summaryView(g, t, s, un) {
+    css();
+    const units = unitsOf(g, s, t);
+    if (!units.length) { location.hash = H(["summaries", g, String(t)]); return; }
+    const night = un === "night", all = un === "all" || night;
+    const list = all ? units : units.filter(u => String(u.n) === String(un));
+    if (!list.length) { location.hash = H(["summaries", g, String(t), s]); return; }
+    const u0 = list[0];
+    const title = night ? "مراجعة ليلة الامتحان" : all ? "ملخص " + subjOf(s).name + " كامل" : "ملخص " + (u0.short || u0.title);
+    document.title = title + " · " + SITE.name;
+    const lessonCard = l => `<div class="ex-sum"><h3>${esc(l.title)}<a class="ex-noprint" href="#/lesson/${esc(l.id)}">افتح الدرس</a></h3>${realSummary(l) ? `<p>${esc(realSummary(l))}</p>` : ""}${(l.notes || []).length ? `<ul>${l.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>`;
+    const nightUnit = u => `<div class="ex-sum"><h3>${esc(u.short || u.title)}</h3><ul>${u.lessons.map(l => (l.notes || []).slice(0, 2)).flat().map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+    const body = night ? list.map(nightUnit).join("")
+      : list.map(u => (all ? `<div class="ex-uh">${esc(u.title)}</div>` : "") + u.lessons.map(lessonCard).join("")).join("");
+    const idx = units.indexOf(u0), nextU = !all && units[idx + 1];
+    view.innerHTML = barHtml(title) +
+      `<div class="page" style="display:flex;flex-direction:column;gap:12px">
+        <p class="lead" style="margin:0">${esc(subjOf(s).name)} · ${esc(gradeOf(g).name)} · ${termName(t)}${!all ? " · " + esc(u0.title) : ""}</p>
+        <div class="ex-row2 ex-noprint"><button class="ex-go line" onclick="window.print()">اطبع أو احفظ PDF</button>${!night ? `<button class="ex-go" id="exTry">اختبر نفسك</button>` : ""}</div>
+        ${body}
+        <div class="ex-row2 ex-noprint">${nextU ? `<a class="ex-go" href="${H(["summary", g, String(t), s, String(nextU.n)])}">الوحدة التالية</a>` : ""}<a class="ex-go line" href="${H(["summaries", g, String(t), s])}">كل الملخصات</a></div>
+      </div>`;
+    const tr = document.getElementById("exTry");
+    if (tr) tr.onclick = () => {
+      const go = () => { const p = pref(); if (!all) { p.count = 20; lsSet(EXPREF, p); } start({ g, t, s, units: all ? null : [u0.n], level: "mixed" }); };
+      const ls = lessonsOf(g, s, t);
+      if (ls.length && qMissing(ls[0])) loadSubject(g, s, t).then(go, () => toast("تعذّر تحميل الأسئلة. تحقّق من الاتصال."));
+      else go();
+    };
+  }
+
+  /* ---------- الربط مع route() ---------- */
+  window.EXAMS = {
+    route(p, a, b, c, d) {
+      if (p === "exams") { if (a && b && c) examsSubject(a, +b, c); else examsHome(a, b); return true; }
+      if (p === "summaries") { summariesHome(a, b, c); return true; }
+      if (p === "summary" && a && b && c && d) { summaryView(a, +b, c, d); return true; }
+      return false;
+    }
+  };
+})();
