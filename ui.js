@@ -66,7 +66,21 @@
 .u-sub small{font-size:.78rem;color:var(--muted)}
 .u-meter{height:6px;border-radius:6px;background:var(--line);overflow:hidden}
 .u-meter i{display:block;height:100%;border-radius:6px;background:var(--btn)}
-.u-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.u-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 8px}
+.u-searchbar{margin:8px 16px 4px;height:50px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;color:var(--muted);text-decoration:none;font-size:.95rem}
+.u-searchbar svg.g{width:20px;height:20px;color:var(--accent)}
+.u-pill.g{background:color-mix(in srgb,var(--gold) 30%,var(--surface));color:var(--on-gold)}
+.u-lvl{display:flex;align-items:center;gap:12px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);border-radius:20px;padding:14px;color:var(--ink);text-decoration:none}
+.u-lvl .ic{flex:none;width:50px;height:50px;border-radius:14px;background:var(--gold);color:#3b2600;display:grid;place-items:center}
+.u-lvl .ic svg.g{width:24px;height:24px}
+.u-lvl .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.u-lvl b{font-family:var(--f-display);font-size:1rem}
+.u-lvl small{font-size:.82rem;color:var(--muted)}
+.u-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.u-big{height:64px;border-radius:20px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--f-display);font-weight:900;font-size:1rem;text-decoration:none;border:0;padding:0 10px}
+.u-big svg.g{width:22px;height:22px}
+.u-big.mint{background:var(--mint);color:var(--on-mint)}
+.u-big.line{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);color:var(--ink)}
 .u-tool{display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-size:.82rem;font-weight:700;text-align:center;text-decoration:none}
 .u-tool span{width:56px;height:56px;border-radius:18px;display:grid;place-items:center}
 .u-tool svg.g{width:24px;height:24px}
@@ -371,22 +385,26 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const tool = (h, ic, bg, fg, t) => `<a class="u-tool" href="${h}"><span style="background:${bg};color:${fg}">${sv(ic)}</span>${t}</a>`;
     view.innerHTML = `<header class="u-top"><div class="who"><span>${hello}</span><h1>${name ? "أهلًا يا " + esc(name) : "أهلًا بيك"}</h1></div>
         <a class="u-chipbtn" href="#/welcome" aria-label="غيّر الصف">${g ? esc(gradeOf(g).name) : "اختار صفك"}</a>
-        <a class="u-chipbtn" href="#/search" aria-label="ابحث">${sv("search")}</a>
+        <button class="u-chipbtn" id="themeBtn" type="button" aria-label="المظهر"></button>
         <a class="u-chipbtn" href="#/notices" aria-label="${nn ? "الإشعارات، " + nn + " جديد" : "الإشعارات"}">${sv("bell")}${nn ? `<span class="nbdg">${ar(nn)}</span>` : ""}</a></header>
-      <div class="u-pills"><a class="u-pill f" href="#/me/streak">${sv("flame")}${stk ? ar(stk) + (stk === 1 ? " يوم" : stk === 2 ? " يومين" : stk <= 10 ? " أيام" : " يوم") + " ورا بعض" : "ابدأ سلسلتك النهاردة"}</a><a class="u-pill p" href="#/me/path">${sv("star")}${ar(PG.d.pts)} نقطة · مستوى ${ar(L.cur.n)}</a></div>
+      <a class="u-searchbar" href="#/search">${sv("search")}<span>ابحث عن درس أو ملخص أو اختبار</span></a>
+      <div class="u-pills"><a class="u-pill f" href="#/me/streak">${sv("flame")}${stk ? ar(stk) + (stk === 1 ? " يوم" : stk === 2 ? " يومين" : stk <= 10 ? " أيام" : " يوم") + " ورا بعض" : "ابدأ سلسلتك النهاردة"}</a><a class="u-pill p" href="#/me/path">${sv("star")}${ar(PG.d.pts)} نقطة · مستوى ${ar(L.cur.n)}</a><a class="u-pill g" href="#/me">${sv("cup")}${ar(BADGES.filter(x => PG.d.badges[x.id]).length)} شارة</a></div>
       <div class="u-home">
       ${cont ? `<div class="u-sec">${cont}</div>` : ""}
       ${exam ? `<div class="u-sec">${exam}</div>` : ""}
       <div class="u-sec half"><div class="u-sh"><h2>خطتك النهاردة</h2><span>${ar(nDone)} من ${ar(plan.length)}</span></div><div class="u-box u-list">${planHtml}</div></div>
       <div class="u-sec half"><h2 style="margin:0;font-family:var(--f-display);font-size:1.12rem">ذاكر بطريقتك</h2><div class="u-tools">
-        ${tool("#/exams", "flag", "#2457d6", "#fff", "اختبارات")}${tool("#/summaries", "openbook", "#7be0a8", "#0b3a22", "ملخصات")}${tool("#/diff", "bars", "#ffb02e", "#3b2600", "أنشطة")}${tool("#/review", "refresh", "#ff8fb1", "#4a0a22", "غلطاتي")}</div></div>
+        ${tool("#/exams", "flag", "#2457d6", "#fff", "اختبارات")}${tool("#/summaries", "openbook", "#7be0a8", "#0b3a22", "ملخصات")}${tool("#/diff", "bars", "#ffb02e", "#3b2600", "أنشطة")}${tool("#/review", "refresh", "#ff8fb1", "#4a0a22", "غلطاتي")}${tool("#/notes", "book", "#e8eeff", "#1a3fa0", "مذكراتي")}${tool("#/card", "cup", "#fff3dc", "#7a4a00", "بطاقة نتيجتي")}</div></div>
+      <div class="u-sec half"><a class="u-lvl" href="#/me/path"><span class="ic">${sv("cup")}</span><span class="tx"><b>${esc(L.cur.name)} · المستوى ${ar(L.cur.n)}</b><span class="u-meter"><i style="width:${L.pct}%"></i></span><small>${ar(PG.d.pts)} نقطة${L.nxt ? " · باقي " + ar(L.left) + " للمستوى " + ar(L.nxt.n) : " · أعلى مستوى"}</small></span></a></div>
       ${g ? `<div class="u-sec"><div class="u-sh"><h2>موادي</h2><a href="#/grade/${esc(g)}">كل المواد</a></div><div class="u-subs">${subs}</div></div>`
           : `<div class="u-sec"><a class="u-btn" href="#/welcome">اختار صفك عشان نوريك موادك</a></div>`}
       ${acc}
       </div>
-      <div class="u-foot"><button id="shareBtn" type="button">شارك المنصة</button>${SITE.faqLabel ? `<a href="#/faq">${esc(SITE.faqLabel)}</a>` : ""}<a href="#/privacy">الخصوصية</a></div>
+      <div class="u-sec"><div class="u-pair">${SITE.faqLabel ? `<a class="u-big mint" href="#/faq">${sv("help")}${esc(SITE.faqLabel)}</a>` : ""}<button class="u-big line" id="shareBtn" type="button">${sv("share")}شارك المنصة</button></div></div>
+      <div class="u-foot"><a href="#/privacy">سياسة الخصوصية</a></div>
       <p class="foot" style="margin:0 0 8px;font-size:.85rem">${esc(SITE.footerText || "")}</p>`;
     document.getElementById("shareBtn").onclick = share;
+    const tb = document.getElementById("themeBtn"); if (tb) { tb.onclick = cycleTheme; paintTheme(); }
   }
 
   /* ---------- مواد الصف ---------- */
