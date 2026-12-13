@@ -567,6 +567,7 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/english.js?v=ff35115e78"></script>
 <script src="d/lifeskills.js?v=5b187c58d3"></script>
 <!-- data:end -->
+<script src="exams.js?v=1" onerror="window.EXAMS=null"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -710,6 +711,8 @@ function home(){
     return `<a class="sub" href="#/subject/${esc(s.id)}"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span>${esc(s.name)}</a>`;
   }).join("");
   const tiles = [
+    window.EXAMS && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
+    window.EXAMS && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
     hasDiff && ["o", "bars", esc(modeTitle("diff")), "اختر مستواك", "#/diff"],
     hasTests && ["p", "check", esc(SITE.quizLabel || "اختبارات"), "نهاية الوحدات", "#/tests"],
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
@@ -1807,7 +1810,8 @@ function route(){
     else grades(mode);
     return;
   }
-  if (p === "me") meView(a);
+  if (window.EXAMS && EXAMS.route(p, a, b, c, parts[4])) {}
+  else if (p === "me") meView(a);
   else if (p === "notes") notesView(a);
   else if (p === "card") cardView();
   else if (p === "review") reviewView();
@@ -1828,7 +1832,7 @@ function route(){
   else if (p === "subject" && a) subjectView(a);
   else home();
   const navKey = { me: "me", card: "me", notes: "notes", grades: "grades", subject: "grades", settings: "settings" }[p];
-  const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz", "review", "print", "notices", "school"].indexOf(p) >= 0;
+  const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz", "review", "print", "notices", "school", "exams", "summaries", "summary"].indexOf(p) >= 0;
   if (!noNav) navMount(navKey || "home");
 }
 function splash(){
