@@ -13,7 +13,7 @@ Order: grades 1 → 10. Grade 9 is done.
 | g7 | done |
 | g8 | done; 69 missing lesson pages added |
 | g9 | done |
-| g10 | in progress: lifeskills done (16 lessons); english (88) next |
+| g10 | done 2026-12-13: lifeskills (16 lessons) and english (80 lessons + 8 unit items); no template lessons left |
 
 ## Grade 2 subjects
 - math: done (48 lessons)
@@ -68,4 +68,4 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 
 ## Grade 10 subjects
 - lifeskills: done (16 lessons, 24 items incl. unit tests); lenbias M ≤22%, T ≤33% per file
-- english: 88 template lessons, next
+- english: done (80 lessons, 88 items incl. unit tests); lenbias per file M ≤30%, T ≤40%
