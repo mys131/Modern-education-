@@ -13,7 +13,7 @@ Order: grades 1 → 10. Grade 9 is done.
 | g7 | done |
 | g8 | done; 69 missing lesson pages added |
 | g9 | done |
-| g10 | next |
+| g10 | in progress: lifeskills done (16 lessons); english (88) next |
 
 ## Grade 2 subjects
 - math: done (48 lessons)
@@ -65,3 +65,7 @@ Pages added for g3: arabic 48, english 64, islamic 48, ict 16.
 - 69 missing lesson pages added (math 67, islamic 2)
 - every source file passes lenbias with no flagged lines (correct option longest: M under 35%, T under 45%)
 - check.js: only DUP_TITLE remains (g8-arabic-2-u12-5 and g8-arabic-1-u5-5 are both "عرض شفوي", as in the book)
+
+## Grade 10 subjects
+- lifeskills: done (16 lessons, 24 items incl. unit tests); lenbias M ≤22%, T ≤33% per file
+- english: 88 template lessons, next
