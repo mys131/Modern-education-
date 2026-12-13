@@ -13,7 +13,7 @@ Order: grades 1 → 10. Grade 9 is done.
 | g7 | done |
 | g8 | done; 69 missing lesson pages added |
 | g9 | done |
-| g10 | in progress: lifeskills and english done (2026-12-13); arabic term 1 done; arabic term 2, math, physics, chemistry, biology, islamic (23), social, ict still template |
+| g10 | in progress: lifeskills and english done (2026-12-13); arabic done (term 1 and term 2); math, physics, chemistry, biology, islamic (23), social, ict still template |
 
 ## Grade 2 subjects
 - math: done (48 lessons)
