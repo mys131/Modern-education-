@@ -76,8 +76,10 @@ for uid,lids in units.items():
     rest=[q for lv in ('easy','medium','hard') for q in pool[lv] if json.dumps(q,ensure_ascii=False) not in used]
     mc=[q for q in rest if q['type']!='essay']; es=[q for q in rest if q['type']=='essay']
     allq=[q for lv in ('easy','medium','hard') for q in pool[lv]]
-    if len(mc)<21: mc=mc+rnd.sample([q for q in allq if q['type']!='essay' and q not in mc],21-len(mc))
-    if len(es)<4: es=es+rnd.sample([q for q in allq if q['type']=='essay' and q not in es],4-len(es))
+    if len(mc)<21:
+        pop=[q for q in allq if q['type']!='essay' and q not in mc]; mc=mc+rnd.sample(pop,min(len(pop),21-len(mc)))
+    if len(es)<4:
+        pop=[q for q in allq if q['type']=='essay' and q not in es]; es=es+rnd.sample(pop,min(len(pop),4-len(es)))
     test=uq(mc,21)+uq(es,4); rnd.shuffle(test); o['test']=test
     lines[n]=json.dumps(o,ensure_ascii=False)+(',' if comma else ''); done.add(uid)
 open(DATA,'w',encoding='utf-8').write('\n'.join(lines))
