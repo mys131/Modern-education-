@@ -219,7 +219,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 <main class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">الصف العاشر · الفيزياء · الفصل الثاني · الوحدة الرابعة عشرة: الصوت (١٤-٢)</div>
+      <div class="eyebrow">الصف العاشر · الفيزياء · الوحدة الرابعة عشرة: الصوت (14-2)</div>
       <h1>سرعة الصوت</h1>
     </div>
     <div class="meta">شرح متحرك، ثم تختار مستوى الأنشطة: سهل أو متوسط أو صعب</div>
@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">سرعة الصوت — الصدى والوسط والحسابات</div>
-        <h2>لماذا نرى وميض البرق في سماء عُمان أولًا ثم نسمع صوت الرعد بعد ثوانٍ؟ لأن الضوء أسرع بكثير من الصوت!</h2>
-        <p>تعرّف مفاهيم درس سرعة الصوت بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">البرق قبل الرعد</div>
+        <h2>نرى البرق أولًا، ثم نسمع الرعد بعد ثوانٍ. لماذا؟</h2>
+        <p>تعلّم سرعة الصوت في الهواء والماء والحديد، وقياسها بالصدى، وحساب بعد العاصفة، يليها 4 أسئلة تفاعلية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -301,73 +301,44 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   function m(x){ return '\u2067−'+x+'\u2069'; }
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
-  var SYS='<div class="line" data-t="6">'+eq('س + ص = ٥')+eq('س − ص = ١')+'</div>';
 
   /* ---------- explanation ---------- */
+  S.push({title:"مثال من حياتك", n:"١", kind:'lesson', dur:28,
+    caps:[[0, "في العاصفة، يحدث البرق والرعد في اللحظة نفسها."], [9, "لكننا نرى البرق أولًا، ثم نسمع الرعد بعد قليل."], [17, "لأن الضوء أسرع بكثير من الصوت."]],
+    html:head("١","البرق والرعد")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><polygon points=\"150,25 120,95 150,95 125,165 195,80 165,80 190,25\" fill=\"#ffd400\" stroke=\"var(--ink)\" stroke-width=\"2\"/><text data-t=\"9\" x=\"400\" y=\"80\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#e6a800\" font-family=\"Tajawal,sans-serif\">الضوء أولًا</text><text data-t=\"9\" x=\"400\" y=\"130\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">ثم الصوت</text></svg><div class=\"callout\" data-t=\"17\">الضوء أسرع من الصوت</div></div>"});
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"لماذا نرى وميض البرق في سماء عُمان أولًا ثم نسمع صوت الرعد بعد ثوانٍ؟ لأن الضوء أسرع بكثير من الصوت!"],
-      [10,"سرعة الصوت في الهواء نحو 330–340 m/s، وفي الماء نحو 1500 m/s، وفي الفولاذ نحو 5000 m/s."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «سرعة الصوت» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","سرعة الصوت")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">سرعة الصوت في</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الصوت أسرع في</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الصدى Echo هو</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند حساب المسافة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">سرعة الصوت</text></svg><div class=\"callout\" data-t=\"0\">سرعة الصوت في الهواء نحو 330–340 m/s، وفي الماء نحو 1500 m/s، وفي الفولاذ نحو 5000 m/s.</div></div>"});
+  S.push({title:"في الهواء", n:"٢", kind:'lesson', dur:26,
+    caps:[[0, "سرعة الصوت في الهواء نحو ⁦340 m/s⁩."], [9, "أي يقطع الصوت نحو ⁦340 m⁩ في كل ثانية."], [15, "وهي أبطأ بكثير من الضوء⁦: 3 × 10⁩⁸ ⁦m/s⁩."]],
+    html:head("٢","نحو 340 m/s")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"80\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">340 m/s</text><text data-t=\"15\" x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#e6a800\" font-family=\"Tajawal,sans-serif\">الضوء: 3 × 10⁸ m/s</text></svg><div class=\"callout rule\" data-t=\"0\">⁦340 m/s⁩ في الهواء</div></div>"});
 
-  S.push({title:"المفهوم الأساسي", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"سرعة الصوت في الهواء نحو 330–340 m/s، وفي الماء نحو 1500 m/s، وفي الفولاذ نحو 5000 m/s."],
-      [11,"تقارب الجزيئات في الصلب يسرّع نقل الاهتزازات."],
-      [22,"مثال تطبيقي: المواد الصلبة (مثل الفولاذ)."]
-    ],
-    html:head("٢","المفهوم الأساسي — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المفهوم الأساسي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">سرعة الصوت في</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الصوت أسرع في</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">سرعة الصوت في الهواء نحو 330–340 m/s، وفي الماء نحو 1500 m/s، وفي الفولاذ نحو 5000 m/s.</div></div>"});
+  S.push({title:"في المواد المختلفة", n:"٣", kind:'lesson', dur:32,
+    caps:[[0, "ينتقل الصوت أسرع في السوائل: نحو ⁦1500 m/s⁩ في الماء."], [10, "وأسرع في المواد الصلبة: نحو ⁦5000 m/s⁩ في الحديد."], [19, "لأن الجزيئات في الصلب أقرب إلى بعضها، فتنقل الاهتزاز أسرع."]],
+    html:head("٣","الصلب أسرع")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"80\" y=\"120\" width=\"60\" height=\"40\" fill=\"var(--green)\"/><rect x=\"230\" y=\"80\" width=\"60\" height=\"80\" fill=\"#3f7fd9\"/><rect x=\"380\" y=\"30\" width=\"60\" height=\"130\" fill=\"var(--plum)\"/><text x=\"110\" y=\"110\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">340</text><text data-t=\"0\" x=\"260\" y=\"70\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#3f7fd9\" font-family=\"Tajawal,sans-serif\">1500</text><text data-t=\"10\" x=\"410\" y=\"28\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">5000</text><text x=\"110\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"var(--muted)\" font-family=\"Tajawal,sans-serif\">هواء</text><text x=\"260\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"var(--muted)\" font-family=\"Tajawal,sans-serif\">ماء</text><text x=\"410\" y=\"174\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"var(--muted)\" font-family=\"Tajawal,sans-serif\">حديد</text></svg><div class=\"callout\" data-t=\"19\">صلب > سائل > غاز</div></div>"});
 
-  S.push({title:"القانون والعلاقة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"الصوت أسرع في المواد الصلبة ثم السائلة ثم الغازية لأن جزيئات الصلب أقرب لبعضها فتنقل الاهتزاز أسرع."],
-      [11,"العمق d = (1500 × 2) ÷ 2 = 1500 m."],
-      [22,"انتبه للفرق: 1500 m وليس 3000 m."]
-    ],
-    html:head("٣","القانون والعلاقة — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">القانون والعلاقة</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q115,65 170,100 T280,100 T390,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات أبطأ ← درجة منخفضة أو صوت هادئ</text></svg><div class=\"callout\" data-t=\"0\">العمق d = (1500 × 2) ÷ 2 = 1500 m.</div></div>"});
+  S.push({title:"القانون", n:"٤", kind:'lesson', dur:28,
+    caps:[[0, "نحسب السرعة بقسمة المسافة على الزمن."], [8, "⁦v = d ÷ t⁩."], [14, "ويمكن حساب المسافة⁦: d = v × t⁩."]],
+    html:head("٤","السرعة = المسافة ÷ الزمن")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"8\" x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"51\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">v = d ÷ t</text><text data-t=\"14\" x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">d = v × t</text></svg><div class=\"callout rule\" data-t=\"8\">⁦v = d ÷ t⁩</div></div>"});
 
-  S.push({title:"التطبيق العملي", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"الصدى (Echo) هو انعكاس الموجات الصوتية عن سطح صلب بعيد وعودتها للأذن."],
-      [11,"سرعة الضوء 3×10^8 m/s مقابل 340 m/s للصوت."],
-      [22,"يظهر ذلك عمليًا في سرعة الضوء هائلة جدًا مقارنةً بسرعة الصوت في الهواء."]
-    ],
-    html:head("٤","التطبيق العملي — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التطبيق العملي</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">سرعة الصوت في</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">الصوت أسرع في</text></svg><div class=\"callout\" data-t=\"0\">الصدى (Echo) هو انعكاس الموجات الصوتية عن سطح صلب بعيد وعودتها للأذن.</div></div>"});
+  S.push({title:"مثال الرعد", n:"٥", kind:'lesson', dur:30,
+    caps:[[0, "سمع شخص الرعد بعد ⁦3 s⁩ من رؤية البرق. كم بعد العاصفة؟"], [10, "⁦d = v × t = 340 × 3⁩."], [17, "⁦d = 1020 m⁩، أي نحو كيلومتر."]],
+    html:head("٥","3 s")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">d = 340 × 3</text><text data-t=\"17\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">d = 1020 m</text></svg><div class=\"callout rule\" data-t=\"17\">⁦1020 m⁩</div></div>"});
 
-  S.push({title:"التمييز الدقيق", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2."],
-      [11,"عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2."],
-      [22,"النتيجة الدقيقة: عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2.."]
-    ],
-    html:head("٥","التمييز الدقيق — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التمييز الدقيق</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2.</div></div>"});
+  S.push({title:"الصدى", n:"٦", kind:'lesson', dur:32,
+    caps:[[0, "الصدى هو صوت ينعكس عن جدار ويعود إلينا."], [9, "الصوت يقطع المسافة مرتين: ذهابًا إلى الجدار، وإيابًا منه."], [19, "لذلك⁦: 2d = v × t⁩."]],
+    html:head("٦","ذهاب وإياب")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"460\" y=\"30\" width=\"30\" height=\"130\" fill=\"#b5651d\" opacity=\".7\"/><g data-t=\"9\"><line x1=\"90\" y1=\"70\" x2=\"446.0\" y2=\"70.0\" stroke=\"var(--plum)\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"455.0,70.0 442.4,76.1 442.4,63.9\" fill=\"var(--plum)\"/></g><g data-t=\"9\"><line x1=\"455\" y1=\"120\" x2=\"99.0\" y2=\"120.0\" stroke=\"var(--green)\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"90.0,120.0 102.6,113.9 102.6,126.1\" fill=\"var(--green)\"/></g><text data-t=\"9\" x=\"280\" y=\"55\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">ذهاب</text><text data-t=\"9\" x=\"280\" y=\"150\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">إياب</text><text data-t=\"19\" x=\"280\" y=\"174\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">2d = v × t</text></svg><div class=\"callout rule\" data-t=\"19\">⁦2d = v × t⁩</div></div>"});
 
-  S.push({title:"التكامل والربط", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"مثال: سمع شخص صدى صوته من جبل بعد 2 s (v = 340 m/s)، فالمسافة d = (340 × 2) ÷ 2 = 340 m."],
-      [11,"مثال: سمع شخص صدى صوته من جبل بعد 2 s (v = 340 m/s)، فالمسافة d = (340 × 2) ÷ 2 = 340 m."],
-      [22,"تذكّر دائمًا: مثال: سمع شخص صدى صوته من جبل بعد 2 s (v = 340 m/s)، فالمسافة d = (340 × 2) ÷ 2 = 340 m.."]
-    ],
-    html:head("٦","التكامل والربط — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التكامل والربط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">سرعة الصوت في</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الصوت أسرع في</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">مثال: سمع شخص صدى صوته من جبل بعد 2 s (v = 340 m/s)، فالمسافة d = (340 × 2) ÷ 2 = 340 m.</div></div>"});
+  S.push({title:"قياس سرعة الصوت", n:"٧", kind:'lesson', dur:34,
+    caps:[[0, "نقف على بعد ⁦170 m⁩ من جدار كبير، ونصفق."], [9, "نقيس الزمن حتى نسمع الصدى بساعة إيقاف⁦: 1 s⁩."], [18, "⁦v = 2d ÷ t = 2 × 170 ÷ 1 = 340 m/s⁩. ونكرر القياس عدة مرات ونأخذ المتوسط."]],
+    html:head("٧","بالصدى")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"280\" y=\"60\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">d = 170 m ، t = 1 s</text><text data-t=\"18\" x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">v = 340 ÷ 1 = 340 m/s</text></svg><div class=\"callout rule\" data-t=\"18\">⁦v = 2d ÷ t⁩</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"تبلغ سرعة الصوت في الهواء نحو 330–340 m/s، وتكون أسرع في السوائل وأسرع ما يمكن في المواد الصلبة، ويُستخدم الصدى لقياس المسافات."],
-      [11,"أبرز محاور «سرعة الصوت»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم سرعة الصوت يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">سرعة الصوت في</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الصوت أسرع في</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الصدى Echo هو</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند حساب المسافة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">سرعة الصوت</text></svg><div class=\"callout\" data-t=\"0\">أبرز محاور «سرعة الصوت»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي.</div></div>"});
+  S.push({title:"حساب المسافة بالصدى", n:"٨", kind:'lesson', dur:30,
+    caps:[[0, "صرخت في بئر، فسمعت الصدى بعد ⁦0.5 s⁩. كم عمق البئر؟"], [11, "⁦2d = 340 × 0.5 = 170 m⁩."], [18, "⁦d = 170 ÷ 2 = 85 m⁩."]],
+    html:head("٨","بئر عميقة")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"11\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">2d = 340 × 0.5 = 170</text><text data-t=\"18\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">d = 85 m</text></svg><div class=\"callout rule\" data-t=\"18\">⁦d = 85 m⁩</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «سرعة الصوت» لنربط القاعدة بالتطبيق العملي."],
-      [10,"تبلغ سرعة الصوت في الهواء نحو 330–340 m/s، وتكون أسرع في السوائل وأسرع ما يمكن في المواد الصلبة، ويُستخدم الصدى لقياس المسافات."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم الأساسي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القانون والعلاقة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التكامل والربط</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">تبلغ سرعة الصوت في الهواء نحو 330–340 m/s، وتكون أسرع في السوائل وأسرع ما يمكن في المواد الصلبة، ويُستخدم الصدى لقياس المسافات.</div></div>"});
+  S.push({title:"خلاصة الدرس", n:"٩", kind:'lesson', dur:30,
+    caps:[[0, "سرعة الصوت في الهواء نحو ⁦340 m/s⁩، وفي الماء 1500، وفي الحديد 5000: الصلب أسرع."], [11, "⁦v = d ÷ t⁩، وفي الصدى ⁦2d = v × t⁩، والضوء أسرع، لذلك نرى البرق قبل الرعد."], [22, "الآن اختبر فهمك في الأسئلة الأربعة التالية!"]],
+    html:head("٩","تذكر")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">v = d ÷ t</text><text x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">2d = v × t</text></svg><div class=\"callout rule\" data-t=\"0\">⁦2d = v × t⁩ للصدى</div></div>"});
+
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -383,11 +354,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
             '<button class="btn" type="button" data-skip="'+(read+N)+'" data-t="'+read+'" data-u="'+(read+N)+'">اكشف الإجابة الآن</button>'+
           '</div>'+
           '<div class="chs" role="group" aria-label="اختر الإجابة" data-t="'+read+'">'+
-            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'">'+c+'</button>'; }).join('')+
+            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'"><bdi dir="ltr">'+c+'</bdi></button>'; }).join('')+
           '</div>'+
         '</div>'+
         '<div class="reveal">'+
-          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: '+choices[ci]+'</span><span class="fb"></span></div>'+
+          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: <bdi dir="ltr">'+choices[ci]+'</bdi></span><span class="fb"></span></div>'+
           lines.map(function(l,i){ return '<div class="line" data-t="'+(read+N+2+i*2)+'">'+eq(l)+'</div>'; }).join('')+
         '</div></div>',
       tick:function(t,root,st,sc){
@@ -416,21 +387,22 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"يكون الصوت أسرع ما يمكن عند انتقاله في:",["المواد الصلبة (مثل الفولاذ)", "الهواء الجاف", "لا ينطبق فيزيائيًا"],0,["تقارب الجزيئات في الصلب يسرّع نقل الاهتزازات."],8,
-    qc("السؤال الأول: يكون الصوت أسرع ما يمكن عند انتقاله في:","الجواب الصحيح هو: المواد الصلبة (مثل الفولاذ).")));
+  S.push(quiz(1,"ينتقل الصوت أسرع في:",["الهواء", "الماء", "الحديد"],2,["صلب."],8,
+    qc("السؤال الأول: أين ينتقل الصوت أسرع؟","الجواب الصحيح: الحديد.")));
 
-  S.push(quiz(2,"أطلق قارب إشارة صوتية نحو قاع البحر فعاد الصدى بعد 2 s (سرعة الصوت في الماء 1500 m/s)؛ ما عمق البحر؟",["3000 m", "1500 m", "تتوقف القيمة عند الصفر"],1,["العمق d = (1500 × 2) ÷ 2 = 1500 m."],8,
-    qc("السؤال الثاني: أطلق قارب إشارة صوتية نحو قاع البحر فعاد الصدى بعد 2 s (سرعة الصوت في الماء 1500 m/s)؛ ما عمق البحر؟","الجواب الصحيح هو: 1500 m.")));
+  S.push(quiz(2,"سُمع الرعد بعد ⁦2 s (v = 340 m/s)⁩، بعد العاصفة:",["⁦170 m⁩", "⁦680 m⁩", "⁦342 m⁩"],1,["⁦340 × 2⁩"],8,
+    qc("السؤال الثاني: احسب بعد العاصفة.","الجواب الصحيح: 680 m.")));
 
-  S.push(quiz(3,"نرى البرق قبل سماع الرعد رغم حدوثهما معًا لأن:",["الرعد يحدث بعد البرق بدقيقة", "إهمال شروط السلامة", "سرعة الضوء هائلة جدًا مقارنةً بسرعة الصوت في الهواء"],2,["سرعة الضوء 3×10^8 m/s مقابل 340 m/s للصوت."],8,
-    qc("السؤال الثالث: نرى البرق قبل سماع الرعد رغم حدوثهما معًا لأن:","الجواب الصحيح هو: سرعة الضوء هائلة جدًا مقارنةً بسرعة الصوت في الهواء.")));
+  S.push(quiz(3,"في الصدى يقطع الصوت المسافة:",["مرة واحدة", "مرتين", "نصف مرة"],1,["ذهاب وإياب."],8,
+    qc("السؤال الثالث: كم مرة يقطع الصوت المسافة؟","الجواب الصحيح: مرتين.")));
 
-  S.push(quiz(4,"ما المعلومة الصحيحة حول «سرعة الصوت»؟",["عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2.", "الرعد يحدث بعد البرق بدقيقة", "الهواء الجاف"],0,["عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2."],8,
-    qc("السؤال الرابع: ما المعلومة الصحيحة حول «سرعة الصوت»؟","الجواب الصحيح هو: عند حساب المسافة باستخدام الصدى ننتبه لأن الصوت يقطع المسافة ذهابًا وإيابًا: المسافة d = (v × t) ÷ 2..")));
+  S.push(quiz(4,"نرى البرق قبل سماع الرعد لأن:",["الضوء أسرع من الصوت", "الصوت أسرع من الضوء", "البرق يحدث أولًا"],0,["⁦3 × 10⁩⁸ ⁦m/s⁩"],8,
+    qc("السؤال الرابع: لماذا نرى البرق أولًا؟","الجواب الصحيح: الضوء أسرع من الصوت.")));
+
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"تبلغ سرعة الصوت في الهواء نحو 330–340 m/s، وتكون أسرع في السوائل وأسرع ما يمكن في المواد الصلبة، ويُستخدم الصدى لقياس المسافات."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"سرعة الصوت في الهواء نحو 340 m/s، وأكبر في الماء (1500) والحديد (5000). v = d ÷ t، وفي الصدى 2d = v × t. الضوء أسرع، فنرى البرق قبل الرعد."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +410,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-2-u14-2/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-2-u14-2/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">تبلغ سرعة الصوت في الهواء نحو 330–340 m/s، وتكون أسرع في السوائل وأسرع ما يمكن في المواد الصلبة، ويُستخدم الصدى لقياس المسافات.</div>"+
+      '<div class="callout rule" data-t="7">سرعة الصوت في الهواء نحو 340 m/s، وأكبر في الماء (1500) والحديد (5000). v = d ÷ t، وفي الصدى 2d = v × t. الضوء أسرع، فنرى البرق قبل الرعد.</div>'+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

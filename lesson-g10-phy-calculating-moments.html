@@ -1,10 +1,10 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>حساب عزم القوّة | المنصة الحديثة</title>
-<meta name="description" content="درس تفاعلي: حساب عزم القوّة. شرح بالمشاهد والصوت وأسئلة وأنشطة واختبار، مجانًا على المنصة الحديثة للمنهج العماني.">
+<title>حساب العزوم | المنصة الحديثة</title>
+<meta name="description" content="درس تفاعلي: حساب العزوم. شرح بالمشاهد والصوت وأسئلة وأنشطة واختبار، مجانًا على المنصة الحديثة للمنهج العماني.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="المنصة الحديثة">
-<meta property="og:title" content="حساب عزم القوّة">
-<meta property="og:description" content="درس تفاعلي: حساب عزم القوّة. شرح بالمشاهد والصوت وأسئلة وأنشطة واختبار، مجانًا على المنصة الحديثة للمنهج العماني.">
+<meta property="og:title" content="حساب العزوم">
+<meta property="og:description" content="درس تفاعلي: حساب العزوم. شرح بالمشاهد والصوت وأسئلة وأنشطة واختبار، مجانًا على المنصة الحديثة للمنهج العماني.">
 <meta property="og:url" content="https://mys131.github.io/Modern-education-/lesson-g10-phy-calculating-moments.html">
 <meta property="og:image" content="https://mys131.github.io/Modern-education-/og-image.png"><meta property="og:image:secure_url" content="https://mys131.github.io/Modern-education-/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="المنصة الحديثة: دروس المنهج العماني مجانًا">
 <meta property="og:locale" content="ar_AR">
@@ -219,8 +219,8 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 <main class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">الصف العاشر · الفيزياء · الفصل الأول · الوحدة الخامسة: عزم القوة ومركز الكتلة (٥-٢)</div>
-      <h1>حساب عزم القوّة</h1>
+      <div class="eyebrow">الصف العاشر · الفيزياء · الوحدة الخامسة: العزوم (5-2)</div>
+      <h1>حساب العزوم</h1>
     </div>
     <div class="meta">شرح متحرك، ثم تختار مستوى الأنشطة: سهل أو متوسط أو صعب</div>
   </header>
@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">مبدأ العزوم — الاتزان الدوراني وحساباته</div>
-        <h2>عندما يجلس طفلان بوزنين مختلفين على أرجوحة التوازن (السيسو) في الحديقة، كيف يتوازنان؟ بمبدأ العزوم!</h2>
-        <p>تعرّف مفاهيم درس حساب عزم القوّة بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">أين يجلس الطفل الثاني؟</div>
+        <h2>طفلان مختلفان في الوزن على أرجوحة: كيف نجعلها تتزن؟</h2>
+        <p>تعلّم حساب العزم ووحدته، ومبدأ العزوم، وشروط الاتزان التام، يليها 4 أسئلة تفاعلية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -301,73 +301,44 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   function m(x){ return '\u2067−'+x+'\u2069'; }
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
-  var SYS='<div class="line" data-t="6">'+eq('س + ص = ٥')+eq('س − ص = ١')+'</div>';
 
   /* ---------- explanation ---------- */
+  S.push({title:"مثال من حياتك", n:"١", kind:'lesson', dur:28,
+    caps:[[0, "طفل ثقيل وطفل خفيف يجلسان على بعدين متساويين من المحور."], [10, "تميل الأرجوحة نحو الطفل الثقيل."], [18, "لكي تتزن، يجب أن نحسب العزوم."]],
+    html:head("١","أرجوحة غير متوازنة")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><line x1=\"80\" y1=\"110\" x2=\"480\" y2=\"110\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"280,113 260,148 300,148\" fill=\"var(--gold)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"110\" y=\"70\" width=\"40\" height=\"40\" fill=\"var(--plum)\"/><rect x=\"410\" y=\"70\" width=\"40\" height=\"40\" fill=\"var(--green)\"/><text x=\"130\" y=\"55\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">ثقيل</text><text x=\"430\" y=\"55\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">خفيف</text></svg><div class=\"callout\" data-t=\"18\">نحسب العزوم لنعرف التوازن</div></div>"});
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"عندما يجلس طفلان بوزنين مختلفين على أرجوحة التوازن (السيسو) في الحديقة، كيف يتوازنان؟ بمبدأ العزوم!"],
-      [10,"مبدأ العزوم: للاتزان يكون (مجموع العزوم مع عقارب الساعة = مجموع العزوم عكس عقارب الساعة)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «حساب عزم القوّة» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","حساب عزم القوّة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مبدأ العزوم للاتزان</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">شرطا الاتزان الكامل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال قوة 40</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يمكن أن يجلس</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب عزم القوّة</text></svg><div class=\"callout\" data-t=\"0\">مبدأ العزوم: للاتزان يكون (مجموع العزوم مع عقارب الساعة = مجموع العزوم عكس عقارب الساعة).</div></div>"});
+  S.push({title:"حساب العزم", n:"٢", kind:'lesson', dur:30,
+    caps:[[0, "العزم = القوة × البعد العمودي عن المحور."], [9, "القوة بالنيوتن، والبعد بالمتر."], [17, "فتكون وحدة العزم النيوتن متر، ونكتبها ⁦N m⁩."]],
+    html:head("٢","العزم = F × d")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">العزم = F × d</text><text data-t=\"17\" x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">N m</text></svg><div class=\"callout rule\" data-t=\"17\">العزم ⁦= F × d⁩ بوحدة ⁦N m⁩</div></div>"});
 
-  S.push({title:"المفهوم الأساسي", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"مبدأ العزوم: للاتزان يكون (مجموع العزوم مع عقارب الساعة = مجموع العزوم عكس عقارب الساعة)."],
-      [11,"M = F × d = 30 × 0.5 = 15 N.m."],
-      [22,"مثال تطبيقي: 15 N.m."]
-    ],
-    html:head("٢","المفهوم الأساسي — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المفهوم الأساسي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مبدأ العزوم للاتزان</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">شرطا الاتزان الكامل</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">مبدأ العزوم: للاتزان يكون (مجموع العزوم مع عقارب الساعة = مجموع العزوم عكس عقارب الساعة).</div></div>"});
+  S.push({title:"مثال", n:"٣", kind:'lesson', dur:28,
+    caps:[[0, "قوة ⁦20 N⁩ تؤثر على بعد ⁦0.5 m⁩ من المحور."], [9, "العزم ⁦= 20 × 0.5⁩."], [16, "العزم ⁦= 10 N m⁩."]],
+    html:head("٣","20 N على 0.5 m")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">20 × 0.5</text><text data-t=\"16\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">= 10 N m</text></svg><div class=\"callout rule\" data-t=\"16\">⁦10 N m⁩</div></div>"});
 
-  S.push({title:"القانون والعلاقة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"شرطا الاتزان الكامل للجسم: ١) محصلة القوى = 0، ٢) محصلة العزوم = 0."],
-      [11,"20 × 3 = 60 × d ومنه d = 60 ÷ 60 = 1 m."],
-      [22,"انتبه للفرق: 1 m وليس 9 m."]
-    ],
-    html:head("٣","القانون والعلاقة — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مبدأ العزوم للاتزان</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">شرطا الاتزان الكامل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال قوة 40</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يمكن أن يجلس</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب عزم القوّة</text></svg><div class=\"callout\" data-t=\"0\">شرطا الاتزان الكامل للجسم: ١) محصلة القوى = 0، ٢) محصلة العزوم = 0.</div></div>"});
+  S.push({title:"انتبه للوحدة", n:"٤", kind:'lesson', dur:28,
+    caps:[[0, "إذا أُعطي البعد بالسنتيمتر، نحوله إلى متر أولًا."], [9, "مثال⁦: 30 cm = 0.3 m⁩."], [16, "قوة ⁦50 N⁩ على بعد ⁦30 cm⁩: العزم ⁦= 50 × 0.3 = 15 N m⁩."]],
+    html:head("٤","البعد بالمتر")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"280\" y=\"60\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">30 cm = 0.3 m</text><text data-t=\"16\" x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">50 × 0.3 = 15 N m</text></svg><div class=\"callout\" data-t=\"9\">حوّل cm إلى m</div></div>"});
 
-  S.push({title:"التطبيق العملي", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"مثال: قوة 40 N على بُعد 2 m يسار المحور (عزم = 80 N.m) تتزن مع قوة 80 N على بُعد 1 m يمين المحور (عزم = 80 N.m)."],
-      [11,"لا بد من الاتزان الانتقالي والدوراني معًا."],
-      [22,"يظهر ذلك عمليًا في محصلة القوى = 0 ومجموع العزوم مع العقارب = عكس العقارب."]
-    ],
-    html:head("٤","التطبيق العملي — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التطبيق العملي</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مبدأ العزوم للاتزان</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">شرطا الاتزان الكامل</text></svg><div class=\"callout\" data-t=\"0\">لا بد من الاتزان الانتقالي والدوراني معًا.</div></div>"});
+  S.push({title:"مبدأ العزوم", n:"٥", kind:'lesson', dur:30,
+    caps:[[0, "إذا كان الجسم متزنًا، فإن مجموع العزوم مع عقارب الساعة"], [9, "يساوي مجموع العزوم عكس عقارب الساعة، حول أي محور."], [19, "هذا هو مبدأ العزوم."]],
+    html:head("٥","التوازن")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">عزوم مع العقارب</text><text data-t=\"9\" x=\"280\" y=\"110\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">=</text><text data-t=\"9\" x=\"280\" y=\"150\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--red)\" font-family=\"Tajawal,sans-serif\">عزوم عكس العقارب</text></svg><div class=\"callout\" data-t=\"9\">مع العقارب = عكس العقارب</div></div>"});
 
-  S.push({title:"التمييز الدقيق", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور."],
-      [11,"يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور."],
-      [22,"النتيجة الدقيقة: يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور.."]
-    ],
-    html:head("٥","التمييز الدقيق — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التمييز الدقيق</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور.</div></div>"});
+  S.push({title:"مثال الأرجوحة", n:"٦", kind:'lesson', dur:34,
+    caps:[[0, "طفل وزنه ⁦400 N⁩ يجلس على بعد ⁦1.5 m⁩ من المحور. أين يجلس طفل وزنه ⁦300 N⁩ ليتزن؟"], [12, "عزم الأول ⁦= 400 × 1.5 = 600 N m⁩."], [21, "عزم الثاني يجب أن يساوي ⁦600: 300 × d = 600⁩، إذن ⁦d = 2 m⁩."]],
+    html:head("٦","400 N على 1.5 m")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><line x1=\"80\" y1=\"110\" x2=\"480\" y2=\"110\" stroke=\"var(--ink)\" stroke-width=\"6\" stroke-linecap=\"round\"/><polygon points=\"280,113 260,148 300,148\" fill=\"var(--gold)\" stroke=\"var(--ink)\" stroke-width=\"2\"/><rect x=\"140\" y=\"70\" width=\"40\" height=\"40\" fill=\"var(--plum)\"/><text x=\"160\" y=\"55\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">400 N</text><text x=\"220\" y=\"150\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">1.5 m</text><g data-t=\"21\"><rect x=\"440\" y=\"70\" width=\"40\" height=\"40\" fill=\"var(--green)\"/><text x=\"460\" y=\"55\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">300 N</text><text x=\"370\" y=\"150\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">2 m</text></g><text data-t=\"12\" x=\"280\" y=\"30\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">600 = 300 × d</text></svg><div class=\"callout rule\" data-t=\"21\">⁦d = 2 m⁩</div></div>"});
 
-  S.push({title:"التكامل والربط", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"تُستخدم حسابات العزوم في تصميم الرافعات البرجية وموازين الأذرع والجسور المعلقة."],
-      [11,"تُستخدم حسابات العزوم في تصميم الرافعات البرجية وموازين الأذرع والجسور المعلقة."],
-      [22,"تذكّر دائمًا: تُستخدم حسابات العزوم في تصميم الرافعات البرجية وموازين الأذرع والجسور المعلقة.."]
-    ],
-    html:head("٦","التكامل والربط — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التكامل والربط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مبدأ العزوم للاتزان</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">شرطا الاتزان الكامل</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تُستخدم حسابات العزوم في تصميم الرافعات البرجية وموازين الأذرع والجسور المعلقة.</div></div>"});
+  S.push({title:"الأخف يبتعد", n:"٧", kind:'lesson', dur:28,
+    caps:[[0, "الطفل الأخف يحتاج بعدًا أكبر ليعطي العزم نفسه."], [10, "وزن أقل × بعد أكبر = وزن أكبر × بعد أقل."], [18, "⁦300 × 2 = 400 × 1.5 = 600 N m⁩."]],
+    html:head("٧","لماذا 2 m؟")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">300 × 2 = 400 × 1.5</text><text data-t=\"18\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">= 600 N m</text></svg><div class=\"callout\" data-t=\"0\">الأخف يجلس أبعد</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"يتزن الجسم دورانيًا عندما يتساوى مجموع العزوم مع عقارب الساعة مع مجموع العزوم عكس عقارب الساعة حول المحور."],
-      [11,"أبرز محاور «حساب عزم القوّة»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم حساب عزم القوّة يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مبدأ العزوم للاتزان</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">شرطا الاتزان الكامل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال قوة 40</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يمكن أن يجلس</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب عزم القوّة</text></svg><div class=\"callout\" data-t=\"0\">أبرز محاور «حساب عزم القوّة»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي.</div></div>"});
+  S.push({title:"الاتزان التام", n:"٨", kind:'lesson', dur:30,
+    caps:[[0, "لكي يكون الجسم متزنًا تمامًا يجب تحقق شرطين:"], [9, "الأول: القوة المحصلة صفر، فلا يتحرك."], [17, "الثاني: العزم المحصل صفر، فلا يدور."]],
+    html:head("٨","شرطان")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">محصلة القوى = 0</text><text data-t=\"17\" x=\"280\" y=\"135\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">العزم المحصل = 0</text></svg><div class=\"callout\" data-t=\"17\">لا حركة ولا دوران</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «حساب عزم القوّة» لنربط القاعدة بالتطبيق العملي."],
-      [10,"يتزن الجسم دورانيًا عندما يتساوى مجموع العزوم مع عقارب الساعة مع مجموع العزوم عكس عقارب الساعة حول المحور."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم الأساسي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القانون والعلاقة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التكامل والربط</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">يتزن الجسم دورانيًا عندما يتساوى مجموع العزوم مع عقارب الساعة مع مجموع العزوم عكس عقارب الساعة حول المحور.</div></div>"});
+  S.push({title:"خلاصة الدرس", n:"٩", kind:'lesson', dur:30,
+    caps:[[0, "العزم ⁦= F × d⁩ بوحدة ⁦N m⁩، والبعد بالمتر."], [9, "في الاتزان: عزوم مع العقارب = عزوم عكسها، والاتزان التام: محصلة القوى صفر والعزم المحصل صفر."], [22, "الآن اختبر فهمك في الأسئلة الأربعة التالية!"]],
+    html:head("٩","تذكر")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"45\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">العزم = F × d</text><text x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">مع = عكس</text></svg><div class=\"callout rule\" data-t=\"0\">العزم ⁦= F × d⁩</div></div>"});
+
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -383,11 +354,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
             '<button class="btn" type="button" data-skip="'+(read+N)+'" data-t="'+read+'" data-u="'+(read+N)+'">اكشف الإجابة الآن</button>'+
           '</div>'+
           '<div class="chs" role="group" aria-label="اختر الإجابة" data-t="'+read+'">'+
-            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'">'+c+'</button>'; }).join('')+
+            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'"><bdi dir="ltr">'+c+'</bdi></button>'; }).join('')+
           '</div>'+
         '</div>'+
         '<div class="reveal">'+
-          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: '+choices[ci]+'</span><span class="fb"></span></div>'+
+          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: <bdi dir="ltr">'+choices[ci]+'</bdi></span><span class="fb"></span></div>'+
           lines.map(function(l,i){ return '<div class="line" data-t="'+(read+N+2+i*2)+'">'+eq(l)+'</div>'; }).join('')+
         '</div></div>',
       tick:function(t,root,st,sc){
@@ -416,21 +387,22 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"ما عزم قوة مقدارها 30 N تؤثر عموديًا على بُعد 0.5 m من محور الدوران؟",["15 N.m", "60 N.m", "لا ينطبق فيزيائيًا"],0,["M = F × d = 30 × 0.5 = 15 N.m."],8,
-    qc("السؤال الأول: ما عزم قوة مقدارها 30 N تؤثر عموديًا على بُعد 0.5 m من محور الدوران؟","الجواب الصحيح هو: 15 N.m.")));
+  S.push(quiz(1,"قوة ⁦40 N⁩ على بعد ⁦0.5 m⁩، العزم:",["⁦80 N m⁩", "⁦20 N m⁩", "⁦40.5 N m⁩"],1,["⁦40 × 0.5⁩"],8,
+    qc("السؤال الأول: احسب العزم.","الجواب الصحيح: 20 N m.")));
 
-  S.push(quiz(2,"إذا وُضع ثقل 20 N على بُعد 3 m يسار محور رافعة متزنة، فعلى أي بُعد يمين المحور نضع ثقلًا 60 N لتتزن؟",["9 m", "1 m", "تتوقف القيمة عند الصفر"],1,["20 × 3 = 60 × d ومنه d = 60 ÷ 60 = 1 m."],8,
-    qc("السؤال الثاني: إذا وُضع ثقل 20 N على بُعد 3 m يسار محور رافعة متزنة، فعلى أي بُعد يمين المحور نضع ثقلًا 60 N لتتزن؟","الجواب الصحيح هو: 1 m.")));
+  S.push(quiz(2,"وحدة العزم:",["⁦N/m⁩", "⁦N m⁩", "⁦kg m⁩"],1,["نيوتن × متر"],8,
+    qc("السؤال الثاني: ما وحدة العزم؟","الجواب الصحيح: N m.")));
 
-  S.push(quiz(3,"الشرطان اللازمان لتحقيق الاتزان التام لجسم صلب هما:",["أن تكون الكتلة صفرًا", "إهمال شروط السلامة", "محصلة القوى = 0 ومجموع العزوم مع العقارب = عكس العقارب"],2,["لا بد من الاتزان الانتقالي والدوراني معًا."],8,
-    qc("السؤال الثالث: الشرطان اللازمان لتحقيق الاتزان التام لجسم صلب هما:","الجواب الصحيح هو: محصلة القوى = 0 ومجموع العزوم مع العقارب = عكس العقارب.")));
+  S.push(quiz(3,"⁦200 N⁩ على ⁦3 m⁩ يتزن مع ⁦600 N⁩ على بعد:",["⁦1 m⁩", "⁦2 m⁩", "⁦9 m⁩"],0,["⁦600 ÷ 600⁩"],8,
+    qc("السؤال الثالث: أين يجلس 600 N؟","الجواب الصحيح: 1 m.")));
 
-  S.push(quiz(4,"ما المعلومة الصحيحة حول «حساب عزم القوّة»؟",["يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور.", "أن تكون الكتلة صفرًا", "60 N.m"],0,["يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور."],8,
-    qc("السؤال الرابع: ما المعلومة الصحيحة حول «حساب عزم القوّة»؟","الجواب الصحيح هو: يمكن أن يجلس شخص أثقل أقرب للمحور ليتزن مع شخص أخف يجلس أبعد عن المحور..")));
+  S.push(quiz(4,"الاتزان التام يتطلب:",["محصلة القوى صفر فقط", "العزم المحصل صفر فقط", "محصلة القوى والعزم صفرًا"],2,["شرطان."],8,
+    qc("السؤال الرابع: ماذا يتطلب الاتزان التام؟","الجواب الصحيح: محصلة القوى والعزم صفرًا.")));
+
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"يتزن الجسم دورانيًا عندما يتساوى مجموع العزوم مع عقارب الساعة مع مجموع العزوم عكس عقارب الساعة حول المحور."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"العزم = F × d بوحدة N m. مبدأ العزوم: في الاتزان مجموع العزوم مع العقارب = مجموعها عكسها. الاتزان التام: محصلة القوى صفر والعزم المحصل صفر."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +410,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u5-2/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u5-2/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">يتزن الجسم دورانيًا عندما يتساوى مجموع العزوم مع عقارب الساعة مع مجموع العزوم عكس عقارب الساعة حول المحور.</div>"+
+      '<div class="callout rule" data-t="7">العزم = F × d بوحدة N m. مبدأ العزوم: في الاتزان مجموع العزوم مع العقارب = مجموعها عكسها. الاتزان التام: محصلة القوى صفر والعزم المحصل صفر.</div>'+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

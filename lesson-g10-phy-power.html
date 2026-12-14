@@ -219,7 +219,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 <main class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">الصف العاشر · الفيزياء · الفصل الأول · الوحدة السادسة: الشغل والقدرة (٦-٣)</div>
+      <div class="eyebrow">الصف العاشر · الفيزياء · الوحدة السادسة: الشغل والقدرة (6-3)</div>
       <h1>القدرة</h1>
     </div>
     <div class="meta">شرح متحرك، ثم تختار مستوى الأنشطة: سهل أو متوسط أو صعب</div>
@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">القدرة — معدل بذل الشغل (P = W / t)</div>
-        <h2>طالبان لهما الوزن نفسه صعدا الدرج نفسه: الأول في ٥ ثوانٍ والثاني في ١٠ ثوانٍ؛ أيهما بذل قدرة أكبر؟</h2>
-        <p>تعرّف مفاهيم درس القدرة بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">من الأقوى؟</div>
+        <h2>عداءان صعدا الدرج نفسه، أحدهما أسرع: من بذل قدرة أكبر؟</h2>
+        <p>تعلّم معنى القدرة والقانون P = W ÷ t، ووحدة الواط، وقياس قدرتك على الدرج، يليها 4 أسئلة تفاعلية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -301,73 +301,44 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   function m(x){ return '\u2067−'+x+'\u2069'; }
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
-  var SYS='<div class="line" data-t="6">'+eq('س + ص = ٥')+eq('س − ص = ١')+'</div>';
 
   /* ---------- explanation ---------- */
+  S.push({title:"مثال من حياتك", n:"١", kind:'lesson', dur:28,
+    caps:[[0, "شخصان لهما الوزن نفسه صعدا الدرج نفسه."], [9, "بذلا الشغل نفسه، لكن أحدهما وصل أسرع."], [17, "الأسرع له قدرة أكبر."]],
+    html:head("١","صعود الدرج")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><polyline points=\"60,165 60,165 120,165 120,140 180,140 180,115 240,115 240,90 300,90 300,65 360,65 360,40 420,40\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><text data-t=\"17\" x=\"450\" y=\"60\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">الأسرع ← قدرة أكبر</text></svg><div class=\"callout\" data-t=\"17\">الشغل نفسه في زمن أقل ← قدرة أكبر</div></div>"});
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"طالبان لهما الوزن نفسه صعدا الدرج نفسه: الأول في ٥ ثوانٍ والثاني في ١٠ ثوانٍ؛ أيهما بذل قدرة أكبر؟"],
-      [10,"القدرة (P) = الشغل المبذول (W) ÷ الزمن (t)، أو الطاقة المنقولة (E) ÷ الزمن (t)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «القدرة» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","القدرة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">القدرة P =</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدة قياس القدرة</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كلما أُنجز الشغل</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال محرك يبذل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">القدرة</text></svg><div class=\"callout\" data-t=\"0\">القدرة (P) = الشغل المبذول (W) ÷ الزمن (t)، أو الطاقة المنقولة (E) ÷ الزمن (t).</div></div>"});
+  S.push({title:"ما القدرة؟", n:"٢", kind:'lesson', dur:28,
+    caps:[[0, "القدرة هي معدل بذل الشغل، أي الشغل المبذول في كل ثانية."], [10, "وهي أيضًا معدل نقل الطاقة."], [17, "⁦P = W ÷ t⁩: الشغل بالجول، والزمن بالثانية."]],
+    html:head("٢","معدل بذل الشغل")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"17\" x=\"280\" y=\"80\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">P = W ÷ t</text><text x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">شغل في كل ثانية</text></svg><div class=\"callout rule\" data-t=\"17\">⁦P = W ÷ t⁩</div></div>"});
 
-  S.push({title:"المفهوم الأساسي", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"القدرة (P) = الشغل المبذول (W) ÷ الزمن (t)، أو الطاقة المنقولة (E) ÷ الزمن (t)."],
-      [11,"القدرة هي معدل إنجاز الشغل في الثانية الواحدة."],
-      [22,"مثال تطبيقي: P = W ÷ t (الشغل ÷ الزمن)."]
-    ],
-    html:head("٢","المفهوم الأساسي — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المفهوم الأساسي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القدرة P =</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدة قياس القدرة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">القدرة (P) = الشغل المبذول (W) ÷ الزمن (t)، أو الطاقة المنقولة (E) ÷ الزمن (t).</div></div>"});
+  S.push({title:"الواط", n:"٣", kind:'lesson', dur:28,
+    caps:[[0, "وحدة القدرة الواط، ورمزه W."], [8, "الواط يساوي جولًا لكل ثانية."], [15, "وللقيم الكبيرة⁦: 1 kW = 1000 W⁩."]],
+    html:head("٣","وحدة القدرة")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"8\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">1 W = 1 J/s</text><text data-t=\"15\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">1 kW = 1000 W</text></svg><div class=\"callout rule\" data-t=\"8\">الواط = جول لكل ثانية</div></div>"});
 
-  S.push({title:"القانون والعلاقة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"وحدة قياس القدرة هي الواط (W)، و1 واط = 1 جول لكل ثانية (1 J/s)، و1 كيلوواط (kW) = 1000 W."],
-      [11,"P = 2000 ÷ 4 = 500 W."],
-      [22,"انتبه للفرق: 500 W وليس 8000 W."]
-    ],
-    html:head("٣","القانون والعلاقة — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">القدرة P =</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدة قياس القدرة</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كلما أُنجز الشغل</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال محرك يبذل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">القدرة</text></svg><div class=\"callout\" data-t=\"0\">وحدة قياس القدرة هي الواط (W)، و1 واط = 1 جول لكل ثانية (1 J/s)، و1 كيلوواط (kW) = 1000 W.</div></div>"});
+  S.push({title:"مثال: محرك", n:"٤", kind:'lesson', dur:28,
+    caps:[[0, "محرك يبذل ⁦600 J⁩ في ⁦30 s⁩. ما قدرته؟"], [9, "⁦P = 600 ÷ 30⁩."], [15, "⁦P = 20 W⁩."]],
+    html:head("٤","600 J في 30 s")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">P = 600 ÷ 30</text><text data-t=\"15\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">P = 20 W</text></svg><div class=\"callout rule\" data-t=\"15\">⁦20 W⁩</div></div>"});
 
-  S.push({title:"التطبيق العملي", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"كلما أُنجز الشغل نفسه في زمن أقصر كانت القدرة أكبر."],
-      [11,"الواط هو معدل نقل جول واحد كل ثانية."],
-      [22,"يظهر ذلك عمليًا في 1 جول في الثانية (1 J/s)."]
-    ],
-    html:head("٤","التطبيق العملي — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التطبيق العملي</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القدرة P =</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">وحدة قياس القدرة</text></svg><div class=\"callout\" data-t=\"0\">كلما أُنجز الشغل نفسه في زمن أقصر كانت القدرة أكبر.</div></div>"});
+  S.push({title:"المحرك الأقوى", n:"٥", kind:'lesson', dur:28,
+    caps:[[0, "محركان يرفعان الحمل نفسه، أي يبذلان الشغل نفسه."], [9, "الأول في ⁦10 s⁩، والثاني في ⁦5 s⁩."], [16, "الثاني قدرته ضعف الأول، لأنه بذل الشغل نفسه في نصف الزمن."]],
+    html:head("٥","زمن أقل")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"9\" x=\"160\" y=\"70\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--red)\" font-family=\"Tajawal,sans-serif\">10 s</text><text data-t=\"9\" x=\"400\" y=\"70\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">5 s</text><text data-t=\"16\" x=\"400\" y=\"135\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">قدرة ×2</text></svg><div class=\"callout\" data-t=\"16\">زمن أقل ← قدرة أكبر</div></div>"});
 
-  S.push({title:"التمييز الدقيق", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W."],
-      [11,"مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W."],
-      [22,"النتيجة الدقيقة: مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W.."]
-    ],
-    html:head("٥","التمييز الدقيق — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التمييز الدقيق</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W.</div></div>"});
+  S.push({title:"قدرتك على الدرج", n:"٦", kind:'lesson', dur:32,
+    caps:[[0, "لتقيس قدرتك: زن نفسك بالميزان لتعرف وزنك بالنيوتن."], [10, "وقس ارتفاع الدرج بشريط القياس، وزمن الصعود بساعة إيقاف."], [20, "الشغل = الوزن × الارتفاع، ثم القدرة = الشغل ÷ الزمن."]],
+    html:head("٦","التجربة")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><polyline points=\"60,165 60,165 120,165 120,140 180,140 180,115 240,115 240,90 300,90 300,65 360,65 360,40 420,40\" fill=\"none\" stroke=\"var(--ink)\" stroke-width=\"4\"/><text x=\"450\" y=\"60\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">ميزان</text><text data-t=\"10\" x=\"450\" y=\"100\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">شريط قياس</text><text data-t=\"10\" x=\"450\" y=\"140\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">ساعة إيقاف</text></svg><div class=\"callout\" data-t=\"20\">الوزن × الارتفاع ÷ الزمن</div></div>"});
 
-  S.push({title:"التكامل والربط", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"تُكتب القدرة بالواط على جميع الأجهزة المنزلية (مكيف، مصباح LED) لمعرفة معدل استهلاكها للطاقة الكهربائية."],
-      [11,"تُكتب القدرة بالواط على جميع الأجهزة المنزلية (مكيف، مصباح LED) لمعرفة معدل استهلاكها للطاقة الكهربائية."],
-      [22,"تذكّر دائمًا: تُكتب القدرة بالواط على جميع الأجهزة المنزلية (مكيف، مصباح LED) لمعرفة معدل استهلاكها للطاقة الكهربائية.."]
-    ],
-    html:head("٦","التكامل والربط — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التكامل والربط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القدرة P =</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدة قياس القدرة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تُكتب القدرة بالواط على جميع الأجهزة المنزلية (مكيف، مصباح LED) لمعرفة معدل استهلاكها للطاقة الكهربائية.</div></div>"});
+  S.push({title:"مثال الدرج", n:"٧", kind:'lesson', dur:32,
+    caps:[[0, "طالب وزنه ⁦500 N⁩ صعد درجًا ارتفاعه ⁦3 m⁩ في ⁦6 s⁩."], [10, "الشغل ⁦= 500 × 3 = 1500 J⁩."], [18, "القدرة ⁦= 1500 ÷ 6 = 250 W⁩."]],
+    html:head("٧","500 N و 3 m و 6 s")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"60\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">W = 500 × 3 = 1500 J</text><text data-t=\"18\" x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">P = 1500 ÷ 6 = 250 W</text></svg><div class=\"callout rule\" data-t=\"18\">⁦250 W⁩</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t."],
-      [11,"أبرز محاور «القدرة»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم القدرة يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">القدرة P =</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدة قياس القدرة</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كلما أُنجز الشغل</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال محرك يبذل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">القدرة</text></svg><div class=\"callout\" data-t=\"0\">القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t.</div></div>"});
+  S.push({title:"حساب الزمن", n:"٨", kind:'lesson', dur:28,
+    caps:[[0, "مصباح قدرته ⁦60 W⁩. كم ثانية يحتاج لنقل ⁦1200 J⁩؟"], [10, "⁦t = W ÷ P = 1200 ÷ 60⁩."], [17, "⁦t = 20 s⁩."]],
+    html:head("٨","t = W ÷ P")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">t = 1200 ÷ 60</text><text data-t=\"17\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">t = 20 s</text></svg><div class=\"callout rule\" data-t=\"17\">⁦t = 20 s⁩</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «القدرة» لنربط القاعدة بالتطبيق العملي."],
-      [10,"القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم الأساسي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القانون والعلاقة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التكامل والربط</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t.</div></div>"});
+  S.push({title:"خلاصة الدرس", n:"٩", kind:'lesson', dur:30,
+    caps:[[0, "القدرة معدل بذل الشغل⁦: P = W ÷ t⁩، ووحدتها الواط، أي جول لكل ثانية، و ⁦1 kW = 1000 W⁩."], [12, "القدرة الأكبر تبذل الشغل نفسه في زمن أقل."], [20, "الآن اختبر فهمك في الأسئلة الأربعة التالية!"]],
+    html:head("٩","تذكر")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"80\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">P = W ÷ t</text><text x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">W = J/s</text></svg><div class=\"callout rule\" data-t=\"0\">⁦P = W ÷ t⁩</div></div>"});
+
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -383,11 +354,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
             '<button class="btn" type="button" data-skip="'+(read+N)+'" data-t="'+read+'" data-u="'+(read+N)+'">اكشف الإجابة الآن</button>'+
           '</div>'+
           '<div class="chs" role="group" aria-label="اختر الإجابة" data-t="'+read+'">'+
-            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'">'+c+'</button>'; }).join('')+
+            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'"><bdi dir="ltr">'+c+'</bdi></button>'; }).join('')+
           '</div>'+
         '</div>'+
         '<div class="reveal">'+
-          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: '+choices[ci]+'</span><span class="fb"></span></div>'+
+          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: <bdi dir="ltr">'+choices[ci]+'</bdi></span><span class="fb"></span></div>'+
           lines.map(function(l,i){ return '<div class="line" data-t="'+(read+N+2+i*2)+'">'+eq(l)+'</div>'; }).join('')+
         '</div></div>',
       tick:function(t,root,st,sc){
@@ -416,21 +387,22 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"القانون الصحيح لحساب القدرة الكهربائية أو الميكانيكية (P) هو:",["P = W ÷ t (الشغل ÷ الزمن)", "P = W × t", "لا ينطبق فيزيائيًا"],0,["القدرة هي معدل إنجاز الشغل في الثانية الواحدة."],8,
-    qc("السؤال الأول: القانون الصحيح لحساب القدرة الكهربائية أو الميكانيكية (P) هو:","الجواب الصحيح هو: P = W ÷ t (الشغل ÷ الزمن).")));
+  S.push(quiz(1,"محرك يبذل ⁦1000 J⁩ في ⁦50 s⁩، قدرته:",["⁦20 W⁩", "⁦50000 W⁩", "⁦950 W⁩"],0,["⁦1000 ÷ 50⁩"],8,
+    qc("السؤال الأول: احسب القدرة.","الجواب الصحيح: 20 W.")));
 
-  S.push(quiz(2,"رفعت رافعة حمولة ببذل شغل 2000 J خلال 4 ثوانٍ؛ ما قدرة الرافعة؟",["8000 W", "500 W", "تتوقف القيمة عند الصفر"],1,["P = 2000 ÷ 4 = 500 W."],8,
-    qc("السؤال الثاني: رفعت رافعة حمولة ببذل شغل 2000 J خلال 4 ثوانٍ؛ ما قدرة الرافعة؟","الجواب الصحيح هو: 500 W.")));
+  S.push(quiz(2,"الواط يساوي:",["جول × ثانية", "جول لكل ثانية", "نيوتن لكل متر"],1,["⁦J/s⁩"],8,
+    qc("السؤال الثاني: ما الواط؟","الجواب الصحيح: جول لكل ثانية.")));
 
-  S.push(quiz(3,"الواط الواحد (1 W) يكافئ:",["1 نيوتن في الثانية", "إهمال شروط السلامة", "1 جول في الثانية (1 J/s)"],2,["الواط هو معدل نقل جول واحد كل ثانية."],8,
-    qc("السؤال الثالث: الواط الواحد (1 W) يكافئ:","الجواب الصحيح هو: 1 جول في الثانية (1 J/s).")));
+  S.push(quiz(3,"⁦3 kW⁩ بالواط:",["⁦300 W⁩", "⁦30 W⁩", "⁦3000 W⁩"],2,["⁦× 1000⁩"],8,
+    qc("السؤال الثالث: حوّل إلى واط.","الجواب الصحيح: 3000 W.")));
 
-  S.push(quiz(4,"ما المعلومة الصحيحة حول «القدرة»؟",["مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W.", "1 نيوتن في الثانية", "P = W × t"],0,["مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W."],8,
-    qc("السؤال الرابع: ما المعلومة الصحيحة حول «القدرة»؟","الجواب الصحيح هو: مثال: محرك يبذل شغلًا 600 J خلال 3 ثوانٍ قدرته P = 600 ÷ 3 = 200 W..")));
+  S.push(quiz(4,"محركان بذلا الشغل نفسه، الأقوى هو:",["الأطول زمنًا", "الأقصر زمنًا", "الأثقل وزنًا"],1,["⁦P = W ÷ t⁩"],8,
+    qc("السؤال الرابع: أي محرك أقوى؟","الجواب الصحيح: الأقصر زمنًا.")));
+
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"القدرة معدل بذل الشغل: P = W ÷ t. الواط جول لكل ثانية، و 1 kW = 1000 W. القدرة الأكبر تبذل الشغل نفسه في زمن أقل."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +410,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u6-3/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u6-3/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">القدرة هي معدل بذل الشغل أو نقل الطاقة في وحدة الزمن، وتُقاس بالواط (W) حيث P = W / t = E / t.</div>"+
+      '<div class="callout rule" data-t="7">القدرة معدل بذل الشغل: P = W ÷ t. الواط جول لكل ثانية، و 1 kW = 1000 W. القدرة الأكبر تبذل الشغل نفسه في زمن أقل.</div>'+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */
