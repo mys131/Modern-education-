@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Vocabulary: School Subjects &amp; Classroom Objects</h2>
-        <p>شرح قصير لدرس «Vocabulary: School Subjects &amp; Classroom Objects»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Vocabulary: School Subjects &amp; Classroom Objects</div>
+        <h2>هيا نتعلّم درس «Vocabulary: School Subjects &amp; Classroom Objects» خطوة بخطوة.</h2>
+        <p>نتعلم أسماء المواد الدراسية وأدوات الفصل: Maths, Science, English, Arabic, Art, PE, و ruler, scissors, glue, pencil case, timetable.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Vocabulary: School Subjects & Classroom Objects", n:"١", kind:"lesson", dur:16,
-    caps:[[0, "نتعلم أسماء المواد الدراسية وأدوات الفصل: Maths, Science, English, Arabic, Art, PE, و ruler, scissors, glue, pencil case, timetable."]],
-    html:head("١","Vocabulary: School Subjects & Classroom Objects")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم أسماء المواد الدراسية وأدوات الفصل: Maths, Science, English, Arabic, Art, PE, و ruler, scissors, glue, pencil case, timetable.</div></div>"});
-  S.push({title:"School subjects", n:"٢", kind:"lesson", dur:15,
-    caps:[[0, "School subjects: Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies."]],
-    html:head("٢","School subjects")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">School subjects</div><div class=\"callout\" data-t=\"0\">Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies.</div></div>"});
-  S.push({title:"Classroom objects", n:"٣", kind:"lesson", dur:15,
-    caps:[[0, "Classroom objects: ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة)."]],
-    html:head("٣","Classroom objects")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Classroom objects</div><div class=\"callout\" data-t=\"0\">ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة).</div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:11,
-    caps:[[0, "تذكّر: A timetable (جدول الحصص) shows our lessons each day."]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">A timetable (جدول الحصص) shows our lessons each day.</div></div>"});
-  S.push({title:"We say", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "We say: I have Maths on Sunday."], [6, "/ I need a ruler."]],
-    html:head("٥","We say")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">We say</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">I have Maths on Sunday.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">/ I need a ruler.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:19,
-    caps:[[0, "Make a picture dictionary of five classroom objects."], [8, "Write your favourite subject and draw something from it."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Make a picture dictionary of five classroom objects.</div><div class=\"callout\" data-t=\"8\">Write your favourite subject and draw something from it.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:23.6,
+    caps:[[0.0, "هيا نتعلّم درس «Vocabulary: School Subjects & Classroom Objects»."], [7.0, "نتعلم أسماء المواد الدراسية وأدوات الفصل: Maths, Science, English, Arabic, Art, PE, و ruler, scissors, glue, pencil case, timetable."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Vocabulary: School Subjects &amp; Classroom Objects</div><div class=\"sent\" data-t=\"7.0\">نتعلم أسماء المواد الدراسية وأدوات الفصل: Maths, Science, English, Arabic, Art, PE, و ruler, scissors, glue, pencil case, timetable.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.6,
+    caps:[[0.0, "School subjects: Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">School subjects: Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.6,
+    caps:[[0.0, "Classroom objects: ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة)."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"447.2\" y=\"30\" width=\"92.8\" height=\"120\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"493.59999999999997\" y=\"100.05\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"23\" font-weight=\"900\">ruler</text><text x=\"493.59999999999997\" y=\"138\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\" font-weight=\"700\">مسطرة</text></g><g data-t=\"1.3\"><rect x=\"340.4\" y=\"30\" width=\"92.8\" height=\"120\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"386.79999999999995\" y=\"96.9\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"14\" font-weight=\"900\">scissors</text><text x=\"386.79999999999995\" y=\"138\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\" font-weight=\"700\">مقص</text></g><g data-t=\"2.1\"><rect x=\"233.60000000000002\" y=\"30\" width=\"92.8\" height=\"120\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"102.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">glue</text><text x=\"280.0\" y=\"138\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\" font-weight=\"700\">صمغ</text></g><g data-t=\"2.9000000000000004\"><rect x=\"126.80000000000001\" y=\"30\" width=\"92.8\" height=\"120\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"173.20000000000002\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"10\" font-weight=\"900\">pencil case</text><text x=\"173.20000000000002\" y=\"138\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\" font-weight=\"700\">مقلمة</text></g><g data-t=\"3.7\"><rect x=\"20.0\" y=\"30\" width=\"92.8\" height=\"120\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"66.4\" y=\"98.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">rubber</text><text x=\"66.4\" y=\"138\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"15\" font-weight=\"700\">ممحاة</text></g></svg><div class=\"callout\" data-t=\"0\">Classroom objects: ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة).</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.6,
+    caps:[[0.0, "A timetable (جدول الحصص) shows our lessons each day."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">A timetable (جدول الحصص) shows our lessons each day.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.6,
+    caps:[[0.0, "We say: I have Maths on Sunday."], [6.0, "/ I need a ruler."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">We say: I have Maths on Sunday. / I need a ruler.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: We paint and draw in:"], [6.0, "فكّر قليلًا قبل أن نرى الحل."], [11.5, "الجواب: Art."], [15.0, "الفنون."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">We paint and draw in:</div><div class=\"callout rule\" data-t=\"11.5\">الجواب: Art</div><div class=\"sent\" data-t=\"15.0\">الفنون.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ A timetable shows our lessons for each day."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "It is a list of lessons."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ A timetable shows our lessons for each day.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">It is a list of lessons.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:28.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We use glue to rub out mistakes."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "We use a rubber to rub out mistakes."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We use glue to rub out mistakes.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">We use a rubber to rub out mistakes.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: We keep pencils and pens in a:"], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: pencil case."], [16.5, "المقلمة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">We keep pencils and pens in a:</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: pencil case</div><div class=\"sent\" data-t=\"16.5\">المقلمة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ In Science we learn about plants and animals."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ In Science we learn about plants and animals.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:26.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Make a picture dictionary of five classroom objects."], [10.0, "Write your favourite subject and draw something from it."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Make a picture dictionary of five classroom objects.</div><div class=\"line\" data-t=\"10.0\">✎ Write your favourite subject and draw something from it.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:46.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "School subjects: Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies."], [13.0, "Classroom objects: ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة)."], [22.0, "A timetable (جدول الحصص) shows our lessons each day."], [29.0, "We say: I have Maths on Sunday. / I need a ruler."], [37.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• School subjects: Maths, Science, English, Arabic, Art, PE (Physical Education), Islamic Studies.</div><div class=\"sent\" data-t=\"13.0\">• Classroom objects: ruler (مسطرة), scissors (مقص), glue (صمغ), pencil case (مقلمة), rubber (ممحاة).</div><div class=\"sent\" data-t=\"22.0\">• A timetable (جدول الحصص) shows our lessons each day.</div><div class=\"sent\" data-t=\"29.0\">• We say: I have Maths on Sunday. / I need a ruler.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

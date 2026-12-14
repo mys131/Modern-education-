@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Unit 3 Review &amp; Checkpoint</h2>
-        <p>شرح قصير لدرس «Unit 3 Review &amp; Checkpoint»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Unit 3 Review &amp; Checkpoint</div>
+        <h2>هيا نتعلّم درس «Unit 3 Review &amp; Checkpoint» خطوة بخطوة.</h2>
+        <p>نراجع الوحدة الثالثة: أسماء الأماكن في المدينة، وحروف جر المكان، و There is / There are، وإعطاء الاتجاهات، والخريطة، والأصوات sh / ch / th، وكتابة وصف للمدينة.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Unit 3 Review & Checkpoint", n:"١", kind:"lesson", dur:27,
-    caps:[[0, "نراجع الوحدة الثالثة: أسماء الأماكن في المدينة،"], [8, "وحروف جر المكان، و There is / There are،"], [15, "وإعطاء الاتجاهات، والخريطة، والأصوات sh / ch / th، وكتابة وصف للمدينة."]],
-    html:head("١","Unit 3 Review & Checkpoint")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نراجع الوحدة الثالثة: أسماء الأماكن في المدينة،</div><div class=\"sent\" data-t=\"8\">وحروف جر المكان، و There is / There are،</div><div class=\"sent\" data-t=\"15\">وإعطاء الاتجاهات، والخريطة، والأصوات sh / ch / th، وكتابة وصف للمدينة.</div></div>"});
-  S.push({title:"Places", n:"٢", kind:"lesson", dur:12,
-    caps:[[0, "Places: mosque, hospital, library, bank, park, market, police station."]],
-    html:head("٢","Places")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Places</div><div class=\"callout\" data-t=\"0\">mosque, hospital, library, bank, park, market, police station.</div></div>"});
-  S.push({title:"Position", n:"٣", kind:"lesson", dur:11,
-    caps:[[0, "Position: next to, opposite, between, behind, in front of."]],
-    html:head("٣","Position")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Position</div><div class=\"callout\" data-t=\"0\">next to, opposite, between, behind, in front of.</div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:16,
-    caps:[[0, "تذكّر: There is (one) / There are (many); Is there...?"], [9, "/ Are there...?"]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">There is (one) / There are (many); Is there...?</div><div class=\"line\" data-t=\"9\"><span class=\"chipx\">/ Are there...?</span></div></div>"});
-  S.push({title:"Directions", n:"٥", kind:"lesson", dur:14,
-    caps:[[0, "Directions: go straight on, turn left/right."], [7, "Digraphs: sh, ch, th."]],
-    html:head("٥","Directions")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Directions</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">go straight on, turn left/right.</span></div><div class=\"line\" data-t=\"7\"><span class=\"chipx\">Digraphs: sh, ch, th.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:16,
-    caps:[[0, "Make a town map and write five sentences about it."], [8, "Quiz a friend on directions."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Make a town map and write five sentences about it.</div><div class=\"callout\" data-t=\"8\">Quiz a friend on directions.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:30.5,
+    caps:[[0.0, "هيا نتعلّم درس «Unit 3 Review & Checkpoint»."], [6.5, "نراجع الوحدة الثالثة: أسماء الأماكن في المدينة."], [12.5, "وحروف جر المكان، و There is / There are، وإعطاء الاتجاهات، والخريطة، والأصوات sh / ch / th، وكتابة وصف للمدينة."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Unit 3 Review &amp; Checkpoint</div><div class=\"sent\" data-t=\"6.5\">نراجع الوحدة الثالثة: أسماء الأماكن في المدينة.</div><div class=\"sent\" data-t=\"12.5\">وحروف جر المكان، و There is / There are، وإعطاء الاتجاهات، والخريطة، والأصوات sh / ch / th، وكتابة وصف للمدينة.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:18.0,
+    caps:[[0.0, "Places: mosque, hospital, library, bank, park, market, police station."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Places: mosque, hospital, library, bank, park, market, police station.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:18.0,
+    caps:[[0.0, "Position: next to, opposite, between, behind, in front of."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"420.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"480.25\" y=\"92.7\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"22\" font-weight=\"900\">next to</text></g><g data-t=\"1.3\"><rect x=\"287.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"346.75\" y=\"91.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">opposite</text></g><g data-t=\"2.1\"><rect x=\"153.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"213.25\" y=\"92.7\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"22\" font-weight=\"900\">between</text></g><g data-t=\"2.9000000000000004\"><rect x=\"20.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"79.75\" y=\"93.75\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"25\" font-weight=\"900\">behind</text></g></svg><div class=\"callout\" data-t=\"0\">Position: next to, opposite, between, behind, in front of.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:18.0,
+    caps:[[0.0, "There is (one) / There are (many); Is there...? / Are there...?"]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"287.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"362.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">one</text></g><g data-t=\"1.3\"><rect x=\"123.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"198.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">many</text></g></svg><div class=\"callout\" data-t=\"0\">There is (one) / There are (many); Is there...? / Are there...?</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:18.0,
+    caps:[[0.0, "Directions: go straight on, turn left/right."], [5.5, "Digraphs: sh, ch, th."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">sh</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">ch</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">th</text></g></svg><div class=\"callout\" data-t=\"0\">Directions: go straight on, turn left/right. Digraphs: sh, ch, th.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: Which word has \"ch\"?"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: cheese."], [14.5, "ch."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which word has \"ch\"?</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: cheese</div><div class=\"sent\" data-t=\"14.5\">ch.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Is there a park?\" — \"Yes, there is.\""], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Is there a park?\" — \"Yes, there is.\"</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"There is two hospitals\" is correct."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "It is: There are two hospitals."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"There is two hospitals\" is correct.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">It is: There are two hospitals.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: \"Excuse me, where's the bank?\" —"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: It's next to the mosque."], [17.5, "جواب."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">\"Excuse me, where's the bank?\" —</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: It's next to the mosque.</div><div class=\"sent\" data-t=\"17.5\">جواب.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Fish\" ends with the \"sh\" sound."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Fish\" ends with the \"sh\" sound.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Make a town map and write five sentences about it."], [11.0, "Quiz a friend on directions."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Make a town map and write five sentences about it.</div><div class=\"line\" data-t=\"11.0\">✎ Quiz a friend on directions.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "Places: mosque, hospital, library, bank, park, market, police station."], [11.5, "Position: next to, opposite, between, behind, in front of."], [18.5, "There is (one) / There are (many); Is there...? / Are there...?"], [27.0, "Directions: go straight on, turn left/right. Digraphs: sh, ch, th."], [34.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• Places: mosque, hospital, library, bank, park, market, police station.</div><div class=\"sent\" data-t=\"11.5\">• Position: next to, opposite, between, behind, in front of.</div><div class=\"sent\" data-t=\"18.5\">• There is (one) / There are (many); Is there...? / Are there...?</div><div class=\"sent\" data-t=\"27.0\">• Directions: go straight on, turn left/right. Digraphs: sh, ch, th.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

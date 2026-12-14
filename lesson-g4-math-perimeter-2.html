@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">المحيط = مجموع أطوال جميع الأضلاع الخارجية | محيط المستطيل = ٢ × (الطول + العرض) · المربع = ٤ × الضلع</div>
-        <h2>يريد مزارع في ولاية البريمي وضع سياجٍ حول مزرعته المستطيلة لحمايتها؛ كيف يحسب طول السياج المطلوب؟ بحساب «المحيط»!</h2>
-        <p>تعرّف مفاهيم درس المحيط (٢) بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">المحيط (٢)</div>
+        <h2>هيا نتعلّم درس «المحيط (٢)» خطوة بخطوة.</h2>
+        <p>نتعلم المحيط: المحيط هو طول الحدود الخارجية للشكل، ونجده بجمع أطوال أضلاعه، ومحيط المستطيل = (الطول + العرض) × ٢، ومحيط المربع = طول الضلع × ٤، ونميز المحيط من المساحة.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"يريد مزارع في ولاية البريمي وضع سياجٍ حول مزرعته المستطيلة لحمايتها؛ كيف يحسب طول السياج المطلوب؟ بحساب «المحيط»!"],
-      [10,"المحيط هو طول الإطار الخارجي الذي يحيط بالشكل المغلق، ويُقاس بوحدات الطول (سم، م، كم)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «المحيط (٢)» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","المحيط (٢)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المحيط هو طول الإطار الخ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإيجاد محيط أي مضلع: نجم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المستطيل = الطول + </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المضلع المنتظم (كال</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المحيط (٢)</text></svg><div class=\"callout\" data-t=\"0\">المحيط هو طول الإطار الخارجي الذي يحيط بالشكل المغلق، ويُقاس بوحدات الطول (سم، م، كم).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:30.0,
+    caps:[[0.0, "هيا نتعلّم درس «المحيط (٢)»."], [5.0, "نتعلم المحيط: المحيط هو طول الحدود الخارجية للشكل."], [11.5, "ونجده بجمع أطوال أضلاعه، ومحيط المستطيل = (الطول + العرض) × ٢، ومحيط المربع = طول الضلع × ٤، ونميز المحيط من المساحة."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">٢</text></g></svg><div class=\"callout rule\" data-t=\"0\">المحيط (٢)</div><div class=\"sent\" data-t=\"5.0\">نتعلم المحيط: المحيط هو طول الحدود الخارجية للشكل.</div><div class=\"sent\" data-t=\"11.5\">ونجده بجمع أطوال أضلاعه، ومحيط المستطيل = (الطول + العرض) × ٢، ومحيط المربع = طول الضلع × ٤، ونميز المحيط من المساحة.</div></div>"});
 
-  S.push({title:"ما هو المحيط؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"تخيّل نملةً تمشي حول حافة كتابك من الزاوية حتى تعود لنفس النقطة — المسافة التي مشتها هي «المحيط»!"],
-      [11,"نحتاج المحيط عند وضع سياج لحديقة، أو برواز لصورة، أو شريط تزيين حول لوحة الصف!"],
-      [22,"وحدته وحدة طول عادية (سم أو م) بدون تربيع!"]
-    ],
-    html:head("٢","الإطار الخارجي للشكل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هو المحيط؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">نحتاج المحيط عند وضع سياج لحديقة، أو برواز لصورة، أو شريط تزيين حول لوحة الصف!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.5,
+    caps:[[0.0, "المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م)."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م).</div></div>"});
 
-  S.push({title:"محيط أي مضلع", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"مثلث أضلاعه ٥ سم و٦ سم و٧ سم ← المحيط = ٥ + ٦ + ٧ = ١٨ سم!"],
-      [11,"خماسي منتظم طول ضلعه ٤ سم ← المحيط = ٥ × ٤ = ٢٠ سم!"],
-      [22,"تأكد أنك لم تنسَ أي ضلع ولم تجمع ضلعًا مرتين!"]
-    ],
-    html:head("٣","اجمع جميع الأضلاع!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المحيط هو طول الإطار الخ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإيجاد محيط أي مضلع: نجم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المستطيل = الطول + </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المضلع المنتظم (كال</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المحيط (٢)</text></svg><div class=\"callout\" data-t=\"0\">مثلث أضلاعه ٥ سم و٦ سم و٧ سم ← المحيط = ٥ + ٦ + ٧ = ١٨ سم!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.5,
+    caps:[[0.0, "محيط المستطيل = (الطول + العرض) × ٢: (٥ + ٣) × ٢ = ١٦ سم."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">محيط المستطيل = (الطول + العرض) × ٢: (٥ + ٣) × ٢ = ١٦ سم.</div></div>"});
 
-  S.push({title:"محيط المستطيل بسرعة", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"في المستطيل كل ضلعين متقابلين متساويان! فإذا كان طوله ٨ م وعرضه ٥ م:"],
-      [11,"المحيط = ٨ + ٥ + ٨ + ٥ = ٢٦ م! أو أسرع: ٢ × (٨ + ٥) = ٢ × ١٣ = ٢٦ م!"],
-      [22,"الخطأ الأشهر هو جمع الطول والعرض مرة واحدة فقط — لا تنسَ الضلعين الآخرين!"]
-    ],
-    html:head("٤","٢ × (الطول + العرض)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">محيط المستطيل بسرعة</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المحيط هو طول الإطار الخارجي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">لإيجاد محيط أي مضلع: نجمع أط</text></svg><div class=\"callout\" data-t=\"0\">في المستطيل كل ضلعين متقابلين متساويان! فإذا كان طوله ٨ م وعرضه ٥ م:</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.5,
+    caps:[[0.0, "محيط المربع = الضلع × ٤."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">محيط المربع = الضلع × ٤.</div></div>"});
 
-  S.push({title:"محيط المربع والمضلعات المنتظمة", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"المربع له ٤ أضلاع متساوية؛ فإذا كان طول ضلعه ٦ سم ← المحيط = ٤ × ٦ = ٢٤ سم!"],
-      [11,"والسداسي المنتظم ضلعه ٣ سم ← المحيط = ٦ × ٣ = ١٨ سم!"],
-      [22,"الضرب أسرع وأدق من الجمع المتكرر!"]
-    ],
-    html:head("٥","الضرب السريع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">محيط المربع والمضلعات المنتظمة</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">المربع له ٤ أضلاع متساوية؛ فإذا كان طول ضلعه ٦ سم ← المحيط = ٤ × ٦ = ٢٤ سم!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.5,
+    caps:[[0.0, "المحيط للحدود والسياج، والمساحة لتغطية السطح."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المحيط للحدود والسياج، والمساحة لتغطية السطح.</div></div>"});
 
-  S.push({title:"إيجاد ضلع مجهول من المحيط", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"مربع محيطه ٣٦ سم؛ ما طول ضلعه؟ نقسم على ٤ ← ٣٦ ÷ ٤ = ٩ سم!"],
-      [11,"مستطيل محيطه ٢٠ سم وطوله ٦ سم: نصف المحيط = ١٠ ← العرض = ١٠ − ٦ = ٤ سم!"],
-      [22,"تحقّق: ٢ × (٦ + ٤) = ٢٠ سم ✓!"]
-    ],
-    html:head("٦","الحل العكسي!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المحيط هو طول الإطار الخ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإيجاد محيط أي مضلع: نجم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المستطيل = الطول + </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">محيط المضلع المنتظم (كال</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المحيط (٢)</text></svg><div class=\"callout\" data-t=\"0\">مربع محيطه ٣٦ سم؛ ما طول ضلعه؟ نقسم على ٤ ← ٣٦ ÷ ٤ = ٩ سم!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: وحدة قياس المحيط:"], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: سم."], [14.0, "وحدة طول."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">وحدة قياس المحيط:</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: سم</div><div class=\"sent\" data-t=\"14.0\">وحدة طول.</div></div>"});
 
-  S.push({title:"تذكير: المحيط يحيط · المساحة بالداخل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"السياج والبرواز = محيط (م أو سم). السجادة والبلاط والعشب = مساحة (م² أو سم²)."],
-      [11,"في الدرس الـ٢٠ سنحل مسائل تجمع المحيط والمساحة معًا!"],
-      [22,"أنت الآن متقن للمحيط بجدارة!"]
-    ],
-    html:head("٧","لا تخلط بينهما!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تذكير: المحيط يحيط · المساحة بالداخل</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المحيط هو طول الإطار الخارجي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">لإيجاد محيط أي مضلع: نجمع أط</text></svg><div class=\"callout\" data-t=\"0\">السياج والبرواز = محيط (م أو سم). السجادة والبلاط والعشب = مساحة (م² أو سم²).</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مستطيل ٤ × ٢ ومربع ٣ × ٣ لهما المحيط نفسه."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "كلاهما ١٢ وحدة."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مستطيل ٤ × ٢ ومربع ٣ × ٣ لهما المحيط نفسه.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">كلاهما ١٢ وحدة.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «المحيط (٢)» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"المحيط هو المسافة الإجمالية حول الإطار الخارجي للشكل ويُقاس بوحدات الطول (سم أو م)، ويُحسب بجمع أطوال جميع الأضلاع."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: المحيط (٢)</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">المحيط هو المسافة الإجمالية حول الإطار الخارجي للشكل ويُقاس بوحدات الطول (سم أو م)، ويُحسب بجمع أطوال جميع الأضلاع.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ المحيط والمساحة الشيء نفسه."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: العبارة خاطئة."], [17.0, "المحيط طول الحدود والمساحة مقدار السطح."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ المحيط والمساحة الشيء نفسه.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"17.0\">المحيط طول الحدود والمساحة مقدار السطح.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: مربع محيطه ٣٢ سم. طول ضلعه:"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: ٨ سم."], [16.0, "٣٢ ÷ ٤."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مربع محيطه ٣٢ سم. طول ضلعه:</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: ٨ سم</div><div class=\"sent\" data-t=\"16.0\">٣٢ ÷ ٤.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ لتأطير صورة نحتاج إلى معرفة محيطها."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "الإطار حول الحدود."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ لتأطير صورة نحتاج إلى معرفة محيطها.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">الإطار حول الحدود.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "قس محيط سطح مكتبك بشريط القياس."], [9.0, "ارسم أشكالًا مختلفة لها المحيط نفسه ١٢ وحدة."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ قس محيط سطح مكتبك بشريط القياس.</div><div class=\"line\" data-t=\"9.0\">✎ ارسم أشكالًا مختلفة لها المحيط نفسه ١٢ وحدة.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:42.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م)."], [12.0, "محيط المستطيل = (الطول + العرض) × ٢: (٥ + ٣) × ٢ = ١٦ سم."], [22.5, "محيط المربع = الضلع × ٤."], [28.0, "المحيط للحدود والسياج، والمساحة لتغطية السطح."], [33.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م).</div><div class=\"sent\" data-t=\"12.0\">• محيط المستطيل = (الطول + العرض) × ٢: (٥ + ٣) × ٢ = ١٦ سم.</div><div class=\"sent\" data-t=\"22.5\">• محيط المربع = الضلع × ٤.</div><div class=\"sent\" data-t=\"28.0\">• المحيط للحدود والسياج، والمساحة لتغطية السطح.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المحيط هو المسافة الإجمالية حول الإطار الخارجي للشكل ويُقاس بوحدات الطول (سم أو م)، ويُحسب بجمع أطوال جميع الأضلاع."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م)."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">المحيط هو المسافة الإجمالية حول الإطار الخارجي للشكل ويُقاس بوحدات الطول (سم أو م)، ويُحسب بجمع أطوال جميع الأضلاع.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">المحيط = مجموع أطوال الأضلاع، ويقاس بوحدات الطول (سم، م).</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

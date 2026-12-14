@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">المخطط الشجري = سؤال في الأعلى ← فرع «نعم» + فرع «لا» ← سؤال تالٍ ← تصنيف دقيق!</div>
-        <h2>كيف نصنّف مجموعة أعداد أو أشكال أو حيوانات باستخدام أسئلة متفرعة مثل أغصان الشجرة؟ بـ«المخططات الشجرية»!</h2>
-        <p>تعرّف مفاهيم درس المخططات الشجرية بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">المخططات الشجرية</div>
+        <h2>هيا نتعلّم درس «المخططات الشجرية» خطوة بخطوة.</h2>
+        <p>نتعلم المخططات الشجرية: المخطط الشجري يساعدنا على عرض كل الاحتمالات الممكنة بتنظيم، فنبدأ بالخيار الأول ثم نتفرع إلى الخيارات الثانية، ونعدّ الفروع النهائية لنعرف عدد الاحتمالات، ونستعمله أيضًا لتصنيف الأشياء بالأسئلة.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"كيف نصنّف مجموعة أعداد أو أشكال أو حيوانات باستخدام أسئلة متفرعة مثل أغصان الشجرة؟ بـ«المخططات الشجرية»!"],
-      [10,"يشبه المخطط الشجري فروع الشجرة، ويُستخدم لتصنيف الأعداد والأشكال والكائنات (مثل المفتاح التعريفي في العلوم!)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «المخططات الشجرية» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","المخططات الشجرية")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يشبه المخطط الشجري فروع </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يبدأ المخطط بسؤال واضح ف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل فرع قد يقود لسؤال آخر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يجب أن يكون السؤال محددً</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المخططات الشجرية</text></svg><div class=\"callout\" data-t=\"0\">كيف نصنّف مجموعة أعداد أو أشكال أو حيوانات باستخدام أسئلة متفرعة مثل أغصان الشجرة؟ بـ«المخططات الشجرية»!</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:29.1,
+    caps:[[0.0, "هيا نتعلّم درس «المخططات الشجرية»."], [5.0, "نتعلم المخططات الشجرية: المخطط الشجري يساعدنا على عرض كل الاحتمالات الممكنة بتنظيم، فنبدأ بالخيار الأول ثم نتفرع إلى الخيارات الثانية."], [17.5, "ونعدّ الفروع النهائية لنعرف عدد الاحتمالات، ونستعمله أيضًا لتصنيف الأشياء بالأسئلة."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">المخططات الشجرية</div><div class=\"sent\" data-t=\"5.0\">نتعلم المخططات الشجرية: المخطط الشجري يساعدنا على عرض كل الاحتمالات الممكنة بتنظيم، فنبدأ بالخيار الأول ثم نتفرع إلى الخيارات الثانية.</div><div class=\"sent\" data-t=\"17.5\">ونعدّ الفروع النهائية لنعرف عدد الاحتمالات، ونستعمله أيضًا لتصنيف الأشياء بالأسئلة.</div></div>"});
 
-  S.push({title:"ما هو المخطط الشجري؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"تخيّل شجرةً لها جذع ينقسم لغصنين، وكل غصن ينقسم لغصنين آخرين!"],
-      [11,"في الرياضيات نضع «سؤالًا» عند كل تفرّع، وإجابته دائمًا «نعم» (فرع) أو «لا» (فرع)!"],
-      [22,"بهذا نُرتّب ونصنّف الأعداد والأشكال بدقة وسهولة!"]
-    ],
-    html:head("٢","أغصان الأسئلة!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هو المخطط الشجري؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تخيّل شجرةً لها جذع ينقسم لغصنين، وكل غصن ينقسم لغصنين آخرين!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16.6,
+    caps:[[0.0, "كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات.</div></div>"});
 
-  S.push({title:"تصنيف الأعداد بمخطط شجري", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"السؤال ١: هل العدد زوجي؟ ← نعم (٤، ١٢) | لا (٧، ١٥)."],
-      [11,"في فرع نعم، السؤال ٢: هل هو أكبر من ١٠؟ ← نعم (١٢) | لا (٤)!"],
-      [22,"في فرع لا، السؤال ٢: هل هو أكبر من ١٠؟ ← نعم (١٥) | لا (٧)! انظر كم هو منظم!"]
-    ],
-    html:head("٣","مثال: ٤، ٧، ١٢، ١٥")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يشبه المخطط الشجري فروع </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يبدأ المخطط بسؤال واضح ف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل فرع قد يقود لسؤال آخر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يجب أن يكون السؤال محددً</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المخططات الشجرية</text></svg><div class=\"callout\" data-t=\"0\">السؤال ١: هل العدد زوجي؟ ← نعم (٤، ١٢) | لا (٧، ١٥).</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16.6,
+    caps:[[0.0, "عدد الاحتمالات = عدد خيارات الأول × عدد خيارات الثاني: ٣ قمصان × ٢ بنطال = ٦."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عدد الاحتمالات = عدد خيارات الأول × عدد خيارات الثاني: ٣ قمصان × ٢ بنطال = ٦.</div></div>"});
 
-  S.push({title:"تصنيف الأشكال الهندسية", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"س١: هل له أضلاع مستقيمة؟ ← لا: دائرة! ← نعم: نتابع."],
-      [11,"س٢: هل له ٤ أضلاع؟ ← نعم: مربع! ← لا: س٣: هل له ٣ أضلاع؟ نعم: مثلث، لا: خماسي!"],
-      [22,"تستطيع تصنيف أي مجموعة أشكال في العالم بهذه الطريقة!"]
-    ],
-    html:head("٤","مربع · مثلث · دائرة · خماسي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تصنيف الأشكال الهندسية</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">يشبه المخطط الشجري فروع الشج</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">يبدأ المخطط بسؤال واضح في ال</text></svg><div class=\"callout\" data-t=\"0\">س١: هل له أضلاع مستقيمة؟ ← لا: دائرة! ← نعم: نتابع.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16.6,
+    caps:[[0.0, "مخطط التصنيف الشجري يطرح أسئلة نعم/لا لتقسيم الأشياء."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مخطط التصنيف الشجري يطرح أسئلة نعم/لا لتقسيم الأشياء.</div></div>"});
 
-  S.push({title:"شروط السؤال الجيد في المخطط", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"اسأل عن خاصية رياضية دقيقة: هل هو مضاعف للعدد ٥؟ هل له زاوية قائمة؟ هل له أكثر من ٣ أضلاع؟"],
-      [11,"تجنّب الأسئلة الغامضة مثل «هل العدد سهل؟» أو «هل الشكل جميل؟»."],
-      [22,"الدقة تجعل الجميع يصلون لنفس الإجابة!"]
-    ],
-    html:head("٥","واضح بلا غموض")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">شروط السؤال الجيد في المخطط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">اسأل عن خاصية رياضية دقيقة: هل هو مضاعف للعدد ٥؟ هل له زاوية قائمة؟ هل له أكثر من ٣ أضلاع؟</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16.6,
+    caps:[[0.0, "التنظيم يمنع نسيان احتمال أو تكراره."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">التنظيم يمنع نسيان احتمال أو تكراره.</div></div>"});
 
-  S.push({title:"الربط بين الرياضيات والعلوم!", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"هل تتذكر درس «المفاتيح التعريفية» في العلوم للصف الرابع؟"],
-      [11,"المفتاح التعريفي في العلوم هو نفسه «المخطط الشجري» في الرياضيات!"],
-      [22,"العلم والرياضيات يتكاملان في حياتنا!"]
-    ],
-    html:head("٦","معلومة رائعة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يشبه المخطط الشجري فروع </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يبدأ المخطط بسؤال واضح ف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل فرع قد يقود لسؤال آخر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يجب أن يكون السؤال محددً</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المخططات الشجرية</text></svg><div class=\"callout\" data-t=\"0\">هل تتذكر درس «المفاتيح التعريفية» في العلوم للصف الرابع؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: المخطط الشجري يساعد على:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: تنظيم الاحتمالات."], [15.0, "فائدته."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المخطط الشجري يساعد على:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: تنظيم الاحتمالات</div><div class=\"sent\" data-t=\"15.0\">فائدته.</div></div>"});
 
-  S.push({title:"مراجعة المخطط بعد رسمه", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"بعد رسم المخطط الشجري، خذ كل عدد أو شكل من القائمة وتتبّع الأسهم من الأعلى للأسفل."],
-      [11,"تأكد أن كل عنصر وصل إلى خانة واحدة صحيحة ولم يضِع أي عنصر!"],
-      [22,"المراجعة تضمن لك الدرجة الكاملة!"]
-    ],
-    html:head("٧","تحقق من كل عنصر!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مراجعة المخطط بعد رسمه</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">يشبه المخطط الشجري فروع الشج</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">يبدأ المخطط بسؤال واضح في ال</text></svg><div class=\"callout\" data-t=\"0\">بعد رسم المخطط الشجري، خذ كل عدد أو شكل من القائمة وتتبّع الأسهم من الأعلى للأسفل.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ٤ ألوان ونوعان من الأقلام يعطيان ٨ اختيارات."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "٤ × ٢."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ٤ ألوان ونوعان من الأقلام يعطيان ٨ اختيارات.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">٤ × ٢.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «المخططات الشجرية» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"المخطط الشجري (مخطط القرار) أداة منظمة لتصنيف الأعداد أو الأشكال باستخدام سلسلة أسئلة إجابتها «نعم» أو «لا» حتى يستقر كل عنصر في مجموعته."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: المخططات الشجرية</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">المخطط الشجري (مخطط القرار) أداة منظمة لتصنيف الأعداد أو الأشكال باستخدام سلسلة أسئلة إجابتها «نعم» أو «لا» حتى يستقر كل عنصر في مجموعته.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ عدد الاحتمالات = مجموع الخيارات دائمًا."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "نضرب عدد خيارات كل مرحلة."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ عدد الاحتمالات = مجموع الخيارات دائمًا.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">نضرب عدد خيارات كل مرحلة.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: مطعم فيه ٣ مقبلات و٤ أطباق رئيسية و٢ حلويات. عدد الوجبات الكاملة:"], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: ٢٤."], [18.5, "٣ × ٤ × ٢."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مطعم فيه ٣ مقبلات و٤ أطباق رئيسية و٢ حلويات. عدد الوجبات الكاملة:</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: ٢٤</div><div class=\"sent\" data-t=\"18.5\">٣ × ٤ × ٢.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مخطط التصنيف يستعمل أسئلة إجابتها نعم أو لا."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مخطط التصنيف يستعمل أسئلة إجابتها نعم أو لا.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">صحيح.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "ارسم مخططًا شجريًا لاحتمالات وجبة من ساندويتش ومشروب."], [10.0, "صنّف ١٠ حيوانات بمخطط شجري بأسئلة نعم/لا."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ ارسم مخططًا شجريًا لاحتمالات وجبة من ساندويتش ومشروب.</div><div class=\"line\" data-t=\"10.0\">✎ صنّف ١٠ حيوانات بمخطط شجري بأسئلة نعم/لا.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات."], [11.5, "عدد الاحتمالات = عدد خيارات الأول × عدد خيارات الثاني: ٣ قمصان × ٢ بنطال = ٦."], [22.5, "مخطط التصنيف الشجري يطرح أسئلة نعم/لا لتقسيم الأشياء."], [29.0, "التنظيم يمنع نسيان احتمال أو تكراره."], [34.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات.</div><div class=\"sent\" data-t=\"11.5\">• عدد الاحتمالات = عدد خيارات الأول × عدد خيارات الثاني: ٣ قمصان × ٢ بنطال = ٦.</div><div class=\"sent\" data-t=\"22.5\">• مخطط التصنيف الشجري يطرح أسئلة نعم/لا لتقسيم الأشياء.</div><div class=\"sent\" data-t=\"29.0\">• التنظيم يمنع نسيان احتمال أو تكراره.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المخطط الشجري (مخطط القرار) أداة منظمة لتصنيف الأعداد أو الأشكال باستخدام سلسلة أسئلة إجابتها «نعم» أو «لا» حتى يستقر كل عنصر في مجموعته."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-7/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-7/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">المخطط الشجري (مخطط القرار) أداة منظمة لتصنيف الأعداد أو الأشكال باستخدام سلسلة أسئلة إجابتها «نعم» أو «لا» حتى يستقر كل عنصر في مجموعته.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">كل فرع يمثل خيارًا، والفروع الأخيرة تمثل كل الاحتمالات.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

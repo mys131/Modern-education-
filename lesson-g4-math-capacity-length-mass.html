@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">الطول: ١ كم=١٠٠٠م، ١م=١٠٠سم | الكتلة: ١ كجم=١٠٠٠ جم | السعة: ١ ل=١٠٠٠ مل</div>
-        <h2>في السوق العُماني نشتري ٢ كجم تفاح، و١٫٥ لتر حليب، وقماشًا طوله ٣ أمتار! كيف نميّز ونحوّل بين وحدات السعة والطول والكتلة (الوزن)؟</h2>
-        <p>تعرّف مفاهيم درس السعة والطول والوزن بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">السعة والطول والوزن</div>
+        <h2>هيا نتعلّم درس «السعة والطول والوزن» خطوة بخطوة.</h2>
+        <p>نتعلم السعة والطول والوزن: نختار الوحدة المناسبة لكل قياس، ونحوّل بين الوحدات (م و سم و مم، كجم و جم، ل و مل)، ونقرأ الموازين والمساطر والأواني المدرجة، ونحل مسائل تجمع بين أنواع القياس.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"في السوق العُماني نشتري ٢ كجم تفاح، و١٫٥ لتر حليب، وقماشًا طوله ٣ أمتار! كيف نميّز ونحوّل بين وحدات السعة والطول والكتلة (الوزن)؟"],
-      [10,"للطول: مم، سم، م، كم (١ كم = ١٠٠٠ م، ١ م = ١٠٠ سم، ١ سم = ١٠ مم)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «السعة والطول والوزن» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","السعة والطول والوزن")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للطول: مم، سم، م، كم (١ </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للكتلة (الوزن): جرام (جم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للسعة: مليلتر (مل) ولتر </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لاحظ الكلمة السحرية «كيل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">السعة والطول والوزن</text></svg><div class=\"callout\" data-t=\"0\">للطول: مم، سم، م، كم (١ كم = ١٠٠٠ م، ١ م = ١٠٠ سم، ١ سم = ١٠ مم).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:30.8,
+    caps:[[0.0, "هيا نتعلّم درس «السعة والطول والوزن»."], [5.5, "نتعلم السعة والطول والوزن: نختار الوحدة المناسبة لكل قياس."], [12.5, "ونحوّل بين الوحدات (م و سم و مم، كجم و جم، ل و مل)، ونقرأ الموازين والمساطر والأواني المدرجة، ونحل مسائل تجمع بين أنواع القياس."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">السعة والطول والوزن</div><div class=\"sent\" data-t=\"5.5\">نتعلم السعة والطول والوزن: نختار الوحدة المناسبة لكل قياس.</div><div class=\"sent\" data-t=\"12.5\">ونحوّل بين الوحدات (م و سم و مم، كجم و جم، ل و مل)، ونقرأ الموازين والمساطر والأواني المدرجة، ونحل مسائل تجمع بين أنواع القياس.</div></div>"});
 
-  S.push({title:"الثلاثي المتري الرائع", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"نستخدم القياس يوميًا في ثلاثة مجالات: الطول (كم طوله؟)، الكتلة/الوزن (كم ثقله؟)، السعة (كم سائلًا يتسع له؟)."],
-      [11,"لكل مجال وحداته وأداته: المسطرة للطول، الميزان للكتلة، المخبار المدرج للسعة!"],
-      [22,"لا نخلط أبدًا بين اللتر والكيلوجرام والمتر!"]
-    ],
-    html:head("٢","طول · كتلة · سعة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الثلاثي المتري الرائع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">لكل مجال وحداته وأداته: المسطرة للطول، الميزان للكتلة، المخبار المدرج للسعة!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16.3,
+    caps:[[0.0, "الطول: كم، م، سم، مم."], [5.0, "الكتلة: كجم، جم."], [9.0, "السعة: ل، مل."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"287.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"362.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">ل</text></g><g data-t=\"1.3\"><rect x=\"123.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"198.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">مل</text></g></svg><div class=\"callout\" data-t=\"0\">الطول: كم، م، سم، مم. الكتلة: كجم، جم. السعة: ل، مل.</div></div>"});
 
-  S.push({title:"سرّ كلمة «كيلو» و«ملي»", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"كلمة «كيلو» تعني ١٠٠٠ مرة: ١ كيلومتر = ١٠٠٠ متر، و١ كيلوجرام = ١٠٠٠ جرام!"],
-      [11,"وكلمة «ملي» تعني جزءًا من ١٠٠٠: ١٠٠٠ مليلتر = ١ لتر، و١٠٠٠ مليمتر = ١ متر!"],
-      [22,"قاعدة واحدة تجمع دروس القياس كلها!"]
-    ],
-    html:head("٣","١٠٠٠ في كل مكان!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للطول: مم، سم، م، كم (١ </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للكتلة (الوزن): جرام (جم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للسعة: مليلتر (مل) ولتر </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لاحظ الكلمة السحرية «كيل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">السعة والطول والوزن</text></svg><div class=\"callout\" data-t=\"0\">كلمة «كيلو» تعني ١٠٠٠ مرة: ١ كيلومتر = ١٠٠٠ متر، و١ كيلوجرام = ١٠٠٠ جرام!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16.3,
+    caps:[[0.0, "البادئة «كيلو» تعني ١٬٠٠٠، و«ملي» تعني جزءًا من ١٬٠٠٠."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">البادئة «كيلو» تعني ١٬٠٠٠، و«ملي» تعني جزءًا من ١٬٠٠٠.</div></div>"});
 
-  S.push({title:"وحدات الكتلة (الوزن)", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"الجرام (جم): للأشياء الخفيفة كمشبك الورق (١ جم تقريبًا) أو قلم رصاص أو تفاحة صغيرة (١٥٠ جم)."],
-      [11,"الكيلوجرام (كجم): للأشياء الأثقل ككيس أرز (٥ كجم) أو بطيخة أو وزنك أنت!"],
-      [22,"نصف كجم = ٥٠٠ جم، وربع كجم = ٢٥٠ جم!"]
-    ],
-    html:head("٤","جم وكجم")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">وحدات الكتلة (الوزن)</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">للطول: مم، سم، م، كم (١ كم =</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">للكتلة (الوزن): جرام (جم) لل</text></svg><div class=\"callout\" data-t=\"0\">الجرام (جم): للأشياء الخفيفة كمشبك الورق (١ جم تقريبًا) أو قلم رصاص أو تفاحة صغيرة (١٥٠ جم).</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16.3,
+    caps:[[0.0, "على الميزان نحدد قيمة كل خط مثل التدريج."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">على الميزان نحدد قيمة كل خط مثل التدريج.</div></div>"});
 
-  S.push({title:"قراءة الميزان والقياسات", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"على الميزان الدائري، انظر للأرقام الكبرى (مثل ٠، ١ كجم، ٢ كجم) ثم عُدّ الشرطات بينها!"],
-      [11,"إذا كان بين ٠ و١ كجم ١٠ شرطات ← كل شرطة = ١٠٠ جم!"],
-      [22,"وإذا كان ٥ شرطات ← كل شرطة = ٢٠٠ جم!"]
-    ],
-    html:head("٥","تفسير التدريج")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قراءة الميزان والقياسات</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">على الميزان الدائري، انظر للأرقام الكبرى (مثل ٠، ١ كجم، ٢ كجم) ثم عُدّ الشرطات بينها!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16.3,
+    caps:[[0.0, "نختار الأداة: المسطرة للطول، والميزان للكتلة، والإناء المدرج للسعة."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نختار الأداة: المسطرة للطول، والميزان للكتلة، والإناء المدرج للسعة.</div></div>"});
 
-  S.push({title:"حل مسائل متعددة الوحدات", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"اشترت الأم ١٫٥ كجم طماطم و٥٠٠ جم خيار؛ ما الوزن الكلي؟"],
-      [11,"نحول ٥٠٠ جم = ٠٫٥ كجم ← ١٫٥ + ٠٫٥ = ٢ كجم (أو ٢٠٠٠ جم)!"],
-      [22,"توحيد الوحدات يجعل الحساب سهلًا وبلا أخطاء!"]
-    ],
-    html:head("٦","وحّد ثم احسب!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للطول: مم، سم، م، كم (١ </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للكتلة (الوزن): جرام (جم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">للسعة: مليلتر (مل) ولتر </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لاحظ الكلمة السحرية «كيل</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">السعة والطول والوزن</text></svg><div class=\"callout\" data-t=\"0\">اشترت الأم ١٫٥ كجم طماطم و٥٠٠ جم خيار؛ ما الوزن الكلي؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: ٤٥ مم ="], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: ٤٫٥ سم."], [14.5, "٤٥ ÷ ١٠."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">٤٥ مم =</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: ٤٫٥ سم</div><div class=\"sent\" data-t=\"14.5\">٤٥ ÷ ١٠.</div></div>"});
 
-  S.push({title:"التقدير المنطقي في السوق", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"هل يُعقل أن يكون وزن دراجة هوائية ١٢ جرامًا؟ لا! ١٢ كيلوجرامًا!"],
-      [11,"وهل يُعقل أن تكون سعة كوب ماء ٢٠ لترًا؟ لا! ٢٠٠ مل!"],
-      [22,"اختيار الوحدة المنطقية علامة الفهم الحقيقي!"]
-    ],
-    html:head("٧","هل الرقم معقول؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التقدير المنطقي في السوق</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">للطول: مم، سم، م، كم (١ كم =</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">للكتلة (الوزن): جرام (جم) لل</text></svg><div class=\"callout\" data-t=\"0\">هل يُعقل أن يكون وزن دراجة هوائية ١٢ جرامًا؟ لا! ١٢ كيلوجرامًا!</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ٠٫٥ كجم = ٥٠٠ جم."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "نصف كيلوجرام."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ٠٫٥ كجم = ٥٠٠ جم.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">نصف كيلوجرام.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «السعة والطول والوزن» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"تعتمد القياسات المترية على علاقات منظمة بالعشرة والمئة والألف: ١ كم = ١٠٠٠ م، ١ كجم = ١٠٠٠ جم، ١ ل = ١٠٠٠ مل."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: السعة والطول والوزن</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">تعتمد القياسات المترية على علاقات منظمة بالعشرة والمئة والألف: ١ كم = ١٠٠٠ م، ١ كجم = ١٠٠٠ جم، ١ ل = ١٠٠٠ مل.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ السعة تقاس بالكيلوجرام."], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: العبارة خاطئة."], [16.5, "السعة تقاس باللتر والمليلتر، والكيلوجرام للكتلة."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ السعة تقاس بالكيلوجرام.</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"16.5\">السعة تقاس باللتر والمليلتر، والكيلوجرام للكتلة.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:28.0,
+    caps:[[0.0, "مثال محلول: ميزان بين ٠ و ١ كجم مقسم إلى ١٠ أقسام. المؤشر على القسم السابع. الكتلة:"], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: ٧٠٠ جم."], [20.5, "كل قسم ١٠٠ جم."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">ميزان بين ٠ و ١ كجم مقسم إلى ١٠ أقسام. المؤشر على القسم السابع. الكتلة:</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: ٧٠٠ جم</div><div class=\"sent\" data-t=\"20.5\">كل قسم ١٠٠ جم.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ لتر من الماء كتلته نحو ١ كجم."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "هذه معلومة مفيدة عن الماء."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ لتر من الماء كتلته نحو ١ كجم.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">هذه معلومة مفيدة عن الماء.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "صمم جدولًا لقياسات أشياء في البيت: طولها وكتلتها وسعتها."], [10.5, "قارن بين قراءات ميزانين مختلفين للشيء نفسه."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ صمم جدولًا لقياسات أشياء في البيت: طولها وكتلتها وسعتها.</div><div class=\"line\" data-t=\"10.5\">✎ قارن بين قراءات ميزانين مختلفين للشيء نفسه.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:41.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "الطول: كم، م، سم، مم. الكتلة: كجم، جم. السعة: ل، مل."], [12.5, "البادئة «كيلو» تعني ١٬٠٠٠، و«ملي» تعني جزءًا من ١٬٠٠٠."], [19.5, "على الميزان نحدد قيمة كل خط مثل التدريج."], [26.0, "نختار الأداة: المسطرة للطول، والميزان للكتلة، والإناء المدرج للسعة."], [33.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• الطول: كم، م، سم، مم. الكتلة: كجم، جم. السعة: ل، مل.</div><div class=\"sent\" data-t=\"12.5\">• البادئة «كيلو» تعني ١٬٠٠٠، و«ملي» تعني جزءًا من ١٬٠٠٠.</div><div class=\"sent\" data-t=\"19.5\">• على الميزان نحدد قيمة كل خط مثل التدريج.</div><div class=\"sent\" data-t=\"26.0\">• نختار الأداة: المسطرة للطول، والميزان للكتلة، والإناء المدرج للسعة.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"تعتمد القياسات المترية على علاقات منظمة بالعشرة والمئة والألف: ١ كم = ١٠٠٠ م، ١ كجم = ١٠٠٠ جم، ١ ل = ١٠٠٠ مل."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"الطول: كم، م، سم، مم. الكتلة: كجم، جم. السعة: ل، مل."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-2/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-2/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">تعتمد القياسات المترية على علاقات منظمة بالعشرة والمئة والألف: ١ كم = ١٠٠٠ م، ١ كجم = ١٠٠٠ جم، ١ ل = ١٠٠٠ مل.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">الطول: كم، م، سم، مم. الكتلة: كجم، جم. السعة: ل، مل.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

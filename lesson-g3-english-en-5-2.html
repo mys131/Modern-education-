@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Animal Habitats &amp; Body Parts</h2>
-        <p>شرح قصير لدرس «Animal Habitats &amp; Body Parts»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Animal Habitats &amp; Body Parts</div>
+        <h2>هيا نتعلّم درس «Animal Habitats &amp; Body Parts» خطوة بخطوة.</h2>
+        <p>نتعلم بيئات الحيوانات (habitats) وأجزاء أجسامها: desert, forest, ocean, farm, river، وأجزاء الجسم: tail, wings, fur, feathers, fins, trunk, horns, beak.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Animal Habitats & Body Parts", n:"١", kind:"lesson", dur:24,
-    caps:[[0, "نتعلم بيئات الحيوانات (habitats) وأجزاء أجسامها: desert, forest, ocean, farm, river،"], [12, "وأجزاء الجسم: tail, wings, fur, feathers, fins, trunk, horns, beak."]],
-    html:head("١","Animal Habitats & Body Parts")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم بيئات الحيوانات (habitats) وأجزاء أجسامها: desert, forest, ocean, farm, river،</div><div class=\"sent\" data-t=\"12\">وأجزاء الجسم: tail, wings, fur, feathers, fins, trunk, horns, beak.</div></div>"});
-  S.push({title:"Habitats", n:"٢", kind:"lesson", dur:15,
-    caps:[[0, "Habitats: desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow)."]],
-    html:head("٢","Habitats")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Habitats</div><div class=\"callout\" data-t=\"0\">desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow).</div></div>"});
-  S.push({title:"Body parts", n:"٣", kind:"lesson", dur:13,
-    caps:[[0, "Body parts: tail, wings, fur, feathers, fins, trunk, horns, beak, claws."]],
-    html:head("٣","Body parts")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Body parts</div><div class=\"callout\" data-t=\"0\">tail, wings, fur, feathers, fins, trunk, horns, beak, claws.</div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:14,
-    caps:[[0, "تذكّر: Fish have fins."], [5, "Birds have wings, feathers and a beak."]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">Fish have fins.</span></div><div class=\"line\" data-t=\"5\"><span class=\"chipx\">Birds have wings, feathers and a beak.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "تذكّر: An elephant has a trunk."], [6, "An oryx has long horns."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">An elephant has a trunk.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">An oryx has long horns.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:16,
-    caps:[[0, "Draw an animal and label its body parts."], [7, "Match animals to their habitats on a chart."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Draw an animal and label its body parts.</div><div class=\"callout\" data-t=\"7\">Match animals to their habitats on a chart.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:26.7,
+    caps:[[0.0, "هيا نتعلّم درس «Animal Habitats & Body Parts»."], [6.5, "نتعلم بيئات الحيوانات (habitats) وأجزاء أجسامها: desert, forest, ocean, farm, river."], [14.5, "وأجزاء الجسم: tail, wings, fur, feathers, fins, trunk, horns, beak."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Animal Habitats &amp; Body Parts</div><div class=\"sent\" data-t=\"6.5\">نتعلم بيئات الحيوانات (habitats) وأجزاء أجسامها: desert, forest, ocean, farm, river.</div><div class=\"sent\" data-t=\"14.5\">وأجزاء الجسم: tail, wings, fur, feathers, fins, trunk, horns, beak.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.7,
+    caps:[[0.0, "Habitats: desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow)."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Habitats: desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow).</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.7,
+    caps:[[0.0, "Body parts: tail, wings, fur, feathers, fins, trunk, horns, beak, claws."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Body parts: tail, wings, fur, feathers, fins, trunk, horns, beak, claws.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.7,
+    caps:[[0.0, "Fish have fins."], [4.0, "Birds have wings, feathers and a beak."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Fish have fins. Birds have wings, feathers and a beak.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.7,
+    caps:[[0.0, "An elephant has a trunk."], [5.0, "An oryx has long horns."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">An elephant has a trunk. An oryx has long horns.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: An elephant has a long:"], [6.0, "فكّر قليلًا قبل أن نرى الحل."], [11.5, "الجواب: trunk."], [15.0, "الخرطوم."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">An elephant has a long:</div><div class=\"callout rule\" data-t=\"11.5\">الجواب: trunk</div><div class=\"sent\" data-t=\"15.0\">الخرطوم.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Dolphins live in the sea near Oman."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "You can see dolphins in Muscat."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Dolphins live in the sea near Oman.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">You can see dolphins in Muscat.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ A camel lives in the ocean."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "A camel lives in the desert."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ A camel lives in the ocean.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">A camel lives in the desert.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: Which animal has horns?"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: oryx."], [14.5, "القرون."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which animal has horns?</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: oryx</div><div class=\"sent\" data-t=\"14.5\">القرون.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Turtles lay their eggs on beaches in Oman, like Ras Al Jinz."], [11.5, "فكّر قليلًا قبل أن نرى الحل."], [17.0, "الجواب: العبارة صحيحة."], [21.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Turtles lay their eggs on beaches in Oman, like Ras Al Jinz.</div><div class=\"callout rule\" data-t=\"17.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"21.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Draw an animal and label its body parts."], [10.0, "Match animals to their habitats on a chart."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Draw an animal and label its body parts.</div><div class=\"line\" data-t=\"10.0\">✎ Match animals to their habitats on a chart.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:45.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "Habitats: desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow)."], [13.5, "Body parts: tail, wings, fur, feathers, fins, trunk, horns, beak, claws."], [21.5, "Fish have fins. Birds have wings, feathers and a beak."], [29.0, "An elephant has a trunk. An oryx has long horns."], [36.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• Habitats: desert (camel, oryx), ocean (fish, whale, dolphin), forest (monkey, bear), farm (cow).</div><div class=\"sent\" data-t=\"13.5\">• Body parts: tail, wings, fur, feathers, fins, trunk, horns, beak, claws.</div><div class=\"sent\" data-t=\"21.5\">• Fish have fins. Birds have wings, feathers and a beak.</div><div class=\"sent\" data-t=\"29.0\">• An elephant has a trunk. An oryx has long horns.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

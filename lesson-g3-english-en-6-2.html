@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Vocabulary 2: Clothes for Every Weather</h2>
-        <p>شرح قصير لدرس «Vocabulary 2: Clothes for Every Weather»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Vocabulary 2: Clothes for Every Weather</div>
+        <h2>هيا نتعلّم درس «Vocabulary 2: Clothes for Every Weather» خطوة بخطوة.</h2>
+        <p>نتعلم أسماء الملابس المناسبة لكل طقس: coat, jacket, scarf, gloves, boots, T-shirt, shorts, sunhat, sunglasses, raincoat, umbrella، ونقول: When it's cold, I wear a coat.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,57 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Vocabulary 2: Clothes for Every Weather", n:"١", kind:"lesson", dur:23,
-    caps:[[0, "نتعلم أسماء الملابس المناسبة لكل طقس: coat, jacket, scarf, gloves, boots, T-shirt, shorts, sunhat, sunglasses, raincoat, umbrella،"], [14, "ونقول: When it's cold, I wear a coat."]],
-    html:head("١","Vocabulary 2: Clothes for Every Weather")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم أسماء الملابس المناسبة لكل طقس: coat, jacket, scarf, gloves, boots, T-shirt, shorts, sunhat, sunglasses, raincoat, umbrella،</div><div class=\"sent\" data-t=\"14\">ونقول: When it's cold, I wear a coat.</div></div>"});
-  S.push({title:"Cold weather", n:"٢", kind:"lesson", dur:11,
-    caps:[[0, "Cold weather: coat, jacket, scarf, gloves, boots, jumper."]],
-    html:head("٢","Cold weather")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Cold weather</div><div class=\"callout\" data-t=\"0\">coat, jacket, scarf, gloves, boots, jumper.</div></div>"});
-  S.push({title:"Hot weather", n:"٣", kind:"lesson", dur:11,
-    caps:[[0, "Hot weather: T-shirt, shorts, sunhat, sunglasses, sandals."]],
-    html:head("٣","Hot weather")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Hot weather</div><div class=\"callout\" data-t=\"0\">T-shirt, shorts, sunhat, sunglasses, sandals.</div></div>"});
-  S.push({title:"Rainy weather", n:"٤", kind:"lesson", dur:9,
-    caps:[[0, "Rainy weather: raincoat, umbrella, boots."]],
-    html:head("٤","Rainy weather")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Rainy weather</div><div class=\"callout\" data-t=\"0\">raincoat, umbrella, boots.</div></div>"});
-  S.push({title:"Omani clothes", n:"٥", kind:"lesson", dur:9,
-    caps:[[0, "Omani clothes: dishdasha, kumma, massar."]],
-    html:head("٥","Omani clothes")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Omani clothes</div><div class=\"callout\" data-t=\"0\">dishdasha, kumma, massar.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:16,
-    caps:[[0, "Pack a suitcase (draw it) for a trip to Salalah in khareef."], [9, "Write what you wear today."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Pack a suitcase (draw it) for a trip to Salalah in khareef.</div><div class=\"callout\" data-t=\"9\">Write what you wear today.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:27.5,
+    caps:[[0.0, "هيا نتعلّم درس «Vocabulary 2: Clothes for Every Weather»."], [7.0, "نتعلم أسماء الملابس المناسبة لكل طقس: coat, jacket, scarf, gloves, boots, T-shirt, shorts, sunhat, sunglasses, raincoat, umbrella."], [18.0, "ونقول: When it's cold, I wear a coat."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Vocabulary 2: Clothes for Every Weather</div><div class=\"sent\" data-t=\"7.0\">نتعلم أسماء الملابس المناسبة لكل طقس: coat, jacket, scarf, gloves, boots, T-shirt, shorts, sunhat, sunglasses, raincoat, umbrella.</div><div class=\"sent\" data-t=\"18.0\">ونقول: When it's cold, I wear a coat.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "Cold weather: coat, jacket, scarf, gloves, boots, jumper."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Cold weather: coat, jacket, scarf, gloves, boots, jumper.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "Hot weather: T-shirt, shorts, sunhat, sunglasses, sandals."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"447.2\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"493.59999999999997\" y=\"90.95\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"17\" font-weight=\"900\">T-shirt</text></g><g data-t=\"1.3\"><rect x=\"340.4\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"386.79999999999995\" y=\"91.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">shorts</text></g><g data-t=\"2.1\"><rect x=\"233.60000000000002\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"91.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">sunhat</text></g><g data-t=\"2.9000000000000004\"><rect x=\"126.80000000000001\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"173.20000000000002\" y=\"88.85\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"11\" font-weight=\"900\">sunglasses</text></g><g data-t=\"3.7\"><rect x=\"20.0\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"66.4\" y=\"90.95\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"17\" font-weight=\"900\">sandals</text></g></svg><div class=\"callout\" data-t=\"0\">Hot weather: T-shirt, shorts, sunhat, sunglasses, sandals.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Rainy weather: raincoat, umbrella, boots."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"93.4\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"24\" font-weight=\"900\">raincoat</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"93.4\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"24\" font-weight=\"900\">umbrella</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">boots</text></g></svg><div class=\"callout\" data-t=\"0\">Rainy weather: raincoat, umbrella, boots.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Omani clothes: dishdasha, kumma, massar."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"92.35\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"21\" font-weight=\"900\">dishdasha</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">kumma</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">massar</text></g></svg><div class=\"callout\" data-t=\"0\">Omani clothes: dishdasha, kumma, massar.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: A traditional Omani dress for men is the:"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: dishdasha."], [16.5, "الدشداشة."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">A traditional Omani dress for men is the:</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: dishdasha</div><div class=\"sent\" data-t=\"16.5\">الدشداشة.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We wear sandals in hot weather."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We wear sandals in hot weather.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:31.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We wear a scarf and gloves on a very hot day."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة خاطئة."], [20.5, "We wear a T-shirt and a sunhat on hot days."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We wear a scarf and gloves on a very hot day.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"20.5\">We wear a T-shirt and a sunhat on hot days.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: \"It's very sunny. Put on your ____ to protect your head.\""], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: sunhat."], [18.0, "قبعة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">\"It's very sunny. Put on your ____ to protect your head.\"</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: sunhat</div><div class=\"sent\" data-t=\"18.0\">قبعة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ The kumma is an Omani cap."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ The kumma is an Omani cap.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٦", n:"١١", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: Which clothes are for a rainy day?"], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: raincoat and boots."], [17.0, "المطر."]],
+    html:head("١١","مثال محلول ٦")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which clothes are for a rainy day?</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: raincoat and boots</div><div class=\"sent\" data-t=\"17.0\">المطر.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٢", kind:'lesson', dur:26.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Pack a suitcase (draw it) for a trip to Salalah in khareef."], [12.0, "Write what you wear today."]],
+    html:head("١٢","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Pack a suitcase (draw it) for a trip to Salalah in khareef.</div><div class=\"line\" data-t=\"12.0\">✎ Write what you wear today.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٣", kind:'lesson', dur:35.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "Cold weather: coat, jacket, scarf, gloves, boots, jumper."], [11.0, "Hot weather: T-shirt, shorts, sunhat, sunglasses, sandals."], [17.0, "Rainy weather: raincoat, umbrella, boots."], [22.0, "Omani clothes: dishdasha, kumma, massar."], [27.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٣","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• Cold weather: coat, jacket, scarf, gloves, boots, jumper.</div><div class=\"sent\" data-t=\"11.0\">• Hot weather: T-shirt, shorts, sunhat, sunglasses, sandals.</div><div class=\"sent\" data-t=\"17.0\">• Rainy weather: raincoat, umbrella, boots.</div><div class=\"sent\" data-t=\"22.0\">• Omani clothes: dishdasha, kumma, massar.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

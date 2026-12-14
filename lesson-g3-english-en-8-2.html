@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Grammar 1: Should / Shouldn't for Health &amp; Safety</h2>
-        <p>شرح قصير لدرس «Grammar 1: Should / Shouldn't for Health &amp; Safety»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Grammar 1: Should / Shouldn't for Health &amp; Safety</div>
+        <h2>هيا نتعلّم درس «Grammar 1: Should / Shouldn't for Health &amp; Safety» خطوة بخطوة.</h2>
+        <p>نتعلم استعمال should و shouldn't لإعطاء النصيحة في الصحة والسلامة: You should drink water. You shouldn't eat too many sweets.، والفعل بعد should يبقى بدون to أو -s.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Grammar 1: Should / Shouldn't for Health & Safety", n:"١", kind:"lesson", dur:26,
-    caps:[[0, "نتعلم استعمال should و shouldn't لإعطاء النصيحة في الصحة والسلامة: You should drink water."], [13, "You shouldn't eat too many sweets.، والفعل بعد should يبقى بدون to أو -s."]],
-    html:head("١","Grammar 1: Should / Shouldn't for Health & Safety")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم استعمال should و shouldn't لإعطاء النصيحة في الصحة والسلامة: You should drink water.</div><div class=\"sent\" data-t=\"13\">You shouldn't eat too many sweets.، والفعل بعد should يبقى بدون to أو -s.</div></div>"});
-  S.push({title:"should = نصيحة بفعل شيء", n:"٢", kind:"lesson", dur:10,
-    caps:[[0, "should = نصيحة بفعل شيء: You should brush your teeth."]],
-    html:head("٢","should = نصيحة بفعل شيء")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">should = نصيحة بفعل شيء</div><div class=\"callout\" data-t=\"0\">You should brush your teeth.</div></div>"});
-  S.push({title:"تذكّر", n:"٣", kind:"lesson", dur:14,
-    caps:[[0, "تذكّر: shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road."]],
-    html:head("٣","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road.</div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:15,
-    caps:[[0, "تذكّر: After should / shouldn't use the base verb: He should rest (not rests, not to rest)."]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">After should / shouldn't use the base verb: He should rest (not rests, not to rest).</div></div>"});
-  S.push({title:"Question", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "Question: Should I see a doctor?"], [6, "— Yes, you should."]],
-    html:head("٥","Question")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Question</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">Should I see a doctor?</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">— Yes, you should.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:17,
-    caps:[[0, "Write five health tips with should and shouldn't."], [8, "Make safety rules for your classroom."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Write five health tips with should and shouldn't.</div><div class=\"callout\" data-t=\"8\">Make safety rules for your classroom.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:33.0,
+    caps:[[0.0, "هيا نتعلّم درس «Grammar 1: Should / Shouldn't for Health & Safety»."], [8.5, "نتعلم استعمال should و shouldn't لإعطاء النصيحة في الصحة والسلامة: You should drink water."], [18.0, "You shouldn't eat too many sweets.."], [23.5, "والفعل بعد should يبقى بدون to أو -s."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Grammar 1: Should / Shouldn't for Health &amp; Safety</div><div class=\"sent\" data-t=\"8.5\">نتعلم استعمال should و shouldn't لإعطاء النصيحة في الصحة والسلامة: You should drink water.</div><div class=\"sent\" data-t=\"18.0\">You shouldn't eat too many sweets..</div><div class=\"sent\" data-t=\"23.5\">والفعل بعد should يبقى بدون to أو -s.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "should = نصيحة بفعل شيء: You should brush your teeth."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">should = نصيحة بفعل شيء: You should brush your teeth.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "After should / shouldn't use the base verb: He should rest (not rests, not to rest)."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">After should / shouldn't use the base verb: He should rest (not rests, not to rest).</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Question: Should I see a doctor? — Yes, you should."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Question: Should I see a doctor? — Yes, you should.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: Which is good advice?"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: You should wear a seatbelt in the car."], [18.0, "نصيحة سلامة."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which is good advice?</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: You should wear a seatbelt in the car.</div><div class=\"sent\" data-t=\"18.0\">نصيحة سلامة.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Shouldn't\" is short for \"should not\"."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Shouldn't\" is short for \"should not\".</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"She should to drink water\" is correct."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "It is: She should drink water."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"She should to drink water\" is correct.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">It is: She should drink water.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: Choose the correct sentence:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: You shouldn't run in the corridor."], [17.0, "ة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Choose the correct sentence:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: You shouldn't run in the corridor.</div><div class=\"sent\" data-t=\"17.0\">ة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We use \"should\" to give advice."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We use \"should\" to give advice.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Write five health tips with should and shouldn't."], [10.0, "Make safety rules for your classroom."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Write five health tips with should and shouldn't.</div><div class=\"line\" data-t=\"10.0\">✎ Make safety rules for your classroom.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:48.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "should = نصيحة بفعل شيء: You should brush your teeth."], [12.0, "shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road."], [21.5, "After should / shouldn't use the base verb: He should rest (not rests, not to rest)."], [32.0, "Question: Should I see a doctor? — Yes, you should."], [39.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• should = نصيحة بفعل شيء: You should brush your teeth.</div><div class=\"sent\" data-t=\"12.0\">• shouldn't (should not) = نصيحة بعدم فعل شيء: You shouldn't play near the road.</div><div class=\"sent\" data-t=\"21.5\">• After should / shouldn't use the base verb: He should rest (not rests, not to rest).</div><div class=\"sent\" data-t=\"32.0\">• Question: Should I see a doctor? — Yes, you should.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

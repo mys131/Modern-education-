@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">المضلع = شكل مسطح مغلق بأضلاع مستقيمة (مثلث ٣ · رباعي ٤ · خماسي ٥ · سداسي ٦ · ثماني ٨)</div>
-        <h2>حولنا في الصف أشكال مسطحة كثيرة: المثلث والمربع والمستطيل والخماسي والسداسي! كيف نصنّف «الأشكال الثنائية الأبعاد» حسب أضلاعها وزواياها؟</h2>
-        <p>تعرّف مفاهيم درس الأشكال الثنائية الأبعاد بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">الأشكال الثنائية الأبعاد</div>
+        <h2>هيا نتعلّم درس «الأشكال الثنائية الأبعاد» خطوة بخطوة.</h2>
+        <p>نتعلم الأشكال الثنائية الأبعاد: نصنف المثلثات حسب أضلاعها إلى متساوي الأضلاع ومتساوي الساقين ومختلف الأضلاع، ونصنف الرباعيات حسب الأضلاع المتوازية والزوايا القائمة، ونرسم الأشكال على الشبكة.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"حولنا في الصف أشكال مسطحة كثيرة: المثلث والمربع والمستطيل والخماسي والسداسي! كيف نصنّف «الأشكال الثنائية الأبعاد» حسب أضلاعها وزواياها؟"],
-      [10,"المضلع هو شكل ثنائي الأبعاد مغلق جميع أضلاعه مستقيمة (الدائرة ليست مضلعًا لأنها منحنية)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «الأشكال الثنائية الأبعاد» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","الأشكال الثنائية الأبعاد")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع هو شكل ثنائي الأب</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُسمّى المضلعات بعدد أضل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع المنتظم تتساوى جم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">من الأشكال الرباعية المش</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثنائية الأبع</text></svg><div class=\"callout\" data-t=\"0\">المضلع هو شكل ثنائي الأبعاد مغلق جميع أضلاعه مستقيمة (الدائرة ليست مضلعًا لأنها منحنية).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:28.5,
+    caps:[[0.0, "هيا نتعلّم درس «الأشكال الثنائية الأبعاد»."], [5.5, "نتعلم الأشكال الثنائية الأبعاد: نصنف المثلثات حسب أضلاعها إلى متساوي الأضلاع ومتساوي الساقين ومختلف الأضلاع."], [15.5, "ونصنف الرباعيات حسب الأضلاع المتوازية والزوايا القائمة، ونرسم الأشكال على الشبكة."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">الأشكال الثنائية الأبعاد</div><div class=\"sent\" data-t=\"5.5\">نتعلم الأشكال الثنائية الأبعاد: نصنف المثلثات حسب أضلاعها إلى متساوي الأضلاع ومتساوي الساقين ومختلف الأضلاع.</div><div class=\"sent\" data-t=\"15.5\">ونصنف الرباعيات حسب الأضلاع المتوازية والزوايا القائمة، ونرسم الأشكال على الشبكة.</div></div>"});
 
-  S.push({title:"ما هو الشكل الثنائي الأبعاد؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"الشكل ثنائي الأبعاد (2D) مسطح يُرسم على الورق وله طول وعرض فقط (بلا سُمك)."],
-      [11,"منه ما له أضلاع مستقيمة يُسمّى «مضلعًا»، ومنه المنحني كالدائرة والبيضاوي."],
-      [22,"تذكّر: في كل مضلع، عدد الأضلاع = عدد الزوايا = عدد الرؤوس!"]
-    ],
-    html:head("٢","مسطح (طول وعرض)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هو الشكل الثنائي الأبعاد؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">الشكل ثنائي الأبعاد (2D) مسطح يُرسم على الورق وله طول وعرض فقط (بلا سُمك).</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:18.0,
+    caps:[[0.0, "المثلث متساوي الأضلاع: ٣ أضلاع متساوية."], [5.5, "ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المثلث متساوي الأضلاع: ٣ أضلاع متساوية، ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية.</div></div>"});
 
-  S.push({title:"أسماء المضلعات حسب الأضلاع", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"٣ أضلاع: مثلث · ٤ أضلاع: شكل رباعي · ٥ أضلاع: خماسي · ٦ أضلاع: سداسي!"],
-      [11,"٧ أضلاع: سباعي · ٨ أضلاع: ثماني (مثل لوحة «قف» المرورية في شوارع عُمان!)."],
-      [22,"تسميتها سهلة جدًا لأن الاسم يطابق الرقم!"]
-    ],
-    html:head("٣","عدّ الأضلاع تعرف الاسم!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع هو شكل ثنائي الأب</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُسمّى المضلعات بعدد أضل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع المنتظم تتساوى جم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">من الأشكال الرباعية المش</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثنائية الأبع</text></svg><div class=\"callout\" data-t=\"0\">٣ أضلاع: مثلث · ٤ أضلاع: شكل رباعي · ٥ أضلاع: خماسي · ٦ أضلاع: سداسي!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:18.0,
+    caps:[[0.0, "الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا.</div></div>"});
 
-  S.push({title:"عائلة الأشكال الرباعية (٤ أضلاع)", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"المربع: ٤ أضلاع متساوية و٤ زوايا قائمة. المستطيل: كل ضلعين متقابلين متساويان و٤ زوايا قائمة."],
-      [11,"المعين: ٤ أضلاع متساوية ولكن زواياه ليست قائمة بالضرورة."],
-      [22,"متوازي الأضلاع: كل ضلعين متقابلين متوازيان ومتساويان؛ وشبه المنحرف: زوج واحد فقط من الأضلاع المتوازية!"]
-    ],
-    html:head("٤","خصائص مميزة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">عائلة الأشكال الرباعية (٤ أضلاع)</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المضلع هو شكل ثنائي الأبعاد </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تُسمّى المضلعات بعدد أضلاعها</text></svg><div class=\"callout\" data-t=\"0\">المربع: ٤ أضلاع متساوية و٤ زوايا قائمة. المستطيل: كل ضلعين متقابلين متساويان و٤ زوايا قائمة.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:18.0,
+    caps:[[0.0, "متوازي الأضلاع: كل ضلعين متقابلين متوازيان ومتساويان."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">متوازي الأضلاع: كل ضلعين متقابلين متوازيان ومتساويان.</div></div>"});
 
-  S.push({title:"أنواع المثلثات", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"١) متساوي الأضلاع: أضلاعه الثلاثة متساوية وزواياه متساوية."],
-      [11,"٢) متساوي الساقين: فيه ضلعان متساويان فقط."],
-      [22,"٣) مختلف الأضلاع: أضلاعه الثلاثة مختلفة الطول."]
-    ],
-    html:head("٥","حسب الأضلاع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">أنواع المثلثات</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">١) متساوي الأضلاع: أضلاعه الثلاثة متساوية وزواياه متساوية.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:18.0,
+    caps:[[0.0, "شبه المنحرف: زوج واحد من الأضلاع المتوازية."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">شبه المنحرف: زوج واحد من الأضلاع المتوازية.</div></div>"});
 
-  S.push({title:"المنتظم وغير المنتظم", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"لكي يكون المضلع «منتظمًا» يجب أن تتساوى جميع أضلاعه «و» جميع زواياه معًا!"],
-      [11,"المربع منتظم (أضلاع وزوايا متساوية). المستطيل غير منتظم (أضلاعه ليست كلها متساوية)!"],
-      [22,"المعين غير منتظم إذا اختلفت زواياه عن ٩٠°!"]
-    ],
-    html:head("٦","شرطان للانتظام")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع هو شكل ثنائي الأب</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُسمّى المضلعات بعدد أضل</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المضلع المنتظم تتساوى جم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">من الأشكال الرباعية المش</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثنائية الأبع</text></svg><div class=\"callout\" data-t=\"0\">لكي يكون المضلع «منتظمًا» يجب أن تتساوى جميع أضلاعه «و» جميع زواياه معًا!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: المعين:"], [4.0, "فكّر قليلًا قبل أن نرى الحل."], [9.5, "الجواب: ٤ أضلاع متساوية."], [14.0, "خصائص المعين."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المعين:</div><div class=\"callout rule\" data-t=\"9.5\">الجواب: ٤ أضلاع متساوية</div><div class=\"sent\" data-t=\"14.0\">خصائص المعين.</div></div>"});
 
-  S.push({title:"التوازي والتعامد في الأشكال", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا (كجانبي المسطرة)."],
-      [11,"والخطان المتعامدان يلتقيان ويصنعان زاوية قائمة ٩٠°."],
-      [22,"هاتان الصفتان تساعداننا على وصف أي مضلع بدقة!"]
-    ],
-    html:head("٧","خطوط متوازية")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التوازي والتعامد في الأشكال</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المضلع هو شكل ثنائي الأبعاد </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تُسمّى المضلعات بعدد أضلاعها</text></svg><div class=\"callout\" data-t=\"0\">الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا (كجانبي المسطرة).</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ المربع نوع خاص من المستطيل."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "فهو مستطيل أضلاعه متساوية."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ المربع نوع خاص من المستطيل.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">فهو مستطيل أضلاعه متساوية.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «الأشكال الثنائية الأبعاد» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"الأشكال الثنائية الأبعاد (2D) مسطحة لها طول وعرض؛ وتُسمّى المضلعات حسب عدد أضلاعها، ويكون المضلع منتظمًا إذا تساوت جميع أضلاعه وزواياه."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: الأشكال الثنائية الأ</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">الأشكال الثنائية الأبعاد (2D) مسطحة لها طول وعرض؛ وتُسمّى المضلعات حسب عدد أضلاعها، ويكون المضلع منتظمًا إذا تساوت جميع أضلاعه وزواياه.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ المثلث متساوي الأضلاع يمكن أن يكون مختلف الأضلاع."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة خاطئة."], [19.0, "المتساوي الأضلاع أضلاعه كلها متساوية."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ المثلث متساوي الأضلاع يمكن أن يكون مختلف الأضلاع.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"19.0\">المتساوي الأضلاع أضلاعه كلها متساوية.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: محيط مثلث متساوي الأضلاع طول ضلعه ٦ سم:"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: ١٨ سم."], [17.0, "٣ × ٦."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">محيط مثلث متساوي الأضلاع طول ضلعه ٦ سم:</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: ١٨ سم</div><div class=\"sent\" data-t=\"17.0\">٣ × ٦.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ قضبان السكة الحديدية مثال على الخطوط المتوازية."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ قضبان السكة الحديدية مثال على الخطوط المتوازية.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">صحيح.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "صنّف مجموعة رباعيات مقصوصة من الورق في جدول."], [10.0, "ارسم مثلثًا من كل نوع على ورق نقطي."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ صنّف مجموعة رباعيات مقصوصة من الورق في جدول.</div><div class=\"line\" data-t=\"10.0\">✎ ارسم مثلثًا من كل نوع على ورق نقطي.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:41.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "المثلث متساوي الأضلاع: ٣ أضلاع متساوية، ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية."], [14.5, "الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا."], [20.5, "متوازي الأضلاع: كل ضلعين متقابلين متوازيان ومتساويان."], [26.5, "شبه المنحرف: زوج واحد من الأضلاع المتوازية."], [32.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• المثلث متساوي الأضلاع: ٣ أضلاع متساوية، ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية.</div><div class=\"sent\" data-t=\"14.5\">• الخطان المتوازيان لا يلتقيان أبدًا مهما امتدا.</div><div class=\"sent\" data-t=\"20.5\">• متوازي الأضلاع: كل ضلعين متقابلين متوازيان ومتساويان.</div><div class=\"sent\" data-t=\"26.5\">• شبه المنحرف: زوج واحد من الأضلاع المتوازية.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"الأشكال الثنائية الأبعاد (2D) مسطحة لها طول وعرض؛ وتُسمّى المضلعات حسب عدد أضلاعها، ويكون المضلع منتظمًا إذا تساوت جميع أضلاعه وزواياه."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المثلث متساوي الأضلاع: ٣ أضلاع متساوية، ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">الأشكال الثنائية الأبعاد (2D) مسطحة لها طول وعرض؛ وتُسمّى المضلعات حسب عدد أضلاعها، ويكون المضلع منتظمًا إذا تساوت جميع أضلاعه وزواياه.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">المثلث متساوي الأضلاع: ٣ أضلاع متساوية، ومتساوي الساقين: ضلعان متساويان، ومختلف الأضلاع: لا أضلاع متساوية.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

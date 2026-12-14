@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">الحركة = عضلة تنقبض (تقصر وتشد) + عضلة مقابلة تنبسط (تطول وتسترخي)</div>
-        <h2>اثنِ ذراعك الآن وضع يدك الأخرى على عضلتك الأمامية؛ ستشعر أنها أصبحت أقصر وأصلب! كيف تعمل العضلات في أزواج لتحريك عظامك؟</h2>
-        <p>تعرّف مفاهيم درس الهياكل العظمية والحركة بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">الهياكل العظمية والحركة</div>
+        <h2>هيا نتعلّم درس «الهياكل العظمية والحركة» خطوة بخطوة.</h2>
+        <p>العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها. العضلات تستطيع الشدّ فقط ولا تستطيع الدفع! لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية. وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,49 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"اثنِ ذراعك الآن وضع يدك الأخرى على عضلتك الأمامية؛ ستشعر أنها أصبحت أقصر وأصلب! كيف تعمل العضلات في أزواج لتحريك عظامك؟"],
-      [10,"العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «الهياكل العظمية والحركة» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","الهياكل العظمية والحركة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العظام صلبة لا تتحرك وحد</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العضلات تستطيع الشدّ فقط</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لذلك تعمل العضلات في أزو</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وعند فرد الذراع يحدث الع</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الهياكل العظمية والحرك</text></svg><div class=\"callout\" data-t=\"0\">العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:39.0,
+    caps:[[0.0, "هيا نتعلّم درس «الهياكل العظمية والحركة»."], [5.5, "العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها."], [13.0, "العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!"], [19.0, "لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية."], [28.5, "وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">الهياكل العظمية والحركة</div><div class=\"sent\" data-t=\"5.5\">العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها.</div><div class=\"sent\" data-t=\"13.0\">العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!</div><div class=\"sent\" data-t=\"19.0\">لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية.</div><div class=\"sent\" data-t=\"28.5\">وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية.</div></div>"});
 
-  S.push({title:"كيف تتحرك العظام؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"تتصل العضلات بالعظام بأربطة قوية تُسمّى الأوتار."],
-      [11,"عندما تنقبض العضلة فإنها تقصر وتصبح أسمك فتشد العظمة معها."],
-      [22,"هكذا ترتفع ذراعك أو تتحرك ساقك!"]
-    ],
-    html:head("٢","تعاون العظام والعضلات")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كيف تتحرك العظام؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تتصل العضلات بالعظام بأربطة قوية تُسمّى الأوتار.</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها.</div></div>"});
 
-  S.push({title:"العضلة تشدّ فقط!", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"العضلة مثل الحبل: تستطيع أن تشدّ العظمة نحوها، لكنها لا تستطيع دفعها للخلف!"],
-      [11,"إذن كيف نُعيد ذراعنا إلى وضعها المفرود بعد ثنيها؟"],
-      [22,"نحتاج إلى عضلة ثانية في الجهة المقابلة لتشدّها في الاتجاه المعاكس!"]
-    ],
-    html:head("٣","قاعدة علمية مهمة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العظام صلبة لا تتحرك وحد</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العضلات تستطيع الشدّ فقط</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لذلك تعمل العضلات في أزو</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وعند فرد الذراع يحدث الع</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الهياكل العظمية والحرك</text></svg><div class=\"callout\" data-t=\"0\">العضلة مثل الحبل: تستطيع أن تشدّ العظمة نحوها، لكنها لا تستطيع دفعها للخلف!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!"]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!</div></div>"});
 
-  S.push({title:"العضلات تعمل في أزواج", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"في أعلى ذراعك عضلتان: أمامية وخلفية تعملان معًا في تناسق مدهش."],
-      [11,"عندما ترفع حقيبتك وتثني ذراعك: تنقبض الأمامية وتنبسط الخلفية."],
-      [22,"وعندما تفرد ذراعك: تنقبض الخلفية وتنبسط الأمامية!"]
-    ],
-    html:head("٤","انقباض يقابله انبساط")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">العضلات تعمل في أزواج</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">العظام صلبة لا تتحرك وحدها، </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">وعند فرد الذراع يحدث العكس: </text></svg><div class=\"callout\" data-t=\"0\">في أعلى ذراعك عضلتان: أمامية وخلفية تعملان معًا في تناسق مدهش.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية.</div></div>"});
 
-  S.push({title:"تجربة لمس الذراع", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"ضع يدك اليسرى على عضلة ذراعك اليمنى الأمامية واثنِ كوعك."],
-      [11,"ستشعر بها تنتفخ وتقسو لأنها «منقبضة»."],
-      [22,"الآن افرد ذراعك؛ ستشعر بها تلين وتطول لأنها «منبسطة»!"]
-    ],
-    html:head("٥","جرّبها بنفسك!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تجربة لمس الذراع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">ضع يدك اليسرى على عضلة ذراعك اليمنى الأمامية واثنِ كوعك.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية.</div></div>"});
 
-  S.push({title:"القلب أيضًا عضلة!", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"ليست كل العضلات لتحريك الذراعين والساقين فقط."],
-      [11,"فالقلب عضلة قوية جدًا تنقبض وتنبسط طوال حياتنا لتضخ الدم لجميع أنحاء الجسم."],
-      [22,"وممارسة الرياضة تُقوّي عضلة القلب وعضلات الجسم كلها."]
-    ],
-    html:head("٦","عضلات لا تتوقف")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العظام صلبة لا تتحرك وحد</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العضلات تستطيع الشدّ فقط</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لذلك تعمل العضلات في أزو</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وعند فرد الذراع يحدث الع</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الهياكل العظمية والحرك</text></svg><div class=\"callout\" data-t=\"0\">ليست كل العضلات لتحريك الذراعين والساقين فقط.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: عند فرد الذراع للأسفل:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: تنقبض العضلة الخلفية وتنبسط الأمامية."], [16.5, "العضلة الخلفية تشد الساعد لفرد الذراع."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عند فرد الذراع للأسفل:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: تنقبض العضلة الخلفية وتنبسط الأمامية</div><div class=\"sent\" data-t=\"16.5\">العضلة الخلفية تشد الساعد لفرد الذراع.</div></div>"});
 
-  S.push({title:"الرياضة وتقوية العضلات", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"السباحة والجري واللعب المنتظم تجعل عضلاتنا أقوى وأكثر مرونة."],
-      [11,"وتناول البروتينات (كالسمك والبيض والبقول) يساعد على بناء العضلات."],
-      [22,"ولا تنسَ الإحماء الخفيف قبل اللعب لحماية عضلاتك!"]
-    ],
-    html:head("٧","جسم نشيط وصحي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الرياضة وتقوية العضلات</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">العظام صلبة لا تتحرك وحدها، </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">وعند فرد الذراع يحدث العكس: </text></svg><div class=\"callout\" data-t=\"0\">السباحة والجري واللعب المنتظم تجعل عضلاتنا أقوى وأكثر مرونة.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:30.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ تستطيع العضلة دفع العظمة للخلف كما تستطيع شدّها للأمام."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة خاطئة."], [19.5, "العضلة تستطيع الشدّ فقط ولا تستطيع الدفع، لذا تعمل في أزواج"]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ تستطيع العضلة دفع العظمة للخلف كما تستطيع شدّها للأمام.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"19.5\">العضلة تستطيع الشدّ فقط ولا تستطيع الدفع، لذا تعمل في أزواج</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «الهياكل العظمية والحركة» لنربطه بالقاعدة العلمية التي تعلمناها."],
-      [10,"تتحرك العظام بفضل العضلات التي تعمل في أزواج متعاكسة: عندما تنقبض عضلة وتشد العظمة، تنبسط العضلة المقابلة لها."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: الهياكل العظمية والح</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم دقيق</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الدليل</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مثال وتجربة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تطبيق يومي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">تتحرك العظام بفضل العضلات التي تعمل في أزواج متعاكسة: عندما تنقبض عضلة وتشد العظمة، تنبسط العضلة المقابلة لها.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:29.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ عند ثني الكوع، تنقبض العضلة الأمامية للذراع وتنبسط الخلفية."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة صحيحة."], [19.5, "الأمامية تقصر وتشد الساعد لأعلى بينما تسترخي الخلفية"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ عند ثني الكوع، تنقبض العضلة الأمامية للذراع وتنبسط الخلفية.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.5\">الأمامية تقصر وتشد الساعد لأعلى بينما تسترخي الخلفية</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: من العضلات المهمة التي تعمل تلقائيًا طوال حياتنا لضخ الدم:"], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: عضلة القلب."], [18.0, "القلب عضلة قوية تضخ الدم باستمرار."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">من العضلات المهمة التي تعمل تلقائيًا طوال حياتنا لضخ الدم:</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: عضلة القلب</div><div class=\"sent\" data-t=\"18.0\">القلب عضلة قوية تضخ الدم باستمرار.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٠", kind:'lesson', dur:33.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "لماذا تعمل العضلات في أزواج ولا تكفي عضلة واحدة لتحريك الذراع؟"], [11.5, "صف ماذا يحدث للعضلة الأمامية والخلفية للذراع عند ثني الكوع."], [19.0, "ما الفرق بين انقباض العضلة وانبساطها؟"]],
+    html:head("١٠","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ لماذا تعمل العضلات في أزواج ولا تكفي عضلة واحدة لتحريك الذراع؟</div><div class=\"line\" data-t=\"11.5\">✎ صف ماذا يحدث للعضلة الأمامية والخلفية للذراع عند ثني الكوع.</div><div class=\"line\" data-t=\"19.0\">✎ ما الفرق بين انقباض العضلة وانبساطها؟</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١١", kind:'lesson', dur:43.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها."], [12.0, "العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!"], [18.0, "لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية."], [27.5, "وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية."], [35.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١١","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها.</div><div class=\"sent\" data-t=\"12.0\">• العضلات تستطيع الشدّ فقط ولا تستطيع الدفع!</div><div class=\"sent\" data-t=\"18.0\">• لذلك تعمل العضلات في أزواج متعاكسة: عند ثني الذراع تنقبض العضلة الأمامية وتنبسط الخلفية.</div><div class=\"sent\" data-t=\"27.5\">• وعند فرد الذراع يحدث العكس: تنقبض العضلة الخلفية وتنبسط الأمامية.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +410,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"تتحرك العظام بفضل العضلات التي تعمل في أزواج متعاكسة: عندما تنقبض عضلة وتشد العظمة، تنبسط العضلة المقابلة لها."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +418,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-science-1-u1-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-science-1-u1-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">تتحرك العظام بفضل العضلات التي تعمل في أزواج متعاكسة: عندما تنقبض عضلة وتشد العظمة، تنبسط العضلة المقابلة لها.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">العظام صلبة لا تتحرك وحدها، بل تحرّكها العضلات المتصلة بها.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

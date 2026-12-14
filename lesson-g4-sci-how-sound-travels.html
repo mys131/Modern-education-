@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اهتزاز المصدر → اهتزاز جزيئات الوسط → موجات صوتية ← تصل للأذن فنسمع!</div>
-        <h2>عندما ترمي حصاةً في بركة ماء ساكنة، ترى دوائر متتالية تنتشر في كل الاتجاهات؛ بطريقةٍ مشابهة تنتشر «موجات الصوت»!</h2>
-        <p>تعرّف مفاهيم درس كيف ينتقل الصوت؟ بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">كيف ينتقل الصوت؟</div>
+        <h2>هيا نتعلّم درس «كيف ينتقل الصوت؟» خطوة بخطوة.</h2>
+        <p>عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها. ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف. كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها. تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,45 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"عندما ترمي حصاةً في بركة ماء ساكنة، ترى دوائر متتالية تنتشر في كل الاتجاهات؛ بطريقةٍ مشابهة تنتشر «موجات الصوت»!"],
-      [10,"عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «كيف ينتقل الصوت؟» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","كيف ينتقل الصوت؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كيف ينتقل الصوت؟</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:46.8,
+    caps:[[0.0, "هيا نتعلّم درس «كيف ينتقل الصوت؟»."], [5.5, "عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها."], [15.0, "ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف."], [24.5, "كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها."], [34.5, "تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">كيف ينتقل الصوت؟</div><div class=\"sent\" data-t=\"5.5\">عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها.</div><div class=\"sent\" data-t=\"15.0\">ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف.</div><div class=\"sent\" data-t=\"24.5\">كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها.</div><div class=\"sent\" data-t=\"34.5\">تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت.</div></div>"});
 
-  S.push({title:"كيف تسافر الاهتزازات؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"تخيّل صفًا من قطع الدومينو: عندما تسقط الأولى تدفع الثانية ثم الثالثة وهكذا!"],
-      [11,"بنفس الطريقة يدفع الجسم المهتز جزيئات الهواء المجاورة، فتدفع بدورها الجزيئات التالية."],
-      [22,"وهكذا تسافر «الموجة الصوتية» دون أن تغادر جزيئات الهواء مكانها البعيد!"]
-    ],
-    html:head("٢","سلسلة الجزيئات")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كيف تسافر الاهتزازات؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تخيّل صفًا من قطع الدومينو: عندما تسقط الأولى تدفع الثانية ثم الثالثة وهكذا!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16.3,
+    caps:[[0.0, "عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها.</div></div>"});
 
-  S.push({title:"الصوت ينتقل في كل الاتجاهات", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"عندما يقف المعلم في وسط الصف ويتحدث، هل يسمعه الطالب الجالس خلفه؟ نعم!"],
-      [11,"لأن الاهتزازات الصوتية تنتشر في الهواء في جميع الاتجاهات حول المصدر."],
-      [22,"مثل التموجات الدائرية في بركة ماء!"]
-    ],
-    html:head("٣","أمام وخلف ويمين ويسار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الصوت ينتقل في كل الاتجاهات</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">عندما يقف المعلم في وسط الصف ويتحدث، هل يسمعه الطالب الجالس خلفه؟ نعم!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16.3,
+    caps:[[0.0, "ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف.</div></div>"});
 
-  S.push({title:"المسافة وقوة الصوت", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"اقترب من مذياع يعمل ستسمعه قويًا، ثم ابتعد ٢٠ خطوة للخلف — ماذا يحدث؟"],
-      [11,"يصبح الصوت أضعف تدريجيًا كلما زادت المسافة!"],
-      [22,"لأن طاقة الاهتزاز تنتشر في مساحة أكبر فتضعف مع البعد."]
-    ],
-    html:head("٤","القريب قوي والبعيد ضعيف")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المسافة وقوة الصوت</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q115,65 170,100 T280,100 T390,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات أبطأ ← درجة منخفضة أو صوت هادئ</text></svg><div class=\"callout\" data-t=\"0\">اقترب من مذياع يعمل ستسمعه قويًا، ثم ابتعد ٢٠ خطوة للخلف — ماذا يحدث؟</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16.3,
+    caps:[[0.0, "كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها.</div></div>"});
 
-  S.push({title:"ماذا يحدث داخل أذنك؟", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"يجمع صيوان الأذن الخارجي الموجات الصوتية ويوجهها عبر القناة السمعية."],
-      [11,"فتصطدم بـ«طبلة الأذن» الرقيقة فتهتز الطبلة بنفس الإيقاع!"],
-      [22,"وتنقل الإشارة إلى الدماغ فيفسّرها فورًا: هذا صوت أمي، أو هذا صوت عصفور!"]
-    ],
-    html:head("٥","رحلة السماع المدهشة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ماذا يحدث داخل أذنك؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">يجمع صيوان الأذن الخارجي الموجات الصوتية ويوجهها عبر القناة السمعية.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16.3,
+    caps:[[0.0, "تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت.</div></div>"});
 
-  S.push({title:"صدى الصوت (ارتداد الصوت)", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"إذا صرخت في وادٍ صخريٍّ عُمانيٍّ واسع، قد تسمع صوتك يعود إليك بعد لحظة!"],
-      [11,"هذا هو «الصدى»: ارتداد الموجات الصوتية عندما تصطدم بسطح صلب وواسع."],
-      [22,"المواد الصلبة الملساء تعكس الصوت، بينما المواد اللينة تمتصه."]
-    ],
-    html:head("٦","عندما يصطدم الصوت بجدار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عندما يهتز مصدر الصوت، ي</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">ينتقل الصوت في جميع الات</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كلما ابتعدنا عن مصدر الص</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تستقبل الأذن هذه الاهتزا</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">كيف ينتقل الصوت؟</text></svg><div class=\"callout\" data-t=\"0\">إذا صرخت في وادٍ صخريٍّ عُمانيٍّ واسع، قد تسمع صوتك يعود إليك بعد لحظة!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: ارتداد الصوت وسماعه مرةً أخرى عند اصطدامه بجبل أو جدار صلب بعيد يُسمّى:"], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: الصدى."], [19.0, "الصدى هو انعكاس الموجات الصوتية عن الأسطح الصلبة."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">ارتداد الصوت وسماعه مرةً أخرى عند اصطدامه بجبل أو جدار صلب بعيد يُسمّى:</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: الصدى</div><div class=\"sent\" data-t=\"19.0\">الصدى هو انعكاس الموجات الصوتية عن الأسطح الصلبة.</div></div>"});
 
-  S.push({title:"مقارنة المسافات بتجربة بسيطة", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"يمكنك مع زميلك اختبار ضعف الصوت بالمسافة في ساحة المدرسة:"],
-      [11,"يمشي زميلك ٥ أمتار ثم ١٠ ثم ٢٠ مترًا وأنت تقرع جرسًا بنفس القوة."],
-      [22,"ستلاحظون أن الصوت يضعف كلما زادت المسافة!"]
-    ],
-    html:head("٧","قياس عملي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مقارنة المسافات بتجربة بسيطة</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">عندما يهتز مصدر الصوت، يدفع </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تستقبل الأذن هذه الاهتزازات </text></svg><div class=\"callout\" data-t=\"0\">يمكنك مع زميلك اختبار ضعف الصوت بالمسافة في ساحة المدرسة:</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ينتقل الصوت للأمام فقط فلا يسمعك الشخص الواقف خلفك."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة خاطئة."], [19.5, "ينتقل الصوت في جميع الاتجاهات حول مصدره"]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ينتقل الصوت للأمام فقط فلا يسمعك الشخص الواقف خلفك.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"19.5\">ينتقل الصوت في جميع الاتجاهات حول مصدره</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «كيف ينتقل الصوت؟» لنربطه بالقاعدة العلمية التي تعلمناها."],
-      [10,"ينتقل الصوت على شكل اهتزازات (موجات صوتية) تمر من جزيء إلى آخر في جميع الاتجاهات، ويضعف الصوت كلما ابتعدنا عن مصدره."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: كيف ينتقل الصوت؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم دقيق</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الدليل</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مثال وتجربة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تطبيق يومي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">ينتقل الصوت على شكل اهتزازات (موجات صوتية) تمر من جزيء إلى آخر في جميع الاتجاهات، ويضعف الصوت كلما ابتعدنا عن مصدره.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:30.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ كلما زادت المسافة بينك وبين مصدر الصوت، ضعف الصوت الذي تسمعه."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "طاقة الاهتزازات تنتشر وتقل كلما ابتعدت عن المصدر"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ كلما زادت المسافة بينك وبين مصدر الصوت، ضعف الصوت الذي تسمعه.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">طاقة الاهتزازات تنتشر وتقل كلما ابتعدت عن المصدر</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"٩", kind:'lesson', dur:38.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "صف خطوات انتقال الصوت من جرس يدقّ حتى يفهمه الدماغ."], [11.0, "لماذا يبدو صوت المؤذن أو السيارة أعلى عندما نكون قريبين وأضعف عندما نبتعد؟"], [20.0, "هل ينتقل الصوت في خط واحد فقط أم في جميع الاتجاهات؟ أعطِ دليلًا."]],
+    html:head("٩","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ صف خطوات انتقال الصوت من جرس يدقّ حتى يفهمه الدماغ.</div><div class=\"line\" data-t=\"11.0\">✎ لماذا يبدو صوت المؤذن أو السيارة أعلى عندما نكون قريبين وأضعف عندما نبتعد؟</div><div class=\"line\" data-t=\"20.0\">✎ هل ينتقل الصوت في خط واحد فقط أم في جميع الاتجاهات؟ أعطِ دليلًا.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٠", kind:'lesson', dur:51.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها."], [14.0, "ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف."], [23.5, "كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها."], [33.5, "تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت."], [42.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٠","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها.</div><div class=\"sent\" data-t=\"14.0\">• ينتقل الصوت في جميع الاتجاهات من المصدر، لذلك يسمعك الجالس أمامك وخلفك في الصف.</div><div class=\"sent\" data-t=\"23.5\">• كلما ابتعدنا عن مصدر الصوت، تقل شدة الصوت ويصبح أضعف لأن الاهتزازات تتوزع وتفقد طاقتها.</div><div class=\"sent\" data-t=\"33.5\">• تستقبل الأذن هذه الاهتزازات فتُهز طبلة الأذن ويُرسل العصب إشارةً للدماغ فيُميّز الصوت.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +406,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"ينتقل الصوت على شكل اهتزازات (موجات صوتية) تمر من جزيء إلى آخر في جميع الاتجاهات، ويضعف الصوت كلما ابتعدنا عن مصدره."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-3/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-3/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">ينتقل الصوت على شكل اهتزازات (موجات صوتية) تمر من جزيء إلى آخر في جميع الاتجاهات، ويضعف الصوت كلما ابتعدنا عن مصدره.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">عندما يهتز مصدر الصوت، يدفع جزيئات المادة المجاورة له فتهتز وتنقل الاهتزاز لما بعدها.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

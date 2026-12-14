@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">عناصر المجسم (3D): الأوجه (الأسطح) · الحواف (الخطوط) · الرؤوس (النقاط) + الشبكة (Net)</div>
-        <h2>علبة المناديل، وكرة القدم، وعلبة العصير، والأهرامات — كلها مجسمات نمسكها بيدنا! كيف نعدّ الأوجه والحواف والرؤوس في «الأشكال الثلاثية الأبعاد»؟</h2>
-        <p>تعرّف مفاهيم درس الأشكال الثلاثية الأبعاد بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">الأشكال الثلاثية الأبعاد</div>
+        <h2>هيا نتعلّم درس «الأشكال الثلاثية الأبعاد» خطوة بخطوة.</h2>
+        <p>نتعلم الأشكال الثلاثية الأبعاد: نصف المجسمات بعدد أوجهها وأحرفها ورؤوسها وشكل أوجهها، ونتعرف على شبكة المجسم وهي الشكل المسطح الذي يُطوى ليصنع المجسم، ونميز المناشير والأهرامات.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"علبة المناديل، وكرة القدم، وعلبة العصير، والأهرامات — كلها مجسمات نمسكها بيدنا! كيف نعدّ الأوجه والحواف والرؤوس في «الأشكال الثلاثية الأبعاد»؟"],
-      [10,"المكعب ومتوازي المستطيلات: لكل منهما ٦ أوجه، ١٢ حافة، و٨ رؤوس (أوجه المكعب مربعات، وأوجه متوازي المستطيلات مستطيلات)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «الأشكال الثلاثية الأبعاد» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","الأشكال الثلاثية الأبعاد")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المكعب ومتوازي المستطيلا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الهرم الرباعي: له ٥ أوجه</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الأسطوانة لها وجهان دائر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">«الشبكة» (Net) هي شكل ثن</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثلاثية الأبع</text></svg><div class=\"callout\" data-t=\"0\">علبة المناديل، وكرة القدم، وعلبة العصير، والأهرامات — كلها مجسمات نمسكها بيدنا! كيف نعدّ الأوجه والحواف والرؤوس في «الأشكال الثلاثية الأبعاد»؟</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:28.2,
+    caps:[[0.0, "هيا نتعلّم درس «الأشكال الثلاثية الأبعاد»."], [5.5, "نتعلم الأشكال الثلاثية الأبعاد: نصف المجسمات بعدد أوجهها وأحرفها ورؤوسها وشكل أوجهها."], [14.0, "ونتعرف على شبكة المجسم وهي الشكل المسطح الذي يُطوى ليصنع المجسم، ونميز المناشير والأهرامات."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">الأشكال الثلاثية الأبعاد</div><div class=\"sent\" data-t=\"5.5\">نتعلم الأشكال الثلاثية الأبعاد: نصف المجسمات بعدد أوجهها وأحرفها ورؤوسها وشكل أوجهها.</div><div class=\"sent\" data-t=\"14.0\">ونتعرف على شبكة المجسم وهي الشكل المسطح الذي يُطوى ليصنع المجسم، ونميز المناشير والأهرامات.</div></div>"});
 
-  S.push({title:"ما الفرق بين 2D و 3D؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"الأشكال ثنائية الأبعاد مسطحة كالرسم على الورق، أما الثلاثية الأبعاد فمجسمات لها طول وعرض وارتفاع!"],
-      [11,"مثل: المكعب (علبة هدية)، متوازي المستطيلات (كتاب/علبة مناديل)، الأسطوانة (علبة ماء)، والكرة!"],
-      [22,"يمكنك الإمساك بالمجسمات ووضع أشياء بداخلها!"]
-    ],
-    html:head("٢","مسطح مقابل مجسّم")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما الفرق بين 2D و 3D؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">مثل: المكعب (علبة هدية)، متوازي المستطيلات (كتاب/علبة مناديل)، الأسطوانة (علبة ماء)، والكرة!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.7,
+    caps:[[0.0, "المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة.</div></div>"});
 
-  S.push({title:"عناصر المجسم الثلاثة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"١) الوجه: السطح المسطح (أو المنحني) للمجسم. ٢) الحافة: الخط الذي يلتقي عنده وجهان."],
-      [11,"٣) الرأس: النقطة المدببة التي تلتقي عندها ٣ حواف أو أكثر!"],
-      [22,"عُدّها على علبة مناديل أمامك الآن وستجدها سهلة جدًا!"]
-    ],
-    html:head("٣","أوجه · حواف · رؤوس")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المكعب ومتوازي المستطيلا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الهرم الرباعي: له ٥ أوجه</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الأسطوانة لها وجهان دائر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">«الشبكة» (Net) هي شكل ثن</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثلاثية الأبع</text></svg><div class=\"callout\" data-t=\"0\">١) الوجه: السطح المسطح (أو المنحني) للمجسم. ٢) الحافة: الخط الذي يلتقي عنده وجهان.</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.7,
+    caps:[[0.0, "الهرم له قاعدة واحدة وأوجه جانبية مثلثة تلتقي في رأس."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الهرم له قاعدة واحدة وأوجه جانبية مثلثة تلتقي في رأس.</div></div>"});
 
-  S.push({title:"المكعب ومتوازي المستطيلات", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"المكعب له ٦ أوجه مربعة متطابقة، و١٢ حافة متساوية، و٨ رؤوس."],
-      [11,"متوازي المستطيلات له أيضًا ٦ أوجه و١٢ حافة و٨ رؤوس، لكن أوجهه مستطيلات!"],
-      [22,"كلاهما يُعدّان من «المنشورات»!"]
-    ],
-    html:head("٤","٦ أوجه · ١٢ حافة · ٨ رؤوس")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المكعب ومتوازي المستطيلات</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المكعب ومتوازي المستطيلات: ل</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">الهرم الرباعي: له ٥ أوجه (قا</text></svg><div class=\"callout\" data-t=\"0\">المكعب له ٦ أوجه مربعة متطابقة، و١٢ حافة متساوية، و٨ رؤوس.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.7,
+    caps:[[0.0, "شبكة المكعب ٦ مربعات متصلة بطريقة معينة."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">شبكة المكعب ٦ مربعات متصلة بطريقة معينة.</div></div>"});
 
-  S.push({title:"الهرم الرباعي والمنشور الثلاثي", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"الهرم الرباعي له قاعدة مربعة و٤ أوجه مثلثة تلتقي في قمة واحدة ← المجموع ٥ أوجه، ٨ حواف، ٥ رؤوس."],
-      [11,"المنشور الثلاثي (مثل خيمة الرحلات في عُمان!) له وجهان مثلثان و٣ أوجه مستطيلة ← ٥ أوجه، ٩ حواف، ٦ رؤوس!"],
-      [22,"انظر كيف يختلف عدد الحواف والرؤوس بين الهرم والمنشور!"]
-    ],
-    html:head("٥","أوجه مثلثة!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الهرم الرباعي والمنشور الثلاثي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">الهرم الرباعي له قاعدة مربعة و٤ أوجه مثلثة تلتقي في قمة واحدة ← المجموع ٥ أوجه، ٨ حواف، ٥ رؤوس.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.7,
+    caps:[[0.0, "نسمي المنشور والهرم حسب شكل القاعدة: منشور ثلاثي، هرم رباعي."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"287.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"362.0\" y=\"90.95\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"17\" font-weight=\"900\">منشور ثلاثي</text></g><g data-t=\"1.3\"><rect x=\"123.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"198.0\" y=\"92.35\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"21\" font-weight=\"900\">هرم رباعي</text></g></svg><div class=\"callout\" data-t=\"0\">نسمي المنشور والهرم حسب شكل القاعدة: منشور ثلاثي، هرم رباعي.</div></div>"});
 
-  S.push({title:"المجسمات ذات الأسطح المنحنية", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"الكرة: سطح منحنٍ واحد، ٠ حواف، ٠ رؤوس (تتدحرج في كل اتجاه)."],
-      [11,"الأسطوانة: وجهان دائريان مسطحان + سطح منحنٍ، وحافتان دائريتان، ٠ رؤوس."],
-      [22,"المخروط: وجه دائري واحد + سطح منحنٍ + رأس واحد (قمة)!"]
-    ],
-    html:head("٦","الكرة · الأسطوانة · المخروط")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المكعب ومتوازي المستطيلا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الهرم الرباعي: له ٥ أوجه</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الأسطوانة لها وجهان دائر</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">«الشبكة» (Net) هي شكل ثن</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الأشكال الثلاثية الأبع</text></svg><div class=\"callout\" data-t=\"0\">الكرة: سطح منحنٍ واحد، ٠ حواف، ٠ رؤوس (تتدحرج في كل اتجاه).</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: الأوجه الجانبية للهرم:"], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: مثلثات."], [14.0, "تلتقي في رأس."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الأوجه الجانبية للهرم:</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: مثلثات</div><div class=\"sent\" data-t=\"14.0\">تلتقي في رأس.</div></div>"});
 
-  S.push({title:"شبكة المجسم (Net)", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"إذا قصصت حواف علبة كرتون وفردتها مسطحة على الطاولة، تحصل على «شبكة المجسم»!"],
-      [11,"شبكة المكعب تتكون من ٦ مربعات متصلة (مثل شكل حرف T أو الصليب)."],
-      [22,"وشبكة الأسطوانة تتكون من مستطيل ودائرتين!"]
-    ],
-    html:head("٧","افرد العلبة لترى الشبكة!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">شبكة المجسم (Net)</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المكعب ومتوازي المستطيلات: ل</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">الهرم الرباعي: له ٥ أوجه (قا</text></svg><div class=\"callout\" data-t=\"0\">إذا قصصت حواف علبة كرتون وفردتها مسطحة على الطاولة، تحصل على «شبكة المجسم»!</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ المكعب منشور قاعدته مربعة."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: العبارة صحيحة."], [17.0, "قاعدتاه مربعتان متطابقتان."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ المكعب منشور قاعدته مربعة.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.0\">قاعدتاه مربعتان متطابقتان.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «الأشكال الثلاثية الأبعاد» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"الأشكال الثلاثية الأبعاد (3D) مجسمات لها طول وعرض وارتفاع، وتُوصف بعدد أوجهها وحوافها ورؤوسها وبشكل شبكتها المسطحة عند فردها."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: الأشكال الثلاثية الأ</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">الأشكال الثلاثية الأبعاد (3D) مجسمات لها طول وعرض وارتفاع، وتُوصف بعدد أوجهها وحوافها ورؤوسها وبشكل شبكتها المسطحة عند فردها.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ كل ٦ مربعات متصلة تصنع مكعبًا."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "بعض الترتيبات لا تطوى إلى مكعب، مثل ٦ مربعات في صف واحد."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ كل ٦ مربعات متصلة تصنع مكعبًا.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">بعض الترتيبات لا تطوى إلى مكعب، مثل ٦ مربعات في صف واحد.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: عدد أحرف الهرم الرباعي:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: ٨."], [14.5, "٤ في القاعدة و٤ جانبية."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عدد أحرف الهرم الرباعي:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: ٨</div><div class=\"sent\" data-t=\"14.5\">٤ في القاعدة و٤ جانبية.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الهرم الرباعي له ٥ رؤوس."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "٤ في القاعدة و١ في القمة."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الهرم الرباعي له ٥ رؤوس.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">٤ في القاعدة و١ في القمة.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "اصنع شبكة منشور ثلاثي واطوها."], [8.5, "قارن بين علب مختلفة وصنّفها: منشور أم هرم أم غير ذلك."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ اصنع شبكة منشور ثلاثي واطوها.</div><div class=\"line\" data-t=\"8.5\">✎ قارن بين علب مختلفة وصنّفها: منشور أم هرم أم غير ذلك.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:40.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة."], [11.0, "الهرم له قاعدة واحدة وأوجه جانبية مثلثة تلتقي في رأس."], [18.5, "شبكة المكعب ٦ مربعات متصلة بطريقة معينة."], [24.5, "نسمي المنشور والهرم حسب شكل القاعدة: منشور ثلاثي، هرم رباعي."], [32.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة.</div><div class=\"sent\" data-t=\"11.0\">• الهرم له قاعدة واحدة وأوجه جانبية مثلثة تلتقي في رأس.</div><div class=\"sent\" data-t=\"18.5\">• شبكة المكعب ٦ مربعات متصلة بطريقة معينة.</div><div class=\"sent\" data-t=\"24.5\">• نسمي المنشور والهرم حسب شكل القاعدة: منشور ثلاثي، هرم رباعي.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"الأشكال الثلاثية الأبعاد (3D) مجسمات لها طول وعرض وارتفاع، وتُوصف بعدد أوجهها وحوافها ورؤوسها وبشكل شبكتها المسطحة عند فردها."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">الأشكال الثلاثية الأبعاد (3D) مجسمات لها طول وعرض وارتفاع، وتُوصف بعدد أوجهها وحوافها ورؤوسها وبشكل شبكتها المسطحة عند فردها.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">المنشور له قاعدتان متطابقتان متوازيتان وأوجه جانبية مستطيلة.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

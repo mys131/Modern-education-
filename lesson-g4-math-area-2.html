@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">المساحة = عدد الوحدات المربعة داخل الشكل | مساحة المستطيل = الطول × العرض (سم² أو م²)</div>
-        <h2>تريد أسرتك شراء سجادة جديدة لغرفة الجلوس؛ كيف نحسب مقدار السطح الذي ستغطيه السجادة بالضبط؟ بحساب «المساحة»!</h2>
-        <p>تعرّف مفاهيم درس المساحة (٢) بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">المساحة (٢)</div>
+        <h2>هيا نتعلّم درس «المساحة (٢)» خطوة بخطوة.</h2>
+        <p>نتعلم المساحة: المساحة هي مقدار السطح الذي يغطيه الشكل، ونقيسها بعدّ الوحدات المربعة، ونقيسها بالسنتيمتر المربع (سم²) والمتر المربع (م²)، ونجد مساحة المستطيل بضرب الطول في العرض.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"تريد أسرتك شراء سجادة جديدة لغرفة الجلوس؛ كيف نحسب مقدار السطح الذي ستغطيه السجادة بالضبط؟ بحساب «المساحة»!"],
-      [10,"المساحة هي عدد المربعات التي تغطي السطح الداخلي للشكل (وليست الإطار الخارجي!)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «المساحة (٢)» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","المساحة (٢)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المساحة هي عدد المربعات </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات المساحة مربعة: سنت</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مساحة المستطيل = الطول ×</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب مساحة شكل غير منتظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة (٢)</text></svg><div class=\"callout\" data-t=\"0\">المساحة هي عدد المربعات التي تغطي السطح الداخلي للشكل (وليست الإطار الخارجي!).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:26.5,
+    caps:[[0.0, "هيا نتعلّم درس «المساحة (٢)»."], [5.0, "نتعلم المساحة: المساحة هي مقدار السطح الذي يغطيه الشكل."], [12.0, "ونقيسها بعدّ الوحدات المربعة، ونقيسها بالسنتيمتر المربع (سم²) والمتر المربع (م²)، ونجد مساحة المستطيل بضرب الطول في العرض."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">٢</text></g></svg><div class=\"callout rule\" data-t=\"0\">المساحة (٢)</div><div class=\"sent\" data-t=\"5.0\">نتعلم المساحة: المساحة هي مقدار السطح الذي يغطيه الشكل.</div><div class=\"sent\" data-t=\"12.0\">ونقيسها بعدّ الوحدات المربعة، ونقيسها بالسنتيمتر المربع (سم²) والمتر المربع (م²)، ونجد مساحة المستطيل بضرب الطول في العرض.</div></div>"});
 
-  S.push({title:"ما هي المساحة؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"تخيّل أنك تبلّط أرضية غرفة ببلاطات مربعة؛ عدد البلاطات التي تغطي الأرضية هو «المساحة»!"],
-      [11,"نستخدم وحدة «السنتيمتر المربع» (سم²) للأشكال الصغيرة، و«المتر المربع» (م²) للغرف والملاعب."],
-      [22,"لاحظ الرقم الصغير (²) الذي يدل على أن الوحدة مربعة!"]
-    ],
-    html:head("٢","تغطية السطح الداخلي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هي المساحة؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تخيّل أنك تبلّط أرضية غرفة ببلاطات مربعة؛ عدد البلاطات التي تغطي الأرضية هو «المساحة»!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل.</div></div>"});
 
-  S.push({title:"العدّ على شبكة المربعات", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"لإيجاد مساحة شكل مرسوم على شبكة مربعات (كل مربع = ١ سم²)، نعدّ المربعات داخل الشكل!"],
-      [11,"إذا كان هناك أنصاف مربعات (مثلثات)، كل نصفين معًا يساويان ١ سم²!"],
-      [22,"العدّ الدقيق ينفع لكل الأشكال حتى غير المنتظمة!"]
-    ],
-    html:head("٣","الطريقة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المساحة هي عدد المربعات </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات المساحة مربعة: سنت</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مساحة المستطيل = الطول ×</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب مساحة شكل غير منتظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة (٢)</text></svg><div class=\"callout\" data-t=\"0\">لإيجاد مساحة شكل مرسوم على شبكة مربعات (كل مربع = ١ سم²)، نعدّ المربعات داخل الشكل!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "مساحة المستطيل = الطول × العرض: ٥ سم × ٣ سم = ١٥ سم²."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مساحة المستطيل = الطول × العرض: ٥ سم × ٣ سم = ١٥ سم².</div></div>"});
 
-  S.push({title:"قاعدة مساحة المستطيل", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"بدل عدّ ٤٠ مربعًا واحدًا تلو الآخر في مستطيل طوله ٨ سم وعرضه ٥ سم:"],
-      [11,"نضرب فورًا: المساحة = الطول × العرض = ٨ × ٥ = ٤٠ سم²!"],
-      [22,"كم هي سريعة وممتعة هذه القاعدة!"]
-    ],
-    html:head("٤","الطول × العرض!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قاعدة مساحة المستطيل</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المساحة هي عدد المربعات التي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">وحدات المساحة مربعة: سنتيمتر</text></svg><div class=\"callout\" data-t=\"0\">بدل عدّ ٤٠ مربعًا واحدًا تلو الآخر في مستطيل طوله ٨ سم وعرضه ٥ سم:</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "مساحة المربع = الضلع × الضلع."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مساحة المربع = الضلع × الضلع.</div></div>"});
 
-  S.push({title:"قاعدة مساحة المربع", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"المربع أضلاعه كلها متساوية؛ فإذا كان طول ضلعه ٦ سم:"],
-      [11,"المساحة = ٦ × ٦ = ٣٦ سم²!"],
-      [22,"وتذكر دائمًا كتابة الوحدة المربعة (سم² أو م²) بعد الرقم!"]
-    ],
-    html:head("٥","الضلع × نفسه")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قاعدة مساحة المربع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">المربع أضلاعه كلها متساوية؛ فإذا كان طول ضلعه ٦ سم:</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نقدّر مساحة الأشكال غير المنتظمة بعد المربعات الكاملة وأنصاف المربعات."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقدّر مساحة الأشكال غير المنتظمة بعد المربعات الكاملة وأنصاف المربعات.</div></div>"});
 
-  S.push({title:"مساحة الأشكال المركبة", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"لو كان لدينا شكل على هيئة حرف L، كيف نحسب مساحته؟"],
-      [11,"نقسّمه بخط وهمي إلى مستطيلين صغيرين، نحسب مساحة كل مستطيل، ثم نجمعهما معًا!"],
-      [22,"التقسيم يحوّل الشكل الصعب إلى مستطيلين سهلين!"]
-    ],
-    html:head("٦","قسّم ثم اجمع!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">المساحة هي عدد المربعات </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات المساحة مربعة: سنت</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مساحة المستطيل = الطول ×</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب مساحة شكل غير منتظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة (٢)</text></svg><div class=\"callout\" data-t=\"0\">لو كان لدينا شكل على هيئة حرف L، كيف نحسب مساحته؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: مستطيل مساحته ٢٠ سم² وطوله ٥ سم. عرضه:"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: ٤ سم."], [17.0, "٢٠ ÷ ٥."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مستطيل مساحته ٢٠ سم² وطوله ٥ سم. عرضه:</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: ٤ سم</div><div class=\"sent\" data-t=\"17.0\">٢٠ ÷ ٥.</div></div>"});
 
-  S.push({title:"أشكال مختلفة بنفس المساحة", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"هل يمكن لمستطيلين مختلفين أن تكون لهما نفس المساحة ١٢ سم²؟ نعم!"],
-      [11,"مستطيل (٦ × ٢ = ١٢ سم²) ومستطيل (٤ × ٣ = ١٢ سم²) ومستطيل (١٢ × ١ = ١٢ سم²)!"],
-      [22,"كلها تغطي ١٢ مربعًا تمامًا!"]
-    ],
-    html:head("٧","تحدّي الأذكياء!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">أشكال مختلفة بنفس المساحة</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المساحة هي عدد المربعات التي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">وحدات المساحة مربعة: سنتيمتر</text></svg><div class=\"callout\" data-t=\"0\">هل يمكن لمستطيلين مختلفين أن تكون لهما نفس المساحة ١٢ سم²؟ نعم!</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مستطيلان مختلفان قد تكون مساحتهما متساوية."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "مثل ٢ × ٦ و ٣ × ٤ كلاهما ١٢."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مستطيلان مختلفان قد تكون مساحتهما متساوية.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">مثل ٢ × ٦ و ٣ × ٤ كلاهما ١٢.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «المساحة (٢)» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"المساحة هي مقدار السطح الداخلي الذي يغطيه الشكل وتُقاس بالوحدات المربعة (سم² أو م²)، ومساحة المستطيل = الطول × العرض."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: المساحة (٢)</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">المساحة هي مقدار السطح الداخلي الذي يغطيه الشكل وتُقاس بالوحدات المربعة (سم² أو م²)، ومساحة المستطيل = الطول × العرض.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:31.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مساحة مستطيل ٧ سم × ٢ سم = ٩ سم²."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة خاطئة."], [20.0, "المساحة ٧ × ٢ = ١٤ سم²، و ٩ هو مجموع البعدين."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مساحة مستطيل ٧ سم × ٢ سم = ٩ سم².</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"20.0\">المساحة ٧ × ٢ = ١٤ سم²، و ٩ هو مجموع البعدين.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: أرضية غرفة ٤ م × ٤ م. كم بلاطة مساحتها ١ م² نحتاج؟"], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: ١٦."], [19.0, "٤ × ٤."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">أرضية غرفة ٤ م × ٤ م. كم بلاطة مساحتها ١ م² نحتاج؟</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: ١٦</div><div class=\"sent\" data-t=\"19.0\">٤ × ٤.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ نصفا مربعين يساويان مربعًا كاملًا عند تقدير المساحة."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ نصفا مربعين يساويان مربعًا كاملًا عند تقدير المساحة.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">صحيح.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:26.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "ارسم مستطيلات مختلفة مساحتها ١٢ وحدة مربعة على ورق المربعات."], [11.0, "قدر مساحة كف يدك بوضعها على ورق مربعات."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ ارسم مستطيلات مختلفة مساحتها ١٢ وحدة مربعة على ورق المربعات.</div><div class=\"line\" data-t=\"11.0\">✎ قدر مساحة كف يدك بوضعها على ورق مربعات.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل."], [12.5, "مساحة المستطيل = الطول × العرض: ٥ سم × ٣ سم = ١٥ سم²."], [22.0, "مساحة المربع = الضلع × الضلع."], [27.5, "نقدّر مساحة الأشكال غير المنتظمة بعد المربعات الكاملة وأنصاف المربعات."], [35.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل.</div><div class=\"sent\" data-t=\"12.5\">• مساحة المستطيل = الطول × العرض: ٥ سم × ٣ سم = ١٥ سم².</div><div class=\"sent\" data-t=\"22.0\">• مساحة المربع = الضلع × الضلع.</div><div class=\"sent\" data-t=\"27.5\">• نقدّر مساحة الأشكال غير المنتظمة بعد المربعات الكاملة وأنصاف المربعات.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المساحة هي مقدار السطح الداخلي الذي يغطيه الشكل وتُقاس بالوحدات المربعة (سم² أو م²)، ومساحة المستطيل = الطول × العرض."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">المساحة هي مقدار السطح الداخلي الذي يغطيه الشكل وتُقاس بالوحدات المربعة (سم² أو م²)، ومساحة المستطيل = الطول × العرض.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">المساحة = عدد المربعات التي تغطي الشكل دون فراغ أو تداخل.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">في آلات النفخ: عمود هواء قصير ← اهتزاز أسرع ← درجة عالية · عمود هواء طويل ← درجة منخفضة</div>
-        <h2>عندما تنفخ فوق فوهة قارورة ماء فارغة تصدر نغمةً غليظة، وإذا ملأت نصفها بالماء ونفخت فوقها تصدر نغمةً حادة! كيف تعمل «آلات النفخ»؟</h2>
-        <p>تعرّف مفاهيم درس الاستمتاع بآلات النفخ بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">الاستمتاع بآلات النفخ</div>
+        <h2>هيا نتعلّم درس «الاستمتاع بآلات النفخ» خطوة بخطوة.</h2>
+        <p>آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار. عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا). عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا). عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,45 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"عندما تنفخ فوق فوهة قارورة ماء فارغة تصدر نغمةً غليظة، وإذا ملأت نصفها بالماء ونفخت فوقها تصدر نغمةً حادة! كيف تعمل «آلات النفخ»؟"],
-      [10,"آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «الاستمتاع بآلات النفخ» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","الاستمتاع بآلات النفخ")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الاستمتاع بآلات النفخ</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">عندما تنفخ فوق فوهة قارورة ماء فارغة تصدر نغمةً غليظة، وإذا ملأت نصفها بالماء ونفخت فوقها تصدر نغمةً حادة! كيف تعمل «آلات النفخ»؟</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:47.5,
+    caps:[[0.0, "هيا نتعلّم درس «الاستمتاع بآلات النفخ»."], [5.5, "آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار."], [16.5, "عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا)."], [24.5, "عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا)."], [32.5, "عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!"]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">الاستمتاع بآلات النفخ</div><div class=\"sent\" data-t=\"5.5\">آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار.</div><div class=\"sent\" data-t=\"16.5\">عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا).</div><div class=\"sent\" data-t=\"24.5\">عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا).</div><div class=\"sent\" data-t=\"32.5\">عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!</div></div>"});
 
-  S.push({title:"كيف تعمل آلات النفخ؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"في الناي والصفارة والقربة، عندما ننفخ بداخلها أو عبر فوهتها، يبدأ الهواء داخل الأنبوب بالاهتزاز!"],
-      [11,"اهتزاز عمود الهواء هذا هو الذي ينتج الصوت الجميل."],
-      [22,"إذن: في الإيقاع يهتز الغشاء، وفي النفخ يهتز «عمود الهواء»!"]
-    ],
-    html:head("٢","اهتزاز عمود الهواء!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كيف تعمل آلات النفخ؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">اهتزاز عمود الهواء هذا هو الذي ينتج الصوت الجميل.</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار.</div></div>"});
 
-  S.push({title:"طول عمود الهواء ودرجة الصوت", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"أحضر مصاصتي شرب، واقصص إحداهما لتكون قصيرة، ثم انفخ عبرهما!"],
-      [11,"المصاصة القصيرة فيها عمود هواء قصير يهتز بسرعة ← صوت حاد (درجة عالية)!"],
-      [22,"والمصاصة الطويلة فيها عمود هواء طويل يهتز ببطء ← صوت غليظ (درجة منخفضة)!"]
-    ],
-    html:head("٣","قصير = عالٍ · طويل = منخفض")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">طول عمود الهواء ودرجة الصوت</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">أحضر مصاصتي شرب، واقصص إحداهما لتكون قصيرة، ثم انفخ عبرهما!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا)."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا).</div></div>"});
 
-  S.push({title:"تجربة القوارير بالنفخ", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"عندما «ننفخ» فوق فوهة قارورة: الذي يهتز هو «عمود الهواء» فوق الماء!"],
-      [11,"القارورة الممتلئة بالماء أكثر يكون فيها عمود هواء «أقصر» ← فتصدر درجة عالية عند النفخ!"],
-      [22,"والقارورة الفارغة فيها عمود هواء «طويل» ← فتصدر درجة منخفضة عند النفخ!"]
-    ],
-    html:head("٤","انتبه للفرق عن الطرق!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تجربة القوارير بالنفخ</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q115,65 170,100 T280,100 T390,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات أبطأ ← درجة منخفضة أو صوت هادئ</text></svg><div class=\"callout\" data-t=\"0\">عندما «ننفخ» فوق فوهة قارورة: الذي يهتز هو «عمود الهواء» فوق الماء!</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا)."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا).</div></div>"});
 
-  S.push({title:"سرّ الثقوب في الناي", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"لماذا نرى ثقوبًا على طول الناي أو الفلوت ويغطيها العازف بأصابعه؟"],
-      [11,"عندما يغطي العازف كل الثقوب يصبح عمود الهواء طويلًا ← درجة منخفضة!"],
-      [22,"وعندما يفتح الثقوب يخرج الهواء أقرب فيقصر عمود الهواء ← فترتفع درجة الصوت!"]
-    ],
-    html:head("٥","تغيير طول عمود الهواء")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">سرّ الثقوب في الناي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">لماذا نرى ثقوبًا على طول الناي أو الفلوت ويغطيها العازف بأصابعه؟</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!"]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!</div></div>"});
 
-  S.push({title:"مقارنة سريعة: النفخ مقابل الطرق", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"في قارورة مملوءة ماءً كثيرًا: عند النفخ فوقها (يهتز الهواء القصير) ← درجة عالية!"],
-      [11,"أما عند طرقها بملعقة (يهتز الزجاج والماء الثقيل) ← درجة منخفضة!"],
-      [22,"فهم «ما الجزء الذي يهتز» يحل هذا اللغز بسهولة!"]
-    ],
-    html:head("٦","تحدّي الأذكياء!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">آلات النفخ تصدر الصوت عن</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عمود الهواء القصير يهتز </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عمود الهواء الطويل يهتز </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند النفخ فوق قارورة ممت</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">الاستمتاع بآلات النفخ</text></svg><div class=\"callout\" data-t=\"0\">في قارورة مملوءة ماءً كثيرًا: عند النفخ فوقها (يهتز الهواء القصير) ← درجة عالية!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:32.0,
+    caps:[[0.0, "مثال محلول: عند إغلاق جميع ثقوب الناي والنفخ فيه، يكون عمود الهواء في أطول حالة فتكون درجة الصوت:"], [11.5, "فكّر قليلًا قبل أن نرى الحل."], [17.0, "الجواب: أخفض ما يمكن (الأغلظ)."], [22.0, "أطول عمود هواء يهتز بأبطأ سرعة فتكون الدرجة منخفضة."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عند إغلاق جميع ثقوب الناي والنفخ فيه، يكون عمود الهواء في أطول حالة فتكون درجة الصوت:</div><div class=\"callout rule\" data-t=\"17.0\">الجواب: أخفض ما يمكن (الأغلظ)</div><div class=\"sent\" data-t=\"22.0\">أطول عمود هواء يهتز بأبطأ سرعة فتكون الدرجة منخفضة.</div></div>"});
 
-  S.push({title:"تصميم آلة نفخ بسيطة", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"يمكنك صنع آلة «البان فلوت» (مجموعة أنابيب متدرجة الطول) بلصق ٥ مصاصات من الطويلة إلى القصيرة."],
-      [11,"بالنفخ فوقها ستعزف نغمات متدرجة من المنخفضة إلى العالية!"],
-      [22,"هكذا يجمع العلم بين الفهم والمتعة والإبداع!"]
-    ],
-    html:head("٧","صفارة من المصاصات")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تصميم آلة نفخ بسيطة</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">آلات النفخ تصدر الصوت عن طري</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">عند النفخ فوق قارورة ممتلئة </text></svg><div class=\"callout\" data-t=\"0\">يمكنك صنع آلة «البان فلوت» (مجموعة أنابيب متدرجة الطول) بلصق ٥ مصاصات من الطويلة إلى القصيرة.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:30.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ في آلات النفخ، كلما كان عمود الهواء أقصر ارتفعت درجة الصوت."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "عمود الهواء القصير يهتز بسرعة أكبر من الطويل"]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ في آلات النفخ، كلما كان عمود الهواء أقصر ارتفعت درجة الصوت.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">عمود الهواء القصير يهتز بسرعة أكبر من الطويل</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «الاستمتاع بآلات النفخ» لنربطه بالقاعدة العلمية التي تعلمناها."],
-      [10,"في آلات النفخ (كالناي والصفارة والقوارير)، يهتز عمود الهواء داخل الأنبوب؛ فكلما قصر عمود الهواء ارتفعت درجة الصوت، وكلما طال انخفضت."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: الاستمتاع بآلات النف</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم دقيق</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الدليل</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مثال وتجربة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تطبيق يومي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">في آلات النفخ (كالناي والصفارة والقوارير)، يهتز عمود الهواء داخل الأنبوب؛ فكلما قصر عمود الهواء ارتفعت درجة الصوت، وكلما طال انخفضت.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:36.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ عند النفخ فوق فوهة قارورة فارغة يكون الصوت أعلى درجة منه فوق قارورة ممتلئة بالماء تقريبًا."], [13.5, "فكّر قليلًا قبل أن نرى الحل."], [19.0, "الجواب: العبارة خاطئة."], [23.0, "الفارغة فيها عمود هواء طويل فتصدر درجة منخفضة، أما الممتلئة فهواؤها قصير فتصدر درجة عالية"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ عند النفخ فوق فوهة قارورة فارغة يكون الصوت أعلى درجة منه فوق قارورة ممتلئة بالماء تقريبًا.</div><div class=\"callout rule\" data-t=\"19.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"23.0\">الفارغة فيها عمود هواء طويل فتصدر درجة منخفضة، أما الممتلئة فهواؤها قصير فتصدر درجة عالية</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"٩", kind:'lesson', dur:38.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "ما الجزء الذي يهتز ليُصدر الصوت في آلات النفخ؟"], [10.5, "كيف تتحكم الثقوب الموجودة في الناي أو المسجّل الموسيقي في تغيير درجة الصوت؟"], [19.5, "قارن بين درجة الصوت عند النفخ فوق قارورة فارغة وقارورة مملوءة ثلاثة أرباعها بالماء."]],
+    html:head("٩","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ ما الجزء الذي يهتز ليُصدر الصوت في آلات النفخ؟</div><div class=\"line\" data-t=\"10.5\">✎ كيف تتحكم الثقوب الموجودة في الناي أو المسجّل الموسيقي في تغيير درجة الصوت؟</div><div class=\"line\" data-t=\"19.5\">✎ قارن بين درجة الصوت عند النفخ فوق قارورة فارغة وقارورة مملوءة ثلاثة أرباعها بالماء.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٠", kind:'lesson', dur:52.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار."], [15.5, "عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا)."], [23.5, "عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا)."], [31.5, "عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!"], [43.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٠","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار.</div><div class=\"sent\" data-t=\"15.5\">• عمود الهواء القصير يهتز أسرع ← يصدر صوتًا عالي الدرجة (حادًا).</div><div class=\"sent\" data-t=\"23.5\">• عمود الهواء الطويل يهتز أبطأ ← يصدر صوتًا منخفض الدرجة (غليظًا).</div><div class=\"sent\" data-t=\"31.5\">• عند النفخ فوق قارورة ممتلئة بالماء حتى قرب فوهتها، يكون عمود الهواء المتبقي قصيرًا جدًا فيصدر أعلى درجة صوت!</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +406,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"في آلات النفخ (كالناي والصفارة والقوارير)، يهتز عمود الهواء داخل الأنبوب؛ فكلما قصر عمود الهواء ارتفعت درجة الصوت، وكلما طال انخفضت."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-9/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-9/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">في آلات النفخ (كالناي والصفارة والقوارير)، يهتز عمود الهواء داخل الأنبوب؛ فكلما قصر عمود الهواء ارتفعت درجة الصوت، وكلما طال انخفضت.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">آلات النفخ تصدر الصوت عن طريق اهتزاز عمود الهواء الموجود بداخلها عند النفخ مثل الناي والصفارة والمزمار.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

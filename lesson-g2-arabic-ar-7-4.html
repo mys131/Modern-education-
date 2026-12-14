@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل</div>
-        <h2>هيا نتقن درس «أسماء الإشارة (هذا، هذه، هؤلاء)» خطوة بخطوة بأمثلة واضحة من منهج سلطنة عُمان!</h2>
-        <p>تعرّف مفاهيم درس أسماء الإشارة (هذا، هذه، هؤلاء) بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">أسماء الإشارة (هذا، هذه، هؤلاء)</div>
+        <h2>هيا نتعلّم درس «أسماء الإشارة (هذا، هذه، هؤلاء)» خطوة بخطوة.</h2>
+        <p>نتعرف على أسماء الإشارة: هَذَا (للمفرد المذكر القريب)، هَذِهِ (للمفردة المؤنثة القريبة)، هَؤُلَاءِ (للجمع القريب)، ونشير بها إلى الأشياء والأشخاص.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,57 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"هيا نتقن درس «أسماء الإشارة (هذا، هذه، هؤلاء)» خطوة بخطوة بأمثلة واضحة من منهج سلطنة عُمان!"],
-      [10,"نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «أسماء الإشارة (هذا، هذه، هؤلاء)» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","أسماء الإشارة (هذا، هذه، هؤلاء)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقول هذا جملٌ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة هذا</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">أسماء الإشارة هذا</text></svg><div class=\"callout\" data-t=\"0\">هيا نتقن درس «أسماء الإشارة (هذا، هذه، هؤلاء)» خطوة بخطوة بأمثلة واضحة من منهج سلطنة عُمان!</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "هيا نتعلّم درس «أسماء الإشارة (هذا، هذه، هؤلاء)»."], [6.5, "نتعرف على أسماء الإشارة: هَذَا (للمفرد المذكر القريب)، هَذِهِ (للمفردة المؤنثة القريبة)، هَؤُلَاءِ (للجمع القريب)."], [16.5, "ونشير بها إلى الأشياء والأشخاص."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أسماء الإشارة (هذا، هذه، هؤلاء)</div><div class=\"sent\" data-t=\"6.5\">نتعرف على أسماء الإشارة: هَذَا (للمفرد المذكر القريب)، هَذِهِ (للمفردة المؤنثة القريبة)، هَؤُلَاءِ (للجمع القريب).</div><div class=\"sent\" data-t=\"16.5\">ونشير بها إلى الأشياء والأشخاص.</div></div>"});
 
-  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»."],
-      [11,"الإجابة الصحيحة: هؤلاء."],
-      [22,"مثال تطبيقي: هؤلاء."]
-    ],
-    html:head("٢","الفكرة الأولى — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الفكرة الأولى</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">نقول هذا جملٌ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الخلاصة المركّزة هذا</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "هَذَا: للمفرد المذكر: هَذَا قَلَمٌ."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هَذَا: للمفرد المذكر: هَذَا قَلَمٌ.</div></div>"});
 
-  S.push({title:"القاعدة والتطبيق", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"الخلاصة المركّزة: هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل."],
-      [11,"التفسير الصحيح: نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».."],
-      [22,"انتبه للفرق: نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ». وليس عكس القاعدة تمامًا."]
-    ],
-    html:head("٣","القاعدة والتطبيق — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقول هذا جملٌ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة هذا</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">أسماء الإشارة هذا</text></svg><div class=\"callout\" data-t=\"0\">الخلاصة المركّزة: هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل.</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "هَذِهِ: للمفرد المؤنث: هَذِهِ وَرْدَةٌ."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هَذِهِ: للمفرد المؤنث: هَذِهِ وَرْدَةٌ.</div></div>"});
 
-  S.push({title:"التحليل والمثال", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقطة أساسية (١): أكمل: «... تلاميذُ الصف الثاني» ← هؤلاء."],
-      [11,"النتيجة الدقيقة: هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل."],
-      [22,"يظهر ذلك عمليًا في هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل."]
-    ],
-    html:head("٤","التحليل والمثال — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التحليل والمثال</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">نقول هذا جملٌ</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">الخلاصة المركّزة هذا</text></svg><div class=\"callout\" data-t=\"0\">نقطة أساسية (١): أكمل: «... تلاميذُ الصف الثاني» ← هؤلاء.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "هَؤُلَاءِ: للجمع من الناس، مذكرًا ومؤنثًا: هَؤُلَاءِ طُلَّابٌ، هَؤُلَاءِ طَالِبَاتٌ."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هَؤُلَاءِ: للجمع من الناس، مذكرًا ومؤنثًا: هَؤُلَاءِ طُلَّابٌ، هَؤُلَاءِ طَالِبَاتٌ.</div></div>"});
 
-  S.push({title:"التثبيت والفهم", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقطة أساسية (٢): ما الفكرة الرئيسة في درس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».."],
-      [11,"نقطة أساسية (٢): ما الفكرة الرئيسة في درس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».."],
-      [22,"النتيجة الدقيقة: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»..."]
-    ],
-    html:head("٥","التثبيت والفهم — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التثبيت والفهم</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">نقطة أساسية (٢): ما الفكرة الرئيسة في درس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»..</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نكتب «هَذَا، هَذِهِ، هَؤُلَاءِ» دون ألف بعد الهاء."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نكتب «هَذَا، هَذِهِ، هَؤُلَاءِ» دون ألف بعد الهاء.</div></div>"});
 
-  S.push({title:"الربط بالواقع", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل."],
-      [11,"تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل."],
-      [22,"تذكّر دائمًا: تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل.."]
-    ],
-    html:head("٦","الربط بالواقع — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الربط بالواقع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">نقول هذا جملٌ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الخلاصة المركّزة هذا</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «أسماء الإشارة (هذا، هذه، هؤلاء)»؟ ← هذا للمفرد المذكر، هذه للمفردة المؤنثة وجمع غير العاقل، وهؤلاء لجمع العاقل.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: أكمل: «__ مَدْرَسَةٌ كَبِيرَةٌ»."], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: هَذِهِ."], [14.5, "مدرسة مؤنث."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">أكمل: «__ مَدْرَسَةٌ كَبِيرَةٌ».</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: هَذِهِ</div><div class=\"sent\" data-t=\"14.5\">مدرسة مؤنث.</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»."],
-      [11,"أبرز محاور «أسماء الإشارة (هذا، هذه، هؤلاء)»: الفكرة الأولى والقاعدة والتطبيق والتحليل والمثال."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم أسماء الإشارة (هذا، هذه، هؤلاء) يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقول هذا جملٌ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة هذا</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">أسماء الإشارة هذا</text></svg><div class=\"callout\" data-t=\"0\">نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ «هَؤُلَاءِ لَاعِبُونَ» جملة صحيحة."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: العبارة صحيحة."], [17.0, "هؤلاء للجمع."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ «هَؤُلَاءِ لَاعِبُونَ» جملة صحيحة.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.0\">هؤلاء للجمع.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «أسماء الإشارة (هذا، هذه، هؤلاء)» لنربط القاعدة بالتطبيق العملي."],
-      [10,"نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الفكرة الأولى</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القاعدة والتطبيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">الربط بالواقع</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ نقول: «هَذَا شَجَرَةٌ»."], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: العبارة خاطئة."], [16.5, "نقول: «هَذِهِ شَجَرَةٌ» لأن شجرة مؤنث."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ نقول: «هَذَا شَجَرَةٌ».</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"16.5\">نقول: «هَذِهِ شَجَرَةٌ» لأن شجرة مؤنث.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: الكتابة الصحيحة:"], [4.5, "فكّر قليلًا قبل أن نرى الحل."], [10.0, "الجواب: هَذَا."], [13.5, "لا تكتب الألف بعد الهاء."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الكتابة الصحيحة:</div><div class=\"callout rule\" data-t=\"10.0\">الجواب: هَذَا</div><div class=\"sent\" data-t=\"13.5\">لا تكتب الألف بعد الهاء.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ «هَذِهِ» نشير بها إلى المؤنث المفرد القريب."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ «هَذِهِ» نشير بها إلى المؤنث المفرد القريب.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">صحيح.</div></div>"});
+
+  S.push({title:"مثال محلول ٦", n:"١١", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: أكمل: «__ مُعَلِّمَاتٌ نَشِيطَاتٌ»."], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: هَؤُلَاءِ."], [14.5, "الجمع."]],
+    html:head("١١","مثال محلول ٦")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">أكمل: «__ مُعَلِّمَاتٌ نَشِيطَاتٌ».</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: هَؤُلَاءِ</div><div class=\"sent\" data-t=\"14.5\">الجمع.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٢", kind:'lesson', dur:27.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "أشر إلى عشرة أشياء في الصف وقل جملة باسم الإشارة المناسب."], [11.5, "اكتب ثلاث جمل عن صورة أسرتك بأسماء الإشارة."]],
+    html:head("١٢","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ أشر إلى عشرة أشياء في الصف وقل جملة باسم الإشارة المناسب.</div><div class=\"line\" data-t=\"11.5\">✎ اكتب ثلاث جمل عن صورة أسرتك بأسماء الإشارة.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٣", kind:'lesson', dur:37.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "هَذَا: للمفرد المذكر: هَذَا قَلَمٌ."], [9.5, "هَذِهِ: للمفرد المؤنث: هَذِهِ وَرْدَةٌ."], [14.5, "هَؤُلَاءِ: للجمع من الناس، مذكرًا ومؤنثًا: هَؤُلَاءِ طُلَّابٌ، هَؤُلَاءِ طَالِبَاتٌ."], [22.0, "نكتب «هَذَا، هَذِهِ، هَؤُلَاءِ» دون ألف بعد الهاء."], [28.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٣","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• هَذَا: للمفرد المذكر: هَذَا قَلَمٌ.</div><div class=\"sent\" data-t=\"9.5\">• هَذِهِ: للمفرد المؤنث: هَذِهِ وَرْدَةٌ.</div><div class=\"sent\" data-t=\"14.5\">• هَؤُلَاءِ: للجمع من الناس، مذكرًا ومؤنثًا: هَؤُلَاءِ طُلَّابٌ، هَؤُلَاءِ طَالِبَاتٌ.</div><div class=\"sent\" data-t=\"22.0\">• نكتب «هَذَا، هَذِهِ، هَؤُلَاءِ» دون ألف بعد الهاء.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +418,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ»."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"هَذَا: للمفرد المذكر: هَذَا قَلَمٌ."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +426,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g2-arabic-2-u7-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g2-arabic-2-u7-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">نقول: «هذا جملٌ»، «هذه نخلةٌ»، «هذه أقلامٌ»، «هؤلاء أصدقاءٌ».</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">هَذَا: للمفرد المذكر: هَذَا قَلَمٌ.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */
