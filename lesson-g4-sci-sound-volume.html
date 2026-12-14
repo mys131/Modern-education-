@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">شدة الصوت تُقاس بجهاز «مقياس شدة الصوت» ووحدتها «الديسيبل (dB)»</div>
-        <h2>كيف يقيس العلماء شدة صوت السيارة أو الطائرة أو الهمس بدقة بدل الاكتفاء بقول «عالٍ» أو «منخفض»؟ نستخدم وحدة «الديسيبل»!</h2>
-        <p>تعرّف مفاهيم درس شدة الصوت بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">شدة الصوت</div>
+        <h2>هيا نتعلّم درس «شدة الصوت» خطوة بخطوة.</h2>
+        <p>شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ). الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter). وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB). الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل، وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,45 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"كيف يقيس العلماء شدة صوت السيارة أو الطائرة أو الهمس بدقة بدل الاكتفاء بقول «عالٍ» أو «منخفض»؟ نستخدم وحدة «الديسيبل»!"],
-      [10,"شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «شدة الصوت» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","شدة الصوت")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">شدة الصوت</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:47.5,
+    caps:[[0.0, "هيا نتعلّم درس «شدة الصوت»."], [5.0, "شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ)."], [14.5, "الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter)."], [23.5, "وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB)."], [30.0, "الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل."], [37.0, "وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!"]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">شدة الصوت</div><div class=\"sent\" data-t=\"5.0\">شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ).</div><div class=\"sent\" data-t=\"14.5\">الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter).</div><div class=\"sent\" data-t=\"23.5\">وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB).</div><div class=\"sent\" data-t=\"30.0\">الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل.</div><div class=\"sent\" data-t=\"37.0\">وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!</div></div>"});
 
-  S.push({title:"لماذا نقيس شدة الصوت؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"قد يرى طالب أن صوت الجرس «عالٍ جدًا»، بينما يراه آخر «متوسطًا»!"],
-      [11,"لذلك يستخدم العلماء والمهندسون أرقامًا دقيقة لقياس «شدة الصوت»."],
-      [22,"فالأرقام تجعل المقارنة عادلة وعلمية."]
-    ],
-    html:head("٢","الأرقام أدق من التخمين")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">لماذا نقيس شدة الصوت؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">قد يرى طالب أن صوت الجرس «عالٍ جدًا»، بينما يراه آخر «متوسطًا»!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16.5,
+    caps:[[0.0, "شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ)."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ).</div></div>"});
 
-  S.push({title:"جهاز قياس شدة الصوت", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"نستخدم جهازًا خاصًا يُسمّى «مقياس شدة الصوت» (ويتوفر أيضًا كتطبيقات تعليمية بسيطة)."],
-      [11,"تظهر على شاشته قراءة رقمية بوحدة تُسمّى «الديسيبل» (dB)."],
-      [22,"كلما زاد الرقم، كان الصوت أعلى وأقوى!"]
-    ],
-    html:head("٣","مقياس الديسيبل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">جهاز قياس شدة الصوت</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">نستخدم جهازًا خاصًا يُسمّى «مقياس شدة الصوت» (ويتوفر أيضًا كتطبيقات تعليمية بسيطة).</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16.5,
+    caps:[[0.0, "الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter)."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter).</div></div>"});
 
-  S.push({title:"مقياس الديسيبل في حياتنا", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"الهمس الهادئ ≈ ٢٠ إلى ٣٠ ديسيبل، والحديث العادي في الصف ≈ ٦٠ ديسيبل."],
-      [11,"المكنسة الكهربائية أو الشارع المزدحم ≈ ٧٥ إلى ٨٥ ديسيبل."],
-      [22,"أما الطائرة النفاثة عند الإقلاع فتتجاوز ١٢٠ إلى ١٣٠ ديسيبل!"]
-    ],
-    html:head("٤","أرقام تقريبية ممتعة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مقياس الديسيبل في حياتنا</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q115,65 170,100 T280,100 T390,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات أبطأ ← درجة منخفضة أو صوت هادئ</text></svg><div class=\"callout\" data-t=\"0\">الهمس الهادئ ≈ ٢٠ إلى ٣٠ ديسيبل، والحديث العادي في الصف ≈ ٦٠ ديسيبل.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16.5,
+    caps:[[0.0, "وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB)."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">dB</text></g></svg><div class=\"callout\" data-t=\"0\">وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB).</div></div>"});
 
-  S.push({title:"منطقة الخطر على الأذن!", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"يُحذّر الأطباء من التعرّض المتواصل لأصوات تزيد شدتها على ٨٥ ديسيبل."],
-      [11,"فالأصوات فوق هذا الحد قد تُتعب الأذن وتضعف السمع بمرور الوقت."],
-      [22,"والأصوات فوق ١٢٠ ديسيبل تسبب ألمًا فوريًا للأذن!"]
-    ],
-    html:head("٥","أعلى من ٨٥ ديسيبل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">منطقة الخطر على الأذن!</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">يُحذّر الأطباء من التعرّض المتواصل لأصوات تزيد شدتها على ٨٥ ديسيبل.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.5,
+    caps:[[0.0, "الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل."], [7.0, "وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!"]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل، وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!</div></div>"});
 
-  S.push({title:"قراءة الرسوم البيانية لشدة الصوت", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"في حصة العلوم نقيس شدة عدة أصوات ثم نرسم لها تمثيلًا بيانيًا بالأعمدة."],
-      [11,"العمود الأطول يمثّل الصوت الأعلى شدةً، والعمود الأقصر يمثّل الصوت الأهدأ."],
-      [22,"التمثيل البياني يجعل مقارنة الشدات سهلة بنظرة واحدة!"]
-    ],
-    html:head("٦","تمثيل بالأعمدة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">شدة الصوت هي مقياس لمدى </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الجهاز الذي يقيس شدة الص</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدة قياس شدة الصوت هي «</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الهمس نحو ٢٠–٣٠ ديسيبل، </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">شدة الصوت</text></svg><div class=\"callout\" data-t=\"0\">في حصة العلوم نقيس شدة عدة أصوات ثم نرسم لها تمثيلًا بيانيًا بالأعمدة.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: تبدأ الأصوات المستمرة بتشكيل خطر على السمع عادةً عند تجاوز:"], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: ٨٥ ديسيبل تقريبًا."], [18.5, "التعرض الطويل لأكثر من ٨٥ ديسيبل قد يضر الأذن."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">تبدأ الأصوات المستمرة بتشكيل خطر على السمع عادةً عند تجاوز:</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: ٨٥ ديسيبل تقريبًا</div><div class=\"sent\" data-t=\"18.5\">التعرض الطويل لأكثر من ٨٥ ديسيبل قد يضر الأذن.</div></div>"});
 
-  S.push({title:"خفض الشدة في مدرستنا", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"عندما تكون شدة الصوت في الصف معتدلة (حول ٥٠–٦٠ ديسيبل)، يركز الجميع ويفهمون الدرس بسعادة."],
-      [11,"أما الصراخ والضوضاء فيرفعان الديسيبل ويشوّشان التركيز."],
-      [22,"الهدوء يساعد على الإبداع والتعلم!"]
-    ],
-    html:head("٧","بيئة تعليمية هادئة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خفض الشدة في مدرستنا</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">شدة الصوت هي مقياس لمدى قوة </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">الهمس نحو ٢٠–٣٠ ديسيبل، الحد</text></svg><div class=\"callout\" data-t=\"0\">عندما تكون شدة الصوت في الصف معتدلة (حول ٥٠–٦٠ ديسيبل)، يركز الجميع ويفهمون الدرس بسعادة.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ تُقاس شدة الصوت بوحدة الديسيبل (dB)."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "وهي الوحدة المعتمدة عالميًا لقياس قوة الصوت"]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ تُقاس شدة الصوت بوحدة الديسيبل (dB).</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">وهي الوحدة المعتمدة عالميًا لقياس قوة الصوت</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «شدة الصوت» لنربطه بالقاعدة العلمية التي تعلمناها."],
-      [10,"شدة الصوت تعبّر عن مدى قوة الصوت أو ضعفه، وتُقاس علميًا بجهاز مقياس شدة الصوت بوحدة الديسيبل (dB)."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: شدة الصوت</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم دقيق</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الدليل</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مثال وتجربة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تطبيق يومي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">شدة الصوت تعبّر عن مدى قوة الصوت أو ضعفه، وتُقاس علميًا بجهاز مقياس شدة الصوت بوحدة الديسيبل (dB).</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:30.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ كلما قلّ رقم الديسيبل كان الصوت أقوى وأكثر إزعاجًا."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة خاطئة."], [19.5, "العكس صحيح: كلما زاد رقم الديسيبل كان الصوت أقوى وأعلى"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ كلما قلّ رقم الديسيبل كان الصوت أقوى وأكثر إزعاجًا.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"19.5\">العكس صحيح: كلما زاد رقم الديسيبل كان الصوت أقوى وأعلى</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"٩", kind:'lesson', dur:38.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "ما اسم الجهاز المستخدم لقياس شدة الصوت؟ وما وحدة قياسها؟"], [11.0, "رتّب الأصوات التالية من الأقل إلى الأعلى شدةً بالديسيبل: طائرة نفاثة، همس، حديث عادي، مكنسة كهربائية."], [21.5, "عند أي مستوى ديسيبل تقريبًا تبدأ الأصوات بتشكيل خطر على السمع؟"]],
+    html:head("٩","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ ما اسم الجهاز المستخدم لقياس شدة الصوت؟ وما وحدة قياسها؟</div><div class=\"line\" data-t=\"11.0\">✎ رتّب الأصوات التالية من الأقل إلى الأعلى شدةً بالديسيبل: طائرة نفاثة، همس، حديث عادي، مكنسة كهربائية.</div><div class=\"line\" data-t=\"21.5\">✎ عند أي مستوى ديسيبل تقريبًا تبدأ الأصوات بتشكيل خطر على السمع؟</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٠", kind:'lesson', dur:49.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ)."], [14.0, "الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter)."], [23.0, "وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB)."], [29.5, "الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل، وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!"], [41.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٠","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ).</div><div class=\"sent\" data-t=\"14.0\">• الجهاز الذي يقيس شدة الصوت بدقة يُسمّى «مقياس شدة الصوت» (Sound Level Meter).</div><div class=\"sent\" data-t=\"23.0\">• وحدة قياس شدة الصوت هي «الديسيبل» ورمزها (dB).</div><div class=\"sent\" data-t=\"29.5\">• الهمس نحو ٢٠–٣٠ ديسيبل، الحديث العادي نحو ٦٠ ديسيبل، وفوق ٨٥ ديسيبل قد يضر السمع إذا استمر طويلًا!</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +406,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"شدة الصوت تعبّر عن مدى قوة الصوت أو ضعفه، وتُقاس علميًا بجهاز مقياس شدة الصوت بوحدة الديسيبل (dB)."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ)."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">شدة الصوت تعبّر عن مدى قوة الصوت أو ضعفه، وتُقاس علميًا بجهاز مقياس شدة الصوت بوحدة الديسيبل (dB).</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">شدة الصوت هي مقياس لمدى قوة الصوت أو ضعفه (هل هو خافت أم عالٍ).</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Phonics: r-Controlled Vowels (ar, or, er)</h2>
-        <p>شرح قصير لدرس «Phonics: r-Controlled Vowels (ar, or, er)»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Phonics: r-Controlled Vowels (ar, or, er)</div>
+        <h2>هيا نتعلّم درس «Phonics: r-Controlled Vowels (ar, or, er)» خطوة بخطوة.</h2>
+        <p>نتعلم الحروف المتحركة المتأثرة بحرف r: ar كما في car, star، و or كما في fork, horse، و er كما في her, teacher: حرف r يغير صوت الحرف المتحرك قبله.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,57 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Phonics: r-Controlled Vowels (ar, or, er)", n:"١", kind:"lesson", dur:23,
-    caps:[[0, "نتعلم الحروف المتحركة المتأثرة بحرف r: ar كما في car, star،"], [9, "و or كما في fork, horse، و er كما في her, teacher: حرف r يغير صوت الحرف المتحرك قبله."]],
-    html:head("١","Phonics: r-Controlled Vowels (ar, or, er)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم الحروف المتحركة المتأثرة بحرف r: ar كما في car, star،</div><div class=\"sent\" data-t=\"9\">و or كما في fork, horse، و er كما في her, teacher: حرف r يغير صوت الحرف المتحرك قبله.</div></div>"});
-  S.push({title:"ar says /ɑː/", n:"٢", kind:"lesson", dur:9,
-    caps:[[0, "ar says /ɑː/: car, star, park, farm, arm."]],
-    html:head("٢","ar says /ɑː/")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">ar says /ɑː/</div><div class=\"callout\" data-t=\"0\">car, star, park, farm, arm.</div></div>"});
-  S.push({title:"or says /ɔː/", n:"٣", kind:"lesson", dur:10,
-    caps:[[0, "or says /ɔː/: fork, horse, corn, sport, storm."]],
-    html:head("٣","or says /ɔː/")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">or says /ɔː/</div><div class=\"callout\" data-t=\"0\">fork, horse, corn, sport, storm.</div></div>"});
-  S.push({title:"er says /ɜː/ or /ə/", n:"٤", kind:"lesson", dur:11,
-    caps:[[0, "er says /ɜː/ or /ə/: her, herd, teacher, sister, summer."]],
-    html:head("٤","er says /ɜː/ or /ə/")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">er says /ɜː/ or /ə/</div><div class=\"callout\" data-t=\"0\">her, herd, teacher, sister, summer.</div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:10,
-    caps:[[0, "تذكّر: The r changes the vowel sound before it."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">The r changes the vowel sound before it.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:18,
-    caps:[[0, "Find three ar, three or and three er words in your book."], [9, "Make a chart with pictures for ar, or, er."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Find three ar, three or and three er words in your book.</div><div class=\"callout\" data-t=\"9\">Make a chart with pictures for ar, or, er.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:30.0,
+    caps:[[0.0, "هيا نتعلّم درس «Phonics: r-Controlled Vowels (ar, or, er)»."], [7.0, "نتعلم الحروف المتحركة المتأثرة بحرف r: ar كما في car, star."], [15.0, "و or كما في fork, horse، و er كما في her, teacher: حرف r يغير صوت الحرف المتحرك قبله."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Phonics: r-Controlled Vowels (ar, or, er)</div><div class=\"sent\" data-t=\"7.0\">نتعلم الحروف المتحركة المتأثرة بحرف r: ar كما في car, star.</div><div class=\"sent\" data-t=\"15.0\">و or كما في fork, horse، و er كما في her, teacher: حرف r يغير صوت الحرف المتحرك قبله.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "ar says /ɑː/: car, star, park, farm, arm."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"447.2\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"493.59999999999997\" y=\"98.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"39\" font-weight=\"900\">car</text></g><g data-t=\"1.3\"><rect x=\"340.4\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"386.79999999999995\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">star</text></g><g data-t=\"2.1\"><rect x=\"233.60000000000002\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">park</text></g><g data-t=\"2.9000000000000004\"><rect x=\"126.80000000000001\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"173.20000000000002\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">farm</text></g><g data-t=\"3.7\"><rect x=\"20.0\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"66.4\" y=\"98.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"39\" font-weight=\"900\">arm</text></g></svg><div class=\"callout\" data-t=\"0\">ar says /ɑː/: car, star, park, farm, arm.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "or says /ɔː/: fork, horse, corn, sport, storm."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"447.2\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"493.59999999999997\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">fork</text></g><g data-t=\"1.3\"><rect x=\"340.4\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"386.79999999999995\" y=\"93.05\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"23\" font-weight=\"900\">horse</text></g><g data-t=\"2.1\"><rect x=\"233.60000000000002\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">corn</text></g><g data-t=\"2.9000000000000004\"><rect x=\"126.80000000000001\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"173.20000000000002\" y=\"93.05\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"23\" font-weight=\"900\">sport</text></g><g data-t=\"3.7\"><rect x=\"20.0\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"66.4\" y=\"93.05\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"23\" font-weight=\"900\">storm</text></g></svg><div class=\"callout\" data-t=\"0\">or says /ɔː/: fork, horse, corn, sport, storm.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "er says /ɜː/ or /ə/: her, herd, teacher, sister, summer."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"447.2\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"493.59999999999997\" y=\"98.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"39\" font-weight=\"900\">her</text></g><g data-t=\"1.3\"><rect x=\"340.4\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"386.79999999999995\" y=\"95.15\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"29\" font-weight=\"900\">herd</text></g><g data-t=\"2.1\"><rect x=\"233.60000000000002\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"90.95\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"17\" font-weight=\"900\">teacher</text></g><g data-t=\"2.9000000000000004\"><rect x=\"126.80000000000001\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"173.20000000000002\" y=\"91.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">sister</text></g><g data-t=\"3.7\"><rect x=\"20.0\" y=\"30\" width=\"92.8\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"66.4\" y=\"91.65\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"19\" font-weight=\"900\">summer</text></g></svg><div class=\"callout\" data-t=\"0\">er says /ɜː/ or /ə/: her, herd, teacher, sister, summer.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "The r changes the vowel sound before it."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">The r changes the vowel sound before it.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: Complete: A c _ _ has four wheels."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: ar."], [16.5, "car."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Complete: A c _ _ has four wheels.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: ar</div><div class=\"sent\" data-t=\"16.5\">car.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Storm\" has the \"or\" sound."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Storm\" has the \"or\" sound.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Farm\" has the \"or\" sound."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة خاطئة."], [17.5, "\"Farm\" has the \"ar\" sound."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Farm\" has the \"or\" sound.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"17.5\">\"Farm\" has the \"ar\" sound.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: Which word rhymes with \"car\"?"], [6.0, "فكّر قليلًا قبل أن نرى الحل."], [11.5, "الجواب: star."], [15.0, "-ar."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which word rhymes with \"car\"?</div><div class=\"callout rule\" data-t=\"11.5\">الجواب: star</div><div class=\"sent\" data-t=\"15.0\">-ar.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Summer\" and \"winter\" both end with \"er\"."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Summer\" and \"winter\" both end with \"er\".</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٦", n:"١١", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: Odd one out (sound):"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: corn."], [14.5, "corn صوت or."]],
+    html:head("١١","مثال محلول ٦")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Odd one out (sound):</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: corn</div><div class=\"sent\" data-t=\"14.5\">corn صوت or.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٢", kind:'lesson', dur:28.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Find three ar, three or and three er words in your book."], [12.0, "Make a chart with pictures for ar, or, er."]],
+    html:head("١٢","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Find three ar, three or and three er words in your book.</div><div class=\"line\" data-t=\"12.0\">✎ Make a chart with pictures for ar, or, er.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٣", kind:'lesson', dur:40.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "ar says /ɑː/: car, star, park, farm, arm."], [11.0, "or says /ɔː/: fork, horse, corn, sport, storm."], [17.5, "er says /ɜː/ or /ə/: her, herd, teacher, sister, summer."], [25.0, "The r changes the vowel sound before it."], [31.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٣","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• ar says /ɑː/: car, star, park, farm, arm.</div><div class=\"sent\" data-t=\"11.0\">• or says /ɔː/: fork, horse, corn, sport, storm.</div><div class=\"sent\" data-t=\"17.5\">• er says /ɜː/ or /ə/: her, herd, teacher, sister, summer.</div><div class=\"sent\" data-t=\"25.0\">• The r changes the vowel sound before it.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

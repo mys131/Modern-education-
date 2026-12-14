@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">النسبة (جزء إلى جزء): ١ إلى ٣ | التناسب (جزء إلى كل): ١ من ٤ (١/٤) · نضرب الطرفين بنفس العدد!</div>
-        <h2>لإعداد إبريق عصير ليمون عُماني منعش، نخلط كوبًا واحدًا من العصير مع ٣ أكواب من الماء! ماذا لو أردنا إعداد إبريقين؟ هذا هو «النسبة والتناسب»!</h2>
-        <p>تعرّف مفاهيم درس النسبة والتناسب بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">النسبة والتناسب</div>
+        <h2>هيا نتعلّم درس «النسبة والتناسب» خطوة بخطوة.</h2>
+        <p>نتعلم النسبة والتناسب: النسبة تقارن جزءًا بجزء، مثل «لكل ٢ تفاحة ٣ برتقالات»، والتناسب يقارن جزءًا بالكل، مثل «٢ من كل ٥ فواكه تفاح»، ونستعمل النسبة لتكبير الوصفات وحل المسائل.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"لإعداد إبريق عصير ليمون عُماني منعش، نخلط كوبًا واحدًا من العصير مع ٣ أكواب من الماء! ماذا لو أردنا إعداد إبريقين؟ هذا هو «النسبة والتناسب»!"],
-      [10,"النسبة (Ratio) تقارن بين كميتين أو جزأين: «لكل ١ خرزة حمراء توجد ٣ خرزات زرقاء» (١ : ٣)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «النسبة والتناسب» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","النسبة والتناسب")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">النسبة (Ratio) تقارن بين</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التناسب (Proportion) يصف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند مضاعفة وصفة أو نمط، </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُستخدم النسبة والتناسب </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">النسبة والتناسب</text></svg><div class=\"callout\" data-t=\"0\">النسبة (Ratio) تقارن بين كميتين أو جزأين: «لكل ١ خرزة حمراء توجد ٣ خرزات زرقاء» (١ : ٣).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "هيا نتعلّم درس «النسبة والتناسب»."], [5.0, "نتعلم النسبة والتناسب: النسبة تقارن جزءًا بجزء، مثل «لكل ٢ تفاحة ٣ برتقالات»."], [14.0, "والتناسب يقارن جزءًا بالكل، مثل «٢ من كل ٥ فواكه تفاح»، ونستعمل النسبة لتكبير الوصفات وحل المسائل."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">النسبة والتناسب</div><div class=\"sent\" data-t=\"5.0\">نتعلم النسبة والتناسب: النسبة تقارن جزءًا بجزء، مثل «لكل ٢ تفاحة ٣ برتقالات».</div><div class=\"sent\" data-t=\"14.0\">والتناسب يقارن جزءًا بالكل، مثل «٢ من كل ٥ فواكه تفاح»، ونستعمل النسبة لتكبير الوصفات وحل المسائل.</div></div>"});
 
-  S.push({title:"ما هي النسبة؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"في صندوق فواكه، مقابل كل تفاحة واحدة توجد برتقالتان (١ إلى ٢)."],
-      [11,"هذه هي «النسبة»: مقارنة بين كميتين مختلفتين!"],
-      [22,"إذا ضاعفنا الصندوق ٣ مرات يصبح: ٣ تفاحات و٦ برتقالات (نفس النسبة ١ إلى ٢)!"]
-    ],
-    html:head("٢","مقارنة جزء بجزء")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هي النسبة؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">في صندوق فواكه، مقابل كل تفاحة واحدة توجد برتقالتان (١ إلى ٢).</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣.</div></div>"});
 
-  S.push({title:"ما هو التناسب؟", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"في المثال نفسه (١ تفاحة و٢ برتقالة)، مجموع الفواكه = ٣."],
-      [11,"إذن التفاح يمثل «١ من كل ٣» (أي ١/٣ الكل)، والبرتقال «٢ من كل ٣» (أي ٢/٣ الكل)!"],
-      [22,"تذكر: النسبة (جزء : جزء)، والتناسب (جزء من الكل)!"]
-    ],
-    html:head("٣","مقارنة الجزء بالكل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">النسبة (Ratio) تقارن بين</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التناسب (Proportion) يصف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند مضاعفة وصفة أو نمط، </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُستخدم النسبة والتناسب </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">النسبة والتناسب</text></svg><div class=\"callout\" data-t=\"0\">في المثال نفسه (١ تفاحة و٢ برتقالة)، مجموع الفواكه = ٣.</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "التناسب جزء من الكل: الأحمر ٢ من كل ٥ أي ٢⁄٥."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">التناسب جزء من الكل: الأحمر ٢ من كل ٥ أي ٢⁄٥.</div></div>"});
 
-  S.push({title:"مضاعفة الوصفات والمقادير", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"لصنع كوب عصير نحتاج: ١ ملعقة عسل + ٤ ملاعق ماء."],
-      [11,"لصنع ٥ أكواب نضرب الطرفين في ٥: ٥ ملاعق عسل + ٢٠ ملعقة ماء!"],
-      [22,"لو ضربت العسل فقط ونسيت الماء سيتغير الطعم تمامًا!"]
-    ],
-    html:head("٤","اضرب الكل في نفس العدد!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مضاعفة الوصفات والمقادير</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">النسبة (Ratio) تقارن بين كمي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التناسب (Proportion) يصف نصي</text></svg><div class=\"callout\" data-t=\"0\">لصنع كوب عصير نحتاج: ١ ملعقة عسل + ٤ ملاعق ماء.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "إذا ضاعفنا الكمية تتضاعف كل الأجزاء: ٢ أحمر و٣ أزرق ← ٤ أحمر و٦ أزرق."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">إذا ضاعفنا الكمية تتضاعف كل الأجزاء: ٢ أحمر و٣ أزرق ← ٤ أحمر و٦ أزرق.</div></div>"});
 
-  S.push({title:"النسبة في الأنماط والخرز", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"تصنع سلمى سوارًا فيه خرزة حمراء لكل ٣ خرزات زرقاء (المجموع ٤ في كل مجموعة)."],
-      [11,"إذا استخدمت ١٢ خرزة في السوار كله (١٢ ÷ ٤ = ٣ مجموعات):"],
-      [22,"عدد الحمراء = ٣ × ١ = ٣ خرزات، وعدد الزرقاء = ٣ × ٣ = ٩ خرزات!"]
-    ],
-    html:head("٥","تطبيق ممتع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">النسبة في الأنماط والخرز</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تصنع سلمى سوارًا فيه خرزة حمراء لكل ٣ خرزات زرقاء (المجموع ٤ في كل مجموعة).</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نستعمل جدولًا لتنظيم النسب."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نستعمل جدولًا لتنظيم النسب.</div></div>"});
 
-  S.push({title:"النسبة في الشراء والأسعار", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"إذا كان ثمن ٣ أقلام هو ٦٠٠ بيسة، فكم ثمن ٦ أقلام؟"],
-      [11,"٦ أقلام ضعف ٣ أقلام ← نضرب السعر × ٢ = ١٢٠٠ بيسة (١٫٢ ريال)!"],
-      [22,"وكم ثمن قلم واحد؟ ٦٠٠ ÷ ٣ = ٢٠٠ بيسة!"]
-    ],
-    html:head("٦","حساب ذكي في السوق")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">النسبة (Ratio) تقارن بين</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التناسب (Proportion) يصف</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند مضاعفة وصفة أو نمط، </text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تُستخدم النسبة والتناسب </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">النسبة والتناسب</text></svg><div class=\"callout\" data-t=\"0\">إذا كان ثمن ٣ أقلام هو ٦٠٠ بيسة، فكم ثمن ٦ أقلام؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: في الفصل لكل بنتين ٣ أولاد. إذا كان هناك ١٠ بنات، فالأولاد:"], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: ١٥."], [18.5, "٥ × ٣."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">في الفصل لكل بنتين ٣ أولاد. إذا كان هناك ١٠ بنات، فالأولاد:</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: ١٥</div><div class=\"sent\" data-t=\"18.5\">٥ × ٣.</div></div>"});
 
-  S.push({title:"ملخص النسبة والتناسب", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"في النسبة والتناسب نستخدم الضرب أو القسمة (وليس الجمع!) للحفاظ على نفس النسبة."],
-      [11,"تأكد دائمًا من مجموع الأجزاء الكلي عند التحقق من حلك!"],
-      [22,"أنت الآن تحل مسائل الوصفات والتناسب ببراعة!"]
-    ],
-    html:head("٧","توازن وتكافؤ")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ملخص النسبة والتناسب</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">النسبة (Ratio) تقارن بين كمي</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التناسب (Proportion) يصف نصي</text></svg><div class=\"callout\" data-t=\"0\">في النسبة والتناسب نستخدم الضرب أو القسمة (وليس الجمع!) للحفاظ على نفس النسبة.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ النسبة ١ إلى ٢ تعني أن الجزء الثاني ضعف الأول."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة صحيحة."], [20.0, "صحيح."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ النسبة ١ إلى ٢ تعني أن الجزء الثاني ضعف الأول.</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.0\">صحيح.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «النسبة والتناسب» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"النسبة تقارن بين جزأين (مقابل كل ١ يوجد ٣)، والتناسب يقارن الجزء بالكل (١ من ٤)، ونستخدم الضرب المتساوي لتكبير المقادير والوصفات."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: النسبة والتناسب</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">النسبة تقارن بين جزأين (مقابل كل ١ يوجد ٣)، والتناسب يقارن الجزء بالكل (١ من ٤)، ونستخدم الضرب المتساوي لتكبير المقادير والوصفات.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ النسبة والتناسب الشيء نفسه دائمًا."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة خاطئة."], [17.5, "النسبة تقارن جزءًا بجزء، والتناسب جزءًا بالكل."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ النسبة والتناسب الشيء نفسه دائمًا.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"17.5\">النسبة تقارن جزءًا بجزء، والتناسب جزءًا بالكل.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: في حديقة ٣ ورود حمراء لكل ٢ بيضاء. في الحديقة ٢٥ وردة. عدد الحمراء:"], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: ١٥."], [19.5, "٥ مجموعات × ٣."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">في حديقة ٣ ورود حمراء لكل ٢ بيضاء. في الحديقة ٢٥ وردة. عدد الحمراء:</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: ١٥</div><div class=\"sent\" data-t=\"19.5\">٥ مجموعات × ٣.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ إذا كانت النسبة ٢ إلى ٣ وضربنا الجزأين في ٤ نحصل على ٨ إلى ١٢."], [13.0, "فكّر قليلًا قبل أن نرى الحل."], [18.5, "الجواب: العبارة صحيحة."], [22.5, "النسبة لا تتغير."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ إذا كانت النسبة ٢ إلى ٣ وضربنا الجزأين في ٤ نحصل على ٨ إلى ١٢.</div><div class=\"callout rule\" data-t=\"18.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"22.5\">النسبة لا تتغير.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:27.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "اصنع عقدًا من خرز بنمط ١ أحمر لكل ٢ أزرق وعدّ الخرز."], [12.0, "ضاعف وصفة عصير لعدد أكبر من الأشخاص."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ اصنع عقدًا من خرز بنمط ١ أحمر لكل ٢ أزرق وعدّ الخرز.</div><div class=\"line\" data-t=\"12.0\">✎ ضاعف وصفة عصير لعدد أكبر من الأشخاص.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:45.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣."], [14.5, "التناسب جزء من الكل: الأحمر ٢ من كل ٥ أي ٢⁄٥."], [22.5, "إذا ضاعفنا الكمية تتضاعف كل الأجزاء: ٢ أحمر و٣ أزرق ← ٤ أحمر و٦ أزرق."], [32.5, "نستعمل جدولًا لتنظيم النسب."], [37.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣.</div><div class=\"sent\" data-t=\"14.5\">• التناسب جزء من الكل: الأحمر ٢ من كل ٥ أي ٢⁄٥.</div><div class=\"sent\" data-t=\"22.5\">• إذا ضاعفنا الكمية تتضاعف كل الأجزاء: ٢ أحمر و٣ أزرق ← ٤ أحمر و٦ أزرق.</div><div class=\"sent\" data-t=\"32.5\">• نستعمل جدولًا لتنظيم النسب.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"النسبة تقارن بين جزأين (مقابل كل ١ يوجد ٣)، والتناسب يقارن الجزء بالكل (١ من ٤)، ونستخدم الضرب المتساوي لتكبير المقادير والوصفات."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u3-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u3-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">النسبة تقارن بين جزأين (مقابل كل ١ يوجد ٣)، والتناسب يقارن الجزء بالكل (١ من ٤)، ونستخدم الضرب المتساوي لتكبير المقادير والوصفات.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">النسبة جزء إلى جزء: في كيس ٢ أحمر و ٣ أزرق، النسبة ٢ إلى ٣.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

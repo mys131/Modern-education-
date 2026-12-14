@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Vocabulary: Places in Town</h2>
-        <p>شرح قصير لدرس «Vocabulary: Places in Town»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Vocabulary: Places in Town</div>
+        <h2>هيا نتعلّم درس «Vocabulary: Places in Town» خطوة بخطوة.</h2>
+        <p>نتعلم أسماء الأماكن في المدينة: school, mosque, hospital, market, park, library, bank, police station, supermarket, restaurant، ونعرف ماذا نفعل في كل مكان.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Vocabulary: Places in Town", n:"١", kind:"lesson", dur:22,
-    caps:[[0, "نتعلم أسماء الأماكن في المدينة: school, mosque, hospital, market, park, library, bank, police station, supermarket, restaurant،"], [14, "ونعرف ماذا نفعل في كل مكان."]],
-    html:head("١","Vocabulary: Places in Town")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم أسماء الأماكن في المدينة: school, mosque, hospital, market, park, library, bank, police station, supermarket, restaurant،</div><div class=\"sent\" data-t=\"14\">ونعرف ماذا نفعل في كل مكان.</div></div>"});
-  S.push({title:"Places", n:"٢", kind:"lesson", dur:16,
-    caps:[[0, "Places: school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant."]],
-    html:head("٢","Places")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Places</div><div class=\"callout\" data-t=\"0\">school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant.</div></div>"});
-  S.push({title:"تذكّر", n:"٣", kind:"lesson", dur:20,
-    caps:[[0, "تذكّر: We pray at the mosque."], [6, "We buy food at the supermarket."], [12, "We read books at the library."]],
-    html:head("٣","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">We pray at the mosque.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">We buy food at the supermarket.</span></div><div class=\"line\" data-t=\"12\"><span class=\"chipx\">We read books at the library.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:16,
-    caps:[[0, "تذكّر: Doctors work at the hospital."], [7, "Police officers work at the police station."]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">Doctors work at the hospital.</span></div><div class=\"line\" data-t=\"7\"><span class=\"chipx\">Police officers work at the police station.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:11,
-    caps:[[0, "تذكّر: In Oman we have old souqs, like Mutrah Souq in Muscat."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">In Oman we have old souqs, like Mutrah Souq in Muscat.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:17,
-    caps:[[0, "Draw a map of your town with five places."], [7, "Say what you do at each place: At the park, I play."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Draw a map of your town with five places.</div><div class=\"callout\" data-t=\"7\">Say what you do at each place: At the park, I play.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:25.0,
+    caps:[[0.0, "هيا نتعلّم درس «Vocabulary: Places in Town»."], [6.0, "نتعلم أسماء الأماكن في المدينة: school, mosque, hospital, market, park, library, bank, police station, supermarket, restaurant."], [16.5, "ونعرف ماذا نفعل في كل مكان."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Vocabulary: Places in Town</div><div class=\"sent\" data-t=\"6.0\">نتعلم أسماء الأماكن في المدينة: school, mosque, hospital, market, park, library, bank, police station, supermarket, restaurant.</div><div class=\"sent\" data-t=\"16.5\">ونعرف ماذا نفعل في كل مكان.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "Places: school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Places: school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:19.0,
+    caps:[[0.0, "We pray at the mosque."], [5.0, "We buy food at the supermarket."], [10.5, "We read books at the library."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">We pray at the mosque. We buy food at the supermarket. We read books at the library.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Doctors work at the hospital."], [5.0, "Police officers work at the police station."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Doctors work at the hospital. Police officers work at the police station.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "In Oman we have old souqs, like Mutrah Souq in Muscat."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">In Oman we have old souqs, like Mutrah Souq in Muscat.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: We play on swings at the:"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: park."], [15.5, "الحديقة."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">We play on swings at the:</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: park</div><div class=\"sent\" data-t=\"15.5\">الحديقة.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We eat meals at a restaurant."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We eat meals at a restaurant.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We keep our money at the library."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "We keep money at the bank."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We keep our money at the library.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">We keep money at the bank.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: Where can you buy bread, milk and rice?"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: at the supermarket."], [17.5, "السوبرماركت."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Where can you buy bread, milk and rice?</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: at the supermarket</div><div class=\"sent\" data-t=\"17.5\">السوبرماركت.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Mutrah Souq is a famous market in Muscat."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Mutrah Souq is a famous market in Muscat.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Draw a map of your town with five places."], [10.5, "Say what you do at each place: At the park, I play."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Draw a map of your town with five places.</div><div class=\"line\" data-t=\"10.5\">✎ Say what you do at each place: At the park, I play.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:49.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "Places: school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant."], [13.5, "We pray at the mosque. We buy food at the supermarket. We read books at the library."], [24.5, "Doctors work at the hospital. Police officers work at the police station."], [33.0, "In Oman we have old souqs, like Mutrah Souq in Muscat."], [41.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• Places: school, mosque, hospital, market (souq), park, library, bank, police station, supermarket, restaurant.</div><div class=\"sent\" data-t=\"13.5\">• We pray at the mosque. We buy food at the supermarket. We read books at the library.</div><div class=\"sent\" data-t=\"24.5\">• Doctors work at the hospital. Police officers work at the police station.</div><div class=\"sent\" data-t=\"33.0\">• In Oman we have old souqs, like Mutrah Souq in Muscat.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

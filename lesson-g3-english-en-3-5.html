@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Listening &amp; Speaking: Finding Places on a Map</h2>
-        <p>شرح قصير لدرس «Listening &amp; Speaking: Finding Places on a Map»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Listening &amp; Speaking: Finding Places on a Map</div>
+        <h2>هيا نتعلّم درس «Listening &amp; Speaking: Finding Places on a Map» خطوة بخطوة.</h2>
+        <p>نتدرب على الاستماع والتحدث لإيجاد الأماكن على الخريطة: نستمع إلى وصف المكان والاتجاهات، ونحدد المكان على الخريطة، ونسأل: Where's the...? It's next to / opposite / between...</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Listening & Speaking: Finding Places on a Map", n:"١", kind:"lesson", dur:29,
-    caps:[[0, "نتدرب على الاستماع والتحدث لإيجاد الأماكن على الخريطة: نستمع إلى وصف المكان والاتجاهات،"], [12, "ونحدد المكان على الخريطة، ونسأل: Where's the...?"], [20, "It's next to / opposite / between..."]],
-    html:head("١","Listening & Speaking: Finding Places on a Map")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتدرب على الاستماع والتحدث لإيجاد الأماكن على الخريطة: نستمع إلى وصف المكان والاتجاهات،</div><div class=\"sent\" data-t=\"12\">ونحدد المكان على الخريطة، ونسأل: Where's the...?</div><div class=\"sent\" data-t=\"20\">It's next to / opposite / between...</div></div>"});
-  S.push({title:"تذكّر", n:"٢", kind:"lesson", dur:10,
-    caps:[[0, "تذكّر: A map shows streets and places from above."]],
-    html:head("٢","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">A map shows streets and places from above.</div></div>"});
-  S.push({title:"تذكّر", n:"٣", kind:"lesson", dur:15,
-    caps:[[0, "تذكّر: Listen for place words (bank, park) and position words (next to, opposite, between)."]],
-    html:head("٣","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">Listen for place words (bank, park) and position words (next to, opposite, between).</div></div>"});
-  S.push({title:"Ask", n:"٤", kind:"lesson", dur:12,
-    caps:[[0, "Ask: Where's the museum?"], [5, "— It's opposite the park."]],
-    html:head("٤","Ask")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Ask</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">Where's the museum?</span></div><div class=\"line\" data-t=\"5\"><span class=\"chipx\">— It's opposite the park.</span></div></div>"});
-  S.push({title:"Use", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "Use: north, south, east, west for big maps (Muscat is in the north of Oman)."]],
-    html:head("٥","Use")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Use</div><div class=\"callout\" data-t=\"0\">north, south, east, west for big maps (Muscat is in the north of Oman).</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:19,
-    caps:[[0, "Draw a map of your school and describe it to a friend."], [9, "Find Muscat, Nizwa and Salalah on a map of Oman."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Draw a map of your school and describe it to a friend.</div><div class=\"callout\" data-t=\"9\">Find Muscat, Nizwa and Salalah on a map of Oman.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:29.5,
+    caps:[[0.0, "هيا نتعلّم درس «Listening & Speaking: Finding Places on a Map»."], [8.0, "نتدرب على الاستماع والتحدث لإيجاد الأماكن على الخريطة: نستمع إلى وصف المكان والاتجاهات."], [17.0, "ونحدد المكان على الخريطة، ونسأل: Where's the...? It's next to / opposite / between..."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Listening &amp; Speaking: Finding Places on a Map</div><div class=\"sent\" data-t=\"8.0\">نتدرب على الاستماع والتحدث لإيجاد الأماكن على الخريطة: نستمع إلى وصف المكان والاتجاهات.</div><div class=\"sent\" data-t=\"17.0\">ونحدد المكان على الخريطة، ونسأل: Where's the...? It's next to / opposite / between...</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "A map shows streets and places from above."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">A map shows streets and places from above.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "Listen for place words (bank, park) and position words (next to, opposite, between)."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Listen for place words (bank, park) and position words (next to, opposite, between).</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Ask: Where's the museum? — It's opposite the park."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Ask: Where's the museum? — It's opposite the park.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Use: north, south, east, west for big maps (Muscat is in the north of Oman)."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">north</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">south</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">east</text></g></svg><div class=\"callout\" data-t=\"0\">Use: north, south, east, west for big maps (Muscat is in the north of Oman).</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:22.0,
+    caps:[[0.0, "مثال محلول: Which word is a position word?"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: opposite."], [15.5, "كلمة موقع."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which word is a position word?</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: opposite</div><div class=\"sent\" data-t=\"15.5\">كلمة موقع.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ When listening for places, we focus on place and position words."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ When listening for places, we focus on place and position words.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ On a map, \"opposite\" means the same as \"next to\"."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة خاطئة."], [20.0, "Opposite means facing across; next to means beside."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ On a map, \"opposite\" means the same as \"next to\".</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"20.0\">Opposite means facing across; next to means beside.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: Map: The mosque is on Palm Street. The school is opposite the mosque. Where is the school?"], [12.0, "فكّر قليلًا قبل أن نرى الحل."], [17.5, "الجواب: on Palm Street, facing the mosque."], [23.5, "مقابل."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Map: The mosque is on Palm Street. The school is opposite the mosque. Where is the school?</div><div class=\"callout rule\" data-t=\"17.5\">الجواب: on Palm Street, facing the mosque</div><div class=\"sent\" data-t=\"23.5\">مقابل.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Salalah is in the south of Oman."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Salalah is in the south of Oman.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Draw a map of your school and describe it to a friend."], [12.0, "Find Muscat, Nizwa and Salalah on a map of Oman."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Draw a map of your school and describe it to a friend.</div><div class=\"line\" data-t=\"12.0\">✎ Find Muscat, Nizwa and Salalah on a map of Oman.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:45.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "A map shows streets and places from above."], [11.0, "Listen for place words (bank, park) and position words (next to, opposite, between)."], [20.0, "Ask: Where's the museum? — It's opposite the park."], [27.0, "Use: north, south, east, west for big maps (Muscat is in the north of Oman)."], [37.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• A map shows streets and places from above.</div><div class=\"sent\" data-t=\"11.0\">• Listen for place words (bank, park) and position words (next to, opposite, between).</div><div class=\"sent\" data-t=\"20.0\">• Ask: Where's the museum? — It's opposite the park.</div><div class=\"sent\" data-t=\"27.0\">• Use: north, south, east, west for big maps (Muscat is in the north of Oman).</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

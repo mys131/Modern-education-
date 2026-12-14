@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">آلة إيقاعية أصغر / غشاء مشدود أكثر ← درجة عالية · أكبر / أقل شدًا ← درجة منخفضة</div>
-        <h2>في الفنون العُمانية الشعبية كالرزحة والعيالة، تُقرع طبولٌ كبيرة «الرحماني» وطبولٌ أصغر «الكاسر»! لماذا يختلف صوت كل طبل؟</h2>
-        <p>تعرّف مفاهيم درس درجة الصوت في الآلات الإيقاعية بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">درجة الصوت في الآلات الإيقاعية</div>
+        <h2>هيا نتعلّم درس «درجة الصوت في الآلات الإيقاعية» خطوة بخطوة.</h2>
+        <p>الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون. الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة. الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة. في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة؛ وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,45 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"في الفنون العُمانية الشعبية كالرزحة والعيالة، تُقرع طبولٌ كبيرة «الرحماني» وطبولٌ أصغر «الكاسر»! لماذا يختلف صوت كل طبل؟"],
-      [10,"الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «درجة الصوت في الآلات الإيقاعية» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","درجة الصوت في الآلات الإيقاعية")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">درجة الصوت في الآلات الإيقاعية</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:52.0,
+    caps:[[0.0, "هيا نتعلّم درس «درجة الصوت في الآلات الإيقاعية»."], [6.5, "الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون."], [15.0, "الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة."], [24.0, "الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة."], [33.0, "في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة"], [41.0, "وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">درجة الصوت في الآلات الإيقاعية</div><div class=\"sent\" data-t=\"6.5\">الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون.</div><div class=\"sent\" data-t=\"15.0\">الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة.</div><div class=\"sent\" data-t=\"24.0\">الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة.</div><div class=\"sent\" data-t=\"33.0\">في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة</div><div class=\"sent\" data-t=\"41.0\">وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى.</div></div>"});
 
-  S.push({title:"ما هي الآلات الإيقاعية؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"الآلات الإيقاعية هي الآلات التي تصدر الصوت عند قرعها باليد أو العصا أو عند هزّها."],
-      [11,"من أشهرها في تراث عُمان: طبل «الرحماني» الكبير وطبل «الكاسر» الأصغر والدفوف!"],
-      [22,"ومنها أيضًا آلة «الزايلوفون» ذات القضبان المرتبة."]
-    ],
-    html:head("٢","القرع والاهتزاز")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هي الآلات الإيقاعية؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">الآلات الإيقاعية هي الآلات التي تصدر الصوت عند قرعها باليد أو العصا أو عند هزّها.</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون.</div></div>"});
 
-  S.push({title:"حجم الطبل ودرجة الصوت", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"عندما نضرب طبل «الكاسر» الصغير، يهتز غشاؤه الصغير بسرعة ← درجة صوت عالية!"],
-      [11,"أما طبل «الرحماني» الكبير فيهتز غشاؤه الواسع ببطء ← درجة صوت منخفضة وعميقة!"],
-      [22,"اجتماع الاثنين معًا يصنع إيقاعًا عُمانيًا رائعًا!"]
-    ],
-    html:head("٣","الصغير حاد والكبير غليظ")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">حجم الطبل ودرجة الصوت</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q80,55 100,100 T140,100 T180,100 T220,100 T260,100 T300,100 T340,100 T380,100 T420,100 T460,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات سريعة ← درجة عالية أو صوت قوي</text></svg><div class=\"callout\" data-t=\"0\">عندما نضرب طبل «الكاسر» الصغير، يهتز غشاؤه الصغير بسرعة ← درجة صوت عالية!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة.</div></div>"});
 
-  S.push({title:"شدّ غشاء الطبل", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"حتى في الطبل نفسه يمكننا تغيير درجة الصوت بتغيير «شدّ الغشاء»!"],
-      [11,"إذا شددنا جلد الطبل أكثر، يهتز أسرع فترتفع درجة الصوت."],
-      [22,"وإذا أرخيناه قليلًا، يهتز أبطأ فتنخفض درجة الصوت."]
-    ],
-    html:head("٤","طريقة الضبط")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">شدّ غشاء الطبل</text><line x1=\"50\" y1=\"100\" x2=\"510\" y2=\"100\" stroke=\"var(--edge)\" stroke-width=\"2\" stroke-dasharray=\"4 4\"/><path d=\"M60,100 Q115,65 170,100 T280,100 T390,100 T500,100\" fill=\"none\" stroke=\"var(--plum)\" stroke-width=\"4\"/><text x=\"280\" y=\"162\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">اهتزازات أبطأ ← درجة منخفضة أو صوت هادئ</text></svg><div class=\"callout\" data-t=\"0\">حتى في الطبل نفسه يمكننا تغيير درجة الصوت بتغيير «شدّ الغشاء»!</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة.</div></div>"});
 
-  S.push({title:"قضبان الزايلوفون", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"انظر لقضبان الزايلوفون: تبدأ بطول طويل ثم تقصر تدريجيًا."],
-      [11,"القضيب الطويل يهتز أبطأ ← نغمة منخفضة (غليظة)."],
-      [22,"والقضيب القصير يهتز أسرع ← نغمة عالية (حادة)!"]
-    ],
-    html:head("٥","الأقصر = أعلى درجة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قضبان الزايلوفون</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الملاحظة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">في الطبيعة</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">التفسير العلمي</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">السبب الدقيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في حياتنا</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">انظر لقضبان الزايلوفون: تبدأ بطول طويل ثم تقصر تدريجيًا.</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:19.0,
+    caps:[[0.0, "في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة"], [8.0, "وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة؛ وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى.</div></div>"});
 
-  S.push({title:"تجربة الأكواب المائية بالطرق", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"صفّ ٣ أكواب زجاجية متماثلة: الأول فيه قليل من الماء، والثاني نصفه، والثالث شبه ممتلئ، واطرقها برفق بملعقة."],
-      [11,"عند الطرق يهتز الزجاج والماء معًا: الكوب الذي فيه ماء أقل أخف فيهتز أسرع ← درجة أعلى!"],
-      [22,"والكوب الممتلئ بالماء أثقل فيهتز أبطأ ← درجة منخفضة!"]
-    ],
-    html:head("٦","موسيقى في المطبخ!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الآلات الإيقاعية تُصدر ص</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الطبل الصغير (أو ذو الغش</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الطبل الكبير (أو ذو الغش</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">في الزايلوفون: القضيب ال</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">درجة الصوت في الآلات ا</text></svg><div class=\"callout\" data-t=\"0\">عند الطرق يهتز الزجاج والماء معًا: الكوب الذي فيه ماء أقل أخف فيهتز أسرع ← درجة أعلى!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:34.5,
+    caps:[[0.0, "مثال محلول: عند طرق كوبين زجاجيين متماثلين بملعقة، أحدهما شبه فارغ والآخر ممتلئ بالماء؛ أيهما يصدر درجة أعلى؟"], [11.5, "فكّر قليلًا قبل أن نرى الحل."], [17.0, "الجواب: الكوب شبه الفارغ (الأقل ماءً) لأنه يهتز أسرع."], [24.0, "الماء الأقل يعني كتلة أقل واهتزازًا أسرع للكوب عند الطرق."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عند طرق كوبين زجاجيين متماثلين بملعقة، أحدهما شبه فارغ والآخر ممتلئ بالماء؛ أيهما يصدر درجة أعلى؟</div><div class=\"callout rule\" data-t=\"17.0\">الجواب: الكوب شبه الفارغ (الأقل ماءً) لأنه يهتز أسرع</div><div class=\"sent\" data-t=\"24.0\">الماء الأقل يعني كتلة أقل واهتزازًا أسرع للكوب عند الطرق.</div></div>"});
 
-  S.push({title:"ملخص قاعدة الإيقاع", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"سواء كان طبلًا أو زايلوفون أو كوبًا: الجزء الأصغر/الأقصر/الأكثر شدًا ← يهتز أسرع ← درجة أعلى."],
-      [11,"والأكبر/الأطول/الأثقل ← يهتز أبطأ ← درجة منخفضة."],
-      [22,"قاعدة علمية واحدة تفسّر كل الآلات الإيقاعية!"]
-    ],
-    html:head("٧","سرعة الاهتزاز هي المفتاح")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ملخص قاعدة الإيقاع</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفكرة الأساسية</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الآلات الإيقاعية تُصدر صوتها</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">التطبيق العملي</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">في الزايلوفون: القضيب الأقصر</text></svg><div class=\"callout\" data-t=\"0\">سواء كان طبلًا أو زايلوفون أو كوبًا: الجزء الأصغر/الأقصر/الأكثر شدًا ← يهتز أسرع ← درجة أعلى.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الطبل الصغير ذو الغشاء المشدود يُصدر صوتًا أعلى درجة من الطبل الكبير."], [11.5, "فكّر قليلًا قبل أن نرى الحل."], [17.0, "الجواب: العبارة صحيحة."], [21.0, "غشاءه الصغير المشدود يهتز بسرعة أكبر"]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الطبل الصغير ذو الغشاء المشدود يُصدر صوتًا أعلى درجة من الطبل الكبير.</div><div class=\"callout rule\" data-t=\"17.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"21.0\">غشاءه الصغير المشدود يهتز بسرعة أكبر</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «درجة الصوت في الآلات الإيقاعية» لنربطه بالقاعدة العلمية التي تعلمناها."],
-      [10,"في الآلات الإيقاعية (الطبول والزايلوفون والأكواب المائية)، تتحكم أبعاد الجسم المهتز وشدّ الغشاء في سرعة الاهتزاز ومن ثم في درجة الصوت."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: درجة الصوت في الآلات</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم دقيق</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الدليل</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">مثال وتجربة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">تطبيق يومي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">في الآلات الإيقاعية (الطبول والزايلوفون والأكواب المائية)، تتحكم أبعاد الجسم المهتز وشدّ الغشاء في سرعة الاهتزاز ومن ثم في درجة الصوت.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:30.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ في آلة الزايلوفون، القضيب الأطول يُصدر أعلى درجة صوت."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة خاطئة."], [19.5, "القضيب الأقصر يصدر أعلى درجة، أما الأطول فيصدر أدنى درجة"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ في آلة الزايلوفون، القضيب الأطول يُصدر أعلى درجة صوت.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"19.5\">القضيب الأقصر يصدر أعلى درجة، أما الأطول فيصدر أدنى درجة</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"٩", kind:'lesson', dur:41.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "كيف نغيّر درجة الصوت في طبل إيقاعي؟"], [9.5, "قارن بين درجة صوت طبل صغير وطبل كبير، وبين قضيب قصير وقضيب طويل في الزايلوفون."], [19.5, "إذا طرقتَ برفق بملعقة على كوبين متماثلين أحدهما ممتلئ بالماء والآخر فيه قليل من الماء، أيهما يصدر درجة أعلى ولماذا؟"]],
+    html:head("٩","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ كيف نغيّر درجة الصوت في طبل إيقاعي؟</div><div class=\"line\" data-t=\"9.5\">✎ قارن بين درجة صوت طبل صغير وطبل كبير، وبين قضيب قصير وقضيب طويل في الزايلوفون.</div><div class=\"line\" data-t=\"19.5\">✎ إذا طرقتَ برفق بملعقة على كوبين متماثلين أحدهما ممتلئ بالماء والآخر فيه قليل من الماء، أيهما يصدر درجة أعلى ولماذا؟</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٠", kind:'lesson', dur:53.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون."], [13.0, "الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة."], [22.0, "الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة."], [31.0, "في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة؛ وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى."], [44.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٠","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون.</div><div class=\"sent\" data-t=\"13.0\">• الطبل الصغير (أو ذو الغشاء المشدود بقوة) يهتز أسرع فيصدر صوتًا عالي الدرجة.</div><div class=\"sent\" data-t=\"22.0\">• الطبل الكبير (أو ذو الغشاء الأقل شدًا) يهتز أبطأ فيصدر صوتًا منخفض الدرجة.</div><div class=\"sent\" data-t=\"31.0\">• في الزايلوفون: القضيب الأقصر يصدر درجة أعلى، والأطول يصدر درجة منخفضة؛ وفي الأكواب المائية عند طرقها، الكوب الأقل ماءً يصدر درجة أعلى.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +406,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"في الآلات الإيقاعية (الطبول والزايلوفون والأكواب المائية)، تتحكم أبعاد الجسم المهتز وشدّ الغشاء في سرعة الاهتزاز ومن ثم في درجة الصوت."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-8/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-science-2-u4-8/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">في الآلات الإيقاعية (الطبول والزايلوفون والأكواب المائية)، تتحكم أبعاد الجسم المهتز وشدّ الغشاء في سرعة الاهتزاز ومن ثم في درجة الصوت.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">الآلات الإيقاعية تُصدر صوتها عند قرعها أو هزّها مثل الطبول والدف والزايلوفون.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

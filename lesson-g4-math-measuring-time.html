@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">١ دقيقة = ٦٠ ثانية · ١ ساعة = ٦٠ دقيقة · ١ يوم = ٢٤ ساعة · ١ أسبوع = ٧ أيام</div>
-        <h2>في سباق الجري باليوم الرياضي نستخدم «ساعة الإيقاف» بالثواني، وفي الحصة نستخدم الدقائق، وفي السنة نستخدم الشهور! كيف نقيس الوقت ونختار الوحدة المناسبة؟</h2>
-        <p>تعرّف مفاهيم درس قياس الوقت بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">قياس الوقت</div>
+        <h2>هيا نتعلّم درس «قياس الوقت» خطوة بخطوة.</h2>
+        <p>نتعلم قياس الوقت: نعرف وحدات الوقت (الثانية، الدقيقة، الساعة، اليوم)، ونحوّل بينها، ونستعمل ساعة الإيقاف لقياس الثواني، ونقدر المدة المناسبة لكل نشاط.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"في سباق الجري باليوم الرياضي نستخدم «ساعة الإيقاف» بالثواني، وفي الحصة نستخدم الدقائق، وفي السنة نستخدم الشهور! كيف نقيس الوقت ونختار الوحدة المناسبة؟"],
-      [10,"وحدات قياس الوقت من الأصغر للأكبر: ثانية ← دقيقة ← ساعة ← يوم ← أسبوع ← شهر ← سنة."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «قياس الوقت» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","قياس الوقت")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات قياس الوقت من الأص</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات: ١ دقيقة = ٦٠ </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نستخدم ساعة الإيقاف (Sto</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تقدير الوقت مهارة مهمة: </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الوقت</text></svg><div class=\"callout\" data-t=\"0\">وحدات قياس الوقت من الأصغر للأكبر: ثانية ← دقيقة ← ساعة ← يوم ← أسبوع ← شهر ← سنة.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:25.6,
+    caps:[[0.0, "هيا نتعلّم درس «قياس الوقت»."], [5.0, "نتعلم قياس الوقت: نعرف وحدات الوقت (الثانية، الدقيقة، الساعة، اليوم)."], [12.5, "ونحوّل بينها، ونستعمل ساعة الإيقاف لقياس الثواني، ونقدر المدة المناسبة لكل نشاط."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">قياس الوقت</div><div class=\"sent\" data-t=\"5.0\">نتعلم قياس الوقت: نعرف وحدات الوقت (الثانية، الدقيقة، الساعة، اليوم).</div><div class=\"sent\" data-t=\"12.5\">ونحوّل بينها، ونستعمل ساعة الإيقاف لقياس الثواني، ونقدر المدة المناسبة لكل نشاط.</div></div>"});
 
-  S.push({title:"أدوات قياس الوقت", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقيس الوقت بالساعة التناظرية والرقمية وساعة الإيقاف (في السباقات) والتقويم (للأيام والشهور)."],
-      [11,"كل أداة صُممت لقياس مدة زمنية مناسبة لها!"],
-      [22,"فلا نستخدم التقويم لقياس مدة سباق ١٠٠ متر!"]
-    ],
-    html:head("٢","ساعات مختلفة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">أدوات قياس الوقت</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">نقيس الوقت بالساعة التناظرية والرقمية وساعة الإيقاف (في السباقات) والتقويم (للأيام والشهور).</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.6,
+    caps:[[0.0, "الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة.</div></div>"});
 
-  S.push({title:"اختيار الوحدة المناسبة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"بالثواني: الجري ٥٠ مترًا، ربط الحذاء، العدّ من ١ إلى ٢٠."],
-      [11,"بالدقائق: حصة العلوم، تناول وجبة الغداء، الوضوء والصلاة."],
-      [22,"بالساعات: اليوم الدراسي، النوم الليلي، السفر من مسقط إلى صلالة بالسيارة!"]
-    ],
-    html:head("٣","ثانية أم دقيقة أم ساعة؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات قياس الوقت من الأص</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات: ١ دقيقة = ٦٠ </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نستخدم ساعة الإيقاف (Sto</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تقدير الوقت مهارة مهمة: </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الوقت</text></svg><div class=\"callout\" data-t=\"0\">بالثواني: الجري ٥٠ مترًا، ربط الحذاء، العدّ من ١ إلى ٢٠.</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.6,
+    caps:[[0.0, "نقيس الأنشطة القصيرة بالثواني، مثل الجري ١٠٠ متر."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقيس الأنشطة القصيرة بالثواني، مثل الجري ١٠٠ متر.</div></div>"});
 
-  S.push({title:"سلم تحويلات الوقت", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"١ دقيقة = ٦٠ ثانية (مثال: ٤ دقائق = ٤ × ٦٠ = ٢٤٠ ثانية)."],
-      [11,"١ ساعة = ٦٠ دقيقة (مثال: ٣ ساعات = ٣ × ٦٠ = ١٨٠ دقيقة)."],
-      [22,"١ يوم = ٢٤ ساعة (مثال: ٣ أيام = ٣ × ٢٤ = ٧٢ ساعة)!"]
-    ],
-    html:head("٤","٦٠ · ٢٤ · ٧ · ١٢")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">سلم تحويلات الوقت</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدات قياس الوقت من الأصغر ل</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحويلات: ١ دقيقة = ٦٠ ثاني</text></svg><div class=\"callout\" data-t=\"0\">١ دقيقة = ٦٠ ثانية (مثال: ٤ دقائق = ٤ × ٦٠ = ٢٤٠ ثانية).</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.6,
+    caps:[[0.0, "التحويل: ٣ دقائق = ١٨٠ ثانية، و ١٢٠ دقيقة = ساعتان."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">التحويل: ٣ دقائق = ١٨٠ ثانية، و ١٢٠ دقيقة = ساعتان.</div></div>"});
 
-  S.push({title:"مقارنة أزمنة بوحدات مختلفة", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"في سباق جري، أنهى أحمد السباق في دقيقة و٢٥ ثانية، وأنهى بدر في ٩٠ ثانية؛ مَن الأسرع؟"],
-      [11,"نحول وقت أحمد للثواني: ٦٠ + ٢٥ = ٨٥ ثانية! بما أن ٨٥ < ٩٠ ← إذن أحمد الأسرع (وقت أقل = أسرع)!"],
-      [22,"انتبه: في السباقات الفائز هو صاحب الزمن «الأقل»!"]
-    ],
-    html:head("٥","وحّد الوحدة أولًا!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مقارنة أزمنة بوحدات مختلفة</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">في سباق جري، أنهى أحمد السباق في دقيقة و٢٥ ثانية، وأنهى بدر في ٩٠ ثانية؛ مَن الأسرع؟</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.6,
+    caps:[[0.0, "نقدر: غسل اليدين نحو ٢٠ ثانية، والحصة نحو ٤٠ دقيقة."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقدر: غسل اليدين نحو ٢٠ ثانية، والحصة نحو ٤٠ دقيقة.</div></div>"});
 
-  S.push({title:"أخطاء شائعة في تحويل الوقت", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"بعض الطلاب يظن أن ١٫٥ ساعة تعني ساعة و٥٠ دقيقة — خطأ!"],
-      [11,"نصف الساعة = ٦٠ ÷ ٢ = ٣٠ دقيقة! إذن ١٫٥ ساعة = ساعة و٣٠ دقيقة (= ٩٠ دقيقة)!"],
-      [22,"دائمًا تذكّر أن الساعة ٦٠ دقيقة وليست ١٠٠!"]
-    ],
-    html:head("٦","انتبه للـ ٦٠ لا ١٠٠!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات قياس الوقت من الأص</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات: ١ دقيقة = ٦٠ </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نستخدم ساعة الإيقاف (Sto</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">تقدير الوقت مهارة مهمة: </text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الوقت</text></svg><div class=\"callout\" data-t=\"0\">بعض الطلاب يظن أن ١٫٥ ساعة تعني ساعة و٥٠ دقيقة — خطأ!</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.0,
+    caps:[[0.0, "مثال محلول: يومان ="], [4.5, "فكّر قليلًا قبل أن نرى الحل."], [10.0, "الجواب: ٤٨ ساعة."], [14.0, "٢ × ٢٤."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">يومان =</div><div class=\"callout rule\" data-t=\"10.0\">الجواب: ٤٨ ساعة</div><div class=\"sent\" data-t=\"14.0\">٢ × ٢٤.</div></div>"});
 
-  S.push({title:"قراءة الجداول الزمنية", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"تساعدنا الجداول الزمنية على معرفة وقت الانطلاق ووقت الوصول لكل محطة."],
-      [11,"التحويل والمقارنة الدقيقة يجعلانك تنظم يومك كالأبطال!"],
-      [22,"استعد لدرس «حساب الوقت» القادم!"]
-    ],
-    html:head("٧","الحافلات والقطارات")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قراءة الجداول الزمنية</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدات قياس الوقت من الأصغر ل</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحويلات: ١ دقيقة = ٦٠ ثاني</text></svg><div class=\"callout\" data-t=\"0\">تساعدنا الجداول الزمنية على معرفة وقت الانطلاق ووقت الوصول لكل محطة.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ١٨٠ ثانية = ٣ دقائق."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "١٨٠ ÷ ٦٠ = ٣."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ١٨٠ ثانية = ٣ دقائق.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">١٨٠ ÷ ٦٠ = ٣.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «قياس الوقت» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"نختار وحدة قياس الوقت المناسبة حسب طول الحدث (ثوانٍ، دقائق، ساعات، أيام، شهور، سنوات)، ونحوّل بينها بدقة."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: قياس الوقت</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">نختار وحدة قياس الوقت المناسبة حسب طول الحدث (ثوانٍ، دقائق، ساعات، أيام، شهور، سنوات)، ونحوّل بينها بدقة.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الحصة الدراسية تستغرق نحو ٤٠ ثانية."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "الحصة نحو ٤٠ دقيقة."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الحصة الدراسية تستغرق نحو ٤٠ ثانية.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">الحصة نحو ٤٠ دقيقة.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: ركض سالم ١٠٠ م في ١٥ ثانية، وحمد في ١٨ ثانية. من الأسرع؟"], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: سالم."], [19.0, "الوقت الأقل."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">ركض سالم ١٠٠ م في ١٥ ثانية، وحمد في ١٨ ثانية. من الأسرع؟</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: سالم</div><div class=\"sent\" data-t=\"19.0\">الوقت الأقل.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ربع ساعة = ١٥ دقيقة."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "٦٠ ÷ ٤."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ربع ساعة = ١٥ دقيقة.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">٦٠ ÷ ٤.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:26.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "استعمل ساعة الإيقاف لقياس الوقت الذي تحتاجه لكتابة اسمك ١٠ مرات."], [11.5, "قدر ثم قس مدة ٥ أنشطة يومية."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ استعمل ساعة الإيقاف لقياس الوقت الذي تحتاجه لكتابة اسمك ١٠ مرات.</div><div class=\"line\" data-t=\"11.5\">✎ قدر ثم قس مدة ٥ أنشطة يومية.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة."], [13.0, "نقيس الأنشطة القصيرة بالثواني، مثل الجري ١٠٠ متر."], [19.5, "التحويل: ٣ دقائق = ١٨٠ ثانية، و ١٢٠ دقيقة = ساعتان."], [27.5, "نقدر: غسل اليدين نحو ٢٠ ثانية، والحصة نحو ٤٠ دقيقة."], [35.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة.</div><div class=\"sent\" data-t=\"13.0\">• نقيس الأنشطة القصيرة بالثواني، مثل الجري ١٠٠ متر.</div><div class=\"sent\" data-t=\"19.5\">• التحويل: ٣ دقائق = ١٨٠ ثانية، و ١٢٠ دقيقة = ساعتان.</div><div class=\"sent\" data-t=\"27.5\">• نقدر: غسل اليدين نحو ٢٠ ثانية، والحصة نحو ٤٠ دقيقة.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"نختار وحدة قياس الوقت المناسبة حسب طول الحدث (ثوانٍ، دقائق، ساعات، أيام، شهور، سنوات)، ونحوّل بينها بدقة."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-3/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-3/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">نختار وحدة قياس الوقت المناسبة حسب طول الحدث (ثوانٍ، دقائق، ساعات، أيام، شهور، سنوات)، ونحوّل بينها بدقة.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">الدقيقة = ٦٠ ثانية، والساعة = ٦٠ دقيقة، واليوم = ٢٤ ساعة.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

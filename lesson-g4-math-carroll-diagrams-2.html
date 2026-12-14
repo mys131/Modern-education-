@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">مخطط كارول = جدول ٢×٢: (الشرط ١ / ليس الشرط ١) × (الشرط ٢ / ليس الشرط ٢)</div>
-        <h2>كيف نصنّف مجموعة أعداد أو أشكال حسب «شرطين معًا» داخل جدول صغير من ٤ خانات؟ باستخدام «مخطط كارول» الرائع!</h2>
-        <p>تعرّف مفاهيم درس مخطط كارول (٢) بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">مخطط كارول (٢)</div>
+        <h2>هيا نتعلّم درس «مخطط كارول (٢)» خطوة بخطوة.</h2>
+        <p>نتعلم مخطط كارول: مخطط كارول جدول يصنف الأشياء حسب خاصيتين، فكل خاصية لها صف أو عمود «لها الخاصية» و«ليس لها»، فيتكون ٤ خانات، ونضع كل عنصر في خانته المناسبة.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"كيف نصنّف مجموعة أعداد أو أشكال حسب «شرطين معًا» داخل جدول صغير من ٤ خانات؟ باستخدام «مخطط كارول» الرائع!"],
-      [10,"يتكوّن مخطط كارول من صفّين وعمودين (= ٤ خانات) لتصنيف العناصر حسب خاصيتين معًا."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «مخطط كارول (٢)» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","مخطط كارول (٢)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يتكوّن مخطط كارول من صفّ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل خاصية لها عمودان أو ص</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل عنصر يُوضع في خانة وا</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قد تبقى إحدى الخانات الأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">مخطط كارول (٢)</text></svg><div class=\"callout\" data-t=\"0\">يتكوّن مخطط كارول من صفّين وعمودين (= ٤ خانات) لتصنيف العناصر حسب خاصيتين معًا.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "هيا نتعلّم درس «مخطط كارول (٢)»."], [5.5, "نتعلم مخطط كارول: مخطط كارول جدول يصنف الأشياء حسب خاصيتين، فكل خاصية لها صف أو عمود «لها الخاصية» و«ليس لها»، فيتكون ٤ خانات."], [19.5, "ونضع كل عنصر في خانته المناسبة."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">٢</text></g></svg><div class=\"callout rule\" data-t=\"0\">مخطط كارول (٢)</div><div class=\"sent\" data-t=\"5.5\">نتعلم مخطط كارول: مخطط كارول جدول يصنف الأشياء حسب خاصيتين، فكل خاصية لها صف أو عمود «لها الخاصية» و«ليس لها»، فيتكون ٤ خانات.</div><div class=\"sent\" data-t=\"19.5\">ونضع كل عنصر في خانته المناسبة.</div></div>"});
 
-  S.push({title:"ما هو مخطط كارول؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"سمّي مخطط كارول باسم عالم الرياضيات لويس كارول، وهو جدول بسيط من ٤ خانات (صفان × عمودان)!"],
-      [11,"الأعمدة تفرز حسب الشرط الأول (مثل: زوجي | ليس زوجيًا)."],
-      [22,"والصفوف تفرز حسب الشرط الثاني (مثل: أكبر من ١٠ | ليس أكبر من ١٠)!"]
-    ],
-    html:head("٢","جدول ٢ × ٢ ذكي!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هو مخطط كارول؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">سمّي مخطط كارول باسم عالم الرياضيات لويس كارول، وهو جدول بسيط من ٤ خانات (صفان × عمودان)!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات.</div></div>"});
 
-  S.push({title:"كيف نضع العدد في خانته؟", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"لنفحص العدد ١٤ في المخطط السابق:"],
-      [11,"هل ١٤ زوجي؟ نعم (عمود اليمين). هل ١٤ أكبر من ١٠؟ نعم (الصف العلوي)."],
-      [22,"إذن نضع ١٤ في الخانة العليا اليمنى!"]
-    ],
-    html:head("٣","تحقق من الصف والعمود!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يتكوّن مخطط كارول من صفّ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل خاصية لها عمودان أو ص</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل عنصر يُوضع في خانة وا</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قد تبقى إحدى الخانات الأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">مخطط كارول (٢)</text></svg><div class=\"callout\" data-t=\"0\">لنفحص العدد ١٤ في المخطط السابق:</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "مثال: زوجي/ليس زوجيًا مع أكبر من ١٠/ليس أكبر من ١٠."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مثال: زوجي/ليس زوجيًا مع أكبر من ١٠/ليس أكبر من ١٠.</div></div>"});
 
-  S.push({title:"فحص بقية الخانات الأربع", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"١٤: زوجي وأكبر من ١٠ (أعلى يمين). ١٩: ليس زوجيًا وأكبر من ١٠ (أعلى يسار)."],
-      [11,"٤: زوجي وليس أكبر من ١٠ (أسفل يمين). ٧: ليس زوجيًا وليس أكبر من ١٠ (أسفل يسار)!"],
-      [22,"كل عدد وجد بيته الوحيد الصحيح!"]
-    ],
-    html:head("٤","مثال كامل: ٤، ٧، ١٤، ١٩")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">فحص بقية الخانات الأربع</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">يتكوّن مخطط كارول من صفّين و</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">كل خاصية لها عمودان أو صفان </text></svg><div class=\"callout\" data-t=\"0\">١٤: زوجي وأكبر من ١٠ (أعلى يمين). ١٩: ليس زوجيًا وأكبر من ١٠ (أعلى يسار).</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "كل عنصر يوضع في خانة واحدة فقط."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">كل عنصر يوضع في خانة واحدة فقط.</div></div>"});
 
-  S.push({title:"مخطط كارول للأشكال الهندسية", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"العمودان: (له زاوية قائمة | ليس له زاوية قائمة). الصفان: (رباعي | ليس رباعيًا)."],
-      [11,"المربع والمستطيل ← رباعي وله زاوية قائمة! المثلث القائم ← ليس رباعيًا وله زاوية قائمة!"],
-      [22,"المعين (غير المربع) ← رباعي وليس له زاوية قائمة! الدائرة ← ليس رباعيًا وليس له زاوية قائمة!"]
-    ],
-    html:head("٥","تصنيف الأشكال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مخطط كارول للأشكال الهندسية</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">العمودان: (له زاوية قائمة | ليس له زاوية قائمة). الصفان: (رباعي | ليس رباعيًا).</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نقرأ المخطط بتحديد الصف والعمود معًا."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقرأ المخطط بتحديد الصف والعمود معًا.</div></div>"});
 
-  S.push({title:"الخانة الفارغة!", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"نعم! تخيّل شرطين: (مضاعف لـ ١٠) و(فردي)."],
-      [11,"بما أن كل مضاعفات ١٠ زوجية، فلا يوجد أي عدد فردي ومضاعف لـ ١٠ — فتبقى تلك الخانة «فارغة»!"],
-      [22,"الخانة الفارغة صحيحة علميًا وليست خطأً!"]
-    ],
-    html:head("٦","هل يمكن أن تبقى خانة فارغة؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">يتكوّن مخطط كارول من صفّ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل خاصية لها عمودان أو ص</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">كل عنصر يُوضع في خانة وا</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قد تبقى إحدى الخانات الأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">مخطط كارول (٢)</text></svg><div class=\"callout\" data-t=\"0\">نعم! تخيّل شرطين: (مضاعف لـ ١٠) و(فردي).</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: العدد ٧ في المخطط نفسه (زوجي، أكبر من ١٠):"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: ليس زوجيًا وليس أكبر من ١٠."], [19.5, "٧ فردي وأصغر من ١٠."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">العدد ٧ في المخطط نفسه (زوجي، أكبر من ١٠):</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: ليس زوجيًا وليس أكبر من ١٠</div><div class=\"sent\" data-t=\"19.5\">٧ فردي وأصغر من ١٠.</div></div>"});
 
-  S.push({title:"قراءة مخطط كارول مكتمل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"أحيانًا يعطيك السؤال مخططًا مملوءًا بالأعداد ويطلب منك اكتشاف عنوان الصف أو العمود!"],
-      [11,"انظر للصفة المشتركة بين كل أعداد العمود الأول وعكسها في العمود الثاني — ستكتشف العنوان فورًا!"],
-      [22,"تمرين رائع ينمي التفكير المنطقي!"]
-    ],
-    html:head("٧","استنتاج العناوين!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قراءة مخطط كارول مكتمل</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">يتكوّن مخطط كارول من صفّين و</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">كل خاصية لها عمودان أو صفان </text></svg><div class=\"callout\" data-t=\"0\">أحيانًا يعطيك السؤال مخططًا مملوءًا بالأعداد ويطلب منك اكتشاف عنوان الصف أو العمود!</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مخطط كارول يعتمد على وجود الخاصية أو عدم وجودها."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة صحيحة."], [19.5, "صحيح."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مخطط كارول يعتمد على وجود الخاصية أو عدم وجودها.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.5\">صحيح.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «مخطط كارول (٢)» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"مخطط كارول جدول من ٤ خانات يصنّف العناصر وفق معيارين في الوقت نفسه (يتحقق الشرط أو لا يتحقق لكل معيار)."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: مخطط كارول (٢)</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">مخطط كارول جدول من ٤ خانات يصنّف العناصر وفق معيارين في الوقت نفسه (يتحقق الشرط أو لا يتحقق لكل معيار).</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ يمكن أن يوضع العدد ٨ في خانتي «زوجي» و«ليس زوجيًا» معًا."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة خاطئة."], [20.5, "٨ زوجي فقط."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ يمكن أن يوضع العدد ٨ في خانتي «زوجي» و«ليس زوجيًا» معًا.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"20.5\">٨ زوجي فقط.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: مخطط أشكال (له زاوية قائمة/ليس له) و(رباعي/ليس رباعيًا). المربع في:"], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: له زاوية قائمة ورباعي."], [19.0, "المربع رباعي بزوايا قائمة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مخطط أشكال (له زاوية قائمة/ليس له) و(رباعي/ليس رباعيًا). المربع في:</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: له زاوية قائمة ورباعي</div><div class=\"sent\" data-t=\"19.0\">المربع رباعي بزوايا قائمة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الدائرة توضع في خانة «ليس له زاوية قائمة وليس رباعيًا»."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة صحيحة."], [20.0, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الدائرة توضع في خانة «ليس له زاوية قائمة وليس رباعيًا».</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.0\">صحيح.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "صنّف أعداد ١ إلى ٢٠ في مخطط كارول حسب زوجي ومضاعف ٣."], [12.0, "صنّف زملاءك حسب: يلبس نظارة/لا، وطوله أكثر من ١٣٠ سم/لا."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ صنّف أعداد ١ إلى ٢٠ في مخطط كارول حسب زوجي ومضاعف ٣.</div><div class=\"line\" data-t=\"12.0\">✎ صنّف زملاءك حسب: يلبس نظارة/لا، وطوله أكثر من ١٣٠ سم/لا.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:38.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات."], [11.0, "مثال: زوجي/ليس زوجيًا مع أكبر من ١٠/ليس أكبر من ١٠."], [18.5, "كل عنصر يوضع في خانة واحدة فقط."], [24.5, "نقرأ المخطط بتحديد الصف والعمود معًا."], [30.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات.</div><div class=\"sent\" data-t=\"11.0\">• مثال: زوجي/ليس زوجيًا مع أكبر من ١٠/ليس أكبر من ١٠.</div><div class=\"sent\" data-t=\"18.5\">• كل عنصر يوضع في خانة واحدة فقط.</div><div class=\"sent\" data-t=\"24.5\">• نقرأ المخطط بتحديد الصف والعمود معًا.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"مخطط كارول جدول من ٤ خانات يصنّف العناصر وفق معيارين في الوقت نفسه (يتحقق الشرط أو لا يتحقق لكل معيار)."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-8/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-8/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">مخطط كارول جدول من ٤ خانات يصنّف العناصر وفق معيارين في الوقت نفسه (يتحقق الشرط أو لا يتحقق لكل معيار).</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">مخطط كارول بخاصيتين: صفان وعمودان = ٤ خانات.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">خط التماثل = خط يقسم الشكل إلى نصفين متطابقين تمامًا عند الطيّ</div>
-        <h2>تأمّل جناحي الفراشة وورقة الشجر وزخارف الأبواب العُمانية التراثية! نصفها الأيمن يطابق نصفها الأيسر تمامًا — هذا هو «التماثل»!</h2>
-        <p>تعرّف مفاهيم درس التماثل بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">التماثل</div>
+        <h2>هيا نتعلّم درس «التماثل» خطوة بخطوة.</h2>
+        <p>نتعلم التماثل: الشكل المتماثل يمكن طيه على خط التماثل فينطبق نصفاه، ونكمل الأشكال المتماثلة على الشبكة بعدّ المربعات من خط التماثل، ونرسم انعكاس الشكل في خط رأسي أو أفقي.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"تأمّل جناحي الفراشة وورقة الشجر وزخارف الأبواب العُمانية التراثية! نصفها الأيمن يطابق نصفها الأيسر تمامًا — هذا هو «التماثل»!"],
-      [10,"خط التماثل هو الخط الذي يقسم الشكل إلى نصفين متطابقين تمامًا (كصورة المرآة)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «التماثل» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","التماثل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط التماثل هو الخط الذي </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عدد خطوط التماثل لبعض ال</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">بعض الأشكال ليس لها أي خ</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإكمال رسم شكل متماثل حو</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">التماثل</text></svg><div class=\"callout\" data-t=\"0\">خط التماثل هو الخط الذي يقسم الشكل إلى نصفين متطابقين تمامًا (كصورة المرآة).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:28.6,
+    caps:[[0.0, "هيا نتعلّم درس «التماثل»."], [4.5, "نتعلم التماثل: الشكل المتماثل يمكن طيه على خط التماثل فينطبق نصفاه."], [12.5, "ونكمل الأشكال المتماثلة على الشبكة بعدّ المربعات من خط التماثل، ونرسم انعكاس الشكل في خط رأسي أو أفقي."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">التماثل</div><div class=\"sent\" data-t=\"4.5\">نتعلم التماثل: الشكل المتماثل يمكن طيه على خط التماثل فينطبق نصفاه.</div><div class=\"sent\" data-t=\"12.5\">ونكمل الأشكال المتماثلة على الشبكة بعدّ المربعات من خط التماثل، ونرسم انعكاس الشكل في خط رأسي أو أفقي.</div></div>"});
 
-  S.push({title:"ما هو التماثل؟", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"عندما نطوي ورقةً على شكل قلب من المنتصف، ينطبق النصف الأيمن على الأيسر تمامًا دون زيادة!"],
-      [11,"خط الطيّ هذا يُسمّى «خط التماثل»!"],
-      [22,"نراه في الفراشة والوجه والزخارف الهندسية الإسلامية والعُمانية."]
-    ],
-    html:head("٢","نصفان متطابقان تمامًا")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">ما هو التماثل؟</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">عندما نطوي ورقةً على شكل قلب من المنتصف، ينطبق النصف الأيمن على الأيسر تمامًا دون زيادة!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.6,
+    caps:[[0.0, "خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا.</div></div>"});
 
-  S.push({title:"اختبار التماثل بالمرآة والطيّ", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"الطريقة ١: اطوِ الشكل على الخط — إن انطبق النصفان تمامًا فهو خط تماثل!"],
-      [11,"الطريقة ٢: ضع مرآة صغيرة على الخط — إن ظهر الشكل الكامل نفسه فهو خط تماثل!"],
-      [22,"انتبه: ليس كل خط يقسم الشكل لنصفين متساويي المساحة هو خط تماثل (مثل قطر المستطيل)!"]
-    ],
-    html:head("٣","كيف أتأكد؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط التماثل هو الخط الذي </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عدد خطوط التماثل لبعض ال</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">بعض الأشكال ليس لها أي خ</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإكمال رسم شكل متماثل حو</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">التماثل</text></svg><div class=\"callout\" data-t=\"0\">الطريقة ١: اطوِ الشكل على الخط — إن انطبق النصفان تمامًا فهو خط تماثل!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.6,
+    caps:[[0.0, "لإكمال الشكل: كل نقطة تبعد عن خط التماثل المسافة نفسها في الجهة الأخرى."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">لإكمال الشكل: كل نقطة تبعد عن خط التماثل المسافة نفسها في الجهة الأخرى.</div></div>"});
 
-  S.push({title:"خطوط تماثل الأشكال المشهورة", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"المربع له ٤ خطوط تماثل (أفقي، عمودي، وقطران)!"],
-      [11,"المستطيل له خطا تماثل فقط (أفقي وعمودي — القطر ليس خط تماثل للمستطيل!)."],
-      [22,"المثلث متساوي الأضلاع له ٣ خطوط، والمثلث متساوي الساقين له خط واحد، والدائرة لها عدد لا نهائي!"]
-    ],
-    html:head("٤","أرقام مهمة جدًا")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خطوط تماثل الأشكال المشهورة</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">خط التماثل هو الخط الذي يقسم</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">عدد خطوط التماثل لبعض الأشكا</text></svg><div class=\"callout\" data-t=\"0\">المربع له ٤ خطوط تماثل (أفقي، عمودي، وقطران)!</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.6,
+    caps:[[0.0, "الانعكاس يقلب الشكل كالمرآة ولا يغير حجمه."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الانعكاس يقلب الشكل كالمرآة ولا يغير حجمه.</div></div>"});
 
-  S.push({title:"أشكال غير متماثلة", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"المثلث مختلف الأضلاع ومتوازي الأضلاع العادي ليس لهما أي خط تماثل (صفر)!"],
-      [11,"فمهما حاولت طيّهما لن ينطبق النصفان تمامًا."],
-      [22,"ليس كل شكل هندسي متماثلًا!"]
-    ],
-    html:head("٥","٠ خطوط تماثل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">أشكال غير متماثلة</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">المثلث مختلف الأضلاع ومتوازي الأضلاع العادي ليس لهما أي خط تماثل (صفر)!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.6,
+    caps:[[0.0, "بعض الأشكال لها أكثر من خط تماثل، وبعضها لا تماثل لها."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">بعض الأشكال لها أكثر من خط تماثل، وبعضها لا تماثل لها.</div></div>"});
 
-  S.push({title:"إكمال شكل متماثل على الشبكة", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"لإكمال النصف الآخر لشكل حول خط تماثل رأسي أو أفقي:"],
-      [11,"خذ كل رأس في النصف الأول وعدّ كم مربعًا يبعد عن خط التماثل، ثم ضع صورته على نفس البُعد في الجهة الأخرى!"],
-      [22,"ثم صِل الرؤوس بالمسطرة لتحصل على شكل متماثل رائع!"]
-    ],
-    html:head("٦","عدّ المربعات بدقة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط التماثل هو الخط الذي </text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عدد خطوط التماثل لبعض ال</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">بعض الأشكال ليس لها أي خ</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإكمال رسم شكل متماثل حو</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">التماثل</text></svg><div class=\"callout\" data-t=\"0\">لإكمال النصف الآخر لشكل حول خط تماثل رأسي أو أفقي:</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: أيّ رقم له خط تماثل أفقي؟"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: ٨."], [15.5, "نصفه العلوي يطابق السفلي."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">أيّ رقم له خط تماثل أفقي؟</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: ٨</div><div class=\"sent\" data-t=\"15.5\">نصفه العلوي يطابق السفلي.</div></div>"});
 
-  S.push({title:"التماثل في الفن العُماني", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"تتميز الأبواب العُمانية والكمّة العُمانية وزخارف المساجد بتماثل بديع يريح العين."],
-      [11,"الرياضيات هي سر الجمال والتوازن في الفنون والعمارة!"],
-      [22,"ابحث اليوم عن ٥ أشياء متماثلة في بيتك!"]
-    ],
-    html:head("٧","جمال هندسي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التماثل في الفن العُماني</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">خط التماثل هو الخط الذي يقسم</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">عدد خطوط التماثل لبعض الأشكا</text></svg><div class=\"callout\" data-t=\"0\">تتميز الأبواب العُمانية والكمّة العُمانية وزخارف المساجد بتماثل بديع يريح العين.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الرقم ٨ له خطا تماثل."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "رأسي وأفقي."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الرقم ٨ له خطا تماثل.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">رأسي وأفقي.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «التماثل» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"يكون الشكل متماثلًا إذا وُجد خط تماثل واحد على الأقل يقسمه إلى جزأين متطابقين تمامًا عند طيّه حول ذلك الخط."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: التماثل</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">يكون الشكل متماثلًا إذا وُجد خط تماثل واحد على الأقل يقسمه إلى جزأين متطابقين تمامًا عند طيّه حول ذلك الخط.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ خط التماثل يجب أن يكون رأسيًا دائمًا."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "قد يكون أفقيًا أو مائلًا."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ خط التماثل يجب أن يكون رأسيًا دائمًا.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">قد يكون أفقيًا أو مائلًا.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: المثلث متساوي الساقين له:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: خط تماثل واحد."], [15.5, "من الرأس إلى منتصف القاعدة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المثلث متساوي الساقين له:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: خط تماثل واحد</div><div class=\"sent\" data-t=\"15.5\">من الرأس إلى منتصف القاعدة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الوجه البشري متماثل تقريبًا."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: العبارة صحيحة."], [17.0, "نصفه الأيمن يشبه الأيسر."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الوجه البشري متماثل تقريبًا.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.0\">نصفه الأيمن يشبه الأيسر.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "أكمل نصف صورة فراشة على ورق مربعات."], [9.5, "ابحث في الزخارف العُمانية عن خطوط تماثل."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ أكمل نصف صورة فراشة على ورق مربعات.</div><div class=\"line\" data-t=\"9.5\">✎ ابحث في الزخارف العُمانية عن خطوط تماثل.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا."], [11.5, "لإكمال الشكل: كل نقطة تبعد عن خط التماثل المسافة نفسها في الجهة الأخرى."], [20.5, "الانعكاس يقلب الشكل كالمرآة ولا يغير حجمه."], [26.5, "بعض الأشكال لها أكثر من خط تماثل، وبعضها لا تماثل لها."], [34.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا.</div><div class=\"sent\" data-t=\"11.5\">• لإكمال الشكل: كل نقطة تبعد عن خط التماثل المسافة نفسها في الجهة الأخرى.</div><div class=\"sent\" data-t=\"20.5\">• الانعكاس يقلب الشكل كالمرآة ولا يغير حجمه.</div><div class=\"sent\" data-t=\"26.5\">• بعض الأشكال لها أكثر من خط تماثل، وبعضها لا تماثل لها.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"يكون الشكل متماثلًا إذا وُجد خط تماثل واحد على الأقل يقسمه إلى جزأين متطابقين تمامًا عند طيّه حول ذلك الخط."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-3/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u1-3/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">يكون الشكل متماثلًا إذا وُجد خط تماثل واحد على الأقل يقسمه إلى جزأين متطابقين تمامًا عند طيّه حول ذلك الخط.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">خط التماثل قد يكون رأسيًا أو أفقيًا أو مائلًا.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Grammar 2: Adverbs of Frequency (always, sometimes, never)</h2>
-        <p>شرح قصير لدرس «Grammar 2: Adverbs of Frequency (always, sometimes, never)»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Grammar 2: Adverbs of Frequency (always, sometimes, never)</div>
+        <h2>هيا نتعلّم درس «Grammar 2: Adverbs of Frequency (always, sometimes, never)» خطوة بخطوة.</h2>
+        <p>نتعلم ظروف التكرار: always (دائمًا)، usually (عادة)، often (غالبًا)، sometimes (أحيانًا)، never (أبدًا)، ونضعها قبل الفعل: I always brush my teeth، وبعد am/is/are: He is never late.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Grammar 2: Adverbs of Frequency (always, sometimes, never)", n:"١", kind:"lesson", dur:32,
-    caps:[[0, "نتعلم ظروف التكرار: always (دائمًا)،"], [7, "usually (عادة)، often (غالبًا)،"], [13, "sometimes (أحيانًا)، never (أبدًا)،"], [19, "ونضعها قبل الفعل: I always brush my teeth، وبعد am/is/are: He is never late."]],
-    html:head("١","Grammar 2: Adverbs of Frequency (always, sometimes, never)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم ظروف التكرار: always (دائمًا)،</div><div class=\"sent\" data-t=\"7\">usually (عادة)، often (غالبًا)،</div><div class=\"sent\" data-t=\"13\">sometimes (أحيانًا)، never (أبدًا)،</div><div class=\"sent\" data-t=\"19\">ونضعها قبل الفعل: I always brush my teeth، وبعد am/is/are: He is never late.</div></div>"});
-  S.push({title:"تذكّر", n:"٢", kind:"lesson", dur:11,
-    caps:[[0, "تذكّر: always 100% → usually → often → sometimes → never 0%."]],
-    html:head("٢","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">always 100% → usually → often → sometimes → never 0%.</div></div>"});
-  S.push({title:"Put them before the main verb", n:"٣", kind:"lesson", dur:17,
-    caps:[[0, "Put them before the main verb: I usually walk to school."], [9, "She sometimes plays tennis."]],
-    html:head("٣","Put them before the main verb")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Put them before the main verb</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">I usually walk to school.</span></div><div class=\"line\" data-t=\"9\"><span class=\"chipx\">She sometimes plays tennis.</span></div></div>"});
-  S.push({title:"Put them after be (am/is/are)", n:"٤", kind:"lesson", dur:15,
-    caps:[[0, "Put them after be (am/is/are): I am always happy."], [8, "They are never late."]],
-    html:head("٤","Put them after be (am/is/are)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Put them after be (am/is/are)</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">I am always happy.</span></div><div class=\"line\" data-t=\"8\"><span class=\"chipx\">They are never late.</span></div></div>"});
-  S.push({title:"Ask", n:"٥", kind:"lesson", dur:18,
-    caps:[[0, "Ask: How often do you go swimming?"], [6, "— Once a week."], [11, "/ Sometimes."]],
-    html:head("٥","Ask")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Ask</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">How often do you go swimming?</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">— Once a week.</span></div><div class=\"line\" data-t=\"11\"><span class=\"chipx\">/ Sometimes.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:21,
-    caps:[[0, "Write five sentences about your habits with always, usually, sometimes and never."], [12, "Make a survey: How often do you play sport?"]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Write five sentences about your habits with always, usually, sometimes and never.</div><div class=\"callout\" data-t=\"12\">Make a survey: How often do you play sport?</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:29.5,
+    caps:[[0.0, "هيا نتعلّم درس «Grammar 2: Adverbs of Frequency (always, sometimes, never)»."], [8.0, "نتعلم ظروف التكرار: always (دائمًا)، usually (عادة)، often (غالبًا)، sometimes (أحيانًا)، never (أبدًا)."], [17.0, "ونضعها قبل الفعل: I always brush my teeth، وبعد am/is/are: He is never late."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Grammar 2: Adverbs of Frequency (always, sometimes, never)</div><div class=\"sent\" data-t=\"8.0\">نتعلم ظروف التكرار: always (دائمًا)، usually (عادة)، often (غالبًا)، sometimes (أحيانًا)، never (أبدًا).</div><div class=\"sent\" data-t=\"17.0\">ونضعها قبل الفعل: I always brush my teeth، وبعد am/is/are: He is never late.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "always 100% → usually → often → sometimes → never 0%."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">always 100% → usually → often → sometimes → never 0%.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "Put them before the main verb: I usually walk to school."], [8.0, "She sometimes plays tennis."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Put them before the main verb: I usually walk to school. She sometimes plays tennis.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Put them after be (am/is/are): I am always happy."], [7.0, "They are never late."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Put them after be (am/is/are): I am always happy. They are never late.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Ask: How often do you go swimming? — Once a week."], [8.0, "/ Sometimes."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Ask: How often do you go swimming? — Once a week. / Sometimes.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:16.5,
+    caps:[[0.0, "مثال محلول: \"Sometimes\" means:"], [4.5, "فكّر قليلًا قبل أن نرى الحل."], [10.0, "الجواب: أحيانًا."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">\"Sometimes\" means:</div><div class=\"callout rule\" data-t=\"10.0\">الجواب: أحيانًا</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We put adverbs of frequency after \"am, is, are\"."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة صحيحة."], [19.5, "He is always kind."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We put adverbs of frequency after \"am, is, are\".</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.5\">He is always kind.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:31.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"I go always to school by bus\" is the correct word order."], [11.5, "فكّر قليلًا قبل أن نرى الحل."], [17.0, "الجواب: العبارة خاطئة."], [21.0, "It is: I always go to school by bus."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"I go always to school by bus\" is the correct word order.</div><div class=\"callout rule\" data-t=\"17.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"21.0\">It is: I always go to school by bus.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: Which is more often: \"usually\" or \"sometimes\"?"], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: usually."], [16.0, "usually أكثر."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which is more often: \"usually\" or \"sometimes\"?</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: usually</div><div class=\"sent\" data-t=\"16.0\">usually أكثر.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Often\" means many times."], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: العبارة صحيحة."], [17.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Often\" means many times.</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Write five sentences about your habits with always, usually, sometimes and never."], [12.0, "Make a survey: How often do you play sport?"]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Write five sentences about your habits with always, usually, sometimes and never.</div><div class=\"line\" data-t=\"12.0\">✎ Make a survey: How often do you play sport?</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:49.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "always 100% → usually → often → sometimes → never 0%."], [12.5, "Put them before the main verb: I usually walk to school. She sometimes plays tennis."], [22.5, "Put them after be (am/is/are): I am always happy. They are never late."], [31.5, "Ask: How often do you go swimming? — Once a week. / Sometimes."], [40.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• always 100% → usually → often → sometimes → never 0%.</div><div class=\"sent\" data-t=\"12.5\">• Put them before the main verb: I usually walk to school. She sometimes plays tennis.</div><div class=\"sent\" data-t=\"22.5\">• Put them after be (am/is/are): I am always happy. They are never late.</div><div class=\"sent\" data-t=\"31.5\">• Ask: How often do you go swimming? — Once a week. / Sometimes.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

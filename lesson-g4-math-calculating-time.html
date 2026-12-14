@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">خط الزمن: وقت البداية + المدة = وقت النهاية · وقت النهاية − وقت البداية = المدة المنقضية</div>
-        <h2>بدأت مباراة كرة القدم الساعة ٤:٢٠ مساءً واستمرت ساعة و٣٥ دقيقة؛ متى تنتهي المباراة؟ تعال نتقن «حساب الوقت» على خط الزمن!</h2>
-        <p>تعرّف مفاهيم درس حساب الوقت بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">حساب الوقت</div>
+        <h2>هيا نتعلّم درس «حساب الوقت» خطوة بخطوة.</h2>
+        <p>نتعلم حساب الوقت: نحسب الوقت المنقضي بين بداية ونهاية، ونجد وقت النهاية إذا عرفنا البداية والمدة، ووقت البداية إذا عرفنا النهاية والمدة، ونستعمل خط الأعداد الزمني للعد بالقفزات.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"بدأت مباراة كرة القدم الساعة ٤:٢٠ مساءً واستمرت ساعة و٣٥ دقيقة؛ متى تنتهي المباراة؟ تعال نتقن «حساب الوقت» على خط الزمن!"],
-      [10,"خط الزمن (Timeline) هو أسهل وأدق طريقة لحساب الوقت دون أخطاء في التحويل."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «حساب الوقت» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","حساب الوقت")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط الزمن (Timeline) هو أ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت النهاية: نضيف </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب المدة المنقضية: نق</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت البداية من وقت</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الوقت</text></svg><div class=\"callout\" data-t=\"0\">خط الزمن (Timeline) هو أسهل وأدق طريقة لحساب الوقت دون أخطاء في التحويل.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:27.0,
+    caps:[[0.0, "هيا نتعلّم درس «حساب الوقت»."], [5.0, "نتعلم حساب الوقت: نحسب الوقت المنقضي بين بداية ونهاية."], [12.0, "ونجد وقت النهاية إذا عرفنا البداية والمدة، ووقت البداية إذا عرفنا النهاية والمدة، ونستعمل خط الأعداد الزمني للعد بالقفزات."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">حساب الوقت</div><div class=\"sent\" data-t=\"5.0\">نتعلم حساب الوقت: نحسب الوقت المنقضي بين بداية ونهاية.</div><div class=\"sent\" data-t=\"12.0\">ونجد وقت النهاية إذا عرفنا البداية والمدة، ووقت البداية إذا عرفنا النهاية والمدة، ونستعمل خط الأعداد الزمني للعد بالقفزات.</div></div>"});
 
-  S.push({title:"طريقة خط الزمن الذكية", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"الخطأ الشائع هو طرح الساعات والدقائق كأرقام عادية من ١٠٠!"],
-      [11,"الطريقة السحرية هي «خط الزمن»: ارسم خطًا من البداية للنهاية واقفز قفزات سهلة (للساعة الكاملة ثم بالساعات ثم الدقائق)!"],
-      [22,"بهذه الطريقة لن تخطئ أبدًا!"]
-    ],
-    html:head("٢","اقفز للساعة الكاملة!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">طريقة خط الزمن الذكية</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">الخطأ الشائع هو طرح الساعات والدقائق كأرقام عادية من ١٠٠!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات.</div></div>"});
 
-  S.push({title:"مثال ١: إيجاد وقت النهاية", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"بدأت القراءة الساعة ٤:١٥ مساءً لمدة ٣٥ دقيقة."],
-      [11,"١٥ + ٣٥ = ٥٠ دقيقة ← تنتهي الساعة ٤:٥٠ مساءً!"],
-      [22,"وعند وجود ساعات (مثلاً ساعة و٢٠ دقيقة): نضيف ساعة ثم ٢٠ دقيقة!"]
-    ],
-    html:head("٣","سهل بدون عبور الساعة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط الزمن (Timeline) هو أ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت النهاية: نضيف </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب المدة المنقضية: نق</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت البداية من وقت</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الوقت</text></svg><div class=\"callout\" data-t=\"0\">بدأت القراءة الساعة ٤:١٥ مساءً لمدة ٣٥ دقيقة.</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "النهاية = البداية + المدة: ٨:٤٥ + ٣٠ دقيقة = ٩:١٥."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">النهاية = البداية + المدة: ٨:٤٥ + ٣٠ دقيقة = ٩:١٥.</div></div>"});
 
-  S.push({title:"مثال ٢: عبور الساعة الكاملة!", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"بدأت الحصة الساعة ٨:٤٠ صباحًا لمدة ٤٥ دقيقة؛ متى تنتهي؟"],
-      [11,"نقفز أولًا ٢٠ دقيقة لنصل للساعة ٩:٠٠ تمامًا! بقي من الـ ٤٥ دقيقة: ٤٥ − ٢٠ = ٢٥ دقيقة!"],
-      [22,"نضيف ٢٥ دقيقة بعد ٩:٠٠ ← تنتهي الساعة ٩:٢٥ صباحًا!"]
-    ],
-    html:head("٤","عندما تتجاوز الدقائق ٦٠")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مثال ٢: عبور الساعة الكاملة!</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">خط الزمن (Timeline) هو أسهل </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">لحساب وقت النهاية: نضيف السا</text></svg><div class=\"callout\" data-t=\"0\">بدأت الحصة الساعة ٨:٤٠ صباحًا لمدة ٤٥ دقيقة؛ متى تنتهي؟</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "البداية = النهاية - المدة: ٢:١٠ - ٤٠ دقيقة = ١:٣٠."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">البداية = النهاية - المدة: ٢:١٠ - ٤٠ دقيقة = ١:٣٠.</div></div>"});
 
-  S.push({title:"مثال ٣: حساب المدة المنقضية", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"انطلقت السيارة الساعة ٩:٢٠ ووصلت ١١:٠٥؛ كم استغرقت؟"],
-      [11,"من ٩:٢٠ إلى ١٠:٠٠ = ٤٠ دقيقة. من ١٠:٠٠ إلى ١١:٠٠ = ١ ساعة. من ١١:٠٠ إلى ١١:٠٥ = ٥ دقائق!"],
-      [22,"نجمع القفزات: ١ ساعة + (٤٠ + ٥) = ١ ساعة و٤٥ دقيقة!"]
-    ],
-    html:head("٥","كم استغرقت الرحلة؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مثال ٣: حساب المدة المنقضية</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">انطلقت السيارة الساعة ٩:٢٠ ووصلت ١١:٠٥؛ كم استغرقت؟</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نقفز إلى الساعة الكاملة أولًا ثم نكمل."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقفز إلى الساعة الكاملة أولًا ثم نكمل.</div></div>"});
 
-  S.push({title:"مثال ٤: العودة للخلف (وقت البداية)", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"انتهى الاختبار الساعة ١٠:١٥ صباحًا وكان مدته ٣٠ دقيقة؛ متى بدأ؟"],
-      [11,"نرجع ١٥ دقيقة للخلف لنصل إلى ١٠:٠٠، ثم نرجع ١٥ دقيقة أخرى ← بدأ الساعة ٩:٤٥ صباحًا!"],
-      [22,"التحقق: ٩:٤٥ + ٣٠ دقيقة = ١٠:١٥ ✓!"]
-    ],
-    html:head("٦","متى بدأ النشاط؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">خط الزمن (Timeline) هو أ</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت النهاية: نضيف </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب المدة المنقضية: نق</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب وقت البداية من وقت</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الوقت</text></svg><div class=\"callout\" data-t=\"0\">انتهى الاختبار الساعة ١٠:١٥ صباحًا وكان مدته ٣٠ دقيقة؛ متى بدأ؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: من ٩:٠٠ صباحًا إلى ١٢:٠٠ ظهرًا:"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: ٣ ساعات."], [16.0, "١٢ - ٩."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">من ٩:٠٠ صباحًا إلى ١٢:٠٠ ظهرًا:</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: ٣ ساعات</div><div class=\"sent\" data-t=\"16.0\">١٢ - ٩.</div></div>"});
 
-  S.push({title:"قراءة جدول الحافلات والرحلات", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"في جدول الحافلات: الحافلة الأولى تغادر ٠٧:٣٠ وتصل ٠٨:١٥ (المدة ٤٥ دقيقة)."],
-      [11,"بإتقان خط الزمن تحسب أي موعد سفر أو مذاكرة أو صلاة في ثوانٍ!"],
-      [22,"تدرب على القفز للساعة الكاملة دائمًا!"]
-    ],
-    html:head("٧","تطبيق واقعي")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">قراءة جدول الحافلات والرحلات</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">خط الزمن (Timeline) هو أسهل </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">لحساب وقت النهاية: نضيف السا</text></svg><div class=\"callout\" data-t=\"0\">في جدول الحافلات: الحافلة الأولى تغادر ٠٧:٣٠ وتصل ٠٨:١٥ (المدة ٤٥ دقيقة).</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ من ١١:٣٠ إلى ١:٠٠ ساعة ونصف."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "٣٠ دقيقة إلى ١٢ ثم ساعة."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ من ١١:٣٠ إلى ١:٠٠ ساعة ونصف.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">٣٠ دقيقة إلى ١٢ ثم ساعة.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «حساب الوقت» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"لحساب وقت النهاية أو المدة الزمنية المنقضية نستخدم «خط الزمن» بالقفز للساعات الكاملة أولًا ثم إضافة الدقائق، مع تذكر أن كل ٦٠ دقيقة = ١ ساعة."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: حساب الوقت</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">لحساب وقت النهاية أو المدة الزمنية المنقضية نستخدم «خط الزمن» بالقفز للساعات الكاملة أولًا ثم إضافة الدقائق، مع تذكر أن كل ٦٠ دقيقة = ١ ساعة.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:30.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ إذا بدأ نشاط ٢:٥٠ واستمر ٢٠ دقيقة فإنه ينتهي ٢:٧٠."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة خاطئة."], [20.0, "٢:٥٠ + ١٠ = ٣:٠٠ ثم + ١٠ = ٣:١٠."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ إذا بدأ نشاط ٢:٥٠ واستمر ٢٠ دقيقة فإنه ينتهي ٢:٧٠.</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"20.0\">٢:٥٠ + ١٠ = ٣:٠٠ ثم + ١٠ = ٣:١٠.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: يحتاج الأرز ٢٥ دقيقة. وضعته أمي ١٢:٤٠. يجهز:"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: ١:٠٥."], [16.5, "٢٠ دقيقة إلى ١:٠٠ ثم ٥."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">يحتاج الأرز ٢٥ دقيقة. وضعته أمي ١٢:٤٠. يجهز:</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: ١:٠٥</div><div class=\"sent\" data-t=\"16.5\">٢٠ دقيقة إلى ١:٠٠ ثم ٥.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ خط الأعداد الزمني يساعد في حساب المدة بالقفزات."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "صحيح."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ خط الأعداد الزمني يساعد في حساب المدة بالقفزات.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">صحيح.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:26.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "ارسم خطًا زمنيًا ليومك الدراسي واحسب مدة كل جزء."], [10.5, "احسب مدة برنامجك التلفزيوني المفضل من جدول البرامج."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ ارسم خطًا زمنيًا ليومك الدراسي واحسب مدة كل جزء.</div><div class=\"line\" data-t=\"10.5\">✎ احسب مدة برنامجك التلفزيوني المفضل من جدول البرامج.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات."], [12.5, "النهاية = البداية + المدة: ٨:٤٥ + ٣٠ دقيقة = ٩:١٥."], [20.5, "البداية = النهاية - المدة: ٢:١٠ - ٤٠ دقيقة = ١:٣٠."], [28.5, "نقفز إلى الساعة الكاملة أولًا ثم نكمل."], [34.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات.</div><div class=\"sent\" data-t=\"12.5\">• النهاية = البداية + المدة: ٨:٤٥ + ٣٠ دقيقة = ٩:١٥.</div><div class=\"sent\" data-t=\"20.5\">• البداية = النهاية - المدة: ٢:١٠ - ٤٠ دقيقة = ١:٣٠.</div><div class=\"sent\" data-t=\"28.5\">• نقفز إلى الساعة الكاملة أولًا ثم نكمل.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"لحساب وقت النهاية أو المدة الزمنية المنقضية نستخدم «خط الزمن» بالقفز للساعات الكاملة أولًا ثم إضافة الدقائق، مع تذكر أن كل ٦٠ دقيقة = ١ ساعة."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">لحساب وقت النهاية أو المدة الزمنية المنقضية نستخدم «خط الزمن» بالقفز للساعات الكاملة أولًا ثم إضافة الدقائق، مع تذكر أن كل ٦٠ دقيقة = ١ ساعة.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">المدة = وقت النهاية - وقت البداية، ونعدّ إلى الأمام بقفزات.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

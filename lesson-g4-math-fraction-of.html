@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">كسر وحدة (١/م) من عدد = العدد ÷ المقام | كسر (ب/م) من عدد = (العدد ÷ المقام) × البسط</div>
-        <h2>في طبقٍ ٢٠ تمرةً عُمانية، أردتَ أن تعطي صديقك «ربع» الطبق (١/٤ من ٢٠)؛ كم تمرة تعطيه؟ تعال نتعلّم حساب «كسر من عدد»!</h2>
-        <p>تعرّف مفاهيم درس كسر من بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">كسر من</div>
+        <h2>هيا نتعلّم درس «كسر من» خطوة بخطوة.</h2>
+        <p>نتعلم إيجاد كسر من عدد أو كمية: لإيجاد كسر بسطه ١ من عدد نقسم العدد على المقام، فـ ¼ من ٢٠ = ٢٠ ÷ ٤ = ٥، ولإيجاد كسر بسطه أكبر من ١ نقسم على المقام ثم نضرب في البسط، فـ ¾ من ٢٠ = ٥ × ٣ = ١٥.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"في طبقٍ ٢٠ تمرةً عُمانية، أردتَ أن تعطي صديقك «ربع» الطبق (١/٤ من ٢٠)؛ كم تمرة تعطيه؟ تعال نتعلّم حساب «كسر من عدد»!"],
-      [10,"لإيجاد ١/٢ عدد ← نقسم على ٢ | ١/٤ عدد ← نقسم على ٤ | ١/٥ عدد ← نقسم على ٥."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «كسر من» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","كسر من")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"34\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كسر من</text><rect x=\"70.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"175.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"280.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"385.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"156\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"16\" font-weight=\"700\">٣ من ٤ أجزاء متساوية</text></svg><div class=\"callout\" data-t=\"0\">لإيجاد ١/٢ عدد ← نقسم على ٢ | ١/٤ عدد ← نقسم على ٤ | ١/٥ عدد ← نقسم على ٥.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:38.0,
+    caps:[[0.0, "هيا نتعلّم درس «كسر من»."], [5.0, "نتعلم إيجاد كسر من عدد أو كمية: لإيجاد كسر بسطه ١ من عدد نقسم العدد على المقام، فـ ¼ من ٢٠ = ٢٠ ÷ ٤ = ٥."], [21.0, "ولإيجاد كسر بسطه أكبر من ١ نقسم على المقام ثم نضرب في البسط، فـ ¾ من ٢٠ = ٥ × ٣ = ١٥."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">كسر من</div><div class=\"sent\" data-t=\"5.0\">نتعلم إيجاد كسر من عدد أو كمية: لإيجاد كسر بسطه ١ من عدد نقسم العدد على المقام، فـ ¼ من ٢٠ = ٢٠ ÷ ٤ = ٥.</div><div class=\"sent\" data-t=\"21.0\">ولإيجاد كسر بسطه أكبر من ١ نقسم على المقام ثم نضرب في البسط، فـ ¾ من ٢٠ = ٥ × ٣ = ١٥.</div></div>"});
 
-  S.push({title:"إيجاد كسر وحدة من عدد", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"لإيجاد ١/٢ من ١٦ ← نقسم ١٦ ÷ ٢ = ٨!"],
-      [11,"لإيجاد ١/٤ من ٢٠ تمرة ← نقسم ٢٠ ÷ ٤ = ٥ تمرات!"],
-      [22,"لإيجاد ١/٣ من ١٥ ← نقسم ١٥ ÷ ٣ = ٥! سهلة وسريعة جدًا!"]
-    ],
-    html:head("٢","اقسم على المقام!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">إيجاد كسر وحدة من عدد</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">لإيجاد ١/٢ من ١٦ ← نقسم ١٦ ÷ ٢ = ٨!</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "½ من ١٦ = ١٦ ÷ ٢ = ٨."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">½ من ١٦ = ١٦ ÷ ٢ = ٨.</div></div>"});
 
-  S.push({title:"إيجاد كسر بسطه أكبر من ١", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"نريد حساب ٣/٤ من ٢٠ ريالًا:"],
-      [11,"الخطوة ١ (اقسم على المقام): ٢٠ ÷ ٤ = ٥ ريالات (هذه قيمة ١/٤)."],
-      [22,"الخطوة ٢ (اضرب في البسط): ٥ × ٣ = ١٥ ريالًا! إذن ٣/٤ من ٢٠ = ١٥!"]
-    ],
-    html:head("٣","خطوتان: اقسم ثم اضرب!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"34\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">إيجاد كسر بسطه أكبر من ١</text><rect x=\"70.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"175.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"280.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"385.0\" y=\"68\" width=\"102.0\" height=\"56\" rx=\"6\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"156\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"16\" font-weight=\"700\">٣ من ٤ أجزاء متساوية</text></svg><div class=\"callout\" data-t=\"0\">نريد حساب ٣/٤ من ٢٠ ريالًا:</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "⅓ من ٢١ = ٢١ ÷ ٣ = ٧."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">⅓ من ٢١ = ٢١ ÷ ٣ = ٧.</div></div>"});
 
-  S.push({title:"مثال محلول ثانٍ", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"نريد حساب ٢/٥ من ٣٠ طالبًا في رحلة مدرسية:"],
-      [11,"أولًا: ٣٠ ÷ ٥ = ٦ طلاب (هذا ١/٥)."],
-      [22,"ثانيًا: ٦ × ٢ = ١٢ طالبًا! إذن ٢/٥ من ٣٠ = ١٢!"]
-    ],
-    html:head("٤","٢/٥ من ٣٠")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"34\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مثال محلول ثانٍ</text><rect x=\"70.0\" y=\"68\" width=\"81.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"154.0\" y=\"68\" width=\"81.0\" height=\"56\" rx=\"6\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"238.0\" y=\"68\" width=\"81.0\" height=\"56\" rx=\"6\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"322.0\" y=\"68\" width=\"81.0\" height=\"56\" rx=\"6\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><rect x=\"406.0\" y=\"68\" width=\"81.0\" height=\"56\" rx=\"6\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"156\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"16\" font-weight=\"700\">٢ من ٥ أجزاء متساوية</text></svg><div class=\"callout\" data-t=\"0\">نريد حساب ٢/٥ من ٣٠ طالبًا في رحلة مدرسية:</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "⅔ من ٢١: نقسم على ٣ = ٧، ثم × ٢ = ١٤."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">⅔ من ٢١: نقسم على ٣ = ٧، ثم × ٢ = ١٤.</div></div>"});
 
-  S.push({title:"تطبيق على الوقت والنقود", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"الساعة ٦٠ دقيقة: إذن ١/٤ من ٦٠ = ٦٠ ÷ ٤ = ١٥ دقيقة! و٣/٤ من ٦٠ = ١٥ × ٣ = ٤٥ دقيقة!"],
-      [11,"المتر ١٠٠ سم: إذن ١/٥ من ١٠٠ = ١٠٠ ÷ ٥ = ٢٠ سم!"],
-      [22,"القسمة ثم الضرب تحل كل مسائل الحياة!"]
-    ],
-    html:head("٥","كم دقيقة في ربع ساعة؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">تطبيق على الوقت والنقود</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">الساعة ٦٠ دقيقة: إذن ١/٤ من ٦٠ = ٦٠ ÷ ٤ = ١٥ دقيقة! و٣/٤ من ٦٠ = ١٥ × ٣ = ٤٥ دقيقة!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "نستعمل نموذج الشريط: نقسمه إلى أجزاء متساوية بعدد المقام."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نستعمل نموذج الشريط: نقسمه إلى أجزاء متساوية بعدد المقام.</div></div>"});
 
-  S.push({title:"إيجاد العدد الكلي (العكس)", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"إذا علمت أن ربع (١/٤) عدد القصص في المكتبة يساوي ٧ قصص، فكم عدد كل القصص؟"],
-      [11,"بما أن الربع الواحد = ٧، والكل = ٤ أرباع ← ٧ × ٤ = ٢٨ قصة!"],
-      [22,"التحقق: ١/٤ من ٢٨ = ٢٨ ÷ ٤ = ٧ ✓!"]
-    ],
-    html:head("٦","اضرب في المقام!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإيجاد ١/٢ عدد ← نقسم عل</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لإيجاد كسر بسطه أكبر من </text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">العملية العكسية: إذا كان</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نستخدم «كسر من» في النقو</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">كسر من</text></svg><div class=\"callout\" data-t=\"0\">إذا علمت أن ربع (١/٤) عدد القصص في المكتبة يساوي ٧ قصص، فكم عدد كل القصص؟</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: ⅒ من ٧٠ ="], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: ٧."], [14.5, "٧٠ ÷ ١٠."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">⅒ من ٧٠ =</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: ٧</div><div class=\"sent\" data-t=\"14.5\">٧٠ ÷ ١٠.</div></div>"});
 
-  S.push({title:"مقارنة نواتج كسور من أعداد", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"أيهما أكبر: ١/٣ من ١٨ أم ١/٢ من ١٠؟"],
-      [11,"١/٣ من ١٨ = ٦، و١/٢ من ١٠ = ٥ ← إذن ١/٣ من ١٨ أكبر!"],
-      [22,"احسب كل طرف بهدوء قبل المقارنة!"]
-    ],
-    html:head("٧","أيهما أكبر؟")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مقارنة نواتج كسور من أعداد</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">لإيجاد ١/٢ عدد ← نقسم على ٢ </text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">لإيجاد كسر بسطه أكبر من ١ (م</text></svg><div class=\"callout\" data-t=\"0\">أيهما أكبر: ١/٣ من ١٨ أم ١/٢ من ١٠؟</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:28.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ¾ من ١٢ = ٩."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "١٢ ÷ ٤ = ٣، ثم × ٣ = ٩."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ¾ من ١٢ = ٩.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">١٢ ÷ ٤ = ٣، ثم × ٣ = ٩.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «كسر من» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"لإيجاد كسر من عدد: نقسم العدد على المقام أولًا لإيجاد جزء واحد، ثم نضرب الناتج في البسط."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: كسر من</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">لإيجاد كسر من عدد: نقسم العدد على المقام أولًا لإيجاد جزء واحد، ثم نضرب الناتج في البسط.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:30.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ⅔ من ١٨ = ٦."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة خاطئة."], [17.5, "١٨ ÷ ٣ = ٦ ثم × ٢ = ١٢، أما ٦ فهي ⅓."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ⅔ من ١٨ = ٦.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"17.5\">١٨ ÷ ٣ = ٦ ثم × ٢ = ١٢، أما ٦ فهي ⅓.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: في فصل ٢٨ طالبًا، ¼ منهم يلبسون نظارات. عددهم:"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: ٧."], [17.0, "٢٨ ÷ ٤."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">في فصل ٢٨ طالبًا، ¼ منهم يلبسون نظارات. عددهم:</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: ٧</div><div class=\"sent\" data-t=\"17.0\">٢٨ ÷ ٤.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ½ من ١٠٠ أكبر من ⅓ من ١٠٠."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "٥٠ أكبر من نحو ٣٣."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ½ من ١٠٠ أكبر من ⅓ من ١٠٠.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">٥٠ أكبر من نحو ٣٣.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "وزّع ٢٤ حبة تمر على مجموعات لتجد ½ و ⅓ و ¼ منها."], [12.5, "اكتب مسائل من المطبخ تحتاج كسرًا من كمية."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ وزّع ٢٤ حبة تمر على مجموعات لتجد ½ و ⅓ و ¼ منها.</div><div class=\"line\" data-t=\"12.5\">✎ اكتب مسائل من المطبخ تحتاج كسرًا من كمية.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "½ من ١٦ = ١٦ ÷ ٢ = ٨."], [11.5, "⅓ من ٢١ = ٢١ ÷ ٣ = ٧."], [18.5, "⅔ من ٢١: نقسم على ٣ = ٧، ثم × ٢ = ١٤."], [27.5, "نستعمل نموذج الشريط: نقسمه إلى أجزاء متساوية بعدد المقام."], [34.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• ½ من ١٦ = ١٦ ÷ ٢ = ٨.</div><div class=\"sent\" data-t=\"11.5\">• ⅓ من ٢١ = ٢١ ÷ ٣ = ٧.</div><div class=\"sent\" data-t=\"18.5\">• ⅔ من ٢١: نقسم على ٣ = ٧، ثم × ٢ = ١٤.</div><div class=\"sent\" data-t=\"27.5\">• نستعمل نموذج الشريط: نقسمه إلى أجزاء متساوية بعدد المقام.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"لإيجاد كسر من عدد: نقسم العدد على المقام أولًا لإيجاد جزء واحد، ثم نضرب الناتج في البسط."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"½ من ١٦ = ١٦ ÷ ٢ = ٨."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u3-4/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u3-4/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">لإيجاد كسر من عدد: نقسم العدد على المقام أولًا لإيجاد جزء واحد، ثم نضرب الناتج في البسط.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">½ من ١٦ = ١٦ ÷ ٢ = ٨.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

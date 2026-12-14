@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Vocabulary: Fruit, Vegetables &amp; Healthy Food</h2>
-        <p>شرح قصير لدرس «Vocabulary: Fruit, Vegetables &amp; Healthy Food»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Vocabulary: Fruit, Vegetables &amp; Healthy Food</div>
+        <h2>هيا نتعلّم درس «Vocabulary: Fruit, Vegetables &amp; Healthy Food» خطوة بخطوة.</h2>
+        <p>نتعلم أسماء الفواكه والخضراوات والطعام الصحي: apple, banana, orange, mango, dates, carrot, tomato, cucumber, potato, onion، ونميز بين الطعام الصحي (healthy) والطعام غير الصحي (unhealthy).</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,57 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Vocabulary: Fruit, Vegetables & Healthy Food", n:"١", kind:"lesson", dur:26,
-    caps:[[0, "نتعلم أسماء الفواكه والخضراوات والطعام الصحي: apple, banana, orange, mango, dates, carrot, tomato, cucumber, potato, onion،"], [14, "ونميز بين الطعام الصحي (healthy) والطعام غير الصحي (unhealthy)."]],
-    html:head("١","Vocabulary: Fruit, Vegetables & Healthy Food")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم أسماء الفواكه والخضراوات والطعام الصحي: apple, banana, orange, mango, dates, carrot, tomato, cucumber, potato, onion،</div><div class=\"sent\" data-t=\"14\">ونميز بين الطعام الصحي (healthy) والطعام غير الصحي (unhealthy).</div></div>"});
-  S.push({title:"Fruit", n:"٢", kind:"lesson", dur:12,
-    caps:[[0, "Fruit: apple, banana, orange, mango, grapes, dates, watermelon."]],
-    html:head("٢","Fruit")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Fruit</div><div class=\"callout\" data-t=\"0\">apple, banana, orange, mango, grapes, dates, watermelon.</div></div>"});
-  S.push({title:"Vegetables", n:"٣", kind:"lesson", dur:11,
-    caps:[[0, "Vegetables: carrot, tomato, cucumber, potato, onion, lettuce."]],
-    html:head("٣","Vegetables")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Vegetables</div><div class=\"callout\" data-t=\"0\">carrot, tomato, cucumber, potato, onion, lettuce.</div></div>"});
-  S.push({title:"Healthy food", n:"٤", kind:"lesson", dur:11,
-    caps:[[0, "Healthy food: fruit, vegetables, fish, milk, water, bread."]],
-    html:head("٤","Healthy food")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Healthy food</div><div class=\"callout\" data-t=\"0\">fruit, vegetables, fish, milk, water, bread.</div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "تذكّر: Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:17,
-    caps:[[0, "Draw a healthy plate and label the food."], [7, "List the fruit and vegetables in your kitchen."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Draw a healthy plate and label the food.</div><div class=\"callout\" data-t=\"7\">List the fruit and vegetables in your kitchen.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:27.5,
+    caps:[[0.0, "هيا نتعلّم درس «Vocabulary: Fruit, Vegetables & Healthy Food»."], [7.0, "نتعلم أسماء الفواكه والخضراوات والطعام الصحي: apple, banana, orange, mango, dates, carrot, tomato, cucumber, potato, onion."], [17.5, "ونميز بين الطعام الصحي (healthy) والطعام غير الصحي (unhealthy)."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Vocabulary: Fruit, Vegetables &amp; Healthy Food</div><div class=\"sent\" data-t=\"7.0\">نتعلم أسماء الفواكه والخضراوات والطعام الصحي: apple, banana, orange, mango, dates, carrot, tomato, cucumber, potato, onion.</div><div class=\"sent\" data-t=\"17.5\">ونميز بين الطعام الصحي (healthy) والطعام غير الصحي (unhealthy).</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "Fruit: apple, banana, orange, mango, grapes, dates, watermelon."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Fruit: apple, banana, orange, mango, grapes, dates, watermelon.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "Vegetables: carrot, tomato, cucumber, potato, onion, lettuce."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Vegetables: carrot, tomato, cucumber, potato, onion, lettuce.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Healthy food: fruit, vegetables, fish, milk, water, bread."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Healthy food: fruit, vegetables, fish, milk, water, bread.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"420.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"480.25\" y=\"93.75\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"25\" font-weight=\"900\">sweets</text></g><g data-t=\"1.3\"><rect x=\"287.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"346.75\" y=\"93.75\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"25\" font-weight=\"900\">crisps</text></g><g data-t=\"2.1\"><rect x=\"153.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"213.25\" y=\"89.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"12\" font-weight=\"900\">fizzy drinks</text></g><g data-t=\"2.9000000000000004\"><rect x=\"20.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"79.75\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">chips</text></g></svg><div class=\"callout\" data-t=\"0\">Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:20.5,
+    caps:[[0.0, "مثال محلول: Rabbits like to eat:"], [5.5, "فكّر قليلًا قبل أن نرى الحل."], [11.0, "الجواب: carrots."], [14.5, "الجزر."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Rabbits like to eat:</div><div class=\"callout rule\" data-t=\"11.0\">الجواب: carrots</div><div class=\"sent\" data-t=\"14.5\">الجزر.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Fruit and vegetables are good for our bodies."], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: العبارة صحيحة."], [19.0, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Fruit and vegetables are good for our bodies.</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.0\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Fizzy drinks are healthier than water."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "Water is healthier than fizzy drinks."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Fizzy drinks are healthier than water.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">Water is healthier than fizzy drinks.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: Odd one out:"], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: chips."], [14.0, "chips غير صحية/ليست فاكهة أو خضار طازجة."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Odd one out:</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: chips</div><div class=\"sent\" data-t=\"14.0\">chips غير صحية/ليست فاكهة أو خضار طازجة.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ Dates are a famous fruit in Oman."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ Dates are a famous fruit in Oman.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.5\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٦", n:"١١", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: \"I'd like something healthy for a snack.\" Choose:"], [7.5, "فكّر قليلًا قبل أن نرى الحل."], [13.0, "الجواب: grapes."], [16.5, "سناك صحي."]],
+    html:head("١١","مثال محلول ٦")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">\"I'd like something healthy for a snack.\" Choose:</div><div class=\"callout rule\" data-t=\"13.0\">الجواب: grapes</div><div class=\"sent\" data-t=\"16.5\">سناك صحي.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٢", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Draw a healthy plate and label the food."], [10.0, "List the fruit and vegetables in your kitchen."]],
+    html:head("١٢","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Draw a healthy plate and label the food.</div><div class=\"line\" data-t=\"10.0\">✎ List the fruit and vegetables in your kitchen.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٣", kind:'lesson', dur:40.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "Fruit: apple, banana, orange, mango, grapes, dates, watermelon."], [11.0, "Vegetables: carrot, tomato, cucumber, potato, onion, lettuce."], [17.0, "Healthy food: fruit, vegetables, fish, milk, water, bread."], [23.5, "Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips."], [31.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٣","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• Fruit: apple, banana, orange, mango, grapes, dates, watermelon.</div><div class=\"sent\" data-t=\"11.0\">• Vegetables: carrot, tomato, cucumber, potato, onion, lettuce.</div><div class=\"sent\" data-t=\"17.0\">• Healthy food: fruit, vegetables, fish, milk, water, bread.</div><div class=\"sent\" data-t=\"23.5\">• Unhealthy food (eat only a little): sweets, crisps, fizzy drinks, chips.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

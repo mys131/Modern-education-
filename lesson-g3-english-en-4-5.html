@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Listening &amp; Speaking: At the Market</h2>
-        <p>شرح قصير لدرس «Listening &amp; Speaking: At the Market»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Listening &amp; Speaking: At the Market</div>
+        <h2>هيا نتعلّم درس «Listening &amp; Speaking: At the Market» خطوة بخطوة.</h2>
+        <p>نتدرب على الشراء في السوق: نسأل How much is it? / How much are they? ونجيب It's 500 baisa / They're two rials، ونطلب Can I have...? ونقول Here you are و Thank you.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Listening & Speaking: At the Market", n:"١", kind:"lesson", dur:30,
-    caps:[[0, "نتدرب على الشراء في السوق: نسأل How much is it?"], [8, "/ How much are they?"], [13, "ونجيب It's 500 baisa / They're two rials، ونطلب Can I have...?"], [22, "ونقول Here you are و Thank you."]],
-    html:head("١","Listening & Speaking: At the Market")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتدرب على الشراء في السوق: نسأل How much is it?</div><div class=\"sent\" data-t=\"8\">/ How much are they?</div><div class=\"sent\" data-t=\"13\">ونجيب It's 500 baisa / They're two rials، ونطلب Can I have...?</div><div class=\"sent\" data-t=\"22\">ونقول Here you are و Thank you.</div></div>"});
-  S.push({title:"تذكّر", n:"٢", kind:"lesson", dur:13,
-    caps:[[0, "تذكّر: How much is it?"], [5, "(one thing) — It's one rial."]],
-    html:head("٢","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">How much is it?</span></div><div class=\"line\" data-t=\"5\"><span class=\"chipx\">(one thing) — It's one rial.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٣", kind:"lesson", dur:13,
-    caps:[[0, "تذكّر: How much are they?"], [5, "(many things) — They're 500 baisa."]],
-    html:head("٣","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">How much are they?</span></div><div class=\"line\" data-t=\"5\"><span class=\"chipx\">(many things) — They're 500 baisa.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٤", kind:"lesson", dur:15,
-    caps:[[0, "تذكّر: Can I have a kilo of tomatoes, please?"], [8, "/ Here you are."]],
-    html:head("٤","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">Can I have a kilo of tomatoes, please?</span></div><div class=\"line\" data-t=\"8\"><span class=\"chipx\">/ Here you are.</span></div></div>"});
-  S.push({title:"Omani money", n:"٥", kind:"lesson", dur:13,
-    caps:[[0, "Omani money: rial and baisa."], [6, "1 rial = 1000 baisa."]],
-    html:head("٥","Omani money")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">Omani money</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">rial and baisa.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">1 rial = 1000 baisa.</span></div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:15,
-    caps:[[0, "Play \"market\" with toy money at home."], [7, "Write a price list for five fruits."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Play \"market\" with toy money at home.</div><div class=\"callout\" data-t=\"7\">Write a price list for five fruits.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:32.0,
+    caps:[[0.0, "هيا نتعلّم درس «Listening & Speaking: At the Market»."], [7.0, "نتدرب على الشراء في السوق: نسأل How much is it? / How much are they? ونجيب It's 500 baisa / They're two rials."], [21.0, "ونطلب Can I have...? ونقول Here you are و Thank you."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Listening &amp; Speaking: At the Market</div><div class=\"sent\" data-t=\"7.0\">نتدرب على الشراء في السوق: نسأل How much is it? / How much are they? ونجيب It's 500 baisa / They're two rials.</div><div class=\"sent\" data-t=\"21.0\">ونطلب Can I have...? ونقول Here you are و Thank you.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "How much is it? (one thing) — It's one rial."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">How much is it? (one thing) — It's one rial.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "How much are they? (many things) — They're 500 baisa."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">How much are they? (many things) — They're 500 baisa.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "Can I have a kilo of tomatoes, please? / Here you are."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Can I have a kilo of tomatoes, please? / Here you are.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "Omani money: rial and baisa."], [5.0, "1 rial = 1000 baisa."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Omani money: rial and baisa. 1 rial = 1000 baisa.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:23.5,
+    caps:[[0.0, "مثال محلول: Shopkeeper gives you the bag. He says:"], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: Here you are."], [17.0, "عند الإعطاء."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Shopkeeper gives you the bag. He says:</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: Here you are.</div><div class=\"sent\" data-t=\"17.0\">عند الإعطاء.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ We say \"How much are they?\" for more than one thing."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "True."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ We say \"How much are they?\" for more than one thing.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">True.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"How much is the bananas?\" is correct."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "It is: How much are the bananas?"]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"How much is the bananas?\" is correct.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">It is: How much are the bananas?</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: \"Can I have two kilos of onions, please?\" —"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: Sure. Here you are."], [18.5, "رد البائع."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">\"Can I have two kilos of onions, please?\" —</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: Sure. Here you are.</div><div class=\"sent\" data-t=\"18.5\">رد البائع.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Can I have...?\" is a polite way to ask for something."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Can I have...?\" is a polite way to ask for something.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Play \"market\" with toy money at home."], [9.5, "Write a price list for five fruits."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Play \"market\" with toy money at home.</div><div class=\"line\" data-t=\"9.5\">✎ Write a price list for five fruits.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:44.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "How much is it? (one thing) — It's one rial."], [12.0, "How much are they? (many things) — They're 500 baisa."], [19.5, "Can I have a kilo of tomatoes, please? / Here you are."], [28.0, "Omani money: rial and baisa. 1 rial = 1000 baisa."], [35.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• How much is it? (one thing) — It's one rial.</div><div class=\"sent\" data-t=\"12.0\">• How much are they? (many things) — They're 500 baisa.</div><div class=\"sent\" data-t=\"19.5\">• Can I have a kilo of tomatoes, please? / Here you are.</div><div class=\"sent\" data-t=\"28.0\">• Omani money: rial and baisa. 1 rial = 1000 baisa.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

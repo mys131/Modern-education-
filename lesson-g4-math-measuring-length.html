@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">١ سم = ١٠ مم · ١ م = ١٠٠ سم · ١ كم = ١٠٠٠ م</div>
-        <h2>نستخدم المسطرة لقياس قلم الرصاص، والشريط المتري لقياس طول الصف، والكيلومتر لقياس المسافة بين مسقط ونزوى! كيف نختار الوحدة ونحوّل بينها؟</h2>
-        <p>تعرّف مفاهيم درس قياس الطول بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">قياس الطول</div>
+        <h2>هيا نتعلّم درس «قياس الطول» خطوة بخطوة.</h2>
+        <p>نتعلم قياس الطول: نستعمل المليمتر (مم) والسنتيمتر (سم) والمتر (م) والكيلومتر (كم)، حيث ١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م، ونقيس بالمسطرة من الصفر بدقة، ونحوّل بين الوحدات ونقارن الأطوال.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"نستخدم المسطرة لقياس قلم الرصاص، والشريط المتري لقياس طول الصف، والكيلومتر لقياس المسافة بين مسقط ونزوى! كيف نختار الوحدة ونحوّل بينها؟"],
-      [10,"وحدات الطول المترية من الأصغر للأكبر: مليمتر (مم) ← سنتيمتر (سم) ← متر (م) ← كيلومتر (كم)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «قياس الطول» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","قياس الطول")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات الطول المترية من ا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات الأساسية: ١ سم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نختار الوحدة المناسبة: م</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند القياس بالمسطرة نبدأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الطول</text></svg><div class=\"callout\" data-t=\"0\">وحدات الطول المترية من الأصغر للأكبر: مليمتر (مم) ← سنتيمتر (سم) ← متر (م) ← كيلومتر (كم).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:33.0,
+    caps:[[0.0, "هيا نتعلّم درس «قياس الطول»."], [5.0, "نتعلم قياس الطول: نستعمل المليمتر (مم) والسنتيمتر (سم) والمتر (م) والكيلومتر (كم)، حيث ١ سم = ١٠ مم."], [16.5, "و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م، ونقيس بالمسطرة من الصفر بدقة، ونحوّل بين الوحدات ونقارن الأطوال."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">قياس الطول</div><div class=\"sent\" data-t=\"5.0\">نتعلم قياس الطول: نستعمل المليمتر (مم) والسنتيمتر (سم) والمتر (م) والكيلومتر (كم)، حيث ١ سم = ١٠ مم.</div><div class=\"sent\" data-t=\"16.5\">و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م، ونقيس بالمسطرة من الصفر بدقة، ونحوّل بين الوحدات ونقارن الأطوال.</div></div>"});
 
-  S.push({title:"وحدات الطول الأربع", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"١) المليمتر (مم): للأشياء الدقيقة جدًا كسمك عملة معدنية أو طول نملة."],
-      [11,"٢) السنتيمتر (سم): لطول القلم والكتاب. ٣) المتر (م): لطول الباب والملعب."],
-      [22,"٤) الكيلومتر (كم): للمسافات الطويلة بين ولايات عُمان كمسقط وصحار!"]
-    ],
-    html:head("٢","من الصغير للكبير")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">وحدات الطول الأربع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">١) المليمتر (مم): للأشياء الدقيقة جدًا كسمك عملة معدنية أو طول نملة.</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م.</div></div>"});
 
-  S.push({title:"جدول التحويل الذهبي", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"١ سم = ١٠ مم (مثال: ٤ سم = ٤٠ مم)."],
-      [11,"١ م = ١٠٠ سم (مثال: ٣ م = ٣٠٠ سم، و٢٫٥ م = ٢٥٠ سم)."],
-      [22,"١ كم = ١٠٠٠ م (مثال: ٥ كم = ٥٠٠٠ م). احفظ هذا السلم السهل!"]
-    ],
-    html:head("٣","١٠ · ١٠٠ · ١٠٠٠")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات الطول المترية من ا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات الأساسية: ١ سم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نختار الوحدة المناسبة: م</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند القياس بالمسطرة نبدأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الطول</text></svg><div class=\"callout\" data-t=\"0\">١ سم = ١٠ مم (مثال: ٤ سم = ٤٠ مم).</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "نبدأ القياس من صفر المسطرة لا من طرفها."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نبدأ القياس من صفر المسطرة لا من طرفها.</div></div>"});
 
-  S.push({title:"كيف نحوّل بين الوحدات؟", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"من وحدة كبيرة لوحدة أصغر ← «نضرب»! مثال: ٢ م = ٢ × ١٠٠ = ٢٠٠ سم."],
-      [11,"من وحدة صغيرة لوحدة أكبر ← «نقسم»! مثال: ٣٠٠٠ م = ٣٠٠٠ ÷ ١٠٠٠ = ٣ كم."],
-      [22,"وإذا كان لدينا ٣ م و٤٥ سم = ٣٤٥ سم = ٣٫٤٥ م!"]
-    ],
-    html:head("٤","كبير لصغير (×) · صغير لكبير (÷)")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">كيف نحوّل بين الوحدات؟</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدات الطول المترية من الأصغ</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحويلات الأساسية: ١ سم = ١</text></svg><div class=\"callout\" data-t=\"0\">من وحدة كبيرة لوحدة أصغر ← «نضرب»! مثال: ٢ م = ٢ × ١٠٠ = ٢٠٠ سم.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "المليمتر للأشياء الصغيرة جدًا كسمك العملة."], [5.5, "والكيلومتر للمسافات بين المدن."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المليمتر للأشياء الصغيرة جدًا كسمك العملة، والكيلومتر للمسافات بين المدن.</div></div>"});
 
-  S.push({title:"القياس الدقيق بالمسطرة", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"ضع بداية الشيء عند خط «الصفر» (٠) بالضبط، لا عند طرف المسطرة البلاستيكي!"],
-      [11,"اقرأ الرقم عند نهاية الشيء بالسنتيمتر، وعدّ الشرطات الصغيرة للمليمترات."],
-      [22,"مثال: ٧ سم و٥ شرطات صغيرة = ٧٫٥ سم = ٧٥ مم!"]
-    ],
-    html:head("٥","ابدأ من الصفر!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">القياس الدقيق بالمسطرة</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">ضع بداية الشيء عند خط «الصفر» (٠) بالضبط، لا عند طرف المسطرة البلاستيكي!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "التحويل من وحدة كبيرة إلى صغيرة بالضرب، ومن صغيرة إلى كبيرة بالقسمة."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">التحويل من وحدة كبيرة إلى صغيرة بالضرب، ومن صغيرة إلى كبيرة بالقسمة.</div></div>"});
 
-  S.push({title:"التقدير قبل القياس", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"قبل أن تقيس بالمسطرة، قدّر الطول بعينك! عرض إصبعك نحو ١ سم، وطول خطوتك الكبيرة نحو ١ م."],
-      [11,"التقدير يساعدك على اكتشاف الأخطاء فورًا (مثلاً لا يمكن أن يكون طول قلمك ١٥ مترًا!)."],
-      [22,"قارن تقديرك بالقياس الفعلي في كل مرة!"]
-    ],
-    html:head("٦","مهارة ذكية")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">وحدات الطول المترية من ا</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحويلات الأساسية: ١ سم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نختار الوحدة المناسبة: م</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">عند القياس بالمسطرة نبدأ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">قياس الطول</text></svg><div class=\"callout\" data-t=\"0\">قبل أن تقيس بالمسطرة، قدّر الطول بعينك! عرض إصبعك نحو ١ سم، وطول خطوتك الكبيرة نحو ١ م.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:21.5,
+    caps:[[0.0, "مثال محلول: ٣ كم ="], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: ٣٬٠٠٠ م."], [14.5, "٣ × ١٬٠٠٠."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">٣ كم =</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: ٣٬٠٠٠ م</div><div class=\"sent\" data-t=\"14.5\">٣ × ١٬٠٠٠.</div></div>"});
 
-  S.push({title:"مسألة واقعية من عُمان", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"قطعت سيارة ٣ كم و٢٥٠ م للوصول إلى الحديقة؛ كم مترًا قطعت؟"],
-      [11,"٣ كم = ٣٠٠٠ م، نجمع ٣٠٠٠ + ٢٥٠ = ٣٢٥٠ مترًا!"],
-      [22,"توحيد الوحدات قبل الجمع أو المقارنة قاعدة ذهبية!"]
-    ],
-    html:head("٧","مسافة الرحلة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">مسألة واقعية من عُمان</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">وحدات الطول المترية من الأصغ</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحويلات الأساسية: ١ سم = ١</text></svg><div class=\"callout\" data-t=\"0\">قطعت سيارة ٣ كم و٢٥٠ م للوصول إلى الحديقة؛ كم مترًا قطعت؟</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ٧٠ مم = ٧ سم."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "٧٠ ÷ ١٠ = ٧."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ٧٠ مم = ٧ سم.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">٧٠ ÷ ١٠ = ٧.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «قياس الطول» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"نقيس الأطوال بوحدات المليمتر (مم)، والسنتيمتر (سم)، والمتر (م)، والكيلومتر (كم)، ونحوّل بينها بالضرب أو القسمة على ١٠ أو ١٠٠ أو ١٠٠٠."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: قياس الطول</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">نقيس الأطوال بوحدات المليمتر (مم)، والسنتيمتر (سم)، والمتر (م)، والكيلومتر (كم)، ونحوّل بينها بالضرب أو القسمة على ١٠ أو ١٠٠ أو ١٠٠٠.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ عند القياس بالمسطرة نبدأ من طرفها دائمًا."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "نبدأ من علامة الصفر."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ عند القياس بالمسطرة نبدأ من طرفها دائمًا.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">نبدأ من علامة الصفر.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: أيّ طول أكبر؟"], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: ٢ م."], [14.5, "٢ م = ٢٠٠ سم."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">أيّ طول أكبر؟</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: ٢ م</div><div class=\"sent\" data-t=\"14.5\">٢ م = ٢٠٠ سم.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:26.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ٢٥٠٠ م أكثر من ٢ كم."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "٢ كم = ٢٬٠٠٠ م."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ٢٥٠٠ م أكثر من ٢ كم.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">٢ كم = ٢٬٠٠٠ م.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "قس طول ممحاة وقلم ودفتر بالمليمتر والسنتيمتر."], [9.5, "ابحث عن المسافة بين ولايتك ومسقط بالكيلومتر."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ قس طول ممحاة وقلم ودفتر بالمليمتر والسنتيمتر.</div><div class=\"line\" data-t=\"9.5\">✎ ابحث عن المسافة بين ولايتك ومسقط بالكيلومتر.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:46.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م."], [15.5, "نبدأ القياس من صفر المسطرة لا من طرفها."], [22.0, "المليمتر للأشياء الصغيرة جدًا كسمك العملة، والكيلومتر للمسافات بين المدن."], [29.5, "التحويل من وحدة كبيرة إلى صغيرة بالضرب، ومن صغيرة إلى كبيرة بالقسمة."], [38.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• ١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م.</div><div class=\"sent\" data-t=\"15.5\">• نبدأ القياس من صفر المسطرة لا من طرفها.</div><div class=\"sent\" data-t=\"22.0\">• المليمتر للأشياء الصغيرة جدًا كسمك العملة، والكيلومتر للمسافات بين المدن.</div><div class=\"sent\" data-t=\"29.5\">• التحويل من وحدة كبيرة إلى صغيرة بالضرب، ومن صغيرة إلى كبيرة بالقسمة.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"نقيس الأطوال بوحدات المليمتر (مم)، والسنتيمتر (سم)، والمتر (م)، والكيلومتر (كم)، ونحوّل بينها بالضرب أو القسمة على ١٠ أو ١٠٠ أو ١٠٠٠."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-1/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u2-1/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">نقيس الأطوال بوحدات المليمتر (مم)، والسنتيمتر (سم)، والمتر (م)، والكيلومتر (كم)، ونحوّل بينها بالضرب أو القسمة على ١٠ أو ١٠٠ أو ١٠٠٠.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">١ سم = ١٠ مم، و ١ م = ١٠٠ سم، و ١ كم = ١٬٠٠٠ م.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */

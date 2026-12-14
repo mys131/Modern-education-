@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">اللغة الإنجليزية</div>
-        <h2>Phonics: Consonant Blends (bl, cl, fl, pl)</h2>
-        <p>شرح قصير لدرس «Phonics: Consonant Blends (bl, cl, fl, pl)»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">Phonics: Consonant Blends (bl, cl, fl, pl)</div>
+        <h2>هيا نتعلّم درس «Phonics: Consonant Blends (bl, cl, fl, pl)» خطوة بخطوة.</h2>
+        <p>نتعلم الحروف الساكنة المدمجة bl, cl, fl, pl: ننطق الحرفين معًا بسرعة مع سماع كل منهما: blue, black, clap, clock, flag, fly, plane, play.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"Phonics: Consonant Blends (bl, cl, fl, pl)", n:"١", kind:"lesson", dur:16,
-    caps:[[0, "نتعلم الحروف الساكنة المدمجة bl, cl, fl, pl: ننطق الحرفين معًا بسرعة مع سماع كل منهما: blue, black, clap, clock, flag, fly, plane, play."]],
-    html:head("١","Phonics: Consonant Blends (bl, cl, fl, pl)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم الحروف الساكنة المدمجة bl, cl, fl, pl: ننطق الحرفين معًا بسرعة مع سماع كل منهما: blue, black, clap, clock, flag, fly, plane, play.</div></div>"});
-  S.push({title:"A consonant blend", n:"٢", kind:"lesson", dur:12,
-    caps:[[0, "A consonant blend: two consonants together; we hear both sounds."]],
-    html:head("٢","A consonant blend")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">A consonant blend</div><div class=\"callout\" data-t=\"0\">two consonants together; we hear both sounds.</div></div>"});
-  S.push({title:"bl", n:"٣", kind:"lesson", dur:14,
-    caps:[[0, "bl: blue, black, block, blanket."], [6, "cl: clap, clock, cloud, class."]],
-    html:head("٣","bl")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">bl</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">blue, black, block, blanket.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">cl: clap, clock, cloud, class.</span></div></div>"});
-  S.push({title:"fl", n:"٤", kind:"lesson", dur:14,
-    caps:[[0, "fl: flag, fly, flower, flat."], [6, "pl: plane, play, plate, plant."]],
-    html:head("٤","fl")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">fl</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">flag, fly, flower, flat.</span></div><div class=\"line\" data-t=\"6\"><span class=\"chipx\">pl: plane, play, plate, plant.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:14,
-    caps:[[0, "تذكّر: Blends are different from digraphs (sh, ch), where two letters make one sound."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">Blends are different from digraphs (sh, ch), where two letters make one sound.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:20,
-    caps:[[0, "Find two words for each blend in your book."], [7, "Make a blend flower: put bl, cl, fl, pl in the middle and words on the petals."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Find two words for each blend in your book.</div><div class=\"callout\" data-t=\"7\">Make a blend flower: put bl, cl, fl, pl in the middle and words on the petals.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:25.1,
+    caps:[[0.0, "هيا نتعلّم درس «Phonics: Consonant Blends (bl, cl, fl, pl)»."], [7.5, "نتعلم الحروف الساكنة المدمجة bl, cl, fl, pl: ننطق الحرفين معًا بسرعة مع سماع كل منهما: blue, black, clap, clock, flag, fly, plane, play."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">Phonics: Consonant Blends (bl, cl, fl, pl)</div><div class=\"sent\" data-t=\"7.5\">نتعلم الحروف الساكنة المدمجة bl, cl, fl, pl: ننطق الحرفين معًا بسرعة مع سماع كل منهما: blue, black, clap, clock, flag, fly, plane, play.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16.1,
+    caps:[[0.0, "A consonant blend: two consonants together; we hear both sounds."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">A consonant blend: two consonants together; we hear both sounds.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16.1,
+    caps:[[0.0, "bl: blue, black, block, blanket."], [5.0, "cl: clap, clock, cloud, class."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"420.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"480.25\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">clap</text></g><g data-t=\"1.3\"><rect x=\"287.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"346.75\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">clock</text></g><g data-t=\"2.1\"><rect x=\"153.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"213.25\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">cloud</text></g><g data-t=\"2.9000000000000004\"><rect x=\"20.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"79.75\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">class</text></g></svg><div class=\"callout\" data-t=\"0\">bl: blue, black, block, blanket. cl: clap, clock, cloud, class.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16.1,
+    caps:[[0.0, "fl: flag, fly, flower, flat."], [5.0, "pl: plane, play, plate, plant."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"420.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"480.25\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">plane</text></g><g data-t=\"1.3\"><rect x=\"287.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"346.75\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">play</text></g><g data-t=\"2.1\"><rect x=\"153.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"213.25\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">plate</text></g><g data-t=\"2.9000000000000004\"><rect x=\"20.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"79.75\" y=\"95.5\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"30\" font-weight=\"900\">plant</text></g></svg><div class=\"callout\" data-t=\"0\">fl: flag, fly, flower, flat. pl: plane, play, plate, plant.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16.1,
+    caps:[[0.0, "Blends are different from digraphs (sh, ch), where two letters make one sound."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Blends are different from digraphs (sh, ch), where two letters make one sound.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:23.0,
+    caps:[[0.0, "مثال محلول: Complete: ___ag (Oman's ___ag is red, white and green)"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: fl."], [17.0, "flag."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Complete: ___ag (Oman's ___ag is red, white and green)</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: fl</div><div class=\"sent\" data-t=\"17.0\">flag.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:27.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ In a blend, we can hear both consonant sounds."], [10.0, "فكّر قليلًا قبل أن نرى الحل."], [15.5, "الجواب: العبارة صحيحة."], [19.5, "b + l in blue."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ In a blend, we can hear both consonant sounds.</div><div class=\"callout rule\" data-t=\"15.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"19.5\">b + l in blue.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Ship\" starts with a blend like \"blue\"."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "\"sh\" is a digraph (one sound), not a blend."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Ship\" starts with a blend like \"blue\".</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">\"sh\" is a digraph (one sound), not a blend.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: Which word does NOT have a blend?"], [7.0, "فكّر قليلًا قبل أن نرى الحل."], [12.5, "الجواب: chin."], [16.0, "ch digraph."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">Which word does NOT have a blend?</div><div class=\"callout rule\" data-t=\"12.5\">الجواب: chin</div><div class=\"sent\" data-t=\"16.0\">ch digraph.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:24.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ \"Cloud\" starts with the \"cl\" blend."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "True."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ \"Cloud\" starts with the \"cl\" blend.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">True.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:30.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "Find two words for each blend in your book."], [10.5, "Make a blend flower: put bl, cl, fl, pl in the middle and words on the petals."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ Find two words for each blend in your book.</div><div class=\"line\" data-t=\"10.5\">✎ Make a blend flower: put bl, cl, fl, pl in the middle and words on the petals.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:44.5,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "A consonant blend: two consonants together; we hear both sounds."], [12.0, "bl: blue, black, block, blanket. cl: clap, clock, cloud, class."], [19.5, "fl: flag, fly, flower, flat. pl: plane, play, plate, plant."], [27.0, "Blends are different from digraphs (sh, ch), where two letters make one sound."], [36.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• A consonant blend: two consonants together; we hear both sounds.</div><div class=\"sent\" data-t=\"12.0\">• bl: blue, black, block, blanket. cl: clap, clock, cloud, class.</div><div class=\"sent\" data-t=\"19.5\">• fl: flag, fly, flower, flat. pl: plane, play, plate, plant.</div><div class=\"sent\" data-t=\"27.0\">• Blends are different from digraphs (sh, ch), where two letters make one sound.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">الرياضيات</div>
-        <h2>قياس الطول بالسنتيمتر والمتر والكيلومتر</h2>
-        <p>شرح قصير لدرس «قياس الطول بالسنتيمتر والمتر والكيلومتر»، يليه أربعة أسئلة سريعة، وفي نهايته تختار مستوى الأنشطة الذي يناسبك.</p>
+        <div class="eq" aria-hidden="true">قياس الطول بالسنتيمتر والمتر والكيلومتر</div>
+        <h2>هيا نتعلّم درس «قياس الطول بالسنتيمتر والمتر والكيلومتر» خطوة بخطوة.</h2>
+        <p>نتعلم قياس الطول بالسنتيمتر والمتر والكيلومتر: السنتيمتر للأطوال القصيرة كالقلم، والمتر للأطوال المتوسطة كالغرفة، والكيلومتر للمسافات الطويلة بين المدن، والمتر = ١٠٠ سنتيمتر، والكيلومتر = ١٠٠٠ متر.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,24 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"قياس الطول بالسنتيمتر والمتر والكيلومتر", n:"١", kind:"lesson", dur:31,
-    caps:[[0, "نتعلم قياس الطول بالسنتيمتر والمتر والكيلومتر: السنتيمتر للأطوال القصيرة كالقلم،"], [11, "والمتر للأطوال المتوسطة كالغرفة،"], [17, "والكيلومتر للمسافات الطويلة بين المدن، والمتر = ١٠٠ سنتيمتر، والكيلومتر = ١٠٠٠ متر."]],
-    html:head("١","قياس الطول بالسنتيمتر والمتر والكيلومتر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">نتعلم قياس الطول بالسنتيمتر والمتر والكيلومتر: السنتيمتر للأطوال القصيرة كالقلم،</div><div class=\"sent\" data-t=\"11\">والمتر للأطوال المتوسطة كالغرفة،</div><div class=\"sent\" data-t=\"17\">والكيلومتر للمسافات الطويلة بين المدن، والمتر = ١٠٠ سنتيمتر، والكيلومتر = ١٠٠٠ متر.</div></div>"});
-  S.push({title:"السنتيمتر (سم)", n:"٢", kind:"lesson", dur:10,
-    caps:[[0, "السنتيمتر (سم): للأطوال القصيرة، مثل القلم والكتاب."]],
-    html:head("٢","السنتيمتر (سم)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">السنتيمتر (سم)</div><div class=\"callout\" data-t=\"0\">للأطوال القصيرة، مثل القلم والكتاب.</div></div>"});
-  S.push({title:"المتر (م)", n:"٣", kind:"lesson", dur:15,
-    caps:[[0, "المتر (م): للأطوال المتوسطة، مثل طول الغرفة أو الشخص."], [8, "١ م = ١٠٠ سم."]],
-    html:head("٣","المتر (م)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">المتر (م)</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">للأطوال المتوسطة، مثل طول الغرفة أو الشخص.</span></div><div class=\"line\" data-t=\"8\"><span class=\"chipx\">١ م = ١٠٠ سم.</span></div></div>"});
-  S.push({title:"الكيلومتر (كم)", n:"٤", kind:"lesson", dur:16,
-    caps:[[0, "الكيلومتر (كم): للمسافات الطويلة، مثل المسافة بين المدن."], [9, "١ كم = ١٠٠٠ م."]],
-    html:head("٤","الكيلومتر (كم)")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">الكيلومتر (كم)</div><div class=\"line\" data-t=\"0\"><span class=\"chipx\">للمسافات الطويلة، مثل المسافة بين المدن.</span></div><div class=\"line\" data-t=\"9\"><span class=\"chipx\">١ كم = ١٠٠٠ م.</span></div></div>"});
-  S.push({title:"تذكّر", n:"٥", kind:"lesson", dur:11,
-    caps:[[0, "تذكّر: نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة."]],
-    html:head("٥","تذكّر")+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">تذكّر</div><div class=\"callout\" data-t=\"0\">نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة.</div></div>"});
-  S.push({title:"نشاط تطبيقي", n:"٦", kind:"lesson", dur:17,
-    caps:[[0, "نشاط: قس طول ثلاثة أشياء في حقيبتك بالسنتيمتر."], [8, "نشاط: قس طول غرفتك بالخطوات ثم بالمتر."]],
-    html:head("٦","نشاط تطبيقي")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">قس طول ثلاثة أشياء في حقيبتك بالسنتيمتر.</div><div class=\"callout\" data-t=\"8\">قس طول غرفتك بالخطوات ثم بالمتر.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:29.9,
+    caps:[[0.0, "هيا نتعلّم درس «قياس الطول بالسنتيمتر والمتر والكيلومتر»."], [6.5, "نتعلم قياس الطول بالسنتيمتر والمتر والكيلومتر: السنتيمتر للأطوال القصيرة كالقلم."], [14.0, "والمتر للأطوال المتوسطة كالغرفة، والكيلومتر للمسافات الطويلة بين المدن، والمتر = ١٠٠ سنتيمتر، والكيلومتر = ١٠٠٠ متر."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">قياس الطول بالسنتيمتر والمتر والكيلومتر</div><div class=\"sent\" data-t=\"6.5\">نتعلم قياس الطول بالسنتيمتر والمتر والكيلومتر: السنتيمتر للأطوال القصيرة كالقلم.</div><div class=\"sent\" data-t=\"14.0\">والمتر للأطوال المتوسطة كالغرفة، والكيلومتر للمسافات الطويلة بين المدن، والمتر = ١٠٠ سنتيمتر، والكيلومتر = ١٠٠٠ متر.</div></div>"});
+
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.9,
+    caps:[[0.0, "السنتيمتر (سم): للأطوال القصيرة، مثل القلم والكتاب."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">سم</text></g></svg><div class=\"callout\" data-t=\"0\">السنتيمتر (سم): للأطوال القصيرة، مثل القلم والكتاب.</div></div>"});
+
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.9,
+    caps:[[0.0, "المتر (م): للأطوال المتوسطة، مثل طول الغرفة أو الشخص."], [7.0, "١ م = ١٠٠ سم."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">م</text></g></svg><div class=\"callout\" data-t=\"0\">المتر (م): للأطوال المتوسطة، مثل طول الغرفة أو الشخص. ١ م = ١٠٠ سم.</div></div>"});
+
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.9,
+    caps:[[0.0, "الكيلومتر (كم): للمسافات الطويلة، مثل المسافة بين المدن."], [6.5, "١ كم = ١٠٠٠ م."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">كم</text></g></svg><div class=\"callout\" data-t=\"0\">الكيلومتر (كم): للمسافات الطويلة، مثل المسافة بين المدن. ١ كم = ١٠٠٠ م.</div></div>"});
+
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.9,
+    caps:[[0.0, "نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة.</div></div>"});
+
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:22.0,
+    caps:[[0.0, "مثال محلول: الوحدة المناسبة لقياس طول باب الفصل:"], [6.5, "فكّر قليلًا قبل أن نرى الحل."], [12.0, "الجواب: المتر."], [15.5, "طول متوسط."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الوحدة المناسبة لقياس طول باب الفصل:</div><div class=\"callout rule\" data-t=\"12.0\">الجواب: المتر</div><div class=\"sent\" data-t=\"15.5\">طول متوسط.</div></div>"});
+
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:25.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ نبدأ القياس بالمسطرة من الصفر."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "لنحصل على قياس دقيق."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ نبدأ القياس بالمسطرة من الصفر.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">لنحصل على قياس دقيق.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ طول الكتاب المدرسي ٢٥ مترًا تقريبًا."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة خاطئة."], [18.0, "طوله نحو ٢٥ سنتيمترًا."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ طول الكتاب المدرسي ٢٥ مترًا تقريبًا.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.0\">طوله نحو ٢٥ سنتيمترًا.</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: ٢٠٠ سم ="], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: ٢ متر."], [14.5, "٢٠٠ ÷ ١٠٠ = ٢."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">٢٠٠ سم =</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: ٢ متر</div><div class=\"sent\" data-t=\"14.5\">٢٠٠ ÷ ١٠٠ = ٢.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ٢ كم = ٢٠٠٠ م."], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: العبارة صحيحة."], [17.5, "٢ × ١٠٠٠ = ٢٠٠٠."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ٢ كم = ٢٠٠٠ م.</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"17.5\">٢ × ١٠٠٠ = ٢٠٠٠.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:24.0,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "قس طول ثلاثة أشياء في حقيبتك بالسنتيمتر."], [9.5, "قس طول غرفتك بالخطوات ثم بالمتر."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ قس طول ثلاثة أشياء في حقيبتك بالسنتيمتر.</div><div class=\"line\" data-t=\"9.5\">✎ قس طول غرفتك بالخطوات ثم بالمتر.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:44.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "السنتيمتر (سم): للأطوال القصيرة، مثل القلم والكتاب."], [10.5, "المتر (م): للأطوال المتوسطة، مثل طول الغرفة أو الشخص. ١ م = ١٠٠ سم."], [20.0, "الكيلومتر (كم): للمسافات الطويلة، مثل المسافة بين المدن. ١ كم = ١٠٠٠ م."], [29.0, "نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة."], [35.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• السنتيمتر (سم): للأطوال القصيرة، مثل القلم والكتاب.</div><div class=\"sent\" data-t=\"10.5\">• المتر (م): للأطوال المتوسطة، مثل طول الغرفة أو الشخص. ١ م = ١٠٠ سم.</div><div class=\"sent\" data-t=\"20.0\">• الكيلومتر (كم): للمسافات الطويلة، مثل المسافة بين المدن. ١ كم = ١٠٠٠ م.</div><div class=\"sent\" data-t=\"29.0\">• نقيس بالمسطرة بدءًا من الصفر، ونختار الوحدة المناسبة.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;

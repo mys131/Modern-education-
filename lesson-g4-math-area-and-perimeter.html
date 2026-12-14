@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">مستطيلات متساوية المساحة قد تختلف في المحيط! ومستطيلات متساوية المحيط قد تختلف في المساحة!</div>
-        <h2>لدينا مستطيلان مساحتهما ١٢ سم²: الأول (٦×٢) والثاني (٤×٣)! هل لهما نفس المحيط أيضًا؟ تعال نكتشف العلاقة المدهشة بين «المساحة والمحيط»!</h2>
-        <p>تعرّف مفاهيم درس المساحة والمحيط بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">المساحة والمحيط</div>
+        <h2>هيا نتعلّم درس «المساحة والمحيط» خطوة بخطوة.</h2>
+        <p>نتعلم المساحة والمحيط معًا: نحسب مساحة ومحيط المستطيلات والمربعات والأشكال المركبة، ونقارن بين أشكال لها المساحة نفسها ومحيطات مختلفة، ونختار ما نحتاجه في المسائل الحياتية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -305,69 +305,53 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"لدينا مستطيلان مساحتهما ١٢ سم²: الأول (٦×٢) والثاني (٤×٣)! هل لهما نفس المحيط أيضًا؟ تعال نكتشف العلاقة المدهشة بين «المساحة والمحيط»!"],
-      [10,"نتذكر: المساحة = الطول × العرض (سم²)، والمحيط = ٢ × (الطول + العرض) (سم)."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «المساحة والمحيط» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","المساحة والمحيط")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نتذكر: المساحة = الطول ×</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">في المسائل اللفظية: السي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة والمحيط</text></svg><div class=\"callout\" data-t=\"0\">نتذكر: المساحة = الطول × العرض (سم²)، والمحيط = ٢ × (الطول + العرض) (سم).</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "هيا نتعلّم درس «المساحة والمحيط»."], [5.0, "نتعلم المساحة والمحيط معًا: نحسب مساحة ومحيط المستطيلات والمربعات والأشكال المركبة."], [13.0, "ونقارن بين أشكال لها المساحة نفسها ومحيطات مختلفة، ونختار ما نحتاجه في المسائل الحياتية."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">المساحة والمحيط</div><div class=\"sent\" data-t=\"5.0\">نتعلم المساحة والمحيط معًا: نحسب مساحة ومحيط المستطيلات والمربعات والأشكال المركبة.</div><div class=\"sent\" data-t=\"13.0\">ونقارن بين أشكال لها المساحة نفسها ومحيطات مختلفة، ونختار ما نحتاجه في المسائل الحياتية.</div></div>"});
 
-  S.push({title:"الفرق الجوهري بينهما", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"المساحة: ما يملأ الداخل (البلاط، العشب، الطلاء) ووحدتها مربعة (سم²/م²)."],
-      [11,"المحيط: ما يحيط بالخارج (السياج، الإطار، الشريط) ووحدته خطية (سم/م)."],
-      [22,"في كل مسألة اسأل نفسك أولًا: هل المطلوب داخل الشكل أم حوله؟"]
-    ],
-    html:head("٢","داخل مقابل خارج")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الفرق الجوهري بينهما</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">المساحة: ما يملأ الداخل (البلاط، العشب، الطلاء) ووحدتها مربعة (سم²/م²).</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+    caps:[[0.0, "مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢.</div></div>"});
 
-  S.push({title:"نفس المساحة.. محيط مختلف!", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"مستطيل (أ): طوله ٦ سم وعرضه ٢ سم ← المساحة ١٢ سم²، والمحيط = ٢×(٦+٢) = ١٦ سم!"],
-      [11,"مستطيل (ب): طوله ٤ سم وعرضه ٣ سم ← المساحة ١٢ سم²، والمحيط = ٢×(٤+٣) = ١٤ سم!"],
-      [22,"نفس المساحة تمامًا لكن المحيط اختلف!"]
-    ],
-    html:head("٣","تجربة الـ ١٢ مربعًا")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نتذكر: المساحة = الطول ×</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">في المسائل اللفظية: السي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة والمحيط</text></svg><div class=\"callout\" data-t=\"0\">مستطيل (أ): طوله ٦ سم وعرضه ٢ سم ← المساحة ١٢ سم²، والمحيط = ٢×(٦+٢) = ١٦ سم!</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+    caps:[[0.0, "الشكل المركب نقسمه إلى مستطيلات ونجمع مساحاتها."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الشكل المركب نقسمه إلى مستطيلات ونجمع مساحاتها.</div></div>"});
 
-  S.push({title:"نفس المحيط.. مساحة مختلفة!", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"بسلك طوله ١٦ سم (المحيط = ١٦)، نصنع: مستطيل (٧×١) ← مساحته ٧ سم²!"],
-      [11,"ومستطيل (٦×٢) ← مساحته ١٢ سم²! ومربع (٤×٤) ← مساحته ١٦ سم²!"],
-      [22,"المربع يعطي «أكبر مساحة» لنفس المحيط!"]
-    ],
-    html:head("٤","تجربة السلك ١٦ سم")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">نفس المحيط.. مساحة مختلفة!</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">نتذكر: المساحة = الطول × الع</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">أشكال مختلفة لها نفس المساحة</text></svg><div class=\"callout\" data-t=\"0\">بسلك طوله ١٦ سم (المحيط = ١٦)، نصنع: مستطيل (٧×١) ← مساحته ٧ سم²!</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+    caps:[[0.0, "لمحيط الشكل المركب نجمع كل الأضلاع الخارجية فقط."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">لمحيط الشكل المركب نجمع كل الأضلاع الخارجية فقط.</div></div>"});
 
-  S.push({title:"حساب الاثنين معًا لمربع", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"انظر للمربع الذي طول ضلعه ٤ سم: مساحته = ٤×٤ = ١٦ سم²، ومحيطه = ٤×٤ = ١٦ سم!"],
-      [11,"تساوى العددان (١٦)، لكن الوحدتين مختلفتان تمامًا (سم² للمساحة وسم للمحيط)!"],
-      [22,"أما للمربع ضلعه ٥ سم: المساحة ٢٥ سم² والمحيط ٢٠ سم."]
-    ],
-    html:head("٥","مثال ٤×٤ المميز!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">حساب الاثنين معًا لمربع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الفكرة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الخطوات</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الحل المنظم</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">النتيجة</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التحقق</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">انظر للمربع الذي طول ضلعه ٤ سم: مساحته = ٤×٤ = ١٦ سم²، ومحيطه = ٤×٤ = ١٦ سم!</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+    caps:[[0.0, "المساحة بالوحدات المربعة، والمحيط بوحدات الطول."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">المساحة بالوحدات المربعة، والمحيط بوحدات الطول.</div></div>"});
 
-  S.push({title:"مسألة حديقة المدرسة", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"حديقة مستطيلة طولها ١٠ م وعرضها ٦ م؛ نريد زراعتها بالعشب وإحاطتها بسور."],
-      [11,"العشب (المساحة) = ١٠ × ٦ = ٦٠ م². السور (المحيط) = ٢ × (١٠ + ٦) = ٣٢ م!"],
-      [22,"تنظيم الحل بهذه الطريقة يمنع أي خلط!"]
-    ],
-    html:head("٦","تطبيقان في مسألة واحدة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نتذكر: المساحة = الطول ×</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">أشكال مختلفة لها نفس الم</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">في المسائل اللفظية: السي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">المساحة والمحيط</text></svg><div class=\"callout\" data-t=\"0\">حديقة مستطيلة طولها ١٠ م وعرضها ٦ م؛ نريد زراعتها بالعشب وإحاطتها بسور.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:22.5,
+    caps:[[0.0, "مثال محلول: مربع ضلعه ٧ سم. محيطه:"], [6.0, "فكّر قليلًا قبل أن نرى الحل."], [11.5, "الجواب: ٢٨ سم."], [15.5, "٧ × ٤."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">مربع ضلعه ٧ سم. محيطه:</div><div class=\"callout rule\" data-t=\"11.5\">الجواب: ٢٨ سم</div><div class=\"sent\" data-t=\"15.5\">٧ × ٤.</div></div>"});
 
-  S.push({title:"أشكال مركبة (مساحة ومحيط)", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"عند حساب محيط شكل مركب (مثل حرف L)، نجمع الأضلاع الخارجية فقط ولا نجمع الخط الفاصل الداخلي!"],
-      [11,"أما في المساحة فنقسمه لمستطيلين ونجمع مساحتيهما."],
-      [22,"أنت الآن بطل المساحة والمحيط!"]
-    ],
-    html:head("٧","لا تنسَ الأضلاع الداخلية!")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">أشكال مركبة (مساحة ومحيط)</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">القاعدة</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">نتذكر: المساحة = الطول × الع</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">مثال محلول</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">أشكال مختلفة لها نفس المساحة</text></svg><div class=\"callout\" data-t=\"0\">عند حساب محيط شكل مركب (مثل حرف L)، نجمع الأضلاع الخارجية فقط ولا نجمع الخط الفاصل الداخلي!</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:30.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مستطيل ٦ × ٢ ومستطيل ٤ × ٣ لهما المساحة نفسها ومحيطان مختلفان."], [12.0, "فكّر قليلًا قبل أن نرى الحل."], [17.5, "الجواب: العبارة صحيحة."], [21.5, "المساحة ١٢ لكليهما، والمحيطان ١٦ و ١٤."]],
+    html:head("٧","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مستطيل ٦ × ٢ ومستطيل ٤ × ٣ لهما المساحة نفسها ومحيطان مختلفان.</div><div class=\"callout rule\" data-t=\"17.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"21.5\">المساحة ١٢ لكليهما، والمحيطان ١٦ و ١٤.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود لمثالنا الأول في درس «المساحة والمحيط» لنربطه بالقاعدة الرياضية التي أتقنّاها."],
-      [10,"المساحة تقيس السطح الداخلي (الطول × العرض، سم²) والمحيط يقيس الإطار الخارجي (٢ × (الطول + العرض)، سم)، ويمكن أن يتساوى شكلان في أحدهما ويختلفا في الآخر."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة: المساحة والمحيط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">فهم وحفظ</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">مثال</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">تطبيق صحيح</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">تحقّق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مراجعة الجواب</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">المساحة تقيس السطح الداخلي (الطول × العرض، سم²) والمحيط يقيس الإطار الخارجي (٢ × (الطول + العرض)، سم)، ويمكن أن يتساوى شكلان في أحدهما ويختلفا في الآخر.</div></div>"});
+  S.push({title:"مثال محلول ٣", n:"٨", kind:'lesson', dur:27.0,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ مربع محيطه ٢٠ سم مساحته ٢٠ سم²."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "ضلعه ٥ سم ومساحته ٢٥ سم²."]],
+    html:head("٨","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ مربع محيطه ٢٠ سم مساحته ٢٠ سم².</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">ضلعه ٥ سم ومساحته ٢٥ سم².</div></div>"});
+
+  S.push({title:"مثال محلول ٤", n:"٩", kind:'lesson', dur:25.5,
+    caps:[[0.0, "مثال محلول: شكل مركب من مستطيل ٥ × ٤ ومستطيل ٢ × ٣. مساحته:"], [9.5, "فكّر قليلًا قبل أن نرى الحل."], [15.0, "الجواب: ٢٦."], [18.5, "٢٠ + ٦."]],
+    html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">شكل مركب من مستطيل ٥ × ٤ ومستطيل ٢ × ٣. مساحته:</div><div class=\"callout rule\" data-t=\"15.0\">الجواب: ٢٦</div><div class=\"sent\" data-t=\"18.5\">٢٠ + ٦.</div></div>"});
+
+  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:32.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ من بين المستطيلات ذات المحيط نفسه، المربع له أكبر مساحة."], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: العبارة صحيحة."], [20.0, "مثلًا محيط ١٦: ٤ × ٤ = ١٦، و ٢ × ٦ = ١٢."]],
+    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ من بين المستطيلات ذات المحيط نفسه، المربع له أكبر مساحة.</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.0\">مثلًا محيط ١٦: ٤ × ٤ = ١٦، و ٢ × ٦ = ١٢.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:25.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "صمم حديقة على ورق المربعات مساحتها ٢٠ مربعًا واحسب محيطها."], [11.0, "قس مساحة ومحيط غرفتك مع أسرتك."]],
+    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ صمم حديقة على ورق المربعات مساحتها ٢٠ مربعًا واحسب محيطها.</div><div class=\"line\" data-t=\"11.0\">✎ قس مساحة ومحيط غرفتك مع أسرتك.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:40.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢."], [13.5, "الشكل المركب نقسمه إلى مستطيلات ونجمع مساحاتها."], [19.5, "لمحيط الشكل المركب نجمع كل الأضلاع الخارجية فقط."], [26.0, "المساحة بالوحدات المربعة، والمحيط بوحدات الطول."], [31.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢.</div><div class=\"sent\" data-t=\"13.5\">• الشكل المركب نقسمه إلى مستطيلات ونجمع مساحاتها.</div><div class=\"sent\" data-t=\"19.5\">• لمحيط الشكل المركب نجمع كل الأضلاع الخارجية فقط.</div><div class=\"sent\" data-t=\"26.0\">• المساحة بالوحدات المربعة، والمحيط بوحدات الطول.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -430,7 +414,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"المساحة تقيس السطح الداخلي (الطول × العرض، سم²) والمحيط يقيس الإطار الخارجي (٢ × (الطول + العرض)، سم)، ويمكن أن يتساوى شكلان في أحدهما ويختلفا في الآخر."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +422,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g4-math-2-u4-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">المساحة تقيس السطح الداخلي (الطول × العرض، سم²) والمحيط يقيس الإطار الخارجي (٢ × (الطول + العرض)، سم)، ويمكن أن يتساوى شكلان في أحدهما ويختلفا في الآخر.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">مساحة المستطيل = الطول × العرض، ومحيطه = (الطول + العرض) × ٢.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */
