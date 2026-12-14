@@ -629,7 +629,10 @@ function barHtml(title){
   return `<div class="bar patterned"><button onclick="history.length>1?history.back():(location.hash='')" aria-label="رجوع">→</button><h2>${esc(title)}</h2></div>`;
 }
 function openChat(){
-  try { Tawk_API.maximize(); } catch (e) { toast("الشات غير متاح الآن، حاول بعد قليل"); }
+  if (typeof Tawk_API.maximize === "function") { try { Tawk_API.maximize(); return; } catch (e) {} }
+  Tawk_API.onLoad = function(){ try { Tawk_API.maximize(); } catch (e) {} };
+  toast("جارٍ فتح الشات…");
+  loadTawk();
 }
 
 /* ---------- كلمات العدّ ---------- */
@@ -1412,7 +1415,7 @@ function privacy(){
     <h2>لماذا؟</h2>
     <p>لنعرف أي الدروس مفيدة، ونحسّن الأسئلة، ونكتشف الأعطال ونحمي الموقع من إساءة الاستخدام.</p>
     <h2>خدمات خارجية</h2>
-    <p>تُخزَّن الإحصاءات في خدمة Firebase من Google على خوادم خارج سلطنة عُمان، ولا تُنقل إلا بعد موافقتك. وتعمل نافذة الدردشة عبر Tawk.to وفق سياستها الخاصة، وهي لا تعمل بشكل كامل إلا إذا بدأت محادثة.</p>
+    <p>تُخزَّن الإحصاءات في خدمة Firebase من Google على خوادم خارج سلطنة عُمان، ولا تُنقل إلا بعد موافقتك. أما نافذة الدردشة فتعمل عبر خدمة Tawk.to وفق سياستها الخاصة، ولا تُحمَّل إطلاقًا إلا إذا ضغطت «تحدث مع المسؤول».</p>
     <h2>تحكّمك</h2>
     <p>إذا فعّلت خيار «عدم التتبّع» (Do Not Track) في متصفحك فلن نسجّل أي إحصاءات. ويمكنك مسح بيانات الموقع من المتصفح في أي وقت لتبدأ بمعرّف جديد. للاستفسار أو طلب حذف بياناتك، تواصل معنا من نافذة الدردشة.</p>
   </div>`;
@@ -1903,19 +1906,21 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
 
-<!--Start of Tawk.to Script-->
+<!-- Tawk.to chat: loaded only when the visitor taps «تحدث مع المسؤول» (openChat), never before. -->
 <script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=null;
 Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:16,yOffset:96},mobile:{position:'br',xOffset:10,yOffset:92}}};
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/6af3772ed4035b3c4357b2c0/1k73gj46n';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
+function loadTawk(){
+  if (Tawk_LoadStart) return;
+  Tawk_LoadStart=new Date();
+  var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+  s1.async=true;
+  s1.src='https://embed.tawk.to/6af3772ed4035b3c4357b2c0/1k73gj46n';
+  s1.charset='UTF-8';
+  s1.setAttribute('crossorigin','*');
+  s1.onerror=function(){ Tawk_LoadStart=null; try{ toast("الشات غير متاح الآن، حاول بعد قليل"); }catch(e){} };
+  s0.parentNode.insertBefore(s1,s0);
+}
 </script>
-<!--End of Tawk.to Script-->
 </body>
 </html>
