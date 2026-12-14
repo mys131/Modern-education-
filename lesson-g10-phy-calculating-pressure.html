@@ -219,7 +219,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 <main class="wrap">
   <header class="top">
     <div>
-      <div class="eyebrow">الصف العاشر · الفيزياء · الفصل الأول · الوحدة السابعة: الضغط (٧-٢)</div>
+      <div class="eyebrow">الصف العاشر · الفيزياء · الوحدة السابعة: الضغط (7-2)</div>
       <h1>حساب الضغط</h1>
     </div>
     <div class="meta">شرح متحرك، ثم تختار مستوى الأنشطة: سهل أو متوسط أو صعب</div>
@@ -228,9 +228,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">حساب الضغط — P = F / A ووحدة الباسكال</div>
-        <h2>كيف نحسب الضغط الدقيق الذي يؤثر به صندوق على أرضية المختبر بوحدة الباسكال؟ بالقانون P = F / A!</h2>
-        <p>تعرّف مفاهيم درس حساب الضغط بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">كم باسكالًا تحت قدميك؟</div>
+        <h2>شخص يقف على الأرض، وغواص في عمق البحر: كيف نحسب الضغط؟</h2>
+        <p>تعلّم القانون p = F ÷ A ووحدة الباسكال، وتحويل المساحة، وضغط السائل p = ρ × g × h، يليها 4 أسئلة تفاعلية.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -301,73 +301,44 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   function m(x){ return '\u2067−'+x+'\u2069'; }
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
-  var SYS='<div class="line" data-t="6">'+eq('س + ص = ٥')+eq('س − ص = ١')+'</div>';
 
   /* ---------- explanation ---------- */
+  S.push({title:"مثال من حياتك", n:"١", kind:'lesson', dur:26,
+    caps:[[0, "شخص وزنه ⁦600 N⁩ يقف على قدميه."], [8, "مساحة قدميه معًا ⁦0.03 m²⁩."], [15, "كم الضغط الذي يؤثر به على الأرض؟"]],
+    html:head("١","الوقوف على الأرض")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"180\" y=\"40\" width=\"200\" height=\"90\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"3\"/><text x=\"280\" y=\"92\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">600 N</text><line x1=\"120\" y1=\"150\" x2=\"440\" y2=\"150\" stroke=\"var(--ink)\" stroke-width=\"4\" stroke-linecap=\"round\"/><text data-t=\"8\" x=\"280\" y=\"175\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">A = 0.03 m²</text></svg><div class=\"callout\" data-t=\"15\">نحتاج قانون الضغط</div></div>"});
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"كيف نحسب الضغط الدقيق الذي يؤثر به صندوق على أرضية المختبر بوحدة الباسكال؟ بالقانون P = F / A!"],
-      [10,"قانون الضغط: P = F ÷ A، حيث P الضغط بالباسكال (Pa أو N/m²)، وF القوة بالنيوتن، وA المساحة بـ m²."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «حساب الضغط» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","حساب الضغط")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قانون الضغط P</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">1 باسكال Pa</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال صندوق وزنه</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب القوة من</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الضغط</text></svg><div class=\"callout\" data-t=\"0\">كيف نحسب الضغط الدقيق الذي يؤثر به صندوق على أرضية المختبر بوحدة الباسكال؟ بالقانون P = F / A!</div></div>"});
+  S.push({title:"القانون", n:"٢", kind:'lesson', dur:30,
+    caps:[[0, "الضغط p يساوي القوة العمودية F مقسومة على المساحة A."], [10, "القوة بالنيوتن، والمساحة بالمتر المربع."], [18, "فيكون الضغط بالباسكال Pa، والباسكال نيوتن لكل متر مربع."]],
+    html:head("٢","p = F ÷ A")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"54\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">p = F ÷ A</text><text data-t=\"18\" x=\"280\" y=\"145\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--plum)\" font-family=\"Tajawal,sans-serif\">Pa = N/m²</text></svg><div class=\"callout rule\" data-t=\"18\">⁦p = F ÷ A⁩ بالباسكال</div></div>"});
 
-  S.push({title:"المفهوم الأساسي", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"قانون الضغط: P = F ÷ A، حيث P الضغط بالباسكال (Pa أو N/m²)، وF القوة بالنيوتن، وA المساحة بـ m²."],
-      [11,"P = F ÷ A = 100 ÷ 0.5 = 200 Pa."],
-      [22,"مثال تطبيقي: 200 Pa."]
-    ],
-    html:head("٢","المفهوم الأساسي — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">المفهوم الأساسي</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">قانون الضغط P</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">1 باسكال Pa</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">P = F ÷ A = 100 ÷ 0.5 = 200 Pa.</div></div>"});
+  S.push({title:"مثال الوقوف", n:"٣", kind:'lesson', dur:30,
+    caps:[[0, "⁦F = 600 N⁩، و ⁦A = 0.03 m²⁩."], [8, "⁦p = 600 ÷ 0.03⁩."], [15, "⁦p = 20000 Pa⁩."]],
+    html:head("٣","600 N على 0.03 m²")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"8\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">p = 600 ÷ 0.03</text><text data-t=\"15\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">p = 20000 Pa</text></svg><div class=\"callout rule\" data-t=\"15\">⁦20000 Pa⁩</div></div>"});
 
-  S.push({title:"القانون والعلاقة", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"1 باسكال (Pa) = 1 نيوتن لكل متر مربع (1 N/m²)، و1 كيلوباسكال (kPa) = 1000 Pa."],
-      [11,"الباسكال هو نيوتن واحد لكل متر مربع."],
-      [22,"انتبه للفرق: N/m² وليس N × m."]
-    ],
-    html:head("٣","القانون والعلاقة — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قانون الضغط P</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">1 باسكال Pa</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال صندوق وزنه</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب القوة من</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الضغط</text></svg><div class=\"callout\" data-t=\"0\">1 باسكال (Pa) = 1 نيوتن لكل متر مربع (1 N/m²)، و1 كيلوباسكال (kPa) = 1000 Pa.</div></div>"});
+  S.push({title:"تحويل المساحة", n:"٤", kind:'lesson', dur:30,
+    caps:[[0, "المتر المربع الواحد يساوي 10000 سنتيمتر مربع."], [10, "لنحول من ⁦cm²⁩ إلى ⁦m²⁩ نقسم على 10000."], [18, "مثال⁦: 200 cm² = 200 ÷ 10000 = 0.02 m²⁩."]],
+    html:head("٤","من cm² إلى m²")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"60\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">1 m² = 10000 cm²</text><text data-t=\"18\" x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">200 cm² = 0.02 m²</text></svg><div class=\"callout rule\" data-t=\"10\">⁦cm² ÷ 10000 = m²⁩</div></div>"});
 
-  S.push({title:"التطبيق العملي", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"مثال: صندوق وزنه 400 N يرتكز على قاعدة مساحتها 2 m² يولّد ضغطًا P = 400 ÷ 2 = 200 Pa."],
-      [11,"P = 60 ÷ 0.1 = 600 Pa."],
-      [22,"يظهر ذلك عمليًا في 600 Pa."]
-    ],
-    html:head("٤","التطبيق العملي — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التطبيق العملي</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">قانون الضغط P</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">1 باسكال Pa</text></svg><div class=\"callout\" data-t=\"0\">مثال: صندوق وزنه 400 N يرتكز على قاعدة مساحتها 2 m² يولّد ضغطًا P = 400 ÷ 2 = 200 Pa.</div></div>"});
+  S.push({title:"مثال بالتحويل", n:"٥", kind:'lesson', dur:30,
+    caps:[[0, "صندوق وزنه ⁦50 N⁩ يستقر على مساحة ⁦250 cm²⁩."], [10, "⁦A = 250 ÷ 10000 = 0.025 m²⁩."], [19, "⁦p = 50 ÷ 0.025 = 2000 Pa⁩."]],
+    html:head("٥","صندوق على الأرض")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"60\" text-anchor=\"middle\" font-size=\"36\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">A = 0.025 m²</text><text data-t=\"19\" x=\"280\" y=\"130\" text-anchor=\"middle\" font-size=\"33\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">p = 50 ÷ 0.025 = 2000 Pa</text></svg><div class=\"callout rule\" data-t=\"19\">⁦2000 Pa⁩</div></div>"});
 
-  S.push({title:"التمييز الدقيق", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P."],
-      [11,"لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P."],
-      [22,"النتيجة الدقيقة: لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P.."]
-    ],
-    html:head("٥","التمييز الدقيق — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التمييز الدقيق</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P.</div></div>"});
+  S.push({title:"ضغط السائل", n:"٦", kind:'lesson', dur:32,
+    caps:[[0, "ضغط السائل عند عمق h يحسب بالقانون⁦: p⁩ = ρ ⁦× g × h⁩."], [11, "ρ كثافة السائل بوحدة ⁦kg/m³⁩، وللماء ⁦1000 kg/m³⁩."], [20, "و g شدة الجاذبية ⁦10 N/kg⁩، و h العمق بالمتر."]],
+    html:head("٦","p = ρ × g × h")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect x=\"320\" y=\"30\" width=\"180\" height=\"140\" fill=\"#cfe3f7\" stroke=\"var(--ink)\" stroke-width=\"2\"/><g><line x1=\"480\" y1=\"35\" x2=\"480.0\" y2=\"131.0\" stroke=\"#3f7fd9\" stroke-width=\"3\" stroke-linecap=\"round\"/><polygon points=\"480.0,140.0 473.9,127.4 486.1,127.4\" fill=\"#3f7fd9\"/></g><text x=\"455\" y=\"100\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#3f7fd9\" font-family=\"Tajawal,sans-serif\">h</text><text x=\"180\" y=\"80\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">p = ρ × g × h</text><text data-t=\"11\" x=\"180\" y=\"140\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"700\" fill=\"#3f7fd9\" font-family=\"Tajawal,sans-serif\">ρ = 1000 kg/m³</text></svg><div class=\"callout rule\" data-t=\"0\">p = ρ ⁦× g × h⁩</div></div>"});
 
-  S.push({title:"التكامل والربط", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"في السوائل يزداد الضغط بزيادة العمق والكثافة (P = ρ g h) ويكون متساويًا في جميع الاتجاهات عند العمق نفسه."],
-      [11,"في السوائل يزداد الضغط بزيادة العمق والكثافة (P = ρ g h) ويكون متساويًا في جميع الاتجاهات عند العمق نفسه."],
-      [22,"تذكّر دائمًا: في السوائل يزداد الضغط بزيادة العمق والكثافة (P = ρ g h) ويكون متساويًا في جميع الاتجاهات عند العمق نفسه.."]
-    ],
-    html:head("٦","التكامل والربط — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التكامل والربط</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">قانون الضغط P</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">1 باسكال Pa</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">في السوائل يزداد الضغط بزيادة العمق والكثافة (P = ρ g h) ويكون متساويًا في جميع الاتجاهات عند العمق نفسه.</div></div>"});
+  S.push({title:"مثال: الغواص", n:"٧", kind:'lesson', dur:30,
+    caps:[[0, "ما ضغط الماء عند عمق ⁦5 m⁩؟"], [8, "⁦p = 1000 × 10 × 5⁩."], [15, "⁦p = 50000 Pa⁩."]],
+    html:head("٧","عمق 5 m")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"8\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">p = 1000 × 10 × 5</text><text data-t=\"15\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">p = 50000 Pa</text></svg><div class=\"callout rule\" data-t=\"15\">⁦50000 Pa⁩</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"يُحسب الضغط بقسمة القوة العمودية بالنيوتن على المساحة بالمتر المربع: P = F / A، ويُقاس بالباسكال (Pa)."],
-      [11,"أبرز محاور «حساب الضغط»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم حساب الضغط يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">قانون الضغط P</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">1 باسكال Pa</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">مثال صندوق وزنه</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">لحساب القوة من</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">حساب الضغط</text></svg><div class=\"callout\" data-t=\"0\">أبرز محاور «حساب الضغط»: المفهوم الأساسي والقانون والعلاقة والتطبيق العملي.</div></div>"});
+  S.push({title:"حساب القوة", n:"٨", kind:'lesson', dur:28,
+    caps:[[0, "إذا عرفنا الضغط والمساحة، نحسب القوة⁦: F = p × A⁩."], [10, "ضغط ⁦3000 Pa⁩ على مساحة ⁦2 m²⁩."], [17, "⁦F = 3000 × 2 = 6000 N⁩."]],
+    html:head("٨","F = p × A")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text data-t=\"10\" x=\"280\" y=\"70\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">F = 3000 × 2</text><text data-t=\"17\" x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"42\" font-weight=\"700\" fill=\"var(--green)\" font-family=\"Tajawal,sans-serif\">F = 6000 N</text></svg><div class=\"callout rule\" data-t=\"0\">⁦F = p × A⁩</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «حساب الضغط» لنربط القاعدة بالتطبيق العملي."],
-      [10,"يُحسب الضغط بقسمة القوة العمودية بالنيوتن على المساحة بالمتر المربع: P = F / A، ويُقاس بالباسكال (Pa)."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">المفهوم الأساسي</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القانون والعلاقة</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">التكامل والربط</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">يُحسب الضغط بقسمة القوة العمودية بالنيوتن على المساحة بالمتر المربع: P = F / A، ويُقاس بالباسكال (Pa).</div></div>"});
+  S.push({title:"خلاصة الدرس", n:"٩", kind:'lesson', dur:30,
+    caps:[[0, "⁦p = F ÷ A⁩ بالباسكال، و ⁦Pa = N/m²⁩، ونحول ⁦cm²⁩ إلى ⁦m²⁩ بالقسمة على 10000."], [11, "وضغط السائل p = ρ ⁦× g × h⁩، وكثافة الماء ⁦1000 kg/m³⁩."], [21, "الآن اختبر فهمك في الأسئلة الأربعة التالية!"]],
+    html:head("٩","تذكر")+"<div class=\"body\"><svg data-t=\"0\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;background:var(--surface);border:1px solid var(--edge);border-radius:12px;display:block;margin:0 auto;direction:ltr\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><text x=\"280\" y=\"75\" text-anchor=\"middle\" font-size=\"48\" font-weight=\"700\" fill=\"var(--ink)\" font-family=\"Tajawal,sans-serif\">p = F ÷ A</text><text x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"39\" font-weight=\"700\" fill=\"#3f7fd9\" font-family=\"Tajawal,sans-serif\">p = ρ × g × h</text></svg><div class=\"callout rule\" data-t=\"0\">⁦p = F ÷ A⁩</div></div>"});
+
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -383,11 +354,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
             '<button class="btn" type="button" data-skip="'+(read+N)+'" data-t="'+read+'" data-u="'+(read+N)+'">اكشف الإجابة الآن</button>'+
           '</div>'+
           '<div class="chs" role="group" aria-label="اختر الإجابة" data-t="'+read+'">'+
-            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'">'+c+'</button>'; }).join('')+
+            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'"><bdi dir="ltr">'+c+'</bdi></button>'; }).join('')+
           '</div>'+
         '</div>'+
         '<div class="reveal">'+
-          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: '+choices[ci]+'</span><span class="fb"></span></div>'+
+          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: <bdi dir="ltr">'+choices[ci]+'</bdi></span><span class="fb"></span></div>'+
           lines.map(function(l,i){ return '<div class="line" data-t="'+(read+N+2+i*2)+'">'+eq(l)+'</div>'; }).join('')+
         '</div></div>',
       tick:function(t,root,st,sc){
@@ -416,21 +387,22 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"ما الضغط الناتج عن قوة 100 N تؤثر عموديًا على مساحة 0.5 m²؟",["200 Pa", "50 Pa", "لا ينطبق فيزيائيًا"],0,["P = F ÷ A = 100 ÷ 0.5 = 200 Pa."],8,
-    qc("السؤال الأول: ما الضغط الناتج عن قوة 100 N تؤثر عموديًا على مساحة 0.5 m²؟","الجواب الصحيح هو: 200 Pa.")));
+  S.push(quiz(1,"قوة ⁦100 N⁩ على مساحة ⁦2 m²⁩، الضغط:",["⁦200 Pa⁩", "⁦50 Pa⁩", "⁦102 Pa⁩"],1,["⁦100 ÷ 2⁩"],8,
+    qc("السؤال الأول: احسب الضغط.","الجواب الصحيح: 50 Pa.")));
 
-  S.push(quiz(2,"وحدة الباسكال (Pa) في النظام الدولي تكافئ:",["N × m", "N/m²", "تتوقف القيمة عند الصفر"],1,["الباسكال هو نيوتن واحد لكل متر مربع."],8,
-    qc("السؤال الثاني: وحدة الباسكال (Pa) في النظام الدولي تكافئ:","الجواب الصحيح هو: N/m².")));
+  S.push(quiz(2,"الباسكال يساوي:",["⁦N/m²⁩", "⁦N × m²⁩", "⁦kg/m³⁩"],0,["تعريف."],8,
+    qc("السؤال الثاني: ما الباسكال؟","الجواب الصحيح: N/m².")));
 
-  S.push(quiz(3,"قالب معدني وزنه 60 N موضوع على وجهه الأصغر (مساحته 0.1 m²)؛ ما الضغط المؤثر على الطاولة؟",["6 Pa", "إهمال شروط السلامة", "600 Pa"],2,["P = 60 ÷ 0.1 = 600 Pa."],8,
-    qc("السؤال الثالث: قالب معدني وزنه 60 N موضوع على وجهه الأصغر (مساحته 0.1 m²)؛ ما الضغط المؤثر على الطاولة؟","الجواب الصحيح هو: 600 Pa.")));
+  S.push(quiz(3,"⁦500 cm²⁩ بالمتر المربع:",["⁦5 m²⁩", "⁦0.5 m²⁩", "⁦0.05 m²⁩"],2,["⁦÷ 10000⁩"],8,
+    qc("السؤال الثالث: حوّل المساحة.","الجواب الصحيح: 0.05 m².")));
 
-  S.push(quiz(4,"ما المعلومة الصحيحة حول «حساب الضغط»؟",["لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P.", "6 Pa", "50 Pa"],0,["لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P."],8,
-    qc("السؤال الرابع: ما المعلومة الصحيحة حول «حساب الضغط»؟","الجواب الصحيح هو: لحساب القوة من الضغط: F = P × A؛ ولحساب المساحة: A = F ÷ P..")));
+  S.push(quiz(4,"ضغط الماء عند عمق ⁦2 m (⁩ρ ⁦= 1000، g = 10)⁩:",["⁦20000 Pa⁩", "⁦2000 Pa⁩", "⁦200 Pa⁩"],0,["⁦1000 × 10 × 2⁩"],8,
+    qc("السؤال الرابع: احسب ضغط الماء.","الجواب الصحيح: 20000 Pa.")));
+
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"يُحسب الضغط بقسمة القوة العمودية بالنيوتن على المساحة بالمتر المربع: P = F / A، ويُقاس بالباسكال (Pa)."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"p = F ÷ A بالباسكال (Pa = N/m²)، و 1 m² = 10000 cm². ضغط السائل p = ρ × g × h، وكثافة الماء 1000 kg/m³."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -438,7 +410,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u7-2/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g10-phy-1-u7-2/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">يُحسب الضغط بقسمة القوة العمودية بالنيوتن على المساحة بالمتر المربع: P = F / A، ويُقاس بالباسكال (Pa).</div>"+
+      '<div class="callout rule" data-t="7">p = F ÷ A بالباسكال (Pa = N/m²)، و 1 m² = 10000 cm². ضغط السائل p = ρ × g × h، وكثافة الماء 1000 kg/m³.</div>'+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */
