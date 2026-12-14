@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"What number comes after 3?",["4 (four)", "2 (two)", "غير صحيح علميًا"],0,["الإجابة الصحيحة: 4 (four)."],8,
-    qc("السؤال الأول: What number comes after 3?","الجواب الصحيح هو: 4 (four).")));
+  S.push(quiz(1,"\"Three\" is:",["5", "4", "3"],2,["الإجابة الصحيحة: 3."],8,
+    qc("السؤال الأول: \"Three\" is:","الجواب الصحيح هو: 3.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Numbers 1 to 5»؟",["عكس القاعدة تمامًا", "Saying numbers while counting objects makes them stick.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Saying numbers while counting objects makes them stick.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Numbers 1 to 5»؟","الجواب الصحيح هو: Saying numbers while counting objects makes them stick..")));
+  S.push(quiz(2,"2 is:",["one", "two", "five"],1,["الإجابة الصحيحة: two."],8,
+    qc("السؤال الثاني: 2 is:","الجواب الصحيح هو: two.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Numbers 1 to 5»؟",["معلومة غير دقيقة", "مثال خاطئ", "1 one, 2 two, 3 three, 4 four, 5 five — count fingers and clap!"],2,["النتيجة الدقيقة: 1 one, 2 two, 3 three, 4 four, 5 five — count fingers and clap!."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Numbers 1 to 5»؟","الجواب الصحيح هو: 1 one, 2 two, 3 three, 4 four, 5 five — count fingers and clap!.")));
+  S.push(quiz(3,"How many? (* * * *)",["five", "two", "four"],2,["الإجابة الصحيحة: four."],8,
+    qc("السؤال الثالث: How many? (* * * *)","الجواب الصحيح هو: four.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Numbers 1 to 5»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 1 to 5»؟ ← Saying numbers while counting objects makes them stick..", "معلومة غير دقيقة", "2 (two)"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 1 to 5»؟ ← Saying numbers while counting objects makes them stick.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Numbers 1 to 5»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 1 to 5»؟ ← Saying numbers while counting objects makes them stick...")));
+  S.push(quiz(4,"\"One\" is:",["2", "1", "4"],1,["الإجابة الصحيحة: 1."],8,
+    qc("السؤال الرابع: \"One\" is:","الجواب الصحيح هو: 1.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

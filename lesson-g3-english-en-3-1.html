@@ -371,11 +371,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"We pray at the:",["supermarket", "bank", "mosque"],2,[],8,
+  S.push(quiz(1,"We pray at the:",["bank", "supermarket", "mosque"],2,[],8,
     qc("السؤال الأول: We pray at the:","الجواب الصحيح: mosque.")));
-  S.push(quiz(2,"We borrow books from the:",["restaurant", "library", "park"],1,[],8,
+  S.push(quiz(2,"We borrow books from the:",["park", "library", "restaurant"],1,[],8,
     qc("السؤال الثاني: We borrow books from the:","الجواب الصحيح: library.")));
-  S.push(quiz(3,"A doctor works at the:",["library", "park", "hospital"],2,[],8,
+  S.push(quiz(3,"A doctor works at the:",["hospital", "library", "park"],0,[],8,
     qc("السؤال الثالث: A doctor works at the:","الجواب الصحيح: hospital.")));
   S.push(quiz(4,"We buy fruit and vegetables at the:",["library", "mosque", "market"],2,[],8,
     qc("السؤال الرابع: We buy fruit and vegetables at the:","الجواب الصحيح: market.")));

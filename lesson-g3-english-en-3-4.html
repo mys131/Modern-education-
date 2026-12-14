@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"Turn left\" means:",["انعطف يمينًا", "انعطف يسارًا", "توقف"],1,[],8,
+  S.push(quiz(1,"\"Turn left\" means:",["انعطف يسارًا", "توقف", "انعطف يمينًا"],0,[],8,
     qc("السؤال الأول: \"Turn left\" means:","الجواب الصحيح: انعطف يسارًا.")));
-  S.push(quiz(2,"\"Go straight on\" means:",["امشِ مباشرة", "اقطع الطريق", "ارجع"],0,[],8,
+  S.push(quiz(2,"\"Go straight on\" means:",["اقطع الطريق", "ارجع", "امشِ مباشرة"],2,[],8,
     qc("السؤال الثاني: \"Go straight on\" means:","الجواب الصحيح: امشِ مباشرة.")));
-  S.push(quiz(3,"To ask politely, we start with:",["Stop!", "Excuse me,", "Hey you!"],1,[],8,
+  S.push(quiz(3,"To ask politely, we start with:",["Excuse me,", "Stop!", "Hey you!"],0,[],8,
     qc("السؤال الثالث: To ask politely, we start with:","الجواب الصحيح: Excuse me,.")));
-  S.push(quiz(4,"\"It's on your right\" means it is:",["خلفك", "على يمينك", "على يسارك"],1,[],8,
+  S.push(quiz(4,"\"It's on your right\" means it is:",["على يسارك", "على يمينك", "خلفك"],1,[],8,
     qc("السؤال الرابع: \"It's on your right\" means it is:","الجواب الصحيح: على يمينك.")));
 
   /* ---------- credits ---------- */

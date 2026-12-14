@@ -371,11 +371,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which is countable?",["water", "milk", "banana"],2,[],8,
+  S.push(quiz(1,"Which is countable?",["banana", "milk", "water"],0,[],8,
     qc("السؤال الأول: Which is countable?","الجواب الصحيح: banana.")));
-  S.push(quiz(2,"Which is uncountable?",["apple", "rice", "egg"],1,[],8,
+  S.push(quiz(2,"Which is uncountable?",["apple", "egg", "rice"],2,[],8,
     qc("السؤال الثاني: Which is uncountable?","الجواب الصحيح: rice.")));
-  S.push(quiz(3,"____ orange",["two", "an", "a"],1,[],8,
+  S.push(quiz(3,"____ orange",["a", "two", "an"],2,[],8,
     qc("السؤال الثالث: ____ orange","الجواب الصحيح: an.")));
   S.push(quiz(4,"____ tomato",["a", "some milks", "an"],0,[],8,
     qc("السؤال الرابع: ____ tomato","الجواب الصحيح: a.")));

@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which is uncountable?",["egg", "banana", "water"],2,[],8,
+  S.push(quiz(1,"Which is uncountable?",["water", "banana", "egg"],0,[],8,
     qc("السؤال الأول: Which is uncountable?","الجواب الصحيح: water.")));
-  S.push(quiz(2,"There aren't ____ sweets.",["an", "a", "any"],2,[],8,
+  S.push(quiz(2,"There aren't ____ sweets.",["a", "an", "any"],2,[],8,
     qc("السؤال الثاني: There aren't ____ sweets.","الجواب الصحيح: any.")));
-  S.push(quiz(3,"\"Would you like a mango?\" —",["Yes, I like mango you.", "I'm mango.", "Yes, please."],2,[],8,
+  S.push(quiz(3,"\"Would you like a mango?\" —",["Yes, please.", "I'm mango.", "Yes, I like mango you."],0,[],8,
     qc("السؤال الثالث: \"Would you like a mango?\" —","الجواب الصحيح: Yes, please..")));
-  S.push(quiz(4,"\"How much are the dates?\" —",["They're one rial.", "It's a palm.", "They're brown."],0,[],8,
+  S.push(quiz(4,"\"How much are the dates?\" —",["They're brown.", "It's a palm.", "They're one rial."],2,[],8,
     qc("السؤال الرابع: \"How much are the dates?\" —","الجواب الصحيح: They're one rial..")));
 
   /* ---------- credits ---------- */

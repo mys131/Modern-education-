@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"3:30 is:",["three thirty o'clock", "half past three", "half past four"],1,[],8,
+  S.push(quiz(1,"3:30 is:",["half past three", "half past four", "three thirty o'clock"],0,[],8,
     qc("السؤال الأول: 3:30 is:","الجواب الصحيح: half past three.")));
   S.push(quiz(2,"She ____ her teeth every morning.",["brush", "brushes", "brushing"],1,[],8,
     qc("السؤال الثاني: She ____ her teeth every morning.","الجواب الصحيح: brushes.")));
-  S.push(quiz(3,"We ____ go to school on Saturday.",["don't", "doesn't", "isn't"],0,[],8,
+  S.push(quiz(3,"We ____ go to school on Saturday.",["isn't", "doesn't", "don't"],2,[],8,
     qc("السؤال الثالث: We ____ go to school on Saturday.","الجواب الصحيح: don't.")));
-  S.push(quiz(4,"Which word has long o?",["hot", "top", "rope"],2,[],8,
+  S.push(quiz(4,"Which word has long o?",["rope", "hot", "top"],0,[],8,
     qc("السؤال الرابع: Which word has long o?","الجواب الصحيح: rope.")));
 
   /* ---------- credits ---------- */

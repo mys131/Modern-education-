@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"There ____ a hospital in my town.",["be", "is", "am"],1,[],8,
+  S.push(quiz(1,"There ____ a hospital in my town.",["be", "am", "is"],2,[],8,
     qc("السؤال الأول: There ____ a hospital in my town.","الجواب الصحيح: is.")));
-  S.push(quiz(2,"There ____ two parks near my house.",["am", "be", "are"],2,[],8,
+  S.push(quiz(2,"There ____ two parks near my house.",["be", "are", "am"],1,[],8,
     qc("السؤال الثاني: There ____ two parks near my house.","الجواب الصحيح: are.")));
-  S.push(quiz(3,"____ there a library in your school?",["Does", "Is", "Do"],1,[],8,
+  S.push(quiz(3,"____ there a library in your school?",["Do", "Does", "Is"],2,[],8,
     qc("السؤال الثالث: ____ there a library in your school?","الجواب الصحيح: Is.")));
-  S.push(quiz(4,"Are there any shops? — Yes, there ____.",["is", "do", "are"],2,[],8,
+  S.push(quiz(4,"Are there any shops? — Yes, there ____.",["do", "are", "is"],1,[],8,
     qc("السؤال الرابع: Are there any shops? — Yes, there ____.","الجواب الصحيح: are.")));
 
   /* ---------- credits ---------- */

@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Where does a family usually cook food?",["In the kitchen", "In the garden", "غير صحيح علميًا"],0,["الإجابة الصحيحة: In the kitchen."],8,
-    qc("السؤال الأول: Where does a family usually cook food?","الجواب الصحيح هو: In the kitchen.")));
+  S.push(quiz(1,"We sleep in the:",["bathroom", "bedroom", "garden"],1,["الإجابة الصحيحة: bedroom."],8,
+    qc("السؤال الأول: We sleep in the:","الجواب الصحيح هو: bedroom.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Vocabulary 2: Rooms in the House»؟",["عكس القاعدة تمامًا", "Knowing room names helps you describe your home.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Knowing room names helps you describe your home.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Vocabulary 2: Rooms in the House»؟","الجواب الصحيح هو: Knowing room names helps you describe your home..")));
+  S.push(quiz(2,"Mum cooks in the:",["kitchen", "bathroom", "garden"],0,["الإجابة الصحيحة: kitchen."],8,
+    qc("السؤال الثاني: Mum cooks in the:","الجواب الصحيح هو: kitchen.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Vocabulary 2: Rooms in the House»؟",["معلومة غير دقيقة", "مثال خاطئ", "bedroom, living room, kitchen, bathroom, garden, hall, balcony"],2,["النتيجة الدقيقة: bedroom, living room, kitchen, bathroom, garden, hall, balcony."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Vocabulary 2: Rooms in the House»؟","الجواب الصحيح هو: bedroom, living room, kitchen, bathroom, garden, hall, balcony.")));
+  S.push(quiz(3,"We watch TV in the:",["kitchen sink", "living room", "bathroom"],1,["الإجابة الصحيحة: living room."],8,
+    qc("السؤال الثالث: We watch TV in the:","الجواب الصحيح هو: living room.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Vocabulary 2: Rooms in the House»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: Rooms in the House»؟ ← Knowing room names helps you describe your home..", "معلومة غير دقيقة", "In the garden"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: Rooms in the House»؟ ← Knowing room names helps you describe your home.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Vocabulary 2: Rooms in the House»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: Rooms in the House»؟ ← Knowing room names helps you describe your home...")));
+  S.push(quiz(4,"\"Garden\" means:",["مطبخ", "غرفة نوم", "حديقة"],2,["الإجابة الصحيحة: حديقة."],8,
+    qc("السؤال الرابع: \"Garden\" means:","الجواب الصحيح هو: حديقة.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

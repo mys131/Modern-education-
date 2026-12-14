@@ -371,11 +371,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A fish ____ swim.",["can't", "can", "cans"],1,[],8,
+  S.push(quiz(1,"A fish ____ swim.",["can", "can't", "cans"],0,[],8,
     qc("السؤال الأول: A fish ____ swim.","الجواب الصحيح: can.")));
-  S.push(quiz(2,"A penguin ____ fly.",["can't", "cans", "can"],0,[],8,
+  S.push(quiz(2,"A penguin ____ fly.",["can", "cans", "can't"],2,[],8,
     qc("السؤال الثاني: A penguin ____ fly.","الجواب الصحيح: can't.")));
-  S.push(quiz(3,"Can a monkey climb trees? — Yes, it ____.",["is", "can't", "can"],2,[],8,
+  S.push(quiz(3,"Can a monkey climb trees? — Yes, it ____.",["is", "can", "can't"],1,[],8,
     qc("السؤال الثالث: Can a monkey climb trees? — Yes, it ____.","الجواب الصحيح: can.")));
   S.push(quiz(4,"Can a cow fly? — No, it ____.",["can", "can't", "doesn't"],1,[],8,
     qc("السؤال الرابع: Can a cow fly? — No, it ____.","الجواب الصحيح: can't.")));

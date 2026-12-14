@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"____ it raining?",["Am", "Does", "Is"],2,[],8,
+  S.push(quiz(1,"____ it raining?",["Is", "Does", "Am"],0,[],8,
     qc("السؤال الأول: ____ it raining?","الجواب الصحيح: Is.")));
   S.push(quiz(2,"Are you sleeping? — No, I ____.",["aren't", "isn't", "'m not"],2,[],8,
     qc("السؤال الثاني: Are you sleeping? — No, I ____.","الجواب الصحيح: 'm not.")));
-  S.push(quiz(3,"They ____ playing now. They're sleeping.",["aren't", "not", "don't"],0,[],8,
+  S.push(quiz(3,"They ____ playing now. They're sleeping.",["don't", "aren't", "not"],1,[],8,
     qc("السؤال الثالث: They ____ playing now. They're sleeping.","الجواب الصحيح: aren't.")));
-  S.push(quiz(4,"\"What are you doing?\" —",["I'm drawing.", "Yes, I am.", "It's blue."],0,[],8,
+  S.push(quiz(4,"\"What are you doing?\" —",["It's blue.", "I'm drawing.", "Yes, I am."],1,[],8,
     qc("السؤال الرابع: \"What are you doing?\" —","الجواب الصحيح: I'm drawing..")));
 
   /* ---------- credits ---------- */

@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Fish live in the:",["farm", "ocean", "forest"],1,[],8,
+  S.push(quiz(1,"Fish live in the:",["ocean", "farm", "forest"],0,[],8,
     qc("السؤال الأول: Fish live in the:","الجواب الصحيح: ocean.")));
-  S.push(quiz(2,"Camels live in the:",["ice", "ocean", "desert"],2,[],8,
+  S.push(quiz(2,"Camels live in the:",["desert", "ice", "ocean"],0,[],8,
     qc("السؤال الثاني: Camels live in the:","الجواب الصحيح: desert.")));
-  S.push(quiz(3,"Birds have:",["fur only", "feathers", "a trunk"],1,[],8,
+  S.push(quiz(3,"Birds have:",["feathers", "fur only", "a trunk"],0,[],8,
     qc("السؤال الثالث: Birds have:","الجواب الصحيح: feathers.")));
-  S.push(quiz(4,"Fish swim with their:",["wings", "horns", "fins"],2,[],8,
+  S.push(quiz(4,"Fish swim with their:",["fins", "wings", "horns"],0,[],8,
     qc("السؤال الرابع: Fish swim with their:","الجواب الصحيح: fins.")));
 
   /* ---------- credits ---------- */

@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which pet swims happily in a bowl of water?",["A fish", "A bird", "غير صحيح علميًا"],0,["الإجابة الصحيحة: A fish."],8,
-    qc("السؤال الأول: Which pet swims happily in a bowl of water?","الجواب الصحيح هو: A fish.")));
+  S.push(quiz(1,"\"Cat\" means:",["أرنب", "قطة", "كلب"],1,["الإجابة الصحيحة: قطة."],8,
+    qc("السؤال الأول: \"Cat\" means:","الجواب الصحيح هو: قطة.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Vocabulary: Cute Pets»؟",["عكس القاعدة تمامًا", "Pets need gentle care, clean water, and kindness.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Pets need gentle care, clean water, and kindness.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Vocabulary: Cute Pets»؟","الجواب الصحيح هو: Pets need gentle care, clean water, and kindness..")));
+  S.push(quiz(2,"A ____ lives in water.",["rabbit", "fish", "cat"],1,["الإجابة الصحيحة: fish."],8,
+    qc("السؤال الثاني: A ____ lives in water.","الجواب الصحيح هو: fish.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Vocabulary: Cute Pets»؟",["معلومة غير دقيقة", "مثال خاطئ", "cat, dog, bird, fish, rabbit, turtle, mouse"],2,["النتيجة الدقيقة: cat, dog, bird, fish, rabbit, turtle, mouse."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Vocabulary: Cute Pets»؟","الجواب الصحيح هو: cat, dog, bird, fish, rabbit, turtle, mouse.")));
+  S.push(quiz(3,"Choose the correct spelling:",["parrot", "parot", "parrott"],0,["الإجابة الصحيحة: parrot."],8,
+    qc("السؤال الثالث: Choose the correct spelling:","الجواب الصحيح هو: parrot.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Vocabulary: Cute Pets»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: Cute Pets»؟ ← Pets need gentle care, clean water, and kindness..", "معلومة غير دقيقة", "A bird"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: Cute Pets»؟ ← Pets need gentle care, clean water, and kindness.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Vocabulary: Cute Pets»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: Cute Pets»؟ ← Pets need gentle care, clean water, and kindness...")));
+  S.push(quiz(4,"How many pets? cat, dog, fish, bird",["four", "five", "three"],0,["الإجابة الصحيحة: four."],8,
+    qc("السؤال الرابع: How many pets? cat, dog, fish, bird","الجواب الصحيح هو: four.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which word starts with the letter B?",["ball", "ant", "غير صحيح علميًا"],0,["الإجابة الصحيحة: ball."],8,
-    qc("السؤال الأول: Which word starts with the letter B?","الجواب الصحيح هو: ball.")));
+  S.push(quiz(1,"Which word starts with A?",["dog", "apple", "ball"],1,["الإجابة الصحيحة: apple."],8,
+    qc("السؤال الأول: Which word starts with A?","الجواب الصحيح هو: apple.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Letters & Sounds: A, B, C»؟",["عكس القاعدة تمامًا", "Every letter has a big (capital) and small (lowercase) shape.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Every letter has a big (capital) and small (lowercase) shape.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Letters & Sounds: A, B, C»؟","الجواب الصحيح هو: Every letter has a big (capital) and small (lowercase) shape..")));
+  S.push(quiz(2,"Which word starts with B?",["apple", "egg", "ball"],2,["الإجابة الصحيحة: ball."],8,
+    qc("السؤال الثاني: Which word starts with B?","الجواب الصحيح هو: ball.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Letters & Sounds: A, B, C»؟",["معلومة غير دقيقة", "مثال خاطئ", "A a (apple, ant), B b (ball, book), C c (cat, car) — hear the starting sound"],2,["النتيجة الدقيقة: A a (apple, ant), B b (ball, book), C c (cat, car) — hear the starting sound."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Letters & Sounds: A, B, C»؟","الجواب الصحيح هو: A a (apple, ant), B b (ball, book), C c (cat, car) — hear the starting sound.")));
+  S.push(quiz(3,"Which word starts with C?",["cat", "ant", "bag"],0,["الإجابة الصحيحة: cat."],8,
+    qc("السؤال الثالث: Which word starts with C?","الجواب الصحيح هو: cat.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Letters & Sounds: A, B, C»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Letters & Sounds: A, B, C»؟ ← Every letter has a big (capital) and small (lowercase) shape..", "معلومة غير دقيقة", "ant"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Letters & Sounds: A, B, C»؟ ← Every letter has a big (capital) and small (lowercase) shape.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Letters & Sounds: A, B, C»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Letters & Sounds: A, B, C»؟ ← Every letter has a big (capital) and small (lowercase) shape...")));
+  S.push(quiz(4,"The small letter of B is:",["p", "d", "b"],2,["الإجابة الصحيحة: b."],8,
+    qc("السؤال الرابع: The small letter of B is:","الجواب الصحيح هو: b.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

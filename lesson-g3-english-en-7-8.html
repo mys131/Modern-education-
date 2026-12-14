@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"We ____ tennis.",["make", "play", "do"],1,[],8,
+  S.push(quiz(1,"We ____ tennis.",["do", "make", "play"],2,[],8,
     qc("السؤال الأول: We ____ tennis.","الجواب الصحيح: play.")));
-  S.push(quiz(2,"She loves ____.",["dancing", "to dances", "dance"],0,[],8,
+  S.push(quiz(2,"She loves ____.",["dance", "dancing", "to dances"],1,[],8,
     qc("السؤال الثاني: She loves ____.","الجواب الصحيح: dancing.")));
-  S.push(quiz(3,"I ____ eat sweets. They're bad for my teeth.",["always", "often", "never"],2,[],8,
+  S.push(quiz(3,"I ____ eat sweets. They're bad for my teeth.",["always", "never", "often"],1,[],8,
     qc("السؤال الثالث: I ____ eat sweets. They're bad for my teeth.","الجواب الصحيح: never.")));
-  S.push(quiz(4,"\"What are you going to do on Friday?\" —",["I go to the beach yesterday.", "I'm going to go to the beach.", "Yes, I am."],1,[],8,
+  S.push(quiz(4,"\"What are you going to do on Friday?\" —",["Yes, I am.", "I'm going to go to the beach.", "I go to the beach yesterday."],1,[],8,
     qc("السؤال الرابع: \"What are you going to do on Friday?\" —","الجواب الصحيح: I'm going to go to the beach..")));
 
   /* ---------- credits ---------- */

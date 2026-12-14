@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"How much is this mango?\" —",["It's 300 baisa.", "It's big.", "It's Monday."],0,[],8,
+  S.push(quiz(1,"\"How much is this mango?\" —",["It's big.", "It's Monday.", "It's 300 baisa."],2,[],8,
     qc("السؤال الأول: \"How much is this mango?\" —","الجواب الصحيح: It's 300 baisa..")));
-  S.push(quiz(2,"\"How much are the apples?\" —",["They're red.", "It's one rial.", "They're one rial."],2,[],8,
+  S.push(quiz(2,"\"How much are the apples?\" —",["They're one rial.", "They're red.", "It's one rial."],0,[],8,
     qc("السؤال الثاني: \"How much are the apples?\" —","الجواب الصحيح: They're one rial..")));
-  S.push(quiz(3,"In Oman we pay with:",["dollars only", "rials and baisa", "euros"],1,[],8,
+  S.push(quiz(3,"In Oman we pay with:",["euros", "rials and baisa", "dollars only"],1,[],8,
     qc("السؤال الثالث: In Oman we pay with:","الجواب الصحيح: rials and baisa.")));
-  S.push(quiz(4,"1 rial = ____ baisa.",["10", "100", "1000"],2,[],8,
+  S.push(quiz(4,"1 rial = ____ baisa.",["1000", "10", "100"],0,[],8,
     qc("السؤال الرابع: 1 rial = ____ baisa.","الجواب الصحيح: 1000.")));
 
   /* ---------- credits ---------- */
