@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"We read books at the:",["hospital", "market", "library"],2,[],8,
+  S.push(quiz(1,"We read books at the:",["hospital", "library", "market"],1,[],8,
     qc("السؤال الأول: We read books at the:","الجواب الصحيح: library.")));
-  S.push(quiz(2,"The café is ____ the bank and the park.",["between", "behind", "next"],0,[],8,
+  S.push(quiz(2,"The café is ____ the bank and the park.",["between", "next", "behind"],0,[],8,
     qc("السؤال الثاني: The café is ____ the bank and the park.","الجواب الصحيح: between.")));
   S.push(quiz(3,"There ____ three mosques in my town.",["am", "are", "be"],1,[],8,
     qc("السؤال الثالث: There ____ three mosques in my town.","الجواب الصحيح: are.")));
-  S.push(quiz(4,"\"Turn right\" means:",["انعطف يمينًا", "امشِ مباشرة", "ارجع"],0,[],8,
+  S.push(quiz(4,"\"Turn right\" means:",["امشِ مباشرة", "انعطف يمينًا", "ارجع"],1,[],8,
     qc("السؤال الرابع: \"Turn right\" means:","الجواب الصحيح: انعطف يمينًا.")));
 
   /* ---------- credits ---------- */

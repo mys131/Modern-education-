@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which meal do you eat in the morning before school?",["Breakfast", "Dinner", "غير صحيح علميًا"],0,["الإجابة الصحيحة: Breakfast."],8,
-    qc("السؤال الأول: Which meal do you eat in the morning before school?","الجواب الصحيح هو: Breakfast.")));
+  S.push(quiz(1,"We have breakfast in the:",["night", "morning", "afternoon only"],1,["الإجابة الصحيحة: morning."],8,
+    qc("السؤال الأول: We have breakfast in the:","الجواب الصحيح هو: morning.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟",["عكس القاعدة تمامًا", "Example: 'I have milk and bread for breakfast.'", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Example: 'I have milk and bread for breakfast.'."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟","الجواب الصحيح هو: Example: 'I have milk and bread for breakfast.'.")));
+  S.push(quiz(2,"\"Lunch\" means:",["العشاء", "وجبة خفيفة", "الغداء"],2,["الإجابة الصحيحة: الغداء."],8,
+    qc("السؤال الثاني: \"Lunch\" means:","الجواب الصحيح هو: الغداء.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Meals of the Day (Breakfast, Lunch, Dinner)»؟",["معلومة غير دقيقة", "مثال خاطئ", "Morning = breakfast | Afternoon = lunch | Evening = dinner"],2,["النتيجة الدقيقة: Morning = breakfast | Afternoon = lunch | Evening = dinner."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Meals of the Day (Breakfast, Lunch, Dinner)»؟","الجواب الصحيح هو: Morning = breakfast | Afternoon = lunch | Evening = dinner.")));
+  S.push(quiz(3,"Which is a good breakfast?",["chocolate only", "bread, eggs and milk", "sweets and cola"],1,["الإجابة الصحيحة: bread, eggs and milk."],8,
+    qc("السؤال الثالث: Which is a good breakfast?","الجواب الصحيح هو: bread, eggs and milk.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟ ← Example: 'I have milk and bread for breakfast.'.", "معلومة غير دقيقة", "Dinner"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟ ← Example: 'I have milk and bread for breakfast.'."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Meals of the Day (Breakfast, Lunch, Dinner)»؟ ← Example: 'I have milk and bread for breakfast.'..")));
+  S.push(quiz(4,"Choose: \"I have eggs ____ breakfast.\"",["on", "for", "in"],1,["الإجابة الصحيحة: for."],8,
+    qc("السؤال الرابع: Choose: \"I have eggs ____ breakfast.\"","الجواب الصحيح هو: for.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

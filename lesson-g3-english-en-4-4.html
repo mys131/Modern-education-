@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"Would you like some tea?\" —",["Yes, please.", "I'm tea.", "Yes, I like."],0,[],8,
+  S.push(quiz(1,"\"Would you like some tea?\" —",["Yes, I like.", "Yes, please.", "I'm tea."],1,[],8,
     qc("السؤال الأول: \"Would you like some tea?\" —","الجواب الصحيح: Yes, please..")));
-  S.push(quiz(2,"\"I'd like\" means:",["I would like", "I had like", "I do like"],0,[],8,
+  S.push(quiz(2,"\"I'd like\" means:",["I would like", "I do like", "I had like"],0,[],8,
     qc("السؤال الثاني: \"I'd like\" means:","الجواب الصحيح: I would like.")));
-  S.push(quiz(3,"To refuse politely, say:",["Go away.", "No, thank you.", "Never!"],1,[],8,
+  S.push(quiz(3,"To refuse politely, say:",["Never!", "Go away.", "No, thank you."],2,[],8,
     qc("السؤال الثالث: To refuse politely, say:","الجواب الصحيح: No, thank you..")));
-  S.push(quiz(4,"Choose the polite request:",["I want water, you!", "Give me water!", "I'd like some water, please."],2,[],8,
+  S.push(quiz(4,"Choose the polite request:",["Give me water!", "I'd like some water, please.", "I want water, you!"],1,[],8,
     qc("السؤال الرابع: Choose the polite request:","الجواب الصحيح: I'd like some water, please..")));
 
   /* ---------- credits ---------- */

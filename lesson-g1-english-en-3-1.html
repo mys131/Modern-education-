@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Who is your mother?",["Mum", "Grandpa", "غير صحيح علميًا"],0,["الإجابة الصحيحة: Mum."],8,
-    qc("السؤال الأول: Who is your mother?","الجواب الصحيح هو: Mum.")));
+  S.push(quiz(1,"\"Mother\" means:",["أخ", "أب", "أم"],2,["الإجابة الصحيحة: أم."],8,
+    qc("السؤال الأول: \"Mother\" means:","الجواب الصحيح هو: أم.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Vocabulary: My Family»؟",["عكس القاعدة تمامًا", "Say the names of your family members with pride.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Say the names of your family members with pride.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Vocabulary: My Family»؟","الجواب الصحيح هو: Say the names of your family members with pride..")));
+  S.push(quiz(2,"\"Father\" means:",["جدة", "أب", "أخت"],1,["الإجابة الصحيحة: أب."],8,
+    qc("السؤال الثاني: \"Father\" means:","الجواب الصحيح هو: أب.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Vocabulary: My Family»؟",["معلومة غير دقيقة", "مثال خاطئ", "mum, dad, brother, sister, baby, grandma, grandpa"],2,["النتيجة الدقيقة: mum, dad, brother, sister, baby, grandma, grandpa."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Vocabulary: My Family»؟","الجواب الصحيح هو: mum, dad, brother, sister, baby, grandma, grandpa.")));
+  S.push(quiz(3,"Choose the correct spelling:",["bruther", "brother", "brather"],1,["الإجابة الصحيحة: brother."],8,
+    qc("السؤال الثالث: Choose the correct spelling:","الجواب الصحيح هو: brother.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Vocabulary: My Family»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: My Family»؟ ← Say the names of your family members with pride..", "معلومة غير دقيقة", "Grandpa"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: My Family»؟ ← Say the names of your family members with pride.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Vocabulary: My Family»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary: My Family»؟ ← Say the names of your family members with pride...")));
+  S.push(quiz(4,"My father's son is my ____.",["grandmother", "brother", "mother"],1,["الإجابة الصحيحة: brother."],8,
+    qc("السؤال الرابع: My father's son is my ____.","الجواب الصحيح هو: brother.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

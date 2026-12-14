@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which is a fruit?",["carrot", "onion", "mango"],2,[],8,
+  S.push(quiz(1,"Which is a fruit?",["onion", "carrot", "mango"],2,[],8,
     qc("السؤال الأول: Which is a fruit?","الجواب الصحيح: mango.")));
-  S.push(quiz(2,"Which is a vegetable?",["grapes", "banana", "cucumber"],2,[],8,
+  S.push(quiz(2,"Which is a vegetable?",["cucumber", "banana", "grapes"],0,[],8,
     qc("السؤال الثاني: Which is a vegetable?","الجواب الصحيح: cucumber.")));
-  S.push(quiz(3,"Which food is healthy?",["an apple", "crisps", "a fizzy drink"],0,[],8,
+  S.push(quiz(3,"Which food is healthy?",["an apple", "a fizzy drink", "crisps"],0,[],8,
     qc("السؤال الثالث: Which food is healthy?","الجواب الصحيح: an apple.")));
-  S.push(quiz(4,"Dates grow on:",["the sea", "bushes in the snow", "palm trees"],2,[],8,
+  S.push(quiz(4,"Dates grow on:",["bushes in the snow", "the sea", "palm trees"],2,[],8,
     qc("السؤال الرابع: Dates grow on:","الجواب الصحيح: palm trees.")));
 
   /* ---------- credits ---------- */

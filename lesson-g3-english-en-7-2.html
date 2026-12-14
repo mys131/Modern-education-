@@ -371,11 +371,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"I love ____.",["swim", "swimming", "to swims"],1,[],8,
+  S.push(quiz(1,"I love ____.",["swimming", "swim", "to swims"],0,[],8,
     qc("السؤال الأول: I love ____.","الجواب الصحيح: swimming.")));
-  S.push(quiz(2,"She ____ reading.",["like", "liking", "likes"],2,[],8,
+  S.push(quiz(2,"She ____ reading.",["likes", "like", "liking"],0,[],8,
     qc("السؤال الثاني: She ____ reading.","الجواب الصحيح: likes.")));
-  S.push(quiz(3,"He doesn't like ____.",["running", "to running", "runs"],0,[],8,
+  S.push(quiz(3,"He doesn't like ____.",["to running", "running", "runs"],1,[],8,
     qc("السؤال الثالث: He doesn't like ____.","الجواب الصحيح: running.")));
   S.push(quiz(4,"Do you like drawing? — Yes, I ____.",["do", "does", "am"],0,[],8,
     qc("السؤال الرابع: Do you like drawing? — Yes, I ____.","الجواب الصحيح: do.")));

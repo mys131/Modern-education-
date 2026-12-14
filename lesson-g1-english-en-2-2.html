@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Where do you sit during lessons?",["On a chair at my desk", "On the board", "غير صحيح علميًا"],0,["الإجابة الصحيحة: On a chair at my desk."],8,
-    qc("السؤال الأول: Where do you sit during lessons?","الجواب الصحيح هو: On a chair at my desk.")));
+  S.push(quiz(1,"We sit on a ____.",["board", "door", "chair"],2,["الإجابة الصحيحة: chair."],8,
+    qc("السؤال الأول: We sit on a ____.","الجواب الصحيح هو: chair.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Vocabulary 2: In the Classroom»؟",["عكس القاعدة تمامًا", "Knowing classroom words helps you follow directions easily.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Knowing classroom words helps you follow directions easily.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Vocabulary 2: In the Classroom»؟","الجواب الصحيح هو: Knowing classroom words helps you follow directions easily..")));
+  S.push(quiz(2,"The teacher writes on the ____.",["bag", "board", "chair"],1,["الإجابة الصحيحة: board."],8,
+    qc("السؤال الثاني: The teacher writes on the ____.","الجواب الصحيح هو: board.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Vocabulary 2: In the Classroom»؟",["معلومة غير دقيقة", "مثال خاطئ", "desk, chair, board, door, window, teacher, class"],2,["النتيجة الدقيقة: desk, chair, board, door, window, teacher, class."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Vocabulary 2: In the Classroom»؟","الجواب الصحيح هو: desk, chair, board, door, window, teacher, class.")));
+  S.push(quiz(3,"Choose the correct spelling:",["chair", "chiar", "chare"],0,["الإجابة الصحيحة: chair."],8,
+    qc("السؤال الثالث: Choose the correct spelling:","الجواب الصحيح هو: chair.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Vocabulary 2: In the Classroom»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: In the Classroom»؟ ← Knowing classroom words helps you follow directions easily..", "معلومة غير دقيقة", "On the board"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: In the Classroom»؟ ← Knowing classroom words helps you follow directions easily.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Vocabulary 2: In the Classroom»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Vocabulary 2: In the Classroom»؟ ← Knowing classroom words helps you follow directions easily...")));
+  S.push(quiz(4,"We go in and out through the ____.",["door", "board", "ruler"],0,["الإجابة الصحيحة: door."],8,
+    qc("السؤال الرابع: We go in and out through the ____.","الجواب الصحيح هو: door.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

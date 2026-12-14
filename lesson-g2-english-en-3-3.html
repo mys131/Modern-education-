@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"What number comes right after fourteen?",["fifteen (15)", "twelve (12)", "غير صحيح علميًا"],0,["الإجابة الصحيحة: fifteen (15)."],8,
-    qc("السؤال الأول: What number comes right after fourteen?","الجواب الصحيح هو: fifteen (15).")));
+  S.push(quiz(1,"\"Twelve\" is:",["2", "20", "12"],2,["الإجابة الصحيحة: 12."],8,
+    qc("السؤال الأول: \"Twelve\" is:","الجواب الصحيح هو: 12.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Numbers 11 to 20»؟",["عكس القاعدة تمامًا", "Notice how 13–19 all end with '-teen'!", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Notice how 13–19 all end with '-teen'!."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Numbers 11 to 20»؟","الجواب الصحيح هو: Notice how 13–19 all end with '-teen'!.")));
+  S.push(quiz(2,"10 + 5 =",["fourteen", "five", "fifteen"],2,["الإجابة الصحيحة: fifteen."],8,
+    qc("السؤال الثاني: 10 + 5 =","الجواب الصحيح هو: fifteen.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Numbers 11 to 20»؟",["معلومة غير دقيقة", "مثال خاطئ", "eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty"],2,["النتيجة الدقيقة: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Numbers 11 to 20»؟","الجواب الصحيح هو: eleven, twelve, thirteen, fourteen, fifteen, sixteen, seventeen, eighteen, nineteen, twenty.")));
+  S.push(quiz(3,"What comes after \"sixteen\"?",["sixty", "seventeen", "fifteen"],1,["الإجابة الصحيحة: seventeen."],8,
+    qc("السؤال الثالث: What comes after \"sixteen\"?","الجواب الصحيح هو: seventeen.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Numbers 11 to 20»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 11 to 20»؟ ← Notice how 13–19 all end with '-teen'!.", "معلومة غير دقيقة", "twelve (12)"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 11 to 20»؟ ← Notice how 13–19 all end with '-teen'!."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Numbers 11 to 20»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Numbers 11 to 20»؟ ← Notice how 13–19 all end with '-teen'!..")));
+  S.push(quiz(4,"Choose the correct spelling:",["eleven", "eleaven", "elevn"],0,["الإجابة الصحيحة: eleven."],8,
+    qc("السؤال الرابع: Choose the correct spelling:","الجواب الصحيح هو: eleven.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

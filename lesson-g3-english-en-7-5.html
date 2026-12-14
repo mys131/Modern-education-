@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"What was the day at school?",["Book Day", "Sports Day", "National Day"],1,[],8,
+  S.push(quiz(1,"What was the day at school?",["Book Day", "National Day", "Sports Day"],2,[],8,
     qc("السؤال الأول: What was the day at school?","الجواب الصحيح: Sports Day.")));
-  S.push(quiz(2,"Who won the running race?",["Ahmed", "the headteacher", "Maryam"],2,[],8,
+  S.push(quiz(2,"Who won the running race?",["Ahmed", "Maryam", "the headteacher"],1,[],8,
     qc("السؤال الثاني: Who won the running race?","الجواب الصحيح: Maryam.")));
-  S.push(quiz(3,"Which teams took part?",["no teams", "the Blue Team and the Green Team", "the Red Team only"],1,[],8,
+  S.push(quiz(3,"Which teams took part?",["the Blue Team and the Green Team", "the Red Team only", "no teams"],0,[],8,
     qc("السؤال الثالث: Which teams took part?","الجواب الصحيح: the Blue Team and the Green Team.")));
-  S.push(quiz(4,"\"Medal\" means:",["سباق", "فريق", "ميدالية"],2,[],8,
+  S.push(quiz(4,"\"Medal\" means:",["فريق", "ميدالية", "سباق"],1,[],8,
     qc("السؤال الرابع: \"Medal\" means:","الجواب الصحيح: ميدالية.")));
 
   /* ---------- credits ---------- */

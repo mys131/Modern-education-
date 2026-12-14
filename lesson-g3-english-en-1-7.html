@@ -371,13 +371,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A good first sentence is:",["My favourite school day is Tuesday.", "Goodbye.", "I have got a cat."],0,[],8,
+  S.push(quiz(1,"A good first sentence is:",["My favourite school day is Tuesday.", "I have got a cat.", "Goodbye."],0,[],8,
     qc("السؤال الأول: A good first sentence is:","الجواب الصحيح: My favourite school day is Tuesday..")));
-  S.push(quiz(2,"Every sentence begins with a:",["full stop", "capital letter", "comma"],1,[],8,
+  S.push(quiz(2,"Every sentence begins with a:",["full stop", "comma", "capital letter"],2,[],8,
     qc("السؤال الثاني: Every sentence begins with a:","الجواب الصحيح: capital letter.")));
-  S.push(quiz(3,"Every sentence ends with a:",["capital letter", "number", "full stop"],2,[],8,
+  S.push(quiz(3,"Every sentence ends with a:",["number", "full stop", "capital letter"],1,[],8,
     qc("السؤال الثالث: Every sentence ends with a:","الجواب الصحيح: full stop.")));
-  S.push(quiz(4,"We give a reason with:",["but", "because", "first"],1,[],8,
+  S.push(quiz(4,"We give a reason with:",["because", "first", "but"],0,[],8,
     qc("السؤال الرابع: We give a reason with:","الجواب الصحيح: because.")));
 
   /* ---------- credits ---------- */

@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"What is the opposite of 'big'?",["small", "long", "غير صحيح علميًا"],0,["الإجابة الصحيحة: small."],8,
-    qc("السؤال الأول: What is the opposite of 'big'?","الجواب الصحيح هو: small.")));
+  S.push(quiz(1,"\"Big\" means:",["طويل", "كبير", "صغير"],1,["الإجابة الصحيحة: كبير."],8,
+    qc("السؤال الأول: \"Big\" means:","الجواب الصحيح هو: كبير.")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Adjectives: Big & Small, Long & Short»؟",["عكس القاعدة تمامًا", "Adjectives make your descriptions fun and accurate.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Adjectives make your descriptions fun and accurate.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Adjectives: Big & Small, Long & Short»؟","الجواب الصحيح هو: Adjectives make your descriptions fun and accurate..")));
+  S.push(quiz(2,"The opposite of \"big\" is:",["tall", "small", "happy"],1,["الإجابة الصحيحة: small."],8,
+    qc("السؤال الثاني: The opposite of \"big\" is:","الجواب الصحيح هو: small.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Adjectives: Big & Small, Long & Short»؟",["معلومة غير دقيقة", "مثال خاطئ", "big hands, small feet, long hair, short hair"],2,["النتيجة الدقيقة: big hands, small feet, long hair, short hair."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Adjectives: Big & Small, Long & Short»؟","الجواب الصحيح هو: big hands, small feet, long hair, short hair.")));
+  S.push(quiz(3,"The opposite of \"long\" is:",["short", "small", "fast"],0,["الإجابة الصحيحة: short."],8,
+    qc("السؤال الثالث: The opposite of \"long\" is:","الجواب الصحيح هو: short.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Adjectives: Big & Small, Long & Short»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Adjectives: Big & Small, Long & Short»؟ ← Adjectives make your descriptions fun and accurate..", "معلومة غير دقيقة", "long"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Adjectives: Big & Small, Long & Short»؟ ← Adjectives make your descriptions fun and accurate.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Adjectives: Big & Small, Long & Short»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Adjectives: Big & Small, Long & Short»؟ ← Adjectives make your descriptions fun and accurate...")));
+  S.push(quiz(4,"Choose the correct sentence:",["Is big the ball.", "The ball is big.", "The ball big is."],1,["الإجابة الصحيحة: The ball is big.."],8,
+    qc("السؤال الرابع: Choose the correct sentence:","الجواب الصحيح هو: The ball is big..")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,

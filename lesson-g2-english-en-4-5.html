@@ -416,17 +416,17 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"How do you ask for the number of ducks?",["How many ducks are there?", "What colour is Tuesday?", "غير صحيح علميًا"],0,["الإجابة الصحيحة: How many ducks are there?."],8,
-    qc("السؤال الأول: How do you ask for the number of ducks?","الجواب الصحيح هو: How many ducks are there?.")));
+  S.push(quiz(1,"A: What can you see? B: ____ (🐄)",["It's my cow pen.", "Moo is a cow.", "I can see a cow."],2,["الإجابة الصحيحة: I can see a cow.."],8,
+    qc("السؤال الأول: A: What can you see? B: ____ (🐄)","الجواب الصحيح هو: I can see a cow..")));
 
-  S.push(quiz(2,"ما الفكرة الرئيسة في درس «Listening & Speaking: At the Farm»؟",["عكس القاعدة تمامًا", "Combining numbers, colours, and animals builds rich spoken sentences.", "لا علاقة له بالدرس"],1,["التفسير الصحيح: Combining numbers, colours, and animals builds rich spoken sentences.."],8,
-    qc("السؤال الثاني: ما الفكرة الرئيسة في درس «Listening & Speaking: At the Farm»؟","الجواب الصحيح هو: Combining numbers, colours, and animals builds rich spoken sentences..")));
+  S.push(quiz(2,"A duck says:",["moo", "baa", "quack"],2,["الإجابة الصحيحة: quack."],8,
+    qc("السؤال الثاني: A duck says:","الجواب الصحيح هو: quack.")));
 
-  S.push(quiz(3,"ما الخلاصة الصحيحة لدرس «Listening & Speaking: At the Farm»؟",["معلومة غير دقيقة", "مثال خاطئ", "'Look! How many goats can you see?' — 'I can see five white goats!'"],2,["النتيجة الدقيقة: 'Look! How many goats can you see?' — 'I can see five white goats!'."],8,
-    qc("السؤال الثالث: ما الخلاصة الصحيحة لدرس «Listening & Speaking: At the Farm»؟","الجواب الصحيح هو: 'Look! How many goats can you see?' — 'I can see five white goats!'.")));
+  S.push(quiz(3,"A sheep says:",["cluck", "baa", "moo"],1,["الإجابة الصحيحة: baa."],8,
+    qc("السؤال الثالث: A sheep says:","الجواب الصحيح هو: baa.")));
 
-  S.push(quiz(4,"أي معلومة صحيحة حول درس «Listening & Speaking: At the Farm»؟",["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Listening & Speaking: At the Farm»؟ ← Combining numbers, colours, and animals builds rich spoken sentences..", "معلومة غير دقيقة", "What colour is Tuesday?"],0,["نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Listening & Speaking: At the Farm»؟ ← Combining numbers, colours, and animals builds rich spoken sentences.."],8,
-    qc("السؤال الرابع: أي معلومة صحيحة حول درس «Listening & Speaking: At the Farm»؟","الجواب الصحيح هو: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «Listening & Speaking: At the Farm»؟ ← Combining numbers, colours, and animals builds rich spoken sentences...")));
+  S.push(quiz(4,"A: What does a sheep say? B: ____",["Neigh!", "Quack!", "Baa!"],2,["الإجابة الصحيحة: Baa!."],8,
+    qc("السؤال الرابع: A: What does a sheep say? B: ____","الجواب الصحيح هو: Baa!.")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
