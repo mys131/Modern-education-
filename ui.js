@@ -432,6 +432,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.title = "احفظ تقدّمك · " + SITE.name;
     if (!window.ACC) { location.replace("#/account"); return; }
     if (ACC.on()) { location.replace("#/account"); return; }
+    if (ACC.prepare) ACC.prepare();
     const tea = role() === "teacher";
     view.innerHTML = `<div class="u-wel">
       <div class="steps"><div></div><a href="#/" onclick="if(history.length>1){history.back();return false}">رجوع</a></div>
@@ -489,7 +490,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (d) d.onclick = () => { if (!confirm("نمسح نسخة تقدّمك اللي على النت؟ اللي على الجهاز ده هيفضل.")) return;
       ACC.wipe().then(() => { toast("اتمسحت بياناتك من النت"); account(); }, () => toast("تعذّر المسح. جرّب تاني.")); };
   }
-  window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
+  window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "login" && ACC.on()) { location.replace("#/account"); return; } if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
 
   /* ---------- قسم التحضيرات (للمعلّم) — قسم فاضي لحد ما المالك يحدد محتواه ---------- */
   function prep() {
