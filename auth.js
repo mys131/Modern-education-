@@ -103,10 +103,10 @@
   var st = { user: null, status: "off", last: 0, err: "" };
   var SYNC = "mp_sync";
   function changed() { try { if (typeof window.onAccChange === "function") window.onAccChange(st); } catch (e) {} }
-  var authP = null;
+  var authP = null, AUTH = null;
   function loadAuth() {
     if (!authP) authP = window.mpFbApp().then(function () { return js(SDK + "firebase-auth-compat.js"); }).then(function () {
-      var a = firebase.auth();
+      var a = firebase.auth(); AUTH = a;
       a.onAuthStateChanged(function (u) {
         st.user = u ? { uid: u.uid, email: u.email || "" } : null;
         if (u) { ls.set("mp_auth", "1"); banCheck(u.uid); sync(); }
@@ -164,14 +164,18 @@
   window.ACC = {
     state: function () { return st; },
     on: function () { return ls.get("mp_auth") === "1"; },
+    /* نحمّل كود الدخول أول ما صفحة الدخول تفتح: نافذة جوجل لازم تتفتح في نفس لحظة الضغطة، وإلا الموبايل يمنعها */
+    prepare: function () { return loadAuth().catch(function () {}); },
+    ready: function () { return !!AUTH; },
     signIn: function () {
-      return loadAuth().then(function (a) {
+      function go(a) {
         var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
         return a.signInWithPopup(p).catch(function (e) {
-          if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) return a.signInWithRedirect(p);
+          if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) { ls.set("mp_auth_pend", "1"); return a.signInWithRedirect(p); }
           throw e;
         });
-      }).then(function () { return sync(); });
+      }
+      return (AUTH ? go(AUTH) : loadAuth().then(go)).then(function () { return sync(); });
     },
     signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); }); },
     /* يمسح نسخة النت بس؛ اللي على الجهاز يفضل */
@@ -183,6 +187,9 @@
   };
 
   if (window.ACC.on()) loadAuth().catch(function () { st.status = "err"; changed(); });
+  /* راجع من صفحة جوجل (طريقة التحويل): نكمّل الدخول */
+  else if (ls.get("mp_auth_pend") === "1") loadAuth().then(function (a) { return a.getRedirectResult(); }).then(function () { ls.set("mp_auth_pend", null); },
+    function (e) { ls.set("mp_auth_pend", null); st.status = "err"; st.err = (e && e.code) || "err"; changed(); });
   setInterval(function () {
     if (!st.user || busy) return;
     var S = J(ls.get(SYNC), null);
