@@ -84,6 +84,9 @@
         m.opened = maxObj(x.opened || {}, y.opened || {});
         m.notes = byId(x.notes || [], y.notes || [], "id");
         m.wrong = byId(x.wrong || [], y.wrong || [], "ts").slice(-60);
+        m.special = byId(x.special || [], y.special || [], "t");
+        var wx = x.week || null, wy = y.week || null; m.week = wx && wy ? (wx.wk === wy.wk ? { wk: wx.wk, pts: Math.max(wx.pts || 0, wy.pts || 0) } : (wx.wk > wy.wk ? wx : wy)) : (wx || wy);
+        var tx = x.today || null, ty = y.today || null; m.today = tx && ty ? (tx.day === ty.day ? { day: tx.day, pts: Math.max(tx.pts || 0, ty.pts || 0) } : (tx.day > ty.day ? tx : ty)) : (tx || ty);
         m.last = x.last || y.last || null; m.lastLesson = x.lastLesson || y.lastLesson || ""; m.goal = x.goal || y.goal || null;
         o[k] = JSON.stringify(m);
       } else if (k === "mp_pos_v1") {
@@ -106,13 +109,26 @@
       var a = firebase.auth();
       a.onAuthStateChanged(function (u) {
         st.user = u ? { uid: u.uid, email: u.email || "" } : null;
-        if (u) { ls.set("mp_auth", "1"); sync(); }
+        if (u) { ls.set("mp_auth", "1"); banCheck(u.uid); sync(); }
         else { ls.set("mp_auth", null); st.status = "off"; changed(); }
       });
       return a;
     });
     authP.catch(function () { authP = null; });
     return authP;
+  }
+  /* حساب محظور من الإدارة: نفس شاشة حظر الجهاز */
+  function banCheck(uid) {
+    firebase.firestore().collection("blocked").doc(uid).get().then(function (d) {
+      if (!d.exists) return; var b = d.data() || {}, until = b.until && b.until.toDate ? b.until.toDate() : null;
+      if (until && until <= new Date()) return;
+      var o = document.createElement("div");
+      o.style.cssText = "position:fixed;inset:0;z-index:9999;background:#f4f7ff;color:#14213d;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+      o.innerHTML = '<div><h1 style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:0 0 8px">تم إيقاف هذا الحساب</h1><p style="margin:0 0 16px;color:#4a5878;line-height:1.8"></p><button type="button" style="font:700 16px Tajawal,sans-serif;padding:10px 22px;border-radius:999px;border:2px solid #2457d6;background:#fff;color:#2457d6">تسجيل الخروج</button></div>';
+      o.querySelector("p").textContent = (until ? "حتى " + until.toLocaleDateString("ar-OM", { day: "numeric", month: "long", year: "numeric" }) + ". " : "") + (b.reason ? "السبب: " + String(b.reason).slice(0, 140) + ". " : "") + "تواصل مع المسؤول إن كان هذا بالخطأ.";
+      o.querySelector("button").onclick = function () { window.ACC.signOut().then(function () { location.reload(); }); };
+      document.body.appendChild(o);
+    }).catch(function () {});
   }
   function docRef() { return firebase.firestore().collection("users").doc(st.user.uid); }
   function push(o) {
@@ -129,11 +145,14 @@
       var L = snap(), h = hash(JSON.stringify(L)), S = J(ls.get(SYNC), null);
       if (!doc.exists) { try { if (window.track) track("signup", { kind: ls.get("mp_role") === "teacher" ? "teacher" : "student" }); } catch (e) {} return push(L); }
       var c = doc.data() || {}, C = c.d || {};
+      if (c.msg && c.msg.body) ls.set("mp_admin_msg", JSON.stringify({ id: c.msg.id, body: String(c.msg.body).slice(0, 300) }));   // رسالة من الإدارة
+      if (c.frozen) { if (c.force) apply(C); return "frozen"; }                                                           // الحساب متجمّد: ما نرفعش حاجة
       if (c.force) { apply(C); return push(snap()).then(function () { return "pulled"; }); }   // تعديل من المشرف: نسخة النت تكسب
       if (S && S.at === c.at) return h !== S.h ? push(L) : null;          // ما حدش غيّر على النت
       if (S && h === S.h) { apply(C); ls.set(SYNC, JSON.stringify({ at: c.at, h: hash(JSON.stringify(snap())) })); return "pulled"; } // الجهاز ده ما اتغيّرش
       var M = merge(L, C); apply(M); return push(M).then(function () { return "pulled"; });
     }).then(function (r) {
+      if (r === "frozen") { st.status = "frozen"; busy = null; changed(); return; }
       st.status = "ok"; st.last = Date.now(); st.err = ""; busy = null; changed();
       if (r === "pulled" && typeof window.route === "function") { try { window.route(); } catch (e) {} }
     }, function (e) {

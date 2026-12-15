@@ -450,13 +450,35 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     };
     document.getElementById("lgSkip").onclick = () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.hash = "#/welcome"; return false; } };
   }
+  /* تقييم الدرس بالنجوم (مرة واحدة لكل درس، بعد موافقة الإحصاءات) */
+  function rateBox(l) {
+    if (!window.mpCanTrack || mpConsentState() !== "yes") return "";
+    const done = lsGet("mp_rated", {})[l.id];
+    return `<div class="u-box" id="rateBox" style="padding:14px 16px;text-align:center"><b style="display:block;margin-bottom:6px">${done ? "شكرًا على تقييمك 💙" : "الدرس ده عجبك؟"}</b>${done ? `<span style="font-size:1.4rem;color:#f2a600">${"★".repeat(done)}${"☆".repeat(5 - done)}</span>` : `<div role="group" aria-label="قيّم الدرس" style="display:flex;justify-content:center;gap:4px;direction:ltr">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${ar(n)} من ٥" style="border:0;background:none;font-size:2rem;color:#c5d0e6;cursor:pointer;min-width:44px;min-height:44px">★</button>`).join("")}</div>`}</div>`;
+  }
+  function rateBind(l) {
+    document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { const n = +b.dataset.rate;
+      window.mpSend("rate", { lesson: l.id, score: n }).then(() => { const m = lsGet("mp_rated", {}); m[l.id] = n; lsSet("mp_rated", m); const bx = document.getElementById("rateBox"); if (bx) bx.outerHTML = rateBox(l); }, () => toast("تعذّر إرسال التقييم. جرّب تاني.")); });
+  }
+  /* اقترح فكرة: نص قصير يوصل للوحة الإدارة (بعد موافقة الإحصاءات) */
+  function suggest() {
+    document.title = "اقترح فكرة · " + SITE.name;
+    const ok = window.mpCanTrack && mpConsentState() === "yes";
+    view.innerHTML = `<div class="u-wel"><div class="steps"><div></div><a href="#/account">رجوع</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h1>اقترح فكرة</h1><p>عندك فكرة تخلّي المنصة أحسن؟ أو درس ناقص؟ اكتبها هنا. ما تكتبش اسمك أو رقمك.</p></div>
+      ${ok ? `<textarea id="sgT" maxlength="120" rows="4" style="border-radius:16px;border:2px solid var(--line);padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)" placeholder="اكتب فكرتك (١٢٠ حرف بالكتير)"></textarea>
+      <div style="flex:1"></div><button class="u-btn" id="sgGo">ابعت</button>` : `<div class="u-tbox">عشان نستقبل اقتراحك لازم توافق على الإحصاءات الأول. تقدر تغيّر رأيك من «الإعدادات».</div>`}</div>`;
+    const go = document.getElementById("sgGo"); if (!go) return;
+    go.onclick = () => { const t = document.getElementById("sgT").value.trim(); if (t.length < 3) { toast("اكتب فكرتك الأول"); return; }
+      go.disabled = true; window.mpSend("suggest", { msg: t }).then(() => { toast("شكرًا! وصل اقتراحك 💙"); location.hash = "#/account"; }, () => { go.disabled = false; toast("تعذّر الإرسال. جرّب تاني."); }); };
+  }
   /* كارت الحساب في «حسابي» */
   function accCard() {
     if (!window.ACC || (SETTINGS.accountsOff && !ACC.on())) return "";
     if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
     const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
-    const dot = s.status === "err" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
-    const msg = s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    const dot = s.status === "err" || s.status === "frozen" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
+    const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
     return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
       <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
       <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;
@@ -554,7 +576,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const s1 = p === 100 ? "ok" : "on", s3 = b.best >= 0.6 ? "ok" : b.any ? "on" : "";
     const steps = `<div class="u-steps"><div class="${s1}"><i></i>الشرح</div><div class="ok"><i></i>الملخص</div><div class="${s3}"><i></i>الأنشطة</div></div>`;
     let media = "";
-    if (l.video) media = `<div class="video" style="margin:0;box-shadow:none"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>`;
+    const yt = l.video || ((typeof SETTINGS !== "undefined" && SETTINGS.videos) || {})[l.id];
+    if (yt) media = `<div class="video" style="margin:0;box-shadow:none"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>`;
     if (l.page) media += `<a class="u-vid" href="${esc(l.page)}"><span class="tag">شرح متحرك وتفاعلي${p === 100 ? " · اتشاف" : p > 0 ? " · شاهدت " + ar(p) + "٪" : ""}</span><span class="r"><span class="pl">${sv("play")}</span><span><b>${p > 0 ? "كمّل الشرح" : "ابدأ الدرس التفاعلي"}</b><small>${esc(l.title)}</small></span></span></a>`;
     const notes = (l.notes || []).length ? `<div class="u-key"><div class="u-sh"><h2>أهم النقاط</h2>${u && window.EXAMS ? `<a href="#/summary/${esc(l.grade)}/${l.term}/${esc(l.subject)}/map-${u.n}">الخريطة الذهنية</a>` : ""}</div>${realSum(l) ? `<p>${esc(realSum(l))}</p>` : ""}<ul>${l.notes.map(n => `<li>${leaf(n)}</li>`).join("")}</ul></div>` : "";
     const ex = (l.exercises || []).length ? `<div class="u-box" style="padding:16px"><h2 style="margin:0 0 6px;font-family:var(--f-display);font-size:1.05rem">تمارين</h2><ol class="ex">${l.exercises.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : "";
@@ -572,8 +595,9 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const lbar = `<div class="u-lbar">${back("#/list/" + l.grade + "/" + l.subject + "/" + l.term)}<span class="ttl"><small>${esc(subjOf(l.subject).name)}${u ? " · " + esc(u.short || u.title) : ""} · الدرس ${ar(inU >= 0 ? inU + 1 : k + 1)} من ${ar(u ? u.lessons.length : ls.length)}</small><b>${esc(l.title)}</b></span></div>`;
     view.innerHTML = lbar + `<div class="page" style="padding-bottom:110px;display:flex;flex-direction:column;gap:16px">${steps}
       <div class="u-lgrid"><div style="display:flex;flex-direction:column;gap:16px">${media}${notes}${ex}</div>
-      <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div>${rateBox(l)}</div></div></div>
       <div class="u-dock">${prev ? `<a class="p" href="#/lesson/${esc(prev.id)}" aria-label="الدرس السابق: ${esc(prev.title)}">→ السابق</a>` : ""}${next ? `<a class="n" href="#/lesson/${esc(next.id)}"><span>الدرس التالي</span> ←</a>` : `<a class="n" href="#/list/${esc(l.grade)}/${esc(l.subject)}/${l.term}"><span>رجوع لدروس المادة</span></a>`}</div>`;
+    rateBind(l);
     const vm = []; if (vb.bonus) vm.push("خلصت هدف النهاردة: +١٠ نقاط"); if (vb.length) vm.push("شارة جديدة: " + vb.map(x => x.t).join("، ")); if (vm.length) toast(vm.join(" · "));
     document.getElementById("lsave").onclick = () => {
       const ta = document.getElementById("lnote"), tx = ta.value.trim();
@@ -594,6 +618,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
     view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
       <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${sub0}</small></div></div>
+      ${(PG.d.special || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${PG.d.special.map(x => `<span class="u-pill on" style="cursor:default">🏅 ${esc(x.t)}</span>`).join("")}</div>` : ""}
       ${accCard()}
       <div style="margin-top:14px">${pcardHtml(true)}</div>
       ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
@@ -608,6 +633,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/welcome", "user", "نوع الحساب", role() === "teacher" ? "معلّم" : "طالب")}
         ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
         ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}
+        ${window.mpCanTrack ? r("#/suggest", "help", "اقترح فكرة", "رأيك بيوصل لإدارة المنصة") : ""}
         ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
         ${r("#/privacy", "shield", "سياسة الخصوصية", "")}
       </div><div style="height:16px"></div></div>`;
@@ -715,6 +741,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       }
       if (p === "welcome") { welcome(a); return true; }
       if (p === "login") { login(); return true; }
+      if (p === "suggest") { suggest(); return true; }
       if (p === "prep") { if (role() !== "teacher") { location.replace("#/"); return true; } prep(); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }

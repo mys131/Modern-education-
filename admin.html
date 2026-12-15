@@ -144,7 +144,7 @@ const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const CN = {EG:"مصر",SA:"السعودية",OM:"سلطنة عُمان",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",IQ:"العراق",JO:"الأردن",LB:"لبنان",SY:"سوريا",PS:"فلسطين",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",XX:"دولة أخرى","?":"غير معروف"};
 const LV = {easy:"سهل",medium:"متوسط",hard:"صعب"};
-const ROLES = {owner:"مالك",editor:"محرر محتوى",viewer:"عرض فقط"};
+const ROLES = {owner:"مالك",editor:"محرر محتوى",viewer:"عرض فقط",stats:"إحصاءات فقط",reports:"بلاغات فقط"};
 const lessonTitle = id => { try { const l = (LESSONS||[]).find(x => x.id === id) || (typeof UNITS!=="undefined"?UNITS.find(x=>x.id===id):null); return l ? l.title : id; } catch(e){ return id; } };
 const cn = c => CN[c] || c || "غير معروف";
 const vname = sid => "زائر " + ar((parseInt(String(sid).slice(0,6),16) % 9000) + 1000);
@@ -155,8 +155,12 @@ const ago = d => { const s = Math.max(0,(Date.now()-d)/1000); return s<60?"ال�
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2200); }
 
 const S = { user:null, role:null, events:[], adminLog:[], admins:[], blocked:new Set(), settings:{}, tab:"overview", filter:"all", sel:null, err:"", db:null, auth:null };
-const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["points","النقاط والحسابات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
+const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["reports","البلاغات والاقتراحات"],["points","النقاط والحسابات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
 const canEdit = () => S.role === "owner" || S.role === "editor";
+const canRep = () => canEdit() || S.role === "reports";
+/* أدوار محدودة: «إحصاءات فقط» تشوف الأرقام بس، و«بلاغات فقط» تشوف البلاغات والاقتراحات بس */
+const tabOk = t => S.role === "stats" ? ["overview", "insights"].includes(t) : S.role === "reports" ? t === "reports" : true;
+const myTabs = () => TABS.filter(t => tabOk(t[0]));
 
 /* ---------- Firebase ---------- */
 const SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
@@ -199,13 +203,20 @@ async function loadAll(){
   // البلاغات تُجلب وحدها حتى لا تضيع بين آخر ١٠٠٠ حدث (بلا orderBy لتجنّب الحاجة إلى فهرس مركّب)
   const rp = await S.db.collection("events").where("type","==","report").limit(300).get().catch(() => ({docs:[]}));
   S.reports = rp.docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d);
+  // أنواع نادرة لكل واحد استعلام لوحده (اقتراحات، تقييمات، استطلاع، محاولات دخول اللوحة)
+  const byType = async (type, n) => { try { return (await S.db.collection("events").where("type","==",type).limit(n).get()).docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d); } catch (e) { return []; } };
+  [S.sugg, S.rates, S.surveys, S.deniedEv] = await Promise.all([byType("suggest", 300), byType("rate", 2000), byType("survey", 2000), byType("admin_denied", 200)]);
+  try { S.done = new Set((await S.db.collection("reportsDone").limit(2000).get()).docs.map(x => x.id)); } catch (e) { S.done = S.done || new Set(); }
   S.events = ev; S.adminLog = lg; S.settings = st.exists ? st.data() : {};
   S.blockInfo = new Map(bl.docs.map(x => [x.id, x.data() || {}]));
   S.blocked = new Set([...S.blockInfo].filter(([, d]) => banActive(d)).map(([id]) => id));
   S.admins = S.role === "owner" ? (await S.db.collection("admins").get()).docs.map(x => ({uid:x.id, ...x.data()})) : [];
 }
-async function logAdmin(action, detail){
-  try { await S.db.collection("adminLog").add({t:ts(), by:S.user.email, action, detail: detail||""}); S.adminLog.unshift({d:new Date(), by:S.user.email, action, detail:detail||""}); } catch(e){}
+/* undo = {k:"settings", v:"<القيم القديمة JSON>"} أو {k:"user", uid, v:"<المستند القديم JSON>"} علشان زر «تراجع» */
+async function logAdmin(action, detail, undo){
+  const o = {t:ts(), by:S.user.email, action, detail: detail||""};
+  if (undo && undo.v && undo.v.length < 50000) o.undo = undo;
+  try { const r = await S.db.collection("adminLog").add(o); S.adminLog.unshift(Object.assign({}, o, {id: r.id, d: new Date()})); } catch(e){}
 }
 
 /* ---------- شاشات الدخول ---------- */
@@ -237,6 +248,9 @@ function loginScreen(msg){
   };
 }
 function denied(){
+  // نسجّل محاولة الدخول من حساب مش مشرف (مرة واحدة في الجلسة) علشان المالك يشوفها
+  try { if (S.db && S.user && !S.err && !sessionStorage.getItem("adm_den")) { sessionStorage.setItem("adm_den", "1");
+    S.db.collection("events").add({t: ts(), type: "admin_denied", sid: "admin", msg: String(S.user.email || S.user.uid).slice(0, 120)}).catch(() => {}); } } catch (e) {}
   root.innerHTML = gate(`<h2 style="margin-top:18px;font-size:1.1rem">ليس لديك صلاحية</h2>
     <p class="note" style="font-size:.95rem">${esc(S.err || "هذا الحساب غير مضاف كمشرف. اطلب من المالك إضافته بالمعرّف التالي.")}</p>
     <label class="fl">البريد</label><div class="fi" dir="ltr" style="text-align:right;overflow-wrap:anywhere">${esc(S.user.email||"")}</div>
@@ -249,9 +263,10 @@ function denied(){
 
 /* ---------- الهيكل ---------- */
 function shell(){
+  if (!tabOk(S.tab)) S.tab = myTabs()[0][0];
   root.innerHTML = `<div id="app"><aside>
     <div class="brand" style="padding:0 6px 18px">${LOGO}<div><div style="font-family:var(--f-d);font-weight:900;line-height:1.2">المنصة الحديثة</div><div style="font-size:.8rem;color:var(--muted)">لوحة المشرف</div></div></div>
-    ${TABS.map(t => `<button class="nv ${S.tab===t[0]?"on":""}" data-t="${t[0]}"><i></i>${t[1]}</button>`).join("")}
+    ${myTabs().map(t => `<button class="nv ${S.tab===t[0]?"on":""}" data-t="${t[0]}"><i></i>${t[1]}</button>`).join("")}
     <div class="me"><span class="av">${esc((S.user.email||"?")[0].toUpperCase())}</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis" dir="ltr">${esc(S.user.email)}</div><div style="font-size:.78rem;color:var(--muted)">${ROLES[S.role]||S.role}</div></div><button class="btn" id="so" style="padding:6px 12px">خروج</button></div>
   </aside><main id="main"></main></div>`;
   document.querySelectorAll(".nv").forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; shell(); if (S.tab === "schools" && !SC.loaded && !SC.busy && window.SB && SB.has()) scLoad(); });
@@ -260,7 +275,7 @@ function shell(){
 }
 function render(){
   const m = $("#main");
-  const f = {overview, insights, points, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
+  const f = {overview, insights, reports: reportsTab, points, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
   m.innerHTML = f();
   bind();
 }
@@ -300,10 +315,14 @@ function describe(e){
   if (e.type === "exam_start") return "بدأ اختبار ترم · " + sName(e.kind) + " · " + gName(e.level);
   if (e.type === "exam_done") return "أنهى اختبار ترم (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + sName(e.kind) + " · " + gName(e.level);
   if (e.type === "error") return "خطأ: " + (e.msg||"");
+  if (e.type === "suggest") return "اقتراح: " + (e.msg || "");
+  if (e.type === "rate") return "تقييم " + "★".repeat(Math.max(0, Math.min(5, e.score || 0))) + " · " + lessonTitle(e.lesson);
+  if (e.type === "survey") return "استطلاع: " + (e.msg || "");
+  if (e.type === "admin_denied") return "محاولة دخول اللوحة: " + (e.msg || "");
   if (e.type === "report") return "بلاغ عن سؤال: " + lessonTitle(e.lesson) + (LV[e.level] ? " · " + LV[e.level] : e.level === "test" ? " · اختبار" : "") + " · " + (e.path||"") + " ← " + (e.msg||"");
   return e.type;
 }
-const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00", welcome_done:"#8a5cf6", signup:"#14213d", exam_start:"#c9d6fb", exam_done:"#1aa260"};
+const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00", welcome_done:"#8a5cf6", signup:"#14213d", exam_start:"#c9d6fb", exam_done:"#1aa260", suggest:"#2ec4b6", rate:"#ffd166", survey:"#9b5de5", admin_denied:"#c02f3a"};
 const bars = (rows, colors) => rows.length ? rows.map((r,i) => `<div class="rw"><span class="l">${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.p,3)}%;background:${colors[i%colors.length]}"></i></div><b>${ar(r.p)}٪</b></div>`).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
 
 /* ---------- إحصاءات: من الأحداث المحمّلة (مجهولة، بعد موافقة الزائر) ---------- */
@@ -406,7 +425,41 @@ function insights2(E){
     <div class="cd"><h3>دروس محدش فتحها</h3><p class="s">في الأحداث المحمّلة · ${LESSONS.length ? ar(never.length) + " من " + ar(LESSONS.filter(l => l.grade).length) + " درس" : "جارٍ تحميل قائمة الدروس…"}</p>
       ${Object.keys(ng).sort((a, b) => +a.slice(1) - +b.slice(1)).map(g => row(esc(gName(g)), ar(ng[g]) + " درس")).join("")}</div>
     <div class="cd"><h3>تقرير</h3><p class="s">اطبعه أو احفظه PDF وشاركه</p><button class="btn p" id="prt">طباعة / حفظ PDF</button></div>
-  </div>`;
+  </div>
+  <div class="grid2">${rateCard(row, none)}<div class="cd"><h3>نتيجة الاستطلاع</h3><p class="s">${S.settings.survey && S.settings.survey.q ? esc(S.settings.survey.q) : "مفيش استطلاع شغّال. اعمله من «الأوامر والتحكم»."}</p>${surveyRows(row)}</div></div>`;
+}
+/* تقييم الدروس بالنجوم: الأقل أولًا (درسين على الأقل بتقييمين) */
+function rateCard(row, none){
+  const R = S.rates || [], m = {}; R.forEach(e => { if (!e.lesson) return; const o = m[e.lesson] || (m[e.lesson] = { n: 0, s: 0 }); o.n++; o.s += Math.max(1, Math.min(5, e.score || 0)); });
+  const L = Object.entries(m).map(([k, o]) => ({ k, n: o.n, a: o.s / o.n })), low = L.filter(x => x.n >= 2).sort((a, b) => a.a - b.a).slice(0, 8);
+  const avg = R.length ? R.reduce((a, e) => a + Math.max(1, Math.min(5, e.score || 0)), 0) / R.length : 0;
+  const f1 = x => ar(x.toFixed(1)).replace(".", "٫");
+  return `<div class="cd"><h3>تقييم الدروس</h3><p class="s">${ar(R.length)} تقييم · المتوسط ${R.length ? f1(avg) + " من ٥" : "—"} · الأقل تقييمًا أولًا</p>${low.length ? low.map(x => row(esc(lessonTitle(x.k)), "★ " + f1(x.a), ar(x.n) + " تقييم")).join("") : none}</div>`;
+}
+function surveyRows(row){
+  const sv = S.settings.survey; if (!sv || !sv.id) return "";
+  const E = (S.surveys || []).filter(e => e.kind === String(sv.id).slice(0, 20)), m = {}; E.forEach(e => m[e.msg] = (m[e.msg] || 0) + 1);
+  return (sv.opts || []).map(o => { const n = m[String(o).slice(0, 120)] || 0; return row(esc(o), ar(n) + (E.length ? " (" + ar(Math.round(n / E.length * 100)) + "٪)" : "")); }).join("") + `<p class="note">${ar(E.length)} إجابة</p>`;
+}
+/* ---------- البلاغات والاقتراحات ---------- */
+const AD = s => +String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const repKey = e => { const m = /^q(\d+)$/.exec(e.kind || ""); return m && e.lesson ? e.lesson + "|" + (e.level || "") + "|" + m[1] : ""; };
+function reportsTab(){
+  const showDone = !!S.repDone, R = (S.reports || []).filter(e => showDone || !S.done.has(e.id)), G = {};
+  R.forEach(e => { const k = (e.lesson || "?") + "|" + (e.level || ""); (G[k] = G[k] || []).push(e); });
+  const groups = Object.entries(G).sort((a, b) => b[1].length - a[1].length), HQ = S.settings.hiddenQ || [], dis = canRep() ? "" : "disabled", ed = canEdit() ? "" : "disabled";
+  const lvName = v => v === "test" ? "اختبار الوحدة" : LV[v] || v || "";
+  const item = e => { const k = repKey(e), hid = k && HQ.includes(k), dn = S.done.has(e.id);
+    return `<div class="ad" style="align-items:flex-start${dn ? ";opacity:.55" : ""}"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem">${esc(e.path || "")}</div><div style="font-size:.85rem;margin-top:2px">${esc(e.msg || "")}</div><div style="font-size:.75rem;color:var(--muted)">${ago(e.d)} · ${vname(e.sid)}</div></div>
+      ${dn ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتحل</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتحل</button>`}${k ? (hid ? `<span class="tg" style="background:#ffd3de;color:#5a1030">مخفي</span>` : `<button class="btn d" data-rhide="${esc(k)}" ${ed}>إخفاء السؤال</button>`) : ""}</div>`; };
+  const S2 = (S.sugg || []).filter(e => showDone || !S.done.has(e.id));
+  return `<div class="head"><div class="t"><h1>البلاغات والاقتراحات</h1><p>${ar(R.length)} بلاغ ${showDone ? "" : "مفتوح"} · ${ar(S2.length)} اقتراح · «إخفاء السؤال» يشيله من عند الطلاب لحد ما يتصلّح</p></div><button class="btn" id="rf">تحديث</button><button class="btn ${showDone ? "p" : ""}" id="repDone">${showDone ? "إخفاء اللي اتحل" : "عرض اللي اتحل كمان"}</button></div>
+  <div class="grid2e" style="margin-top:0"><div class="cd"><h3>بلاغات الأسئلة حسب الدرس</h3><p class="s">الدروس اللي عليها بلاغات أكتر أولًا</p>
+    ${groups.length ? groups.map(([k, L]) => { const [lid, lv] = k.split("|"); return `<details style="margin-bottom:8px" ${groups.length <= 3 ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:8px 0">${esc(lessonTitle(lid))} · ${esc(lvName(lv))} <span class="tg" style="background:#ff6a00;color:#fff">${ar(L.length)}</span></summary>${L.map(item).join("")}</details>`; }).join("") : `<div class="empty">مفيش بلاغات مفتوحة 🎉</div>`}</div>
+  <div class="cd"><h3>اقتراحات الطلاب والمعلّمين</h3><p class="s">من صفحة «اقترح فكرة»</p>
+    ${S2.length ? S2.map(e => `<div class="ad" style="align-items:flex-start${S.done.has(e.id) ? ";opacity:.55" : ""}"><div style="flex:1;min-width:0"><div style="font-size:.9rem">${esc(e.msg || "")}</div><div style="font-size:.75rem;color:var(--muted)">${ago(e.d)} · ${vname(e.sid)}</div></div>${S.done.has(e.id) ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتشاف</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتشاف</button>`}</div>`).join("") : `<div class="empty">مفيش اقتراحات جديدة</div>`}
+    <h3 style="margin-top:18px">أسئلة مخفية</h3><p class="s">${ar(HQ.length)} سؤال مخفي عن الطلاب</p>
+    ${HQ.length ? HQ.map(k => { const [lid, lv, i] = k.split("|"); return `<div class="ad"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.88rem">${esc(lessonTitle(lid))} · ${esc(lvName(lv))}</div><div style="font-size:.8rem;color:var(--muted)">السؤال ${ar(+i + 1)}</div></div><button class="btn" data-rshow="${esc(k)}" ${ed}>إظهار</button></div>`; }).join("") : `<div class="empty">مفيش أسئلة مخفية</div>`}</div></div>`;
 }
 /* يكتب نص السؤال جنب رقمه بعد تحميل ملف الأسئلة */
 async function fillQ(){
@@ -423,22 +476,24 @@ async function fillQ(){
 const PADK = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const pj = (s, d) => { try { const x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
 const streakOf = days => { const set = new Set(days || []), c = new Date(); c.setHours(12, 0, 0, 0); if (!set.has(PADK(c))) c.setDate(c.getDate() - 1); let n = 0; while (set.has(PADK(c))) { n++; c.setDate(c.getDate() - 1); } return n; };
+const weekKey = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return dayKey(x); };
+const wkPts = p => p && p.week && p.week.wk === weekKey(new Date()) ? +p.week.pts || 0 : 0;
 const accName = uid => "حساب " + ar(String(parseInt(String(uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000));
 async function loadUsers(){
   const snap = await S.db.collection("users").limit(1000).get();
   S.users = snap.docs.map(x => { const o = x.data() || {}, d = o.d || {}, p = pj(d.mp_progress_v1, {}), pr = pj(d.mp_prefs_v1, {});
     return { uid: x.id, raw: o, p, pts: +p.pts || 0, streak: streakOf(p.days), wrong: (p.wrong || []).length, notes: (p.notes || []).length,
-      opened: Object.keys(p.opened || {}).length, badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; })
+      opened: Object.keys(p.opened || {}).length, wk: wkPts(p), badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; })
     .sort((a, b) => b.pts - a.pts);
 }
 /* حساب مشكوك فيه: نقاط كتير مع أيام أو دروس قليلة */
 const sus = u => (u.pts >= 300 && (u.p.days || []).length <= 1) || (u.opened > 0 && u.pts / u.opened > 80) || (u.pts >= 200 && !u.opened);
 function points(){
   if (!S.users) return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>حسابات جوجل فقط</p></div></div><div class="cd"><div class="empty">${S.usersErr ? esc(S.usersErr) : "جارٍ التحميل…"}</div></div>`;
-  const U = S.users, sel = U.find(u => u.uid === S.usel) || null, ed = canEdit() ? "" : "disabled";
+  const U = S.pweek ? S.users.slice().sort((a, b) => b.wk - a.wk) : S.users, sel = U.find(u => u.uid === S.usel) || null, ed = canEdit() ? "" : "disabled";
   const stu = U.filter(u => u.role === "student");
-  const rows = U.length ? `<div class="tw"><table><thead><tr><th>#</th><th>الحساب</th><th>النوع</th><th>الصف</th><th>النقاط</th><th>السلسلة</th><th>دروس</th><th>أخطاء</th><th>آخر حفظ</th></tr></thead><tbody>${U.map((u, i) =>
-    `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(u.pts)}</b>${sus(u) ? ' <span title="نقاط كتير في وقت قليل" style="color:#c02f3a">⚠️</span>' : ""}</td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
+  const rows = U.length ? `<div class="tw"><table><thead><tr><th>#</th><th>الحساب</th><th>النوع</th><th>الصف</th><th>${S.pweek ? "نقاط الأسبوع" : "النقاط"}</th><th>السلسلة</th><th>دروس</th><th>أخطاء</th><th>آخر حفظ</th></tr></thead><tbody>${U.map((u, i) =>
+    `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(S.pweek ? u.wk : u.pts)}</b>${S.blocked.has(u.uid) ? ' <span class="tg" style="background:#ffd3de;color:#5a1030">محظور</span>' : u.raw.frozen ? ' <span class="tg" style="background:#c9d6fb;color:#14213d">متجمّد</span>' : ""}${sus(u) ? ' <span title="نقاط كتير في وقت قليل" style="color:#c02f3a">⚠️</span>' : ""}</td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
   let side = `<div class="cd"><div class="empty">اختر حسابًا من الجدول للتحكم فيه</div></div>`;
   if (sel) side = `<div class="cd"><h3 style="margin:0">${accName(sel.uid)}</h3><div style="font-size:.8rem;color:var(--muted)">${sel.role === "teacher" ? "معلّم" : "طالب"}${sel.grade ? " · " + esc(gName(sel.grade)) : ""}${sel.g ? " · وليّ الأمر وافق" : ""}</div>
     <div style="margin-top:10px"><div class="kv"><span>النقاط</span><span>${ar(sel.pts)}</span></div><div class="kv"><span>السلسلة</span><span>${ar(sel.streak)} يوم</span></div><div class="kv"><span>الشارات</span><span>${ar(sel.badges)}</span></div><div class="kv"><span>دروس مفتوحة</span><span>${ar(sel.opened)}</span></div><div class="kv"><span>أسئلة غلط محفوظة</span><span>${ar(sel.wrong)}</span></div><div class="kv"><span>مذكرات</span><span>${ar(sel.notes)}</span></div></div>
@@ -450,22 +505,49 @@ function points(){
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">مسح</p>
     <div class="row"><button class="btn" data-uact="wrong" ${ed}>مسح الأخطاء المحفوظة</button><button class="btn" data-uact="badges" ${ed}>مسح الشارات</button></div>
     <div class="row" style="margin-top:6px"><button class="btn" data-uact="reset" ${ed} style="color:#c02f3a">تصفير كل التقدّم</button><button class="btn" data-uact="del" ${ed} style="color:#c02f3a">حذف بيانات الحساب</button></div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">شارة خاصة</p>
+    <div class="row"><input class="fi" id="uSp" maxlength="30" placeholder="مثلًا: بطل الأسبوع" ${ed}><button class="btn p" data-uact="special" ${ed}>منح</button></div>
+    ${(sel.p.special || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${sel.p.special.map(x => `<span class="tg" style="background:#ffe9bd;color:#4a3000">🏅 ${esc(x.t)}</span>`).join("")}<button class="btn" style="padding:4px 10px;font-size:.78rem" data-uact="special0" ${ed}>مسحها</button></div>` : ""}
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">رسالة للحساب ده (تظهر له في الرئيسية)</p>
+    <textarea class="fi" id="uMsg" maxlength="300" rows="2" placeholder="مثلًا: برافو عليك، كمّل كده!" ${ed}></textarea>
+    <div class="row" style="margin-top:6px"><button class="btn p" data-uact="msg" ${ed}>إرسال</button>${sel.raw.msg && sel.raw.msg.body ? `<span style="font-size:.8rem;color:var(--muted)">آخر رسالة: ${esc(String(sel.raw.msg.body).slice(0, 60))}</span>` : ""}</div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">إيقاف الحساب</p>
+    <div class="row"><button class="btn" data-uact="freeze" ${ed}>${sel.raw.frozen ? "فكّ التجميد" : "تجميد (يفضل يذاكر بس ما يتحفظش حاجة)"}</button></div>
+    <div class="row" style="margin-top:6px">${S.blocked.has(sel.uid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.uid)))}</span><button class="btn" data-unblock="${esc(sel.uid)}" ${ed}>إلغاء الحظر</button>` : `${banForm("u", ed)}<button class="btn d" data-blocku="${esc(sel.uid)}" ${ed}>حظر الحساب</button>`}</div>
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">نشاطه</p>
     <div class="kv"><span>آخر حفظ على النت</span><span>${sel.at ? fmtFull(sel.at) : "—"}</span></div><div class="kv"><span>أيام مذاكرة</span><span>${ar((sel.p.days || []).length)}</span></div>
     ${Object.entries(sel.p.best || {}).slice(-12).reverse().map(([k, b]) => { const [lid, lv] = k.replace(/^test:/, "").split(":"); return `<div class="kv"><span style="font-size:.82rem">${esc(lessonTitle(lid))}${lv ? " · " + (LV[lv] || esc(lv)) : " · اختبار"}</span><span>${ar(b.s || 0)}${b.p ? " ✓" : ""}</span></div>`; }).join("") || `<div class="empty">لا أنشطة بعد</div>`}
     <p class="note">التعديل يظهر عند الطالب أول ما يفتح المنصة وهو متصل بالإنترنت. كل تعديل يُسجَّل في سجل الإدارة.</p></div>`;
   return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>${ar(U.length)} حساب جوجل · ${ar(stu.length)} طالب · ${ar(U.length - stu.length)} معلّم. التقدّم بدون حساب محفوظ على جهاز الطالب فقط ولا يظهر هنا.</p></div><button class="btn" id="uRf">تحديث</button><button class="btn p" id="uCsv">تصدير Excel</button></div>
+    <div class="chips"><button class="ch ${S.pweek ? "" : "on"}" data-pw="0">ترتيب كل الوقت</button><button class="ch ${S.pweek ? "on" : ""}" data-pw="1">ترتيب الأسبوع ده</button></div>
     ${(() => { const T = U.filter(u => u.role === "teacher"), m = {}; T.forEach(u => (pj((u.raw.d || {}).mp_teach, {}).subjects || []).forEach(s => m[s] = (m[s] || 0) + 1));
       const top = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6); const nS = U.filter(sus).length;
       return `<div class="grid2" style="margin-top:0"><div class="cd"><h3>المعلّمون</h3><p class="s">${ar(T.length)} معلّم بحساب جوجل</p>${top.length ? top.map(([s, n]) => `<div class="kv"><span>${esc(sName(s))}</span><span><b>${ar(n)}</b></span></div>`).join("") : `<div class="empty">لا يوجد معلّمون بعد</div>`}</div>
-        <div class="cd"><h3>حسابات مشكوك فيها</h3><p class="s">نقاط كتير في وقت قليل (علامة ⚠️ في الجدول)</p><div class="kv"><span>العدد</span><span><b>${ar(nS)}</b></span></div></div></div>`; })()}
+        <div class="cd"><h3>حسابات مشكوك فيها</h3><p class="s">نقاط كتير في وقت قليل (علامة ⚠️ في الجدول)</p><div class="kv"><span>العدد</span><span><b>${ar(nS)}</b></span></div>
+          <h3 style="margin-top:16px">نقاط لصف كامل</h3><p class="s">تتضاف لكل طلاب الصف اللي عندهم حساب جوجل</p>
+          <div class="row"><select class="fi" id="gpG" ${ed} aria-label="الصف">${(typeof GRADES !== "undefined" ? GRADES : []).map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select><input class="fi" id="gpN" type="number" min="1" max="1000" value="10" style="max-width:90px" ${ed} aria-label="النقاط"><button class="btn p" id="gpGo" ${ed}>إضافة</button></div></div></div>`; })()}
     <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div>${side}</div>`;
+}
+/* كتابة إجبارية: نسخة السحابة تكسب عند الطالب، ونحافظ على التجميد والرسالة */
+const userBody = (u, d) => { const b = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) b.g = true; if (u.raw.frozen) b.frozen = true; if (u.raw.msg) b.msg = u.raw.msg; return b; };
+async function groupPts(g, n){
+  const L = (S.users || []).filter(u => u.role === "student" && u.grade === g); if (!L.length) return toast("مفيش حسابات طلاب في الصف ده");
+  if (!confirm("إضافة " + ar(n) + " نقطة لـ " + ar(L.length) + " حساب في " + gName(g) + "؟")) return;
+  let ok = 0; for (const u of L) { const p = JSON.parse(JSON.stringify(u.p || {})), d = Object.assign({}, u.raw.d || {}); p.pts = Math.max(0, (+p.pts || 0) + n); d.mp_progress_v1 = JSON.stringify(p);
+    try { await S.db.collection("users").doc(u.uid).set(userBody(u, d)); ok++; } catch (e) {} }
+  await logAdmin("نقاط لصف كامل", gName(g) + " · +" + n + " · " + ok + " حساب"); toast("اتضافت لـ " + ar(ok) + " حساب"); await loadUsers(); render();
 }
 async function userAct(act, n){
   const u = S.users.find(x => x.uid === S.usel); if (!u) return;
   const p = JSON.parse(JSON.stringify(u.p || {})), d = Object.assign({}, u.raw.d || {});
   let what = "";
-  if (act === "pts") { const v = Math.max(0, Math.min(100000, Math.round(+$("#uPts").value || 0))); p.pts = v; what = "النقاط = " + v; }
+  const prev = JSON.stringify(u.raw), undo = { k: "user", uid: u.uid, v: prev };
+  const upd = async (patch, label) => { try { await S.db.collection("users").doc(u.uid).update(patch); await logAdmin(label, accName(u.uid), undo); toast("تم"); await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); };
+  if (act === "msg") { const t = ($("#uMsg").value || "").trim().slice(0, 300); if (!t) return toast("اكتب الرسالة"); return upd({ msg: { id: Date.now(), body: t } }, "رسالة لحساب: " + t.slice(0, 40)); }
+  if (act === "freeze") { const f = !u.raw.frozen; if (f && !confirm("تجميد الحساب؟ تقدّمه مش هيتحفظ على النت لحد ما تفكّه.")) return; return upd({ frozen: f }, f ? "تجميد حساب" : "فك تجميد حساب"); }
+  if (act === "special") { const t = ($("#uSp").value || "").trim().slice(0, 30); if (!t) return toast("اكتب اسم الشارة"); p.special = (p.special || []).filter(x => x.t !== t).concat({ t, at: Date.now() }); what = "شارة خاصة: " + t; }
+  else if (act === "special0") { p.special = []; what = "مسح الشارات الخاصة"; }
+  else if (act === "pts") { const v = Math.max(0, Math.min(100000, Math.round(+$("#uPts").value || 0))); p.pts = v; what = "النقاط = " + v; }
   else if (act === "add") { p.pts = Math.max(0, (+p.pts || 0) + n); what = "النقاط " + (n > 0 ? "+" : "") + n; }
   else if (act === "streak") { const v = Math.max(0, Math.min(365, Math.round(+$("#uStr").value || 0))); const set = new Set((p.days || []).filter(k => { const t = new Date(); t.setDate(t.getDate() - v - 1); return k < PADK(t); }));
     for (let i = 0; i < v; i++) { const t = new Date(); t.setDate(t.getDate() - i); set.add(PADK(t)); } p.days = [...set].sort().slice(-400); what = "السلسلة = " + v; }
@@ -476,8 +558,8 @@ async function userAct(act, n){
     try { await S.db.collection("users").doc(u.uid).delete(); S.users = S.users.filter(x => x !== u); S.usel = null; await logAdmin("حذف بيانات حساب", accName(u.uid)); toast("تم الحذف"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
     render(); return; }
   d.mp_progress_v1 = JSON.stringify(p);
-  const body = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) body.g = true;
-  try { await S.db.collection("users").doc(u.uid).set(body); await logAdmin("تعديل حساب", accName(u.uid) + " · " + what); toast("تم الحفظ");
+  const body = userBody(u, d);
+  try { await S.db.collection("users").doc(u.uid).set(body); await logAdmin("تعديل حساب", accName(u.uid) + " · " + what, undo); toast("تم الحفظ");
     await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
   render();
 }
@@ -487,7 +569,8 @@ function overview(){
   const delta = s.vY ? Math.round((s.vToday - s.vY) / s.vY * 100) : null;
   const last = S.events.slice(0, 6);
   const errH = S.events.filter(e => e.type === "error" && Date.now() - e.d < 3600e3).length;
-  return `${errH >= 10 ? `<div class="cd" style="background:#c02f3a;color:#fff;margin-bottom:14px"><b>⚠️ ${ar(errH)} خطأ في الموقع آخر ساعة.</b> افتح «سجل النشاط ← أخطاء» وابعتها للمطوّر.</div>` : ""}<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
+  const den = (S.deniedEv || []).filter(e => Date.now() - e.d < 7 * 864e5), denWho = [...new Set(den.map(e => e.msg || "?"))].slice(0, 5);
+  return `${errH >= 10 ? `<div class="cd" style="background:#c02f3a;color:#fff;margin-bottom:14px"><b>⚠️ ${ar(errH)} خطأ في الموقع آخر ساعة.</b> افتح «سجل النشاط ← أخطاء» وابعتها للمطوّر.</div>` : ""}${den.length ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>🔒 ${ar(den.length)} محاولة دخول للوحة من حسابات مش مشرفين (آخر ٧ أيام)</b><div style="font-size:.85rem;color:var(--muted);margin-top:4px" dir="ltr">${denWho.map(esc).join(" · ")}</div></div>` : ""}<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
   <div class="grid4">
     <div class="kp" style="background:var(--blue);color:#fff"><span>زوار اليوم</span><b>${ar(s.vToday)}</b><small>${delta===null?"لا مقارنة بعد":(delta>=0?"↑ ":"↓ ")+ar(Math.abs(delta))+"٪ عن أمس"}</small></div>
     <div class="kp" style="background:var(--orange);color:#3b2600"><span>نشطون الآن</span><b>${ar(s.active)}</b><small>آخر ٥ دقائق</small></div>
@@ -532,13 +615,13 @@ function students(){
   }
   return `<div class="head"><div class="t"><h1>الطلاب</h1><p>${ar(list.length)} زائرًا في آخر الأحداث المحمّلة</p></div><button class="btn" id="rf">تحديث</button></div><div class="split"><div class="cd">${rows}</div>${side}</div>`;
 }
-const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["welcome_done","زوار جدد"],["signup","حسابات"],["exam_done","اختبارات الترم"],["error","أخطاء"],["report","بلاغات الأسئلة"],["admin","إجراءات الإدارة"]];
+const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["welcome_done","زوار جدد"],["signup","حسابات"],["exam_done","اختبارات الترم"],["error","أخطاء"],["report","بلاغات الأسئلة"],["suggest","اقتراحات"],["admin","إجراءات الإدارة"]];
 function logTab(){
   let body;
   if (S.filter === "admin") {
-    body = S.adminLog.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>المشرف</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${S.adminLog.map(a => `<tr><td>${fmtFull(a.d)}</td><td dir="ltr" style="text-align:right">${esc(a.by)}</td><td><span class="tg" style="background:#ffe9bd;color:#4a3000">${esc(a.action)}</span></td><td>${esc(a.detail)}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد إجراءات إدارة مسجلة</div>`;
+    body = S.adminLog.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>المشرف</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${S.adminLog.map(a => `<tr><td>${fmtFull(a.d)}</td><td dir="ltr" style="text-align:right">${esc(a.by)}</td><td><span class="tg" style="background:#ffe9bd;color:#4a3000">${esc(a.action)}</span></td><td>${esc(a.detail)}${a.undo && a.id && canEdit() ? ` <button class="btn" style="padding:4px 10px;font-size:.78rem" data-undo="${esc(a.id)}">تراجع</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد إجراءات إدارة مسجلة</div>`;
   } else {
-    const ev = (S.filter === "report" ? (S.reports || []) : S.events.filter(e => S.filter === "all" || e.type === S.filter)).slice(0, 300);
+    const ev = (S.filter === "report" ? (S.reports || []) : S.filter === "suggest" ? (S.sugg || []) : S.events.filter(e => S.filter === "all" || e.type === S.filter)).slice(0, 300);
     body = ev.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>الحدث</th><th>الطالب</th><th>الموقع</th><th>الجهاز</th></tr></thead><tbody>${ev.map(e => `<tr><td>${fmtFull(e.d)}</td><td><span class="dt" style="display:inline-block;background:${COLOR[e.type]||"#999"};margin-inline-end:8px"></span>${esc(describe(e))}</td><td>${vname(e.sid)}</td><td>${esc(cn(e.country))}</td><td>${e.dev==="mobile"?"موبايل":"كمبيوتر"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد أحداث</div>`;
   }
   return `<div class="head"><div class="t"><h1>سجل النشاط</h1><p>يعرض أحدث ٣٠٠ حدث</p></div><button class="btn" id="rf">تحديث</button><button class="btn p" id="csv">تصدير CSV</button></div>
@@ -549,11 +632,13 @@ function manage(){
   return `<div class="head"><div class="t"><h1>الإدارة والصلاحيات</h1><p>دورك الحالي: ${ROLES[S.role]||S.role}</p></div></div>
   <div class="grid2e" style="margin-top:0"><div class="cd"><h3>المشرفون</h3><p class="s">من يدخل اللوحة وماذا يستطيع</p>${adm}
     ${S.role==="owner" ? `<p style="margin:16px 0 6px;font-weight:700">إضافة مشرف</p><p class="note" style="margin:0 0 8px">أنشئ حسابه أولًا من Firebase ← Authentication ← Add user، ثم انسخ الـ UID هنا.</p>
-      <div class="row"><input class="fi" id="nu" dir="ltr" placeholder="UID"><input class="fi" id="ne" dir="ltr" placeholder="البريد"><select class="fi" id="nr" style="flex:none;width:auto"><option value="editor">محرر محتوى</option><option value="viewer">عرض فقط</option></select><button class="btn p" id="na">إضافة</button></div>` : ""}</div>
+      <div class="row"><input class="fi" id="nu" dir="ltr" placeholder="UID"><input class="fi" id="ne" dir="ltr" placeholder="البريد"><select class="fi" id="nr" style="flex:none;width:auto"><option value="editor">محرر محتوى</option><option value="viewer">عرض فقط</option><option value="stats">إحصاءات فقط</option><option value="reports">بلاغات فقط</option></select><button class="btn p" id="na">إضافة</button></div>` : ""}</div>
   <div class="cd"><h3>الصلاحيات</h3><p class="s">ما يستطيع كل دور</p>
     <div class="kv"><span><span class="tg" style="background:#14213d;color:#fff">مالك</span></span><span>كل شيء + إدارة المشرفين</span></div>
     <div class="kv"><span><span class="tg" style="background:#d7f5e4;color:#0b3a22">محرر محتوى</span></span><span>الأوامر والحظر والإعلانات</span></div>
     <div class="kv"><span><span class="tg" style="background:#ffe9bd;color:#4a3000">عرض فقط</span></span><span>مشاهدة الإحصاءات والسجل</span></div>
+    <div class="kv"><span><span class="tg" style="background:#c9d6fb;color:#14213d">إحصاءات فقط</span></span><span>نظرة عامة وإحصاءات بس</span></div>
+    <div class="kv"><span><span class="tg" style="background:#ffd3de;color:#5a1030">بلاغات فقط</span></span><span>البلاغات والاقتراحات ويعلّم «اتحل»</span></div>
     <h3 style="margin-top:18px">الأمان</h3><p class="note" style="margin-top:4px">القواعد في الخادم تمنع أي شخص غير مشرف من قراءة السجل، مهما فتح الصفحة. كل دخول وإجراء يُسجَّل باسم صاحبه.</p></div></div>`;
 }
 function controls(){
@@ -601,7 +686,17 @@ function controls(){
     ${lab("نقاط مضاعفة لحد يوم")}<div class="row"><input class="fi" id="x2" type="date" value="${esc(st.x2Until||"")}" ${dis}><button class="btn p" data-set="x2Until" data-from="x2" ${dis}>حفظ</button><button class="btn" data-clear="x2Until" ${dis}>إيقاف</button></div>
     ${lab("حد أقصى للنقاط في اليوم (فاضي = بدون حد)")}<div class="row"><input class="fi" id="dc" type="number" min="0" max="5000" value="${esc(st.dailyCap||"")}" ${dis}><button class="btn p" id="dcSave" ${dis}>حفظ</button></div>
     ${sw("backOff","إيقاف رسالة «وحشتنا»","الرسالة اللي بتظهر للطالب لما يرجع بعد أسبوع غياب")}
-    <p class="note">النقاط المضاعفة والحد اليومي بيتحسبوا من وقت ما الطالب يفتح المنصة.</p></div></div>`;
+    <p class="note">النقاط المضاعفة والحد اليومي بيتحسبوا من وقت ما الطالب يفتح المنصة.</p></div></div>
+  <div class="grid2e"><div class="cd"><h3>استطلاع رأي</h3><p class="s">يظهر في الرئيسية لحد ما الطالب يجاوب (للي وافقوا على الإحصاءات)</p>
+    ${st.survey && st.survey.q ? `<div class="kv"><span>شغّال دلوقتي</span><span><b>${esc(st.survey.q)}</b></span></div>${surveyRows((l, r) => `<div class="kv"><span>${l}</span><span><b>${r}</b></span></div>`)}<div class="row" style="margin-top:8px"><button class="btn" id="svStop" ${dis}>إيقاف الاستطلاع</button></div>` : ""}
+    ${lab("استطلاع جديد")}<input class="fi" id="svQ" maxlength="120" placeholder="السؤال، مثلًا: إيه المادة اللي محتاج فيها شرح أكتر؟" ${dis}>
+    ${[1, 2, 3, 4].map(i => `<input class="fi" data-svo="${i}" maxlength="60" style="margin-top:6px" placeholder="اختيار ${ar(i)}${i > 2 ? " (اختياري)" : ""}" ${dis}>`).join("")}
+    <div class="row" style="margin-top:8px"><button class="btn p" id="svPub" ${dis}>نشر الاستطلاع</button></div></div>
+  <div class="cd"><h3>فيديو يوتيوب لدرس</h3><p class="s">يظهر في صفحة الدرس فوق الشرح</p>
+    <input class="fi" id="ytL" dir="ltr" placeholder="رابط الدرس https://…/#/lesson/…" ${dis}>
+    <input class="fi" id="ytU" dir="ltr" style="margin-top:6px" placeholder="رابط يوتيوب https://youtu.be/…" ${dis}>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="ytAdd" ${dis}>حفظ</button></div>
+    ${Object.keys(st.videos || {}).length ? lab("الفيديوهات المضافة") + Object.entries(st.videos).map(([l, y]) => `<div class="ad"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.88rem">${esc(lessonTitle(l))}</div><div style="font-size:.75rem;color:var(--muted)" dir="ltr">${esc(y)}</div></div><button class="btn" data-ytdel="${esc(l)}" ${dis}>إزالة</button></div>`).join("") : ""}</div></div>`;
 }
 
 /* ---------- الإشعارات (تُنشر عبر ملف notices.js) ---------- */
@@ -643,7 +738,8 @@ async function scLoad(){
   SC.err = ""; SC.busy = true; render();
   try { if (!window.SB) throw new Error("ملف sb.js غير موجود"); if (!SB.has()) { SC.loaded = false; SC.me = null; SC.busy = false; render(); return; }
     SC.me = await SB.me(); if (!SC.me || SC.me.role !== "owner") throw new Error("هذا الحساب ليس مالكًا");
-    [SC.schools, SC.pr] = await Promise.all([SB.schools(), SB.principals()]); SC.loaded = true; }
+    [SC.schools, SC.pr] = await Promise.all([SB.schools(), SB.principals()]); SC.loaded = true;
+    try { SC.all = SB.allProfiles ? await SB.allProfiles() : null; } catch (e) { SC.all = null; } }
   catch (e) { SC.err = e.message; SC.loaded = false; if (window.SB) SB.logout(); SC.me = null; }
   SC.busy = false; render();
 }
@@ -667,7 +763,10 @@ function schoolsTab(){
     <label class="fl" for="sc_pu">اسم مستخدم المديرة (إنجليزي صغير)</label><input class="fi" id="sc_pu" dir="ltr" autocapitalize="none" autocomplete="off" ${dis}>
     <label class="fl" for="sc_pp">كلمة المرور (٨ أحرف على الأقل)</label><input class="fi" id="sc_pp" dir="ltr" autocomplete="off" ${dis}>
     <button class="btn p big" id="sc_add" ${dis}>إنشاء المدرسة</button></div>
-  <div class="cd"><h3>المدارس المشتركة</h3><p class="s">&nbsp;</p>${rows}</div></div>`;
+  <div class="cd"><h3>المدارس المشتركة</h3><p class="s">&nbsp;</p>${rows}</div></div>
+  ${SC.all ? (() => { const m = {}; SC.all.forEach(p => { if (!p.school_id) return; const o = m[p.school_id] || (m[p.school_id] = { n: 0, a: 0, r: {} }); o.n++; if (p.active !== false) o.a++; o.r[p.role] = (o.r[p.role] || 0) + 1; });
+    const L = SC.schools.map(sc => ({ sc, o: m[sc.id] || { n: 0, a: 0, r: {} } })).sort((a, b) => b.o.n - a.o.n);
+    return `<div class="cd" style="margin-top:14px"><h3>أنشط المدارس</h3><p class="s">حسب عدد الحسابات</p>${L.map(({ sc, o }) => `<div class="kv"><span>${esc(sc.name)}<br><small style="color:var(--muted)">${Object.entries(o.r).map(([r, n]) => esc(r) + " " + ar(n)).join(" · ") || "—"}</small></span><span><b>${ar(o.n)}</b> حساب · ${ar(o.a)} مفعّل</span></div>`).join("") || `<div class="empty">لا توجد مدارس</div>`}</div>`; })() : ""}`;
 }
 function scBind(){
   const call = async (body, ok) => { try { await SB.fn(body); toast(ok); await scLoad(); } catch (e) { toast(e.message); } };
@@ -683,10 +782,23 @@ function scBind(){
 }
 /* ---------- الأحداث ---------- */
 async function setSetting(patch, detail){
-  try { await S.db.doc("settings/site").set({...patch, updated: ts(), by: S.user.email}, {merge:true}); Object.assign(S.settings, patch); await logAdmin("تعديل إعداد", detail); toast("تم الحفظ"); }
+  const prev = {}; Object.keys(patch).forEach(k => prev[k] = S.settings[k] === undefined ? "" : S.settings[k]);
+  try { await S.db.doc("settings/site").set({...patch, updated: ts(), by: S.user.email}, {merge:true}); Object.assign(S.settings, patch); await logAdmin("تعديل إعداد", detail, { k: "settings", v: JSON.stringify(prev) }); toast("تم الحفظ"); }
   catch (e) { toast("تعذّر الحفظ: ليست لديك صلاحية"); }
   render();
 }
+/* يرجّع الإعداد أو الحساب زي ما كان قبل الإجراء */
+async function undoAct(id){
+  const a = S.adminLog.find(x => x.id === id); if (!a || !a.undo) return;
+  if (!confirm("ترجّع «" + a.action + "» زي ما كان؟")) return;
+  try { const v = JSON.parse(a.undo.v);
+    if (a.undo.k === "settings") { await S.db.doc("settings/site").update({...v, updated: ts(), by: S.user.email}); Object.assign(S.settings, v); }
+    else if (a.undo.k === "user") { const b = Object.assign({}, v || {}); b.force = true; b.at = Date.now(); b.t = ts(); delete b.server_; await S.db.collection("users").doc(a.undo.uid).set(b); S.users = null; }
+    await logAdmin("تراجع", a.action + " · " + (a.detail || "")); toast("تم التراجع"); }
+  catch (e) { toast("تعذّر التراجع: ليست لديك صلاحية"); }
+  render();
+}
+const ytId = v => { v = String(v || "").trim(); const m = v.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : (/^[\w-]{11}$/.test(v) ? v : ""); };
 function bind(){
   const on = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
   nlBind(); scBind();
@@ -697,7 +809,24 @@ function bind(){
   const urf = $("#uRf"); if (urf) urf.onclick = async () => { urf.disabled = true; S.users = null; S.usersErr = ""; S.usersBusy = true; render(); try { await loadUsers(); } catch (e) { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; } S.usersBusy = false; render(); };
   if (S.tab === "points" && !S.users && !S.usersBusy && !S.usersErr) { S.usersBusy = true; S.usersErr = ""; loadUsers().catch(() => { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; S.users = null; }).then(() => { S.usersBusy = false; if (S.users || S.usersErr) render(); }); }
   const prt = $("#prt"); if (prt) prt.onclick = () => window.print();
-  if ((S.tab === "insights" || S.tab === "points") && !LESSONS.length && !S.lessonsBusy) { S.lessonsBusy = true; loadLessons().then(() => render()); }
+  on("[data-pw]", b => b.onclick = () => { S.pweek = b.dataset.pw === "1"; render(); });
+  const gp = $("#gpGo"); if (gp) gp.onclick = () => { const n = Math.max(1, Math.min(1000, Math.round(+$("#gpN").value || 0))); groupPts($("#gpG").value, n); };
+  on("[data-undo]", b => b.onclick = () => undoAct(b.dataset.undo));
+  const rd = $("#repDone"); if (rd) rd.onclick = () => { S.repDone = !S.repDone; render(); };
+  on("[data-rdone]", b => b.onclick = async () => { const id = b.dataset.rdone; b.disabled = true;
+    try { await S.db.collection("reportsDone").doc(id).set({ t: ts(), by: S.user.email }); S.done.add(id); await logAdmin("بلاغ/اقتراح اتحل", id); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); });
+  on("[data-rhide]", b => b.onclick = () => { const k = b.dataset.rhide; if (!confirm("إخفاء السؤال ده عن كل الطلاب لحد ما تظهّره تاني؟")) return; const [lid, , i] = k.split("|");
+    setSetting({ hiddenQ: [...new Set([...(S.settings.hiddenQ || []), k])].slice(-500) }, "إخفاء سؤال: " + lessonTitle(lid) + " · س" + (+i + 1)); });
+  on("[data-rshow]", b => b.onclick = () => { const k = b.dataset.rshow, [lid, , i] = k.split("|"); setSetting({ hiddenQ: (S.settings.hiddenQ || []).filter(x => x !== k) }, "إظهار سؤال: " + lessonTitle(lid) + " · س" + (+i + 1)); });
+  const svp = $("#svPub"); if (svp) svp.onclick = () => { const q = $("#svQ").value.trim(), opts = [...document.querySelectorAll("[data-svo]")].map(x => x.value.trim()).filter(Boolean).slice(0, 4);
+    if (!q || opts.length < 2) return toast("اكتب السؤال واختيارين على الأقل"); setSetting({ survey: { id: Date.now().toString(36), q: q.slice(0, 120), opts: opts.map(o => o.slice(0, 60)) } }, "استطلاع جديد: " + q); };
+  const svs = $("#svStop"); if (svs) svs.onclick = () => setSetting({ survey: null }, "إيقاف الاستطلاع");
+  const yta = $("#ytAdd"); if (yta) yta.onclick = async () => { const l = lid($("#ytL").value), y = ytId($("#ytU").value); if (!l) return toast("الصق رابط الدرس"); if (!y) return toast("رابط يوتيوب مش صحيح");
+    const prev = JSON.stringify({ videos: S.settings.videos || {} });
+    try { await S.db.doc("settings/site").set({ videos: { [l]: y }, updated: ts(), by: S.user.email }, { merge: true }); S.settings.videos = Object.assign({}, S.settings.videos || {}, { [l]: y }); await logAdmin("فيديو يوتيوب لدرس", lessonTitle(l) + " · " + y, { k: "settings", v: prev }); toast("تم الحفظ"); } catch (e) { toast("تعذّر الحفظ: ليست لديك صلاحية"); } render(); };
+  on("[data-ytdel]", b => b.onclick = async () => { const l = b.dataset.ytdel, prev = JSON.stringify({ videos: S.settings.videos || {} });
+    try { await S.db.doc("settings/site").update(new firebase.firestore.FieldPath("videos", l), firebase.firestore.FieldValue.delete()); const v = Object.assign({}, S.settings.videos); delete v[l]; S.settings.videos = v; await logAdmin("إزالة فيديو يوتيوب", lessonTitle(l), { k: "settings", v: prev }); toast("تم"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); });
+  if (["insights", "points", "reports", "controls"].includes(S.tab) && !LESSONS.length && !S.lessonsBusy) { S.lessonsBusy = true; loadLessons().then(() => render()); }
   const ucsv = $("#uCsv"); if (ucsv) ucsv.onclick = () => {
     const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
     const rows = (S.users || []).map((u, i) => [i + 1, accName(u.uid), u.role === "teacher" ? "معلّم" : "طالب", gName(u.grade), u.pts, u.streak, u.opened, u.wrong, u.at ? u.at.toISOString() : ""].map(q).join(","));
@@ -738,6 +867,7 @@ function bind(){
   };
   on("[data-block]", b => b.onclick = () => { if (confirm("حظر هذا الجهاز من استخدام الموقع؟")) doBlock(b.dataset.block, true, "s"); });
   on("[data-unblock]", b => b.onclick = () => doBlock(b.dataset.unblock, false));
+  on("[data-blocku]", b => b.onclick = () => { if (confirm("حظر الحساب ده؟ مش هيقدر يستخدم المنصة وهو داخل بيه.")) doBlock(b.dataset.blocku, true, "u"); });
   const bb = $("#bb"); if (bb) bb.onclick = () => { const v = $("#bs").value.trim(); if (v && confirm("تأكيد الحظر؟")) doBlock(v, true, "g"); };
   on("[data-role]", s => s.onchange = async () => { try { await S.db.doc("admins/"+s.dataset.role).update({role:s.value}); const a = S.admins.find(x => x.uid === s.dataset.role); if (a) a.role = s.value; await logAdmin("تغيير دور", (a&&a.email||s.dataset.role)+" → "+s.value); toast("تم تغيير الدور"); } catch(e){ toast("تعذّر التنفيذ"); } });
   const na = $("#na"); if (na) na.onclick = async () => {

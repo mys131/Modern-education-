@@ -839,6 +839,9 @@ function home(){
         localStorage.setItem("mp_lastseen", t); } catch (e) {}
       let pc = ""; try { pc = localStorage.getItem("mp_pin_closed") || ""; } catch (e) {}
       if (SETTINGS.pinTitle && String(SETTINGS.pinId || "") !== pc) out.push(`<div class="hpin"><button type="button" class="x" id="pinX" aria-label="إغلاق">×</button><b>📌 ${esc(SETTINGS.pinTitle)}</b>${SETTINGS.pinBody ? `<p>${esc(SETTINGS.pinBody)}</p>` : ""}</div>`);
+      try { const m = JSON.parse(localStorage.getItem("mp_admin_msg") || "null"); if (m && m.body && String(m.id) !== localStorage.getItem("mp_admin_msg_seen")) out.push(`<div class="hpin" style="box-shadow:inset 0 0 0 2px #8a5cf6"><button type="button" class="x" id="amX" aria-label="إغلاق">×</button><b>📩 رسالة من إدارة المنصة</b><p>${esc(m.body)}</p></div>`); } catch (e) {}
+      const SV = SETTINGS.survey; let svDone = {}; try { svDone = JSON.parse(localStorage.getItem("mp_survey") || "{}") || {}; } catch (e) {}
+      if (SV && SV.id && SV.q && Array.isArray(SV.opts) && SV.opts.length && !svDone[SV.id] && window.mpCanTrack && mpConsentState() === "yes") out.push(`<div class="hpin" id="svBox"><b>📊 ${esc(SV.q)}</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${SV.opts.map((o, k) => `<button type="button" class="u-pill" data-sv="${k}">${esc(o)}</button>`).join("")}</div></div>`);
       const F = SETTINGS.featured && byId(SETTINGS.featured);
       if (F && F.grade && !OFF.any(F)) out.push(`<a class="hfeat" href="#/lesson/${esc(F.id)}"><small>⭐ درس الأسبوع</small><b>${esc(F.title)}</b><small>${esc(subjOf(F.subject).name)} · ${esc(gradeOf(F.grade).name)}</small></a>`);
       if (ptsX() === 2) out.push(`<div class="hmsg" style="background:#d7f5e4;color:#0b3a22">🎉 النقاط مضاعفة دلوقتي${SETTINGS.x2Until ? " لحد " + esc(new Date(SETTINGS.x2Until + "T12:00:00").toLocaleDateString("ar-OM", { day: "numeric", month: "long" })) : ""}!</div>`);
@@ -858,6 +861,9 @@ function home(){
   </main>`;
   $("#shareBtn").onclick = share;
   setTimeout(bgEvents, 1500);
+  { const ax = document.getElementById("amX"); if (ax) ax.onclick = () => { try { const m = JSON.parse(localStorage.getItem("mp_admin_msg") || "{}"); localStorage.setItem("mp_admin_msg_seen", String(m.id)); } catch (e) {} ax.parentNode.remove(); }; }
+  document.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => { const SV = SETTINGS.survey, o = SV.opts[+b.dataset.sv];
+    window.mpSend("survey", { kind: String(SV.id).slice(0, 20), msg: String(o).slice(0, 120) }).then(() => { try { const d = JSON.parse(localStorage.getItem("mp_survey") || "{}") || {}; d[SV.id] = 1; localStorage.setItem("mp_survey", JSON.stringify(d)); } catch (e) {} const bx = document.getElementById("svBox"); if (bx) bx.innerHTML = "<b>شكرًا! وصل رأيك 💙</b>"; }, () => toast("تعذّر الإرسال. جرّب تاني.")); });
   { const px = document.getElementById("pinX"); if (px) px.onclick = () => { try { localStorage.setItem("mp_pin_closed", String(SETTINGS.pinId || "")); } catch (e) {} px.parentNode.remove(); }; }
   paintTheme();
   $("#themeBtn").onclick = cycleTheme;
@@ -936,7 +942,7 @@ function lesson(id){
     <div class="badges"><span class="badge">${esc(gradeOf(l.grade).name)}</span><span class="badge">${esc(subjOf(l.subject).name)}</span><span class="badge">${termName(l.term)}</span></div>
     <h1 class="ltitle">${esc(l.title)}</h1>
     ${l.summary ? `<p class="lsum">${esc(l.summary)}</p>` : ""}
-    ${l.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>` : ""}
+    ${(l.video || (SETTINGS.videos || {})[l.id]) ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video || SETTINGS.videos[l.id])}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>` : ""}
     ${hasNotes ? `<section class="card mint"><h2>ملخص الدرس</h2><ul class="dots">${pts(l.notes)}</ul></section>` : ""}
     ${hasEx ? `<section class="card pinkc"><h2>تمارين</h2><ol class="ex">${pts(l.exercises)}</ol></section>` : ""}
     <section class="card wh"><h2>ملاحظتي</h2>
@@ -997,7 +1003,12 @@ function startTimer(seconds, onEnd){
 }
 
 function runSession(cfg){
-  const qs = cfg.questions;
+  /* أسئلة أخفاها المشرف (عليها بلاغ لحد ما تتصلّح): نشيلها ونحتفظ برقمها الأصلي للبلاغات والإحصاءات */
+  const LVK = cfg.kind === "test" ? "test" : (cfg.levelId || cfg.kind || "");
+  const HQ = new Set(cfg.review ? [] : (SETTINGS.hiddenQ || []));
+  const OI = cfg.questions.map((_, k) => k).filter(k => !HQ.has(cfg.targetId + "|" + LVK + "|" + k));
+  const qs = OI.length ? OI.map(k => cfg.questions[k]) : cfg.questions;
+  if (!OI.length) cfg.questions.forEach((_, k) => OI.push(k));
   let i = 0, score = 0, fixed = 0, res = [];
   view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}${cfg.printId ? `<a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}">ورقة عمل للطباعة أو PDF</a> <a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}/key">الحل فقط</a>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
   window.scrollTo(0, 0);
@@ -1005,7 +1016,7 @@ function runSession(cfg){
 
   function result(){
     const pct = score / qs.length;
-    { const w = res.map((v, k) => v === false ? k : -1).filter(k => k >= 0).join(","); track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length, msg: w ? ("w:" + w).slice(0, 120) : "" }); }
+    { const w = res.map((v, k) => v === false ? OI[k] : -1).filter(k => k >= 0).join(","); track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length, msg: w ? ("w:" + w).slice(0, 120) : "" }); }
     const msg = pct === 1 ? "ممتاز، كل إجاباتك صحيحة!" : pct >= 0.6 ? "جيد، راجع الأسئلة التي أخطأت فيها." : "راجع الدرس وحاول مرة أخرى.";
     let reward = "";
     if (cfg.review) {
@@ -1063,7 +1074,7 @@ function runSession(cfg){
         const note = prompt("ما الخطأ في هذا السؤال؟ اكتب باختصار (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
         if (note === null) return;
         const r = $("#rep"); r.disabled = true; r.textContent = "جارٍ إرسال البلاغ…";
-        mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
+        mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", kind: q._lid ? "" : "q" + OI[i], path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
           .then(() => { r.style.textDecoration = "none"; r.textContent = "شكرًا، وصل بلاغك وسنراجع السؤال"; },
                 () => { r.disabled = false; r.textContent = "تعذّر إرسال البلاغ. تحقّق من الاتصال واضغط للمحاولة مرة أخرى"; });
       };
@@ -1469,6 +1480,7 @@ function privacy(){
       <li>أرقام الأسئلة التي أخطأت فيها داخل النشاط (لمعرفة الأسئلة الصعبة)، وتثبيت المنصة كتطبيق.</li>
       <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
+      <li>ما ترسله بنفسك فقط: تقييم الدرس بالنجوم، وإجابتك على استطلاع الرأي، ونص «اقترح فكرة» أو بلاغ السؤال (حتى ١٢٠ حرفًا). لا تكتب فيها اسمك أو بيانات شخصية.</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
       <li>الدولة بشكل تقريبي، مأخوذة من المنطقة الزمنية لجهازك.</li>
     </ul>
@@ -1559,6 +1571,8 @@ const BADGES = [
   { id: "test1", t: "فارس الاختبار", d: "أنهِ اختبار وحدة", ic: "check", ok: s => s.tests >= 1 },
   { id: "note1", t: "القلم الأول", d: "احفظ ملاحظة في مذكراتي", ic: "book", ok: s => s.notes >= 1 }
 ];
+/* الأسبوع يبدأ يوم الأحد: مفتاحه تاريخ الأحد */
+const weekKey = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return dayKey(x); };
 const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const PG = {
   d: null,
@@ -1566,7 +1580,7 @@ const PG = {
     let j = null;
     try { j = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
     j = j && typeof j === "object" ? j : {};
-    this.d = { today: j.today || null, pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
+    this.d = { today: j.today || null, week: j.week || null, special: Array.isArray(j.special) ? j.special : [], pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
       opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [] };
   },
   save(){ try { localStorage.setItem(PKEY, JSON.stringify(this.d)); } catch (e) {} },
@@ -1575,7 +1589,9 @@ const PG = {
     n = Math.max(0, Math.round(n * ptsX())); if (!n) return 0;
     const t = dayKey(new Date()); if (!this.d.today || this.d.today.day !== t) this.d.today = { day: t, pts: 0 };
     const cap = +SETTINGS.dailyCap || 0; if (cap > 0) n = Math.max(0, Math.min(n, cap - this.d.today.pts));
-    this.d.today.pts += n; this.d.pts += n; return n;
+    this.d.today.pts += n; this.d.pts += n;
+    const wk = weekKey(new Date()); if (!this.d.week || this.d.week.wk !== wk) this.d.week = { wk, pts: 0 };
+    this.d.week.pts += n; return n;
   },
   touch(){ const t = dayKey(new Date()); if (!this.d.days.includes(t)) { this.d.days.push(t); this.d.days = this.d.days.slice(-400); } },
   streak(){

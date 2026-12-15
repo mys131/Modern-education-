@@ -3,6 +3,7 @@
   window.track = function () {};
   window.mpCanTrack = false;   // false: no Firebase config or «عدم التتبّع» is on, so nothing can be sent
   window.mpReport = function () { return Promise.reject(new Error("tracking off")); };
+  window.mpSend = function () { return Promise.reject(new Error("tracking off")); };
   var cfg = window.FIREBASE_CONFIG;
   if (!cfg || !/^AIza/.test(cfg.apiKey || "")) return;
   /* إعدادات الموقع (صيانة، إعلانات، إخفاء محتوى) لكل الزوار: قراءة بس من غير ما نبعت أي بيانات عن الزائر */
@@ -96,7 +97,17 @@
   window.mpReport = function (data) {
     return dbp.then(function (db) {
       var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
-      ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, 120); });
+      ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, k === "level" ? 20 : 120); });
+      if (data && data.kind) ev.kind = String(data.kind).slice(0, 20);
+      return db.collection("events").add(ev);
+    });
+  };
+  /* إرسال يرجّع وعد (اقتراح، تقييم درس، استبيان) عشان نقول للطالب «وصل» بس لو وصل فعلًا */
+  window.mpSend = function (type, data) {
+    return dbp.then(function (db) {
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      ["path", "lesson", "level", "kind", "msg"].forEach(function (k) { if (data && data[k] != null && data[k] !== "") ev[k] = String(data[k]).slice(0, k === "kind" || k === "level" ? 20 : 120); });
+      if (data && typeof data.score === "number") ev.score = Math.max(0, Math.min(100, Math.round(data.score)));
       return db.collection("events").add(ev);
     });
   };
