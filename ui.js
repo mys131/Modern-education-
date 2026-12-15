@@ -227,6 +227,17 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 .u-pill.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .u-tbox{padding:14px;border-radius:14px;background:var(--paper);font-size:.95rem;line-height:1.7}
 .u-tbox a{font-weight:800;color:var(--accent)}
+.u-gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;color:#1f1f1f;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer}
+.u-gbtn:disabled{opacity:.6}
+.u-guard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);line-height:1.7;cursor:pointer}
+.u-guard:has(input:checked){border-color:var(--btn)}
+.u-guard input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--btn)}
+.u-guard small{color:var(--muted)}
+.u-btn2{background:transparent!important;color:var(--accent)!important;box-shadow:inset 0 0 0 2px var(--line)!important}
+.u-acc{margin-top:14px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;gap:12px}
+.u-acc.soft{background:var(--paper);box-shadow:none}
+.u-acc small{color:var(--muted);line-height:1.7}
+.u-btn2s{flex:1;min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .u-wel input[type=text]{height:54px;border-radius:16px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink)}
 .u-badges{display:flex;gap:10px}
 .u-badges > *{flex:1;min-width:0;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.35;color:var(--ink);text-decoration:none}
@@ -317,7 +328,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       `<a href="${x[1]}"${x[0] === active ? ' class="on" aria-current="page"' : ""}>${sv(x[3])}${x[2]}</a>`).join("") + `</nav>`);
   }
   const NAV_OF = { "": "home", grades: "lessons", grade: "lessons", list: "lessons", subject: "lessons", exams: "exams", summaries: "summaries", summary: "summaries",
-    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home" };
+    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home", login: "account" };
 
   /* ---------- أول مرة: طالب ولا معلّم، ثم الصف أو المواد، ثم الاسم ---------- */
   const role = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
@@ -340,7 +351,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
           ${rc("student", IC_STU, "أنا طالب", "أذاكر دروسي، وأحل الأنشطة والاختبارات، وأتابع إنجازاتي.")}
           ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}</div>
         <div style="flex:1"></div>
-        <button class="u-btn" id="wNext">التالي</button></div>`;
+        <button class="u-btn" id="wNext">التالي</button>
+        ${window.ACC && !ACC.on() && !SETTINGS.accountsOff ? `<div style="text-align:center;font-size:.98rem;margin-top:-4px">عندك حساب؟ <a href="#/login" style="font-weight:800;color:var(--accent)">ادخل بجوجل</a></div>` : ""}</div>`;
       view.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
         try { localStorage.setItem("mp_role", b.dataset.r); } catch (e) {}
         view.querySelectorAll("[data-r]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
@@ -397,10 +409,87 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.getElementById("wDone").onclick = () => {
       PREF.set("name", document.getElementById("wName").value.trim().slice(0, 24));
       try { localStorage.setItem("mp_welcomed", "1"); } catch (e) {}
-      track("welcome_done", { grade: PREF.load().grade });
+      track("welcome_done", { level: tea ? "" : PREF.load().grade, kind: tea ? "teacher" : "student" });
       location.hash = tea ? "#/prep" : "#/";
     };
   }
+
+  /* ---------- الدخول بجوجل (اختياري) ---------- */
+  const GLOGO = '<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+  const gBtn = id => `<button type="button" class="u-gbtn" id="${id}">${GLOGO}الدخول بحساب جوجل</button>`;
+  const LOGIN_ERR = { "auth/popup-closed-by-user": "قفلت نافذة جوجل قبل ما تختار حسابك.", "auth/cancelled-popup-request": "قفلت نافذة جوجل قبل ما تختار حسابك.",
+    "auth/network-request-failed": "مفيش اتصال بالنت. جرّب تاني.", "auth/unauthorized-domain": "الدخول مش متفعّل على الموقع ده لسه.", "permission-denied": "دخلت، بس الحفظ على النت لسه مش متفعّل." };
+  function doLogin(btn, after) {
+    btn.disabled = true;
+    ACC.signIn().then(() => {
+      const s = ACC.state();
+      if (s.status === "err") { toast(LOGIN_ERR[s.err] || "دخلت، بس تعذّر الحفظ دلوقتي. هنحاول تاني لوحدنا."); }
+      else toast("تمام! تقدّمك بقى محفوظ على النت");
+      after();
+    }, e => { btn.disabled = false; toast(LOGIN_ERR[e && e.code] || "تعذّر الدخول. جرّب تاني."); });
+  }
+  function login() {
+    document.title = "احفظ تقدّمك · " + SITE.name;
+    if (!window.ACC) { location.replace("#/account"); return; }
+    if (ACC.on()) { location.replace("#/account"); return; }
+    const tea = role() === "teacher";
+    view.innerHTML = `<div class="u-wel">
+      <div class="steps"><div></div><a href="#/" onclick="if(history.length>1){history.back();return false}">رجوع</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h1>احفظ تقدّمك</h1><p>${tea ? "ادخل بحساب جوجل عشان موادك وصفوفك تتحفظ، وتلاقيها على أي جهاز." : "ادخل بحساب جوجل عشان نقاطك ودروسك وغلطاتك تتحفظ، وتلاقيها لو فتحت من موبايل تاني."}</p></div>
+      <div class="u-tbox"><b>هنحفظ:</b> ${tea ? "موادك وصفوفك، وتقدّمك لو ذاكرت." : "تقدّمك في الدروس، النقاط والشارات، الغلطات والمذكرات، وصفّك."}<br><b>مش هنحفظ:</b> اسمك ولا صورتك ولا رقمك ولا مكانك.</div>
+      ${tea ? "" : `<label class="u-guard"><input type="checkbox" id="lgG"><span><b>وليّ أمري موافق</b><br><small>لو عمرك أقل من ١٨ سنة، خلّي بابا أو ماما يوافقوا قبل ما تدخل.</small></span></label>`}
+      ${gBtn("lgGo")}
+      <div style="flex:1"></div>
+      <a class="u-btn u-btn2" href="#/" id="lgSkip">كمّل من غير حساب</a></div>`;
+    const go = document.getElementById("lgGo");
+    go.onclick = () => {
+      const g = document.getElementById("lgG");
+      if (g && !g.checked) { toast("لازم وليّ أمرك يوافق الأول"); g.focus(); return; }
+      try { if (g) localStorage.setItem("mp_guard", "1"); } catch (e) {}
+      doLogin(go, () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} location.hash = w ? "#/" : "#/welcome"; });
+    };
+    document.getElementById("lgSkip").onclick = () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.hash = "#/welcome"; return false; } };
+  }
+  /* تقييم الدرس بالنجوم (مرة واحدة لكل درس، بعد موافقة الإحصاءات) */
+  function rateBox(l) {
+    if (!window.mpCanTrack || mpConsentState() !== "yes") return "";
+    const done = lsGet("mp_rated", {})[l.id];
+    return `<div class="u-box" id="rateBox" style="padding:14px 16px;text-align:center"><b style="display:block;margin-bottom:6px">${done ? "شكرًا على تقييمك 💙" : "الدرس ده عجبك؟"}</b>${done ? `<span style="font-size:1.4rem;color:#f2a600">${"★".repeat(done)}${"☆".repeat(5 - done)}</span>` : `<div role="group" aria-label="قيّم الدرس" style="display:flex;justify-content:center;gap:4px;direction:ltr">${[1, 2, 3, 4, 5].map(n => `<button type="button" data-rate="${n}" aria-label="${ar(n)} من ٥" style="border:0;background:none;font-size:2rem;color:#c5d0e6;cursor:pointer;min-width:44px;min-height:44px">★</button>`).join("")}</div>`}</div>`;
+  }
+  function rateBind(l) {
+    document.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => { const n = +b.dataset.rate;
+      window.mpSend("rate", { lesson: l.id, score: n }).then(() => { const m = lsGet("mp_rated", {}); m[l.id] = n; lsSet("mp_rated", m); const bx = document.getElementById("rateBox"); if (bx) bx.outerHTML = rateBox(l); }, () => toast("تعذّر إرسال التقييم. جرّب تاني.")); });
+  }
+  /* اقترح فكرة: نص قصير يوصل للوحة الإدارة (بعد موافقة الإحصاءات) */
+  function suggest() {
+    document.title = "اقترح فكرة · " + SITE.name;
+    const ok = window.mpCanTrack && mpConsentState() === "yes";
+    view.innerHTML = `<div class="u-wel"><div class="steps"><div></div><a href="#/account">رجوع</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h1>اقترح فكرة</h1><p>عندك فكرة تخلّي المنصة أحسن؟ أو درس ناقص؟ اكتبها هنا. ما تكتبش اسمك أو رقمك.</p></div>
+      ${ok ? `<textarea id="sgT" maxlength="120" rows="4" style="border-radius:16px;border:2px solid var(--line);padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)" placeholder="اكتب فكرتك (١٢٠ حرف بالكتير)"></textarea>
+      <div style="flex:1"></div><button class="u-btn" id="sgGo">ابعت</button>` : `<div class="u-tbox">عشان نستقبل اقتراحك لازم توافق على الإحصاءات الأول. تقدر تغيّر رأيك من «الإعدادات».</div>`}</div>`;
+    const go = document.getElementById("sgGo"); if (!go) return;
+    go.onclick = () => { const t = document.getElementById("sgT").value.trim(); if (t.length < 3) { toast("اكتب فكرتك الأول"); return; }
+      go.disabled = true; window.mpSend("suggest", { msg: t }).then(() => { toast("شكرًا! وصل اقتراحك 💙"); location.hash = "#/account"; }, () => { go.disabled = false; toast("تعذّر الإرسال. جرّب تاني."); }); };
+  }
+  /* كارت الحساب في «حسابي» */
+  function accCard() {
+    if (!window.ACC || (SETTINGS.accountsOff && !ACC.on())) return "";
+    if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
+    const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
+    const dot = s.status === "err" || s.status === "frozen" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
+    const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
+      <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
+      <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;
+  }
+  function accBind() {
+    const o = document.getElementById("acOut"), d = document.getElementById("acDel");
+    if (o) o.onclick = () => ACC.signOut().then(() => { toast("خرجت. تقدّمك لسه على الجهاز ده"); account(); }, () => toast("تعذّر الخروج. جرّب تاني."));
+    if (d) d.onclick = () => { if (!confirm("نمسح نسخة تقدّمك اللي على النت؟ اللي على الجهاز ده هيفضل.")) return;
+      ACC.wipe().then(() => { toast("اتمسحت بياناتك من النت"); account(); }, () => toast("تعذّر المسح. جرّب تاني.")); };
+  }
+  window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
 
   /* ---------- قسم التحضيرات (للمعلّم) — قسم فاضي لحد ما المالك يحدد محتواه ---------- */
   function prep() {
@@ -487,7 +576,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const s1 = p === 100 ? "ok" : "on", s3 = b.best >= 0.6 ? "ok" : b.any ? "on" : "";
     const steps = `<div class="u-steps"><div class="${s1}"><i></i>الشرح</div><div class="ok"><i></i>الملخص</div><div class="${s3}"><i></i>الأنشطة</div></div>`;
     let media = "";
-    if (l.video) media = `<div class="video" style="margin:0;box-shadow:none"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>`;
+    const yt = l.video || ((typeof SETTINGS !== "undefined" && SETTINGS.videos) || {})[l.id];
+    if (yt) media = `<div class="video" style="margin:0;box-shadow:none"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>`;
     if (l.page) media += `<a class="u-vid" href="${esc(l.page)}"><span class="tag">شرح متحرك وتفاعلي${p === 100 ? " · اتشاف" : p > 0 ? " · شاهدت " + ar(p) + "٪" : ""}</span><span class="r"><span class="pl">${sv("play")}</span><span><b>${p > 0 ? "كمّل الشرح" : "ابدأ الدرس التفاعلي"}</b><small>${esc(l.title)}</small></span></span></a>`;
     const notes = (l.notes || []).length ? `<div class="u-key"><div class="u-sh"><h2>أهم النقاط</h2>${u && window.EXAMS ? `<a href="#/summary/${esc(l.grade)}/${l.term}/${esc(l.subject)}/map-${u.n}">الخريطة الذهنية</a>` : ""}</div>${realSum(l) ? `<p>${esc(realSum(l))}</p>` : ""}<ul>${l.notes.map(n => `<li>${leaf(n)}</li>`).join("")}</ul></div>` : "";
     const ex = (l.exercises || []).length ? `<div class="u-box" style="padding:16px"><h2 style="margin:0 0 6px;font-family:var(--f-display);font-size:1.05rem">تمارين</h2><ol class="ex">${l.exercises.map(x => `<li>${esc(x)}</li>`).join("")}</ol></div>` : "";
@@ -505,8 +595,9 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const lbar = `<div class="u-lbar">${back("#/list/" + l.grade + "/" + l.subject + "/" + l.term)}<span class="ttl"><small>${esc(subjOf(l.subject).name)}${u ? " · " + esc(u.short || u.title) : ""} · الدرس ${ar(inU >= 0 ? inU + 1 : k + 1)} من ${ar(u ? u.lessons.length : ls.length)}</small><b>${esc(l.title)}</b></span></div>`;
     view.innerHTML = lbar + `<div class="page" style="padding-bottom:110px;display:flex;flex-direction:column;gap:16px">${steps}
       <div class="u-lgrid"><div style="display:flex;flex-direction:column;gap:16px">${media}${notes}${ex}</div>
-      <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div></div></div></div>
+      <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div>${rateBox(l)}</div></div></div>
       <div class="u-dock">${prev ? `<a class="p" href="#/lesson/${esc(prev.id)}" aria-label="الدرس السابق: ${esc(prev.title)}">→ السابق</a>` : ""}${next ? `<a class="n" href="#/lesson/${esc(next.id)}"><span>الدرس التالي</span> ←</a>` : `<a class="n" href="#/list/${esc(l.grade)}/${esc(l.subject)}/${l.term}"><span>رجوع لدروس المادة</span></a>`}</div>`;
+    rateBind(l);
     const vm = []; if (vb.bonus) vm.push("خلصت هدف النهاردة: +١٠ نقاط"); if (vb.length) vm.push("شارة جديدة: " + vb.map(x => x.t).join("، ")); if (vm.length) toast(vm.join(" · "));
     document.getElementById("lsave").onclick = () => {
       const ta = document.getElementById("lnote"), tx = ta.value.trim();
@@ -527,6 +618,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
     view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
       <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${sub0}</small></div></div>
+      ${(PG.d.special || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${PG.d.special.map(x => `<span class="u-pill on" style="cursor:default">🏅 ${esc(x.t)}</span>`).join("")}</div>` : ""}
+      ${accCard()}
       <div style="margin-top:14px">${pcardHtml(true)}</div>
       ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
       <div class="list" style="margin-top:16px">
@@ -536,13 +629,15 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
       </div>
       <div class="list" style="margin-top:16px">
-        ${role() === "teacher" ? r("#/prep", "book", "قسم التحضيرات", "") + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
+        ${role() === "teacher" ? (SETTINGS.prepOff ? "" : r("#/prep", "book", "قسم التحضيرات", "")) + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
         ${r("#/welcome", "user", "نوع الحساب", role() === "teacher" ? "معلّم" : "طالب")}
         ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
         ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}
+        ${window.mpCanTrack ? r("#/suggest", "help", "اقترح فكرة", "رأيك بيوصل لإدارة المنصة") : ""}
         ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
         ${r("#/privacy", "shield", "سياسة الخصوصية", "")}
       </div><div style="height:16px"></div></div>`;
+    accBind();
   }
 
   /* ---------- غلطاتي ---------- */
@@ -605,6 +700,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       const res = sec("دروس", les.length, `<div class="u-box u-list">${les.map(l => { const u = SUBJ_UI[l.subject] || SUBJ_UI._; return `<a class="u-li" href="#/lesson/${esc(l.id)}"><span class="sq" style="background:${u.bg};color:${u.fg}">${sv("play")}</span><span class="tx"><b>${hl(l.title, ws)}</b><small>${esc(subjOf(l.subject).name)} · ${esc(gradeOf(l.grade).name)} · ${termName(l.term)}</small></span></a>`; }).join("")}</div>`)
         + sec("ملخصات", sums.length, `<div class="u-box u-list">${sums.map(x => `<a class="u-li" href="#/summary/${esc(x.u.grade)}/${x.u.term}/${esc(x.u.subject)}/${x.n}"><span class="sq" style="background:#d7f5e4;color:#0b3a22">${sv("openbook")}</span><span class="tx"><b>${hl(x.u.title, ws)}</b><small>${esc(subjOf(x.u.subject).name)} · ${esc(gradeOf(x.u.grade).name)} · ملخص وخريطة ذهنية</small></span></a>`).join("")}</div>`)
         + sec("اختبارات", tests.length, `<div class="u-box u-list">${tests.map(u => `<a class="u-li" href="#/test/${esc(u.id)}"><span class="sq" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار ${hl(u.title, ws)}</b><small>${esc(subjOf(u.subject).name)} · ${cnt("q", tCount(u))}</small></span></a>`).join("")}</div>`);
+      if (typeof searchTrack === "function") searchTrack(q, les.length + sums.length + tests.length);
       out.innerHTML = res || `<div class="u-sec"><div class="u-empty"><b>مالقيناش حاجة</b><span>جرّب كلمة تانية${onlyG ? "، أو شيل علامة «في صفّي بس»" : ""}.</span></div></div>`;
       out.querySelectorAll("a").forEach(a => a.addEventListener("click", () => { const r = lsGet("mp_recent_q", []).filter(x => x !== q); r.unshift(q); lsSet("mp_recent_q", r.slice(0, 6)); }));
     }
@@ -644,6 +740,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         return false;
       }
       if (p === "welcome") { welcome(a); return true; }
+      if (p === "login") { login(); return true; }
+      if (p === "suggest") { suggest(); return true; }
       if (p === "prep") { if (role() !== "teacher") { location.replace("#/"); return true; } prep(); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }

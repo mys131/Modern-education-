@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://*.tawk.to; frame-src https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://*.tawk.to; frame-src https://modern-platform-4b948.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2457d6">
 <title>المنصة الحديثة</title>
@@ -237,6 +237,12 @@
   .score b{display:block;font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:1.2;color:var(--accent)}
   .score span{color:var(--muted)}
 
+  .hmsg{margin:12px 20px 0;padding:12px 14px;border-radius:16px;background:var(--gold-soft);color:var(--on-gold);font-weight:700;line-height:1.7}
+  .hpin{position:relative;margin:12px 20px 0;padding:14px 16px 14px 44px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--btn);line-height:1.7}
+  .hpin p{margin:4px 0 0;color:var(--muted)}
+  .hpin .x{position:absolute;inset-inline-end:auto;left:6px;top:6px;width:36px;height:36px;border:0;background:none;font-size:1.4rem;color:var(--muted);cursor:pointer}
+  .hfeat{display:flex;flex-direction:column;gap:2px;margin:12px 20px 0;padding:14px 16px;border-radius:16px;background:var(--btn);color:#fff;text-decoration:none}
+  .hfeat b{font-size:1.1rem}
   #banner{max-width:520px;margin:0 auto;padding:10px 16px;background:var(--gold);color:var(--on-gold);font-weight:700;text-align:center;border-radius:0 0 18px 18px}
   .legal{max-width:60ch}
   .legal h2{font-family:var(--f-display);font-weight:900;font-size:1.15rem;margin:22px 0 4px;color:var(--accent)}
@@ -489,6 +495,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
+<script src="auth.js?v=1"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -604,9 +611,38 @@ const termName = t => t == 2 ? "الفصل الثاني" : "الفصل الأو�
 const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
 let SETTINGS = window.SITE_SETTINGS || {};
 const EXAM_DATE_DEFAULT = "2026-12-25"; // بداية امتحانات الترم الأول لو لوحة التحكم مفيهاش تاريخ
+/* تحكم المشرف (settings/site): إخفاء صف/مادة/درس، أقسام، أزرار، إعلانات بميعاد ولجمهور معيّن */
+const OFF = {
+  grade: g => !!g && (SETTINGS.offGrades || []).indexOf(g) >= 0,
+  subj: s => !!s && (SETTINGS.offSubjects || []).indexOf(s) >= 0,
+  lesson: id => !!id && (SETTINGS.offLessons || []).indexOf(id) >= 0,
+  any(l) { return !!l && (this.grade(l.grade) || this.subj(l.subject) || this.lesson(l.id)); }
+};
+const ROLE_NOW = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
+const ptsX = () => { const u = SETTINGS.x2Until ? new Date(SETTINGS.x2Until + "T23:59:59") : null; return u && !isNaN(u) && u >= new Date() ? 2 : 1; };
+function offView(msg){
+  document.title = SITE.name;
+  view.innerHTML = `<div class="u-wel" style="min-height:70vh;justify-content:center;text-align:center;align-items:center">
+    <div style="font-size:3rem" aria-hidden="true">🛠️</div><h1>${esc(msg || "متوقف مؤقتًا")}</h1>
+    <p>${esc(SETTINGS.offMsg || "بنحدّث المحتوى ده دلوقتي، وهيرجع قريب إن شاء الله.")}</p>
+    <a class="u-btn" href="#/" style="min-width:200px">الرئيسية</a></div>`;
+}
+function annVisible(){
+  const s = SETTINGS; if (!s.announcement) return false;
+  const now = new Date(), from = s.annFrom ? new Date(s.annFrom + "T00:00:00") : null, to = s.annTo ? new Date(s.annTo + "T23:59:59") : null;
+  if (from && !isNaN(from) && now < from) return false;
+  if (to && !isNaN(to) && now > to) return false;
+  const t = s.annTarget || "";
+  if (!t) return true;
+  if (t === "teacher" || t === "student") return (ROLE_NOW() || "student") === t;
+  return PREF.load().grade === t;
+}
 function applySettings(){
   const b = document.getElementById("banner");
-  if (SETTINGS.announcement) { b.textContent = SETTINGS.announcement; b.hidden = false; } else { b.hidden = true; }
+  if (annVisible()) {
+    const C = { warn: ["#c02f3a", "#fff"], eid: ["#1aa260", "#fff"], info: ["", ""] }[SETTINGS.annType || "info"] || ["", ""];
+    b.textContent = SETTINGS.announcement; b.style.background = C[0]; b.style.color = C[1]; b.hidden = false;
+  } else { b.hidden = true; }
 }
 window.onSettings = s => {
   SETTINGS = s || {}; applySettings();
@@ -629,6 +665,7 @@ function barHtml(title){
   return `<div class="bar patterned"><button onclick="history.length>1?history.back():(location.hash='')" aria-label="رجوع">→</button><h2>${esc(title)}</h2></div>`;
 }
 function openChat(){
+  if (SETTINGS.chatOff) { toast("الشات متوقف مؤقتًا. جرّب بعدين."); return; }
   if (typeof Tawk_API.maximize === "function") { try { Tawk_API.maximize(); return; } catch (e) {} }
   Tawk_API.onLoad = function(){ try { Tawk_API.maximize(); } catch (e) {} };
   toast("جارٍ فتح الشات…");
@@ -718,6 +755,22 @@ function goalHTML(){
     ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}`;
 }
 
+/* كلمات البحث (بعد موافقة الزائر بس، وأقل من ٤٠ حرف): بتتبعت لما يبطّل كتابة ثانيتين */
+let _sT = null, _sLast = "";
+function searchTrack(q, n){ clearTimeout(_sT); _sT = setTimeout(() => { q = String(q || "").trim(); if (q.length < 2 || q.length > 40 || q === _sLast) return; _sLast = q; track("search", { msg: q, kind: n ? "ok" : "none" }); }, 2000); }
+/* الفيديوهات المتحركة: بداية ونهاية (من موضع التوقف اللي بتحفظه صفحة الدرس) + التطبيق المثبّت */
+function bgEvents(){
+  try {
+    const pos = JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {}, seen = JSON.parse(localStorage.getItem("mp_vseen") || "{}") || {};
+    let n = 0;
+    for (const id in pos) { if (n >= 6) break; const st = pos[id] && pos[id].done ? 2 : 1;
+      if ((seen[id] || 0) < 1) { track("video_start", { lesson: id }); n++; }
+      if (st === 2 && (seen[id] || 0) < 2) { track("video_done", { lesson: id }); n++; }
+      seen[id] = Math.max(seen[id] || 0, st); }
+    localStorage.setItem("mp_vseen", JSON.stringify(seen));
+    if (window.matchMedia && matchMedia("(display-mode: standalone)").matches && !localStorage.getItem("mp_inst")) { track("installed", {}); localStorage.setItem("mp_inst", "1"); }
+  } catch (e) {}
+}
 function home(){
   document.title = SITE.name;
   const PF = PREF.load(), myG = PF.grade && GRADES.some(x => x.id === PF.grade) ? PF.grade : "";
@@ -744,14 +797,14 @@ function home(){
     ? { k: "كمّل من حيث وقفت", t: last.title, m: subjOf(last.subject).name + " · " + gradeOf(last.grade).name, h: "#/lesson/" + last.id, pct: (function(){ try { const p = (JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {})[last.id]; if (!p || !p.total) return -1; return p.done ? 100 : Math.max(0, Math.min(99, Math.round(p.t / p.total * 100))); } catch (e) { return -1; } })() }
     : { k: "ابدأ الآن", t: "اختر أول درس لك", m: "من " + GRADES[0].name + " إلى " + GRADES[GRADES.length - 1].name, h: "#/grades" };
   const have = new Set(LESSONS.map(l => l.subject));
-  const subs = SUBJECTS.filter(s => have.has(s.id)).map(s => {
+  const subs = SUBJECTS.filter(s => have.has(s.id) && !OFF.subj(s.id)).map(s => {
     const u = SUBJ_UI[s.id] || SUBJ_UI._;
     const pc = myG && window.UI && UI.pct ? UI.pct(myG, s.id) : -1;
     return `<a class="sub" href="#/subject/${esc(s.id)}"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span>${esc(s.name)}${pc >= 0 ? `<span class="spct" role="progressbar" aria-label="خلصت ${pc}٪ من ${esc(s.name)}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></span><small class="spn">خلصت ${ar(pc)}٪</small>` : ""}</a>`;
   }).join("");
   const tiles = [
-    window.EXAMS && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
-    window.EXAMS && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
+    window.EXAMS && !SETTINGS.hideExams && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
+    window.EXAMS && !SETTINGS.hideSummaries && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
     hasDiff && ["o", "bars", esc(modeTitle("diff")), "اختر مستواك", "#/diff"],
     hasTests && ["p", "check", esc(SITE.quizLabel || "اختبارات"), "نهاية الوحدات", "#/tests"],
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
@@ -779,12 +832,26 @@ function home(){
     <a class="cont" href="${esc(cont.h)}"><span class="d1"></span><span class="d2"></span>
       <span class="cr"><span class="ct"><small>${esc(cont.k)}</small><b>${esc(cont.t)}</b><small>${esc(cont.m)}</small></span><span class="play">${sv("play")}</span></span>${cont.pct >= 0 ? `<span class="cbar" role="progressbar" aria-label="تقدّمك في الدرس" aria-valuenow="${cont.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${cont.pct}%"></i></span><small class="cpct">${cont.pct >= 100 ? "أنهيت مشاهدة الدرس" : "شاهدت " + ar(cont.pct) + "٪"}</small>` : ""}</a>
     ${countdown}
+    ${(() => { const out = [];
+      if (SETTINGS.homeMsg) out.push(`<div class="hmsg">${esc(SETTINGS.homeMsg)}</div>`);
+      try { const t = dayKey(new Date()), ls = localStorage.getItem("mp_lastseen");
+        if (ls && ls !== t) { const gap = Math.round((new Date(t + "T12:00:00") - new Date(ls + "T12:00:00")) / 864e5); if (gap >= 7 && !SETTINGS.backOff) out.push(`<div class="hmsg" style="background:#ffd3de;color:#5a1030">وحشتنا${nm ? " يا " + esc(nm) : ""}! رجعت بعد ${ar(gap)} يوم. يلا نكمّل من حيث وقفت 💪</div>`); }
+        localStorage.setItem("mp_lastseen", t); } catch (e) {}
+      let pc = ""; try { pc = localStorage.getItem("mp_pin_closed") || ""; } catch (e) {}
+      if (SETTINGS.pinTitle && String(SETTINGS.pinId || "") !== pc) out.push(`<div class="hpin"><button type="button" class="x" id="pinX" aria-label="إغلاق">×</button><b>📌 ${esc(SETTINGS.pinTitle)}</b>${SETTINGS.pinBody ? `<p>${esc(SETTINGS.pinBody)}</p>` : ""}</div>`);
+      try { const m = JSON.parse(localStorage.getItem("mp_admin_msg") || "null"); if (m && m.body && String(m.id) !== localStorage.getItem("mp_admin_msg_seen")) out.push(`<div class="hpin" style="box-shadow:inset 0 0 0 2px #8a5cf6"><button type="button" class="x" id="amX" aria-label="إغلاق">×</button><b>📩 رسالة من إدارة المنصة</b><p>${esc(m.body)}</p></div>`); } catch (e) {}
+      const SV = SETTINGS.survey; let svDone = {}; try { svDone = JSON.parse(localStorage.getItem("mp_survey") || "{}") || {}; } catch (e) {}
+      if (SV && SV.id && SV.q && Array.isArray(SV.opts) && SV.opts.length && !svDone[SV.id] && window.mpCanTrack && mpConsentState() === "yes") out.push(`<div class="hpin" id="svBox"><b>📊 ${esc(SV.q)}</b><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px">${SV.opts.map((o, k) => `<button type="button" class="u-pill" data-sv="${k}">${esc(o)}</button>`).join("")}</div></div>`);
+      const F = SETTINGS.featured && byId(SETTINGS.featured);
+      if (F && F.grade && !OFF.any(F)) out.push(`<a class="hfeat" href="#/lesson/${esc(F.id)}"><small>⭐ درس الأسبوع</small><b>${esc(F.title)}</b><small>${esc(subjOf(F.subject).name)} · ${esc(gradeOf(F.grade).name)}</small></a>`);
+      if (ptsX() === 2) out.push(`<div class="hmsg" style="background:#d7f5e4;color:#0b3a22">🎉 النقاط مضاعفة دلوقتي${SETTINGS.x2Until ? " لحد " + esc(new Date(SETTINGS.x2Until + "T12:00:00").toLocaleDateString("ar-OM", { day: "numeric", month: "long" })) : ""}!</div>`);
+      return out.join(""); })()}
     ${(() => { const a = accGet(); if (!a) return ""; const T = [];
       if (a.ok && (a.role === "driver" || a.role === "principal")) T.push(["o", "bus", "الباص المدرسي", a.role === "driver" ? "ابدأ رحلتك" : "تتبّع كل الباصات", "#/bus"]);
       if (a.role === "principal") T.push(["p", "user", "حسابات المدرسة", "المعلمون وحسابات الباصات", "#/school"]);
       else T.push(["b", "user", "حسابي", ROLE_AR[a.role] || "", "#/school"]);
       return `<div class="sh"><b>مدرستي${a.school ? " · " + esc(a.school) : ""}</b></div><div class="qt2">${T.map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("")}</div>`; })()}
-    ${window.UI && UI.role && UI.role() === "teacher" ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
+    ${window.UI && UI.role && UI.role() === "teacher" && !SETTINGS.prepOff ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
     <div class="sh"><b>موادي</b><a href="#/grades">عرض الكل</a></div>
     <div class="subs" role="list" aria-label="موادي">${subs}</div>
     <div class="qt2">${tiles}</div>
@@ -793,6 +860,11 @@ function home(){
     <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a></p></div>
   </main>`;
   $("#shareBtn").onclick = share;
+  setTimeout(bgEvents, 1500);
+  { const ax = document.getElementById("amX"); if (ax) ax.onclick = () => { try { const m = JSON.parse(localStorage.getItem("mp_admin_msg") || "{}"); localStorage.setItem("mp_admin_msg_seen", String(m.id)); } catch (e) {} ax.parentNode.remove(); }; }
+  document.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => { const SV = SETTINGS.survey, o = SV.opts[+b.dataset.sv];
+    window.mpSend("survey", { kind: String(SV.id).slice(0, 20), msg: String(o).slice(0, 120) }).then(() => { try { const d = JSON.parse(localStorage.getItem("mp_survey") || "{}") || {}; d[SV.id] = 1; localStorage.setItem("mp_survey", JSON.stringify(d)); } catch (e) {} const bx = document.getElementById("svBox"); if (bx) bx.innerHTML = "<b>شكرًا! وصل رأيك 💙</b>"; }, () => toast("تعذّر الإرسال. جرّب تاني.")); });
+  { const px = document.getElementById("pinX"); if (px) px.onclick = () => { try { localStorage.setItem("mp_pin_closed", String(SETTINGS.pinId || "")); } catch (e) {} px.parentNode.remove(); }; }
   paintTheme();
   $("#themeBtn").onclick = cycleTheme;
   const qi = $("#q"), sr = $("#sres");
@@ -803,6 +875,7 @@ function home(){
     sr.innerHTML = r.length
       ? `<div class="list">` + r.map(l => `<a class="li" href="#/lesson/${esc(l.id)}">${STAR("star")}<span class="t">${esc(l.title)}<small>${esc(subjOf(l.subject).name)} · ${esc(gradeOf(l.grade).name)} · ${termName(l.term)}</small></span><span class="chev">‹</span></a>`).join("") + `</div>`
       : `<div class="empty" style="padding:20px">لا توجد نتائج. جرّب كلمة أخرى.</div>`;
+    searchTrack(q, r.length);
   };
 }
 
@@ -869,7 +942,7 @@ function lesson(id){
     <div class="badges"><span class="badge">${esc(gradeOf(l.grade).name)}</span><span class="badge">${esc(subjOf(l.subject).name)}</span><span class="badge">${termName(l.term)}</span></div>
     <h1 class="ltitle">${esc(l.title)}</h1>
     ${l.summary ? `<p class="lsum">${esc(l.summary)}</p>` : ""}
-    ${l.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video)}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>` : ""}
+    ${(l.video || (SETTINGS.videos || {})[l.id]) ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(l.video || SETTINGS.videos[l.id])}" allowfullscreen loading="lazy" title="${esc(l.title)}"></iframe></div>` : ""}
     ${hasNotes ? `<section class="card mint"><h2>ملخص الدرس</h2><ul class="dots">${pts(l.notes)}</ul></section>` : ""}
     ${hasEx ? `<section class="card pinkc"><h2>تمارين</h2><ol class="ex">${pts(l.exercises)}</ol></section>` : ""}
     <section class="card wh"><h2>ملاحظتي</h2>
@@ -930,7 +1003,12 @@ function startTimer(seconds, onEnd){
 }
 
 function runSession(cfg){
-  const qs = cfg.questions;
+  /* أسئلة أخفاها المشرف (عليها بلاغ لحد ما تتصلّح): نشيلها ونحتفظ برقمها الأصلي للبلاغات والإحصاءات */
+  const LVK = cfg.kind === "test" ? "test" : (cfg.levelId || cfg.kind || "");
+  const HQ = new Set(cfg.review ? [] : (SETTINGS.hiddenQ || []));
+  const OI = cfg.questions.map((_, k) => k).filter(k => !HQ.has(cfg.targetId + "|" + LVK + "|" + k));
+  const qs = OI.length ? OI.map(k => cfg.questions[k]) : cfg.questions;
+  if (!OI.length) cfg.questions.forEach((_, k) => OI.push(k));
   let i = 0, score = 0, fixed = 0, res = [];
   view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}${cfg.printId ? `<a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}">ورقة عمل للطباعة أو PDF</a> <a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}/key">الحل فقط</a>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
   window.scrollTo(0, 0);
@@ -938,7 +1016,7 @@ function runSession(cfg){
 
   function result(){
     const pct = score / qs.length;
-    track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length });
+    { const w = res.map((v, k) => v === false ? OI[k] : -1).filter(k => k >= 0).join(","); track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length, msg: w ? ("w:" + w).slice(0, 120) : "" }); }
     const msg = pct === 1 ? "ممتاز، كل إجاباتك صحيحة!" : pct >= 0.6 ? "جيد، راجع الأسئلة التي أخطأت فيها." : "راجع الدرس وحاول مرة أخرى.";
     let reward = "";
     if (cfg.review) {
@@ -996,7 +1074,7 @@ function runSession(cfg){
         const note = prompt("ما الخطأ في هذا السؤال؟ اكتب باختصار (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
         if (note === null) return;
         const r = $("#rep"); r.disabled = true; r.textContent = "جارٍ إرسال البلاغ…";
-        mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
+        mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", kind: q._lid ? "" : "q" + OI[i], path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
           .then(() => { r.style.textDecoration = "none"; r.textContent = "شكرًا، وصل بلاغك وسنراجع السؤال"; },
                 () => { r.disabled = false; r.textContent = "تعذّر إرسال البلاغ. تحقّق من الاتصال واضغط للمحاولة مرة أخرى"; });
       };
@@ -1397,14 +1475,22 @@ function privacy(){
     <h2>ما الذي نسجّله؟</h2>
     <ul>
       <li>معرّف عشوائي يخص متصفحك فقط، لا يرتبط باسمك.</li>
-      <li>الصفحات والدروس التي تفتحها.</li>
+      <li>الصفحات والدروس التي تفتحها (مع صف الدرس ومادته)، وبداية ونهاية الشرح المتحرك.</li>
+      <li>كلمات البحث القصيرة التي تكتبها (حتى ٤٠ حرفًا) لمعرفة ما لا يجده الطلاب. لا تكتب اسمك أو بيانات شخصية في البحث.</li>
+      <li>أرقام الأسئلة التي أخطأت فيها داخل النشاط (لمعرفة الأسئلة الصعبة)، وتثبيت المنصة كتطبيق.</li>
+      <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
+      <li>ما ترسله بنفسك فقط: تقييم الدرس بالنجوم، وإجابتك على استطلاع الرأي، ونص «اقترح فكرة» أو بلاغ السؤال (حتى ١٢٠ حرفًا). لا تكتب فيها اسمك أو بيانات شخصية.</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
       <li>الدولة بشكل تقريبي، مأخوذة من المنطقة الزمنية لجهازك.</li>
     </ul>
     <h2>موافقتك</h2>
     <p>لا نسجّل أي شيء قبل أن تضغط «أوافق» في الشريط الذي يظهر عند أول زيارة. وإذا كان عمرك أقل من ١٨ سنة فنطلب منك الرجوع إلى وليّ أمرك قبل الموافقة. وإذا اخترت «لا أوافق» فيبقى الموقع يعمل بكل دروسه ولا نسجّل شيئًا.</p>
     <p><button type="button" id="mpreset" style="font:700 1rem Tajawal,sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--btn);cursor:pointer">تغيير اختيارك</button></p>
+    <h2>إعدادات الموقع</h2>
+    <p>عند فتح المنصة يقرأ المتصفح إعدادات الموقع العامة (مثل وضع الصيانة والإعلانات) من خدمة Firebase التابعة لـ Google. هذه قراءة فقط ولا نرسل فيها أي بيانات عنك، لكن خوادم Google ترى عنوان الاتصال كأي موقع تفتحه.</p>
+    <h2>الحساب بجوجل (اختياري)</h2>
+    <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ اسمك ولا صورتك. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يُطلب تأكيد موافقة وليّ الأمر قبل الدخول. تستطيع في أي وقت تسجيل الخروج، أو مسح نسختك من النت من «حسابي ← امسح بياناتي».</p>
     <h2>ما الذي يُحفظ على جهازك فقط؟</h2>
     <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. هذه البيانات لا تُرسل إلينا، وتستطيع حذفها من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
     <h2>ما الذي لا نسجّله؟</h2>
@@ -1485,6 +1571,8 @@ const BADGES = [
   { id: "test1", t: "فارس الاختبار", d: "أنهِ اختبار وحدة", ic: "check", ok: s => s.tests >= 1 },
   { id: "note1", t: "القلم الأول", d: "احفظ ملاحظة في مذكراتي", ic: "book", ok: s => s.notes >= 1 }
 ];
+/* الأسبوع يبدأ يوم الأحد: مفتاحه تاريخ الأحد */
+const weekKey = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return dayKey(x); };
 const dayKey = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const PG = {
   d: null,
@@ -1492,10 +1580,19 @@ const PG = {
     let j = null;
     try { j = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
     j = j && typeof j === "object" ? j : {};
-    this.d = { pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
+    this.d = { today: j.today || null, week: j.week || null, special: Array.isArray(j.special) ? j.special : [], pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
       opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [] };
   },
   save(){ try { localStorage.setItem(PKEY, JSON.stringify(this.d)); } catch (e) {} },
+  /* نقاط النهارده: مضاعفة لو المشرف مفعّلها، ومحدودة بحد يومي لو المشرف حطه */
+  gain(n){
+    n = Math.max(0, Math.round(n * ptsX())); if (!n) return 0;
+    const t = dayKey(new Date()); if (!this.d.today || this.d.today.day !== t) this.d.today = { day: t, pts: 0 };
+    const cap = +SETTINGS.dailyCap || 0; if (cap > 0) n = Math.max(0, Math.min(n, cap - this.d.today.pts));
+    this.d.today.pts += n; this.d.pts += n;
+    const wk = weekKey(new Date()); if (!this.d.week || this.d.week.wk !== wk) this.d.week = { wk, pts: 0 };
+    this.d.week.pts += n; return n;
+  },
   touch(){ const t = dayKey(new Date()); if (!this.d.days.includes(t)) { this.d.days.push(t); this.d.days = this.d.days.slice(-400); } },
   streak(){
     const set = new Set(this.d.days), c = new Date(); c.setHours(12, 0, 0, 0);
@@ -1537,12 +1634,12 @@ const PG = {
     let g = this.d.goal;
     if (!g || g.day !== t) g = this.d.goal = { day: t, lesson: false, quiz: false, paid: false };
     g[kind] = true;
-    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.d.pts += 10; return true; }
+    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.gain(10); return true; }
     return false;
   },
   visit(id){
     const first = !this.d.opened[id];
-    if (first) { this.d.opened[id] = 1; this.d.pts += 2; }
+    if (first) { this.d.opened[id] = 1; this.gain(2); }
     this.d.lastLesson = id;
     this.touch();
     const bonus = this.goalTick("lesson");
@@ -1557,7 +1654,7 @@ const PG = {
     let gain = Math.max(0, o.score - prev.s) * 5;
     if (perfect && !prev.p) gain += 10;
     this.d.best[o.key] = { s: Math.max(prev.s, o.score), p: prev.p || perfect };
-    this.d.pts += gain; this.touch();
+    gain = this.gain(gain); this.touch();
     const bonus = this.goalTick("quiz");
     this.d.last = { title: o.title, grade: o.grade, subject: o.subject, level: o.level, score: o.score, total: o.total, gain, ts: Date.now() };
     const nb = this.earn(); this.save();
@@ -1840,7 +1937,7 @@ function route(){
   if (parts[0] === "diff" || parts[0] === "tests") mode = parts.shift();
   const [p, a, b, c] = parts;
   window.scrollTo(0, 0);
-  if (p === "lesson" && a) track("lesson_open", { lesson: a });
+  if (p === "lesson" && a) { const L = byId(a); track("lesson_open", L ? { lesson: a, level: L.grade, kind: L.subject, msg: L.title } : { lesson: a }); }
   else track("view", { path: location.hash.slice(0, 60) });
   if (mode !== "lessons") {
     if (p === "grade" && a) grade(mode, a);
@@ -1850,6 +1947,12 @@ function route(){
     else grades(mode);
     return;
   }
+  applySettings();
+  { const L = ["lesson", "run", "test", "print"].indexOf(p) >= 0 ? (byId(a) || byId(b)) : null;
+    if (L && OFF.any(L)) { offView(OFF.lesson(L.id) ? "الدرس ده متوقف مؤقتًا" : "المحتوى ده متوقف مؤقتًا"); return; }
+    if ((p === "grade" && OFF.grade(a)) || (p === "list" && (OFF.grade(a) || OFF.subj(b))) || (p === "subject" && OFF.subj(a))) { offView("المحتوى ده متوقف مؤقتًا"); return; }
+    if ((p === "exams" && SETTINGS.hideExams) || ((p === "summaries" || p === "summary") && SETTINGS.hideSummaries)) { offView(p === "exams" ? "اختبارات الترم متوقفة مؤقتًا" : "الملخصات متوقفة مؤقتًا"); return; }
+    if ((p === "prep" && SETTINGS.prepOff) || (p === "login" && SETTINGS.accountsOff)) { offView(p === "prep" ? "قسم التحضيرات متوقف مؤقتًا" : "الدخول بالحساب متوقف مؤقتًا"); return; } }
   if (window.UI && UI.route(p, a, b, c)) {}
   else if (window.EXAMS && EXAMS.route(p, a, b, c, parts[4])) {}
   else if (p === "me") meView(a);
@@ -1873,7 +1976,7 @@ function route(){
   else if (p === "subject" && a) subjectView(a);
   else home();
   if (window.UI) {
-    const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "search", "notices", "summary", "bus"].indexOf(p) >= 0
+    const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
       || (p === "review" && a) || (p === "exams" && c) || (p === "summaries" && c);
     if (!hide && !view.querySelector(".tabnav")) UI.navMount(UI.navKey(p) || "home");
     return;

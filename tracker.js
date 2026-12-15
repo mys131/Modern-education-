@@ -3,8 +3,38 @@
   window.track = function () {};
   window.mpCanTrack = false;   // false: no Firebase config or «عدم التتبّع» is on, so nothing can be sent
   window.mpReport = function () { return Promise.reject(new Error("tracking off")); };
+  window.mpSend = function () { return Promise.reject(new Error("tracking off")); };
   var cfg = window.FIREBASE_CONFIG;
   if (!cfg || !/^AIza/.test(cfg.apiKey || "")) return;
+  /* إعدادات الموقع (صيانة، إعلانات، إخفاء محتوى) لكل الزوار: قراءة بس من غير ما نبعت أي بيانات عن الزائر */
+  (function () {
+    function val(v) {
+      if (!v) return null;
+      if ("stringValue" in v) return v.stringValue;
+      if ("booleanValue" in v) return v.booleanValue;
+      if ("integerValue" in v) return +v.integerValue;
+      if ("doubleValue" in v) return v.doubleValue;
+      if ("timestampValue" in v) return v.timestampValue;
+      if ("arrayValue" in v) return (v.arrayValue.values || []).map(val);
+      if ("mapValue" in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = val(f[k]); return o; }
+      return null;
+    }
+    try {
+      fetch("https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(cfg.projectId) + "/databases/(default)/documents/settings/site?key=" + encodeURIComponent(cfg.apiKey), { credentials: "omit", referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          if (!j || !j.fields) return;
+          var s = {}; for (var k in j.fields) s[k] = val(j.fields[k]);
+          window.SITE_SETTINGS = s;
+          if (typeof window.onSettings === "function") window.onSettings(s);
+          if (s.maintenance && !document.getElementById("mpMaint")) {
+            var d = document.createElement("div"); d.id = "mpMaint";
+            d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#f4f7ff;color:#14213d;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+            d.innerHTML = '<div><h1 style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:0 0 8px">نعود قريبًا</h1><p style="margin:0;color:#4a5878;line-height:1.8">الموقع تحت الصيانة الآن. شكرًا لصبرك.</p></div>';
+            (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(d); });
+          }
+        }).catch(function () {});
+    } catch (e) {}
+  })();
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
   window.mpCanTrack = true;
 
@@ -36,8 +66,9 @@
 
   var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
   function load(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  var dbp = load(SDK + "firebase-app-compat.js").then(function () { return load(SDK + "firebase-firestore-compat.js"); })
-    .then(function () { firebase.initializeApp(cfg); return firebase.firestore(); });
+  var dbp = (window.mpFbApp ? window.mpFbApp() : load(SDK + "firebase-app-compat.js").then(function () { return load(SDK + "firebase-firestore-compat.js"); })
+    .then(function () { if (!firebase.apps.length) firebase.initializeApp(cfg); }))
+    .then(function () { return firebase.firestore(); });
   dbp.catch(function () {});
 
   function overlay(title, text) {
@@ -66,7 +97,17 @@
   window.mpReport = function (data) {
     return dbp.then(function (db) {
       var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
-      ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, 120); });
+      ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, k === "level" ? 20 : 120); });
+      if (data && data.kind) ev.kind = String(data.kind).slice(0, 20);
+      return db.collection("events").add(ev);
+    });
+  };
+  /* إرسال يرجّع وعد (اقتراح، تقييم درس، استبيان) عشان نقول للطالب «وصل» بس لو وصل فعلًا */
+  window.mpSend = function (type, data) {
+    return dbp.then(function (db) {
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      ["path", "lesson", "level", "kind", "msg"].forEach(function (k) { if (data && data[k] != null && data[k] !== "") ev[k] = String(data[k]).slice(0, k === "kind" || k === "level" ? 20 : 120); });
+      if (data && typeof data.score === "number") ev.score = Math.max(0, Math.min(100, Math.round(data.score)));
       return db.collection("events").add(ev);
     });
   };
@@ -83,7 +124,7 @@
     if (b && (!until || until > new Date())) overlay("تم تعليق الوصول",
       "تم إيقاف الوصول من هذا الجهاز" + (until ? " حتى " + until.toLocaleDateString("ar-OM", { day: "numeric", month: "long", year: "numeric" }) : "") + "." +
       (b.reason ? " السبب: " + String(b.reason).slice(0, 140) + "." : "") + " تواصل مع المسؤول إن كان هذا بالخطأ.");
-    else if (s.maintenance) overlay("نعود قريبًا", "الموقع تحت الصيانة الآن. شكرًا لصبرك.");
+    else if (s.maintenance && !document.getElementById("mpMaint")) overlay("نعود قريبًا", "الموقع تحت الصيانة الآن. شكرًا لصبرك.");
   }).catch(function () {});
   }
 

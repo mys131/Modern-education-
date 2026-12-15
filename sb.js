@@ -41,6 +41,7 @@
     team: function () { return rest("profiles?select=id,username,display_name,role,active&order=role.asc,username.asc"); },
     schools: function () { return rest("schools?select=*&order=created_at.desc"); },
     principals: function () { return rest("profiles?select=id,username,display_name,school_id,active&role=eq.principal"); },
+    allProfiles: function () { return rest("profiles?select=school_id,role,active"); },
     get: rest,
     insert: function (table, row) { return call("POST", table, row); },
     update: function (pathWithFilter, row) { return call("PATCH", pathWithFilter, row); },
