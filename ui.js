@@ -198,7 +198,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 .u-nt small{font-size:.75rem;color:var(--muted)}
 .u-wel{min-height:100vh;display:flex;flex-direction:column;gap:18px;padding:22px 20px 28px}
 .u-wel .steps{display:flex;align-items:center;gap:10px}
-.u-wel .steps div{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.u-wel .steps div{flex:1;display:flex;gap:6px}
+.u-wel .steps div i{flex:1}
 .u-wel .steps i{height:6px;border-radius:6px;background:var(--line)}
 .u-wel .steps i.on{background:var(--btn)}
 .u-wel .steps a{font-size:.9rem;font-weight:700;color:var(--muted);padding:10px 4px}
@@ -211,6 +212,21 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 .u-gpick button.on{background:var(--btn);color:#fff;box-shadow:none}
 .u-gpick button.on small{color:#fff}
 .u-gpick button:disabled{background:transparent;color:var(--muted);opacity:.6}
+.u-role{display:flex;align-items:center;gap:14px;text-align:right;width:100%;padding:18px 16px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer}
+.u-role .ri{flex:none;width:64px;height:64px;border-radius:16px;display:grid;place-items:center;background:var(--paper);color:var(--accent)}
+.u-role .rt{display:flex;flex-direction:column;gap:4px;flex:1}
+.u-role .rt b{font-family:var(--f-display);font-size:1.25rem}
+.u-role .rt small{color:var(--muted);font-size:.95rem;line-height:1.6}
+.u-role .rr{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.u-role.on{border-color:var(--btn)}
+.u-role.on .ri{background:var(--btn);color:#fff}
+.u-role.on .rr{border-color:var(--btn)}
+.u-role.on .rr::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--btn)}
+.u-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:-8px}
+.u-pill{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.92rem}
+.u-pill.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.u-tbox{padding:14px;border-radius:14px;background:var(--paper);font-size:.95rem;line-height:1.7}
+.u-tbox a{font-weight:800;color:var(--accent)}
 .u-wel input[type=text]{height:54px;border-radius:16px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink)}
 .u-badges{display:flex;gap:10px}
 .u-badges > *{flex:1;min-width:0;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.35;color:var(--ink);text-decoration:none}
@@ -301,18 +317,67 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       `<a href="${x[1]}"${x[0] === active ? ' class="on" aria-current="page"' : ""}>${sv(x[3])}${x[2]}</a>`).join("") + `</nav>`);
   }
   const NAV_OF = { "": "home", grades: "lessons", grade: "lessons", list: "lessons", subject: "lessons", exams: "exams", summaries: "summaries", summary: "summaries",
-    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home" };
+    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home" };
 
-  /* ---------- أول مرة: اختيار الصف ---------- */
+  /* ---------- أول مرة: طالب ولا معلّم، ثم الصف أو المواد، ثم الاسم ---------- */
+  const role = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
+  const teachGet = () => { const t = lsGet("mp_teach", {}); return { subjects: Array.isArray(t.subjects) ? t.subjects : [], grades: Array.isArray(t.grades) ? t.grades : [] }; };
+  const RIC = d => `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC_STU = RIC('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>');
+  const IC_TEA = RIC('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4"/><path d="M7 9h6M7 12h4"/>');
+  const wSteps = (k, link, txt) => `<div class="steps"><div>${[1, 2, 3].map(i => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</div>${link}</div>`;
+  const wHead = (k, h, p) => `<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:.9rem;font-weight:700;color:var(--accent)">الخطوة ${ar(k)} من ${ar(3)}</span><h1>${h}</h1><p>${p}</p></div>`;
+  const skip = `<a href="#/" onclick="try{localStorage.setItem('mp_welcomed','1')}catch(e){}">تخطّي</a>`;
   function welcome(step) {
     document.title = "أهلًا بيك · " + SITE.name;
     const P = PREF.load();
+    const live = new Set(LESSONS.map(l => l.grade));
+    if (!step) {
+      const rc = (id, ic, t, d) => `<button type="button" class="u-role${role() === id ? " on" : ""}" data-r="${id}" aria-pressed="${role() === id}"><span class="ri">${ic}</span><span class="rt"><b>${t}</b><small>${d}</small></span><span class="rr" aria-hidden="true"></span></button>`;
+      view.innerHTML = `<div class="u-wel">${wSteps(1, skip)}
+        ${wHead(1, "أهلًا بيك! إنت مين؟", "اختار عشان نجهّزلك المنصة على قدّك. تقدر تغيّر اختيارك بعدين من حسابي.")}
+        <div style="display:flex;flex-direction:column;gap:14px" role="group" aria-label="إنت مين؟">
+          ${rc("student", IC_STU, "أنا طالب", "أذاكر دروسي، وأحل الأنشطة والاختبارات، وأتابع إنجازاتي.")}
+          ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}</div>
+        <div style="flex:1"></div>
+        <button class="u-btn" id="wNext">التالي</button></div>`;
+      view.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+        try { localStorage.setItem("mp_role", b.dataset.r); } catch (e) {}
+        view.querySelectorAll("[data-r]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
+      });
+      document.getElementById("wNext").onclick = () => {
+        const r = role();
+        if (!r) { toast("اختار: طالب ولا معلّم"); return; }
+        location.hash = r === "teacher" ? "#/welcome/teach" : "#/welcome/grade";
+      };
+      return;
+    }
+    if (step === "teach") {
+      const T = teachGet(), have = new Set(LESSONS.map(l => l.subject));
+      const chip = (k, v, t, on) => `<button type="button" class="u-pill${on ? " on" : ""}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${t}</button>`;
+      view.innerHTML = `<div class="u-wel">${wSteps(2, `<a href="#/welcome">رجوع</a>`)}
+        ${wHead(2, "بتدرّس إيه؟", "اختار المواد والصفوف، وهنوريك دروسها وأوراق عملها على طول.")}
+        <b style="font-size:1rem">المواد</b><div class="u-pills" role="group" aria-label="المواد">${SUBJECTS.filter(x => have.has(x.id)).map(x => chip("subjects", x.id, esc(x.name), T.subjects.includes(x.id))).join("")}</div>
+        <b style="font-size:1rem">الصفوف</b><div class="u-pills" role="group" aria-label="الصفوف">${GRADES.filter(g => live.has(g.id)).map(g => chip("grades", g.id, "الصف " + ar(gNum(g.id)), T.grades.includes(g.id))).join("")}</div>
+        <div class="u-tbox">عندك حساب من مدرستك؟ <a href="#/school">سجّل دخولك</a></div>
+        <div style="flex:1"></div>
+        <button class="u-btn" id="wNext">التالي</button></div>`;
+      view.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+        const t = teachGet(), k = b.dataset.k, v = b.dataset.v, i = t[k].indexOf(v);
+        if (i >= 0) t[k].splice(i, 1); else t[k].push(v);
+        lsSet("mp_teach", t);
+        b.classList.toggle("on", i < 0); b.setAttribute("aria-pressed", i < 0);
+      });
+      document.getElementById("wNext").onclick = () => {
+        const t = teachGet();
+        if (!t.subjects.length || !t.grades.length) { toast("اختار مادة واحدة وصف واحد على الأقل"); return; }
+        location.hash = "#/welcome/name";
+      };
+      return;
+    }
     if (step !== "name") {
-      const live = new Set(LESSONS.map(l => l.grade));
-      view.innerHTML = `<div class="u-wel">
-        <div class="steps"><div><i class="on"></i><i></i></div><a href="#/" onclick="try{localStorage.setItem('mp_welcomed','1')}catch(e){}">تخطّي</a></div>
-        <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:.9rem;font-weight:700;color:var(--accent)">الخطوة ١ من ٢</span>
-        <h1>إنت في صف كام؟</h1><p>هنوريك دروس صفك واختباراته على طول، وتقدر تغيّره بعدين من حسابي.</p></div>
+      view.innerHTML = `<div class="u-wel">${wSteps(2, `<a href="#/welcome">رجوع</a>`)}
+        ${wHead(2, "إنت في صف كام؟", "هنوريك دروس صفك واختباراته على طول، وتقدر تغيّره بعدين من حسابي.")}
         <div class="u-gpick">${GRADES.map(g => `<button data-g="${esc(g.id)}" class="${g.id === P.grade ? "on" : ""}" aria-pressed="${g.id === P.grade}" ${live.has(g.id) ? "" : "disabled"}><b>${ar(gNum(g.id))}</b><small>${live.has(g.id) ? esc(g.name.replace(/^الصف\s+/, "")) : "قريبًا"}</small></button>`).join("")}</div>
         <div style="flex:1"></div>
         <a class="u-btn" id="wNext" href="#/welcome/name">التالي</a></div>`;
@@ -323,19 +388,34 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       document.getElementById("wNext").onclick = e => { if (!PREF.load().grade) { e.preventDefault(); toast("اختار صفك الأول"); } };
       return;
     }
-    view.innerHTML = `<div class="u-wel">
-      <div class="steps"><div><i class="on"></i><i class="on"></i></div><a href="#/welcome">رجوع</a></div>
-      <div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:.9rem;font-weight:700;color:var(--accent)">الخطوة ٢ من ٢</span>
-      <h1>نناديك بإيه؟</h1><p>اسمك اختياري، وبيتحفظ على جهازك بس.</p></div>
-      <input type="text" id="wName" maxlength="24" autocomplete="off" aria-label="اسمك" placeholder="اسمك" value="${esc(P.name)}">
+    const tea = role() === "teacher";
+    view.innerHTML = `<div class="u-wel">${wSteps(3, `<a href="#/welcome/${tea ? "teach" : "grade"}">رجوع</a>`)}
+      ${wHead(3, "نناديك بإيه؟", "اسمك اختياري، وبيتحفظ على جهازك بس.")}
+      <input type="text" id="wName" maxlength="24" autocomplete="off" aria-label="اسمك" placeholder="${tea ? "مثلًا: أستاذ أحمد" : "اسمك"}" value="${esc(P.name)}">
       <div style="flex:1"></div>
       <button class="u-btn" id="wDone">يلا نبدأ</button></div>`;
     document.getElementById("wDone").onclick = () => {
       PREF.set("name", document.getElementById("wName").value.trim().slice(0, 24));
       try { localStorage.setItem("mp_welcomed", "1"); } catch (e) {}
       track("welcome_done", { grade: PREF.load().grade });
-      location.hash = "#/";
+      location.hash = tea ? "#/prep" : "#/";
     };
+  }
+
+  /* ---------- قسم التحضيرات (للمعلّم) — قسم فاضي لحد ما المالك يحدد محتواه ---------- */
+  function prep() {
+    document.title = "قسم التحضيرات · " + SITE.name;
+    const T = teachGet();
+    const pairs = [];
+    T.grades.forEach(g => T.subjects.forEach(s => { if (LESSONS.some(l => l.grade === g && l.subject === s)) pairs.push([g, s]); }));
+    view.innerHTML = `<div class="u-band"><div class="r1">${back("#/")}<span class="ttl" style="text-align:center"><h1>قسم التحضيرات</h1></span><span style="width:44px"></span></div>
+      <p style="margin:0;text-align:center;line-height:1.6">مكانك كمعلّم لتحضير دروسك</p></div>
+      <div class="u-sec">
+        <div class="u-empty">${IC_TEA}<b>قريبًا</b><span>هنا هتلاقي تحضيرات دروسك. لسه بنجهّز القسم ده.</span></div>
+        <div class="u-sh"><h2>موادك وصفوفك</h2><a href="#/welcome/teach">تعديل</a></div>
+        ${pairs.length ? `<div class="u-box u-list">${pairs.map(([g, s]) => { const u = SUBJ_UI[s] || SUBJ_UI._; return `<a class="u-li" href="#/list/${esc(g)}/${esc(s)}/1"><span class="sq" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span><span class="tx"><b>${esc(subjOf(s).name)}</b><small>${esc(gradeOf(g).name)} · ${ar(lessonsOf(g, s).length)} درس</small></span></a>`; }).join("")}</div>`
+          : `<div class="u-empty"><span>لسه مااخترتش المواد والصفوف اللي بتدرّسها.</span><a class="u-btn" style="margin-top:8px" href="#/welcome/teach">اختار دلوقتي</a></div>`}
+      </div><div style="height:20px"></div>`;
   }
 
   /* ---------- مواد الصف ---------- */
@@ -442,10 +522,11 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.title = "حسابي · " + SITE.name;
     const P = PREF.load(), nm = P.name.trim(), a = accGet();
     const gname = P.grade ? esc(gradeOf(P.grade).name) : "لسه مااخترتش";
+    const sub0 = role() === "teacher" ? "معلّم" : gname;
     const r = (h, ic, t, sub, end) => `<a class="setrow" href="${h}">${sv(ic)}<b>${t}${sub ? `<small>${sub}</small>` : ""}</b>${end || ""}</a>`;
     const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
     view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
-      <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${gname}</small></div></div>
+      <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${sub0}</small></div></div>
       <div style="margin-top:14px">${pcardHtml(true)}</div>
       ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
       <div class="list" style="margin-top:16px">
@@ -455,7 +536,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
       </div>
       <div class="list" style="margin-top:16px">
-        ${r("#/welcome", "cap", "الصف", gname)}
+        ${role() === "teacher" ? r("#/prep", "book", "قسم التحضيرات", "") + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
+        ${r("#/welcome", "user", "نوع الحساب", role() === "teacher" ? "معلّم" : "طالب")}
         ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
         ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}
         ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
@@ -552,7 +634,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 
   /* ---------- الربط مع route() ---------- */
   window.UI = {
-    navMount, navKey: p => NAV_OF[p || ""],
+    navMount, navKey: p => NAV_OF[p || ""], role,
     /* نسبة الدروس اللي خلصها الطالب في مادة من صفه */
     pct(g, sid) { const ls = lessonsOf(g, sid); return ls.length ? Math.round(ls.filter(l => state(l) === "done").length / ls.length * 100) : -1; },
     route(p, a, b, c) {
@@ -562,6 +644,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         return false;
       }
       if (p === "welcome") { welcome(a); return true; }
+      if (p === "prep") { if (role() !== "teacher") { location.replace("#/"); return true; } prep(); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }
       if (p === "review") { review(a, b); return true; }

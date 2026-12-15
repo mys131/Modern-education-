@@ -784,6 +784,7 @@ function home(){
       if (a.role === "principal") T.push(["p", "user", "حسابات المدرسة", "المعلمون وحسابات الباصات", "#/school"]);
       else T.push(["b", "user", "حسابي", ROLE_AR[a.role] || "", "#/school"]);
       return `<div class="sh"><b>مدرستي${a.school ? " · " + esc(a.school) : ""}</b></div><div class="qt2">${T.map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("")}</div>`; })()}
+    ${window.UI && UI.role && UI.role() === "teacher" ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
     <div class="sh"><b>موادي</b><a href="#/grades">عرض الكل</a></div>
     <div class="subs" role="list" aria-label="موادي">${subs}</div>
     <div class="qt2">${tiles}</div>
@@ -1405,7 +1406,7 @@ function privacy(){
     <p>لا نسجّل أي شيء قبل أن تضغط «أوافق» في الشريط الذي يظهر عند أول زيارة. وإذا كان عمرك أقل من ١٨ سنة فنطلب منك الرجوع إلى وليّ أمرك قبل الموافقة. وإذا اخترت «لا أوافق» فيبقى الموقع يعمل بكل دروسه ولا نسجّل شيئًا.</p>
     <p><button type="button" id="mpreset" style="font:700 1rem Tajawal,sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--btn);cursor:pointer">تغيير اختيارك</button></p>
     <h2>ما الذي يُحفظ على جهازك فقط؟</h2>
-    <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. هذه البيانات لا تُرسل إلينا، وتستطيع حذفها من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
+    <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. هذه البيانات لا تُرسل إلينا، وتستطيع حذفها من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
     <h2>ما الذي لا نسجّله؟</h2>
     <ul>
       <li>لا نطلب اسمك ولا بريدك ولا رقم هاتفك.</li>
