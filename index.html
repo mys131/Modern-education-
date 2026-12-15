@@ -1398,7 +1398,8 @@ function privacy(){
     <h2>ما الذي نسجّله؟</h2>
     <ul>
       <li>معرّف عشوائي يخص متصفحك فقط، لا يرتبط باسمك.</li>
-      <li>الصفحات والدروس التي تفتحها.</li>
+      <li>الصفحات والدروس التي تفتحها (مع صف الدرس ومادته).</li>
+      <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
       <li>الدولة بشكل تقريبي، مأخوذة من المنطقة الزمنية لجهازك.</li>
@@ -1843,7 +1844,7 @@ function route(){
   if (parts[0] === "diff" || parts[0] === "tests") mode = parts.shift();
   const [p, a, b, c] = parts;
   window.scrollTo(0, 0);
-  if (p === "lesson" && a) track("lesson_open", { lesson: a });
+  if (p === "lesson" && a) { const L = byId(a); track("lesson_open", L ? { lesson: a, level: L.grade, kind: L.subject, msg: L.title } : { lesson: a }); }
   else track("view", { path: location.hash.slice(0, 60) });
   if (mode !== "lessons") {
     if (p === "grade" && a) grade(mode, a);

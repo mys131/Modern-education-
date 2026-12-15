@@ -409,7 +409,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.getElementById("wDone").onclick = () => {
       PREF.set("name", document.getElementById("wName").value.trim().slice(0, 24));
       try { localStorage.setItem("mp_welcomed", "1"); } catch (e) {}
-      track("welcome_done", { grade: PREF.load().grade });
+      track("welcome_done", { level: tea ? "" : PREF.load().grade, kind: tea ? "teacher" : "student" });
       location.hash = tea ? "#/prep" : "#/";
     };
   }

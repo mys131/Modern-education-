@@ -145,7 +145,7 @@ const ago = d => { const s = Math.max(0,(Date.now()-d)/1000); return s<60?"ال�
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2200); }
 
 const S = { user:null, role:null, events:[], adminLog:[], admins:[], blocked:new Set(), settings:{}, tab:"overview", filter:"all", sel:null, err:"", db:null, auth:null };
-const TABS = [["overview","نظرة عامة"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
+const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
 const canEdit = () => S.role === "owner" || S.role === "editor";
 
 /* ---------- Firebase ---------- */
@@ -180,6 +180,7 @@ async function boot(){
   });
 }
 async function loadAll(){
+  S.big = false;
   const q = async (c, n) => (await S.db.collection(c).orderBy("t","desc").limit(n).get()).docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; });
   const [ev, lg, st, bl] = await Promise.all([
     q("events", 1000), q("adminLog", 100),
@@ -249,7 +250,7 @@ function shell(){
 }
 function render(){
   const m = $("#main");
-  const f = {overview, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
+  const f = {overview, insights, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
   m.innerHTML = f();
   bind();
 }
@@ -280,13 +281,70 @@ function describe(e){
   if (e.type === "lesson_open") return "فتح درس «" + lessonTitle(e.lesson) + "»";
   if (e.type === "quiz_done") return (e.kind === "test" ? "أنهى الاختبار" : "أنهى المستوى " + (LV[e.level]||"")) + " (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + lessonTitle(e.lesson);
   if (e.type === "share") return "مشاركة رابط الموقع";
+  if (e.type === "welcome_done") return "زائر جديد: " + (e.kind === "teacher" ? "معلّم" : "طالب" + (e.level ? " · " + gName(e.level) : ""));
+  if (e.type === "signup") return "حساب جوجل جديد (" + (e.kind === "teacher" ? "معلّم" : "طالب") + ")";
+  if (e.type === "exam_start") return "بدأ اختبار ترم · " + sName(e.kind) + " · " + gName(e.level);
+  if (e.type === "exam_done") return "أنهى اختبار ترم (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + sName(e.kind) + " · " + gName(e.level);
   if (e.type === "error") return "خطأ: " + (e.msg||"");
   if (e.type === "report") return "بلاغ عن سؤال: " + lessonTitle(e.lesson) + (LV[e.level] ? " · " + LV[e.level] : e.level === "test" ? " · اختبار" : "") + " · " + (e.path||"") + " ← " + (e.msg||"");
   return e.type;
 }
-const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00"};
+const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00", welcome_done:"#8a5cf6", signup:"#14213d", exam_start:"#c9d6fb", exam_done:"#1aa260"};
 const bars = (rows, colors) => rows.length ? rows.map((r,i) => `<div class="rw"><span class="l">${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.p,3)}%;background:${colors[i%colors.length]}"></i></div><b>${ar(r.p)}٪</b></div>`).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
 
+/* ---------- إحصاءات: من الأحداث المحمّلة (مجهولة، بعد موافقة الزائر) ---------- */
+const gName = g => { try { const x = GRADES.find(v => v.id === g); return x ? x.name : (g || "—"); } catch (e) { return g || "—"; } };
+const sName = s => { if (s === "all") return "كل المواد"; try { const x = SUBJECTS.find(v => v.id === s); return x ? x.name : (s || "—"); } catch (e) { return s || "—"; } };
+async function loadMore(){
+  const snap = await S.db.collection("events").orderBy("t","desc").limit(5000).get();
+  S.events = snap.docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; });
+  S.big = true;
+}
+function insights(){
+  const E = S.events, from = E.length ? E[E.length - 1].d : new Date();
+  const uniqBy = (list, keyFn) => { const m = {}, seen = new Set(); list.forEach(e => { const k = keyFn(e); if (k == null || k === "") return; const u = k + "|" + e.sid; if (seen.has(u)) return; seen.add(u); m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); };
+  const visitors = new Set(E.map(e => e.sid)).size;
+  const wel = E.filter(e => e.type === "welcome_done"), tea = wel.filter(e => e.kind === "teacher").length;
+  const sign = E.filter(e => e.type === "signup");
+  const qd = E.filter(e => e.type === "quiz_done"), qT = qd.reduce((a, e) => a + (e.total || 0), 0), qS = qd.reduce((a, e) => a + (e.score || 0), 0);
+  const ex = E.filter(e => e.type === "exam_done"), xT = ex.reduce((a, e) => a + (e.total || 0), 0), xS = ex.reduce((a, e) => a + (e.score || 0), 0);
+  const lo = E.filter(e => e.type === "lesson_open");
+  const title = {}, grade = {}; lo.forEach(e => { if (e.msg) title[e.lesson] = e.msg; if (e.level) grade[e.lesson] = e.level; });
+  const tt = id => title[id] || lessonTitle(id);
+  const top = uniqBy(lo, e => e.lesson).slice(0, 10);
+  const grades = uniqBy(lo.concat(wel), e => e.level).slice(0, 12);
+  const subs = uniqBy(lo, e => e.kind).slice(0, 12);
+  const per = {}; qd.forEach(e => { const k = e.lesson; if (!k) return; const o = per[k] || (per[k] = { n: 0, s: 0, t: 0 }); o.n++; o.s += e.score || 0; o.t += e.total || 0; });
+  const rated = Object.entries(per).filter(([, o]) => o.n >= 3 && o.t).map(([k, o]) => ({ k, n: o.n, p: Math.round(o.s / o.t * 100) }));
+  const hard = rated.slice().sort((a, b) => a.p - b.p).slice(0, 8), easy = rated.slice().sort((a, b) => b.p - a.p).slice(0, 5);
+  const list = (rows, fn) => rows.length ? rows.map(fn).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
+  const line = (l, r, sub) => `<div class="kv"><span>${l}${sub ? `<br><small style="color:var(--muted)">${sub}</small>` : ""}</span><span><b>${r}</b></span></div>`;
+  const pctRows = rows => { const mx = Math.max(1, ...rows.map(r => r[1])); return rows.map(([k, n]) => ({ l: k, p: Math.round(n / mx * 100), n })); };
+  const nbars = (rows, colors) => rows.length ? rows.map((r, i) => `<div class="rw"><span class="l">${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.p, 3)}%;background:${colors[i % colors.length]}"></i></div><b>${ar(r.n)}</b></div>`).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
+  return `<div class="head"><div class="t"><h1>إحصاءات</h1><p>من أحدث ${ar(E.length)} حدث (من ${from.toLocaleDateString("ar-OM", {day:"numeric", month:"long"})}) · الزوار الذين وافقوا على الإحصاءات فقط</p></div>
+    <button class="btn" id="rf">تحديث</button>${S.big ? "" : `<button class="btn p" id="more">تحميل أحداث أكثر (حتى ٥٠٠٠)</button>`}</div>
+  <div class="grid4">
+    <div class="kp" style="background:var(--blue);color:#fff"><span>زوار مختلفين</span><b>${ar(visitors)}</b><small>جهاز مختلف في هذه الفترة</small></div>
+    <div class="kp" style="background:var(--orange);color:#3b2600"><span>زوار جدد</span><b>${ar(wel.length)}</b><small>${ar(wel.length - tea)} طالب · ${ar(tea)} معلّم</small></div>
+    <div class="kp" style="background:var(--pink);color:#4a0a22"><span>حسابات جوجل جديدة</span><b>${ar(sign.length)}</b><small>${ar(sign.filter(e => e.kind === "teacher").length)} منهم معلّمون</small></div>
+    <div class="kp" style="background:var(--mint);color:#0b3a22"><span>الإجابات الصحيحة</span><b>${qT ? ar(Math.round(qS / qT * 100)) + "٪" : "—"}</b><small>${ar(qS)} صحيحة من ${ar(qT)} سؤال في الأنشطة</small></div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>أكثر الدروس فتحًا</h3><p class="s">عدد الزوار المختلفين الذين فتحوا الدرس</p>${list(top, ([k, n], i) => line(ar(i + 1) + ". " + esc(tt(k)), ar(n), esc(gName(grade[k]))))}</div>
+    <div class="cd"><h3>الصفوف الأكثر دخولًا</h3><p class="s">زوار مختلفين لكل صف</p>${nbars(pctRows(grades).map(r => Object.assign(r, { l: gName(r.l) })), ["#2457d6","#ffb02e","#ff8fb1","#7be0a8","#8a5cf6"])}</div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>المواد الأكثر دخولًا</h3><p class="s">زوار مختلفين لكل مادة</p>${nbars(pctRows(subs).map(r => Object.assign(r, { l: sName(r.l) })), ["#7be0a8","#2457d6","#ffb02e","#ff8fb1","#8a5cf6"])}</div>
+    <div class="cd"><h3>اختبارات الترم</h3><p class="s">من صفحة الاختبارات</p>
+      ${line("بدأ اختبارًا", ar(E.filter(e => e.type === "exam_start").length))}${line("أنهى اختبارًا", ar(ex.length))}${line("متوسط الإجابات الصحيحة", xT ? ar(Math.round(xS / xT * 100)) + "٪" : "—")}
+      ${line("أنشطة دروس مكتملة", ar(qd.length))}${line("بلاغات عن أسئلة", ar((S.reports || []).length))}</div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>أصعب الدروس على الطلاب</h3><p class="s">أقل نسبة إجابات صحيحة (٣ محاولات أو أكثر)</p>${list(hard, r => line(esc(tt(r.k)), ar(r.p) + "٪", ar(r.n) + " محاولة · " + esc(gName(grade[r.k]))))}</div>
+    <div class="cd"><h3>أسهل الدروس</h3><p class="s">أعلى نسبة إجابات صحيحة</p>${list(easy, r => line(esc(tt(r.k)), ar(r.p) + "٪", ar(r.n) + " محاولة"))}</div>
+  </div>
+  <p class="note">كل الأرقام مجهولة: لا أسماء ولا بريد إلكتروني. الزائر الذي رفض الإحصاءات غير محسوب.</p>`;
+}
 /* ---------- التبويبات ---------- */
 function overview(){
   const s = stats(), max = Math.max(1, ...s.days.map(d => d.n));
@@ -337,7 +395,7 @@ function students(){
   }
   return `<div class="head"><div class="t"><h1>الطلاب</h1><p>${ar(list.length)} زائرًا في آخر الأحداث المحمّلة</p></div><button class="btn" id="rf">تحديث</button></div><div class="split"><div class="cd">${rows}</div>${side}</div>`;
 }
-const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["error","أخطاء"],["report","بلاغات الأسئلة"],["admin","إجراءات الإدارة"]];
+const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["welcome_done","زوار جدد"],["signup","حسابات"],["exam_done","اختبارات الترم"],["error","أخطاء"],["report","بلاغات الأسئلة"],["admin","إجراءات الإدارة"]];
 function logTab(){
   let body;
   if (S.filter === "admin") {
@@ -464,6 +522,7 @@ function bind(){
   nlBind(); scBind();
   const rf = $("#rf"); if (rf) rf.onclick = async () => { rf.disabled = true; try { await loadAll(); toast("تم التحديث"); } catch(e){ toast("تعذّر التحديث"); } render(); };
   const csv = $("#csv"); if (csv) csv.onclick = exportCsv;
+  const mo = $("#more"); if (mo) mo.onclick = async () => { mo.disabled = true; mo.textContent = "جارٍ التحميل…"; try { await loadMore(); toast("تم تحميل " + ar(S.events.length) + " حدث"); } catch (e) { toast("تعذّر التحميل"); } render(); };
   on("[data-sid]", r => r.onclick = () => { S.sel = r.dataset.sid; render(); });
   on("[data-f]", b => b.onclick = () => { S.filter = b.dataset.f; render(); });
   on("[data-sw]", b => b.onclick = () => { const k = b.dataset.sw; setSetting({[k]: !S.settings[k]}, k + " = " + (!S.settings[k])); });
