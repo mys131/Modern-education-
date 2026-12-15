@@ -109,6 +109,7 @@
   .ad:last-child{border-bottom:0}
   .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:999px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50}
   .toast.on{opacity:1}
+  @media print{aside,.btn,#toast{display:none!important}#app{display:block}main{padding:0}.cd,.kp{break-inside:avoid}}
   @media (max-width:900px){
     #app{flex-direction:column}
     aside{width:100%;height:auto;position:static;flex-direction:row;overflow-x:auto;padding:12px;gap:6px;box-shadow:0 1px 0 var(--line)}
@@ -128,6 +129,15 @@
 <script src="sb.js"></script>
 <script src="lessons.js"></script>
 <script>
+/* بيانات الدروس من d/ (تتحمّل عند الحاجة) عشان أسماء الدروس والأسئلة */
+var QV = {}, QDATA = {};   // LESSONS و UNITS جايين من lessons.js
+function QADD(o){ Object.assign(QDATA, o); }
+const DSUBJ = ["arabic","islamic","english","science","biology","physics","chemistry","math","social","ict","lifeskills"];
+let _dP = null;
+function loadLessons(){ if (!_dP) _dP = Promise.all(DSUBJ.map(s => new Promise(r => { const e = document.createElement("script"); e.src = "d/" + s + ".js"; e.onload = r; e.onerror = r; document.head.appendChild(e); }))); return _dP; }
+const _qP = {};
+function loadQ(key){ if (!_qP[key]) _qP[key] = new Promise(r => { const e = document.createElement("script"); e.src = "d/q-" + key + ".js?v=" + (QV[key] || ""); e.onload = r; e.onerror = r; document.head.appendChild(e); }); return _qP[key]; }
+const LBY = id => LESSONS.find(x => x.id === id) || UNITS.find(x => x.id === id) || null;
 const $ = s => document.querySelector(s);
 const root = $("#root");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -282,6 +292,10 @@ function describe(e){
   if (e.type === "quiz_done") return (e.kind === "test" ? "أنهى الاختبار" : "أنهى المستوى " + (LV[e.level]||"")) + " (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + lessonTitle(e.lesson);
   if (e.type === "share") return "مشاركة رابط الموقع";
   if (e.type === "welcome_done") return "زائر جديد: " + (e.kind === "teacher" ? "معلّم" : "طالب" + (e.level ? " · " + gName(e.level) : ""));
+  if (e.type === "video_start") return "بدأ الشرح المتحرك · " + lessonTitle(e.lesson);
+  if (e.type === "video_done") return "كمّل الشرح المتحرك · " + lessonTitle(e.lesson);
+  if (e.type === "installed") return "ثبّت المنصة كتطبيق";
+  if (e.type === "search") return "بحث: «" + (e.msg || "") + "»" + (e.kind === "none" ? " (بدون نتائج)" : "");
   if (e.type === "signup") return "حساب جوجل جديد (" + (e.kind === "teacher" ? "معلّم" : "طالب") + ")";
   if (e.type === "exam_start") return "بدأ اختبار ترم · " + sName(e.kind) + " · " + gName(e.level);
   if (e.type === "exam_done") return "أنهى اختبار ترم (" + ar(e.score||0) + " من " + ar(e.total||0) + ") · " + sName(e.kind) + " · " + gName(e.level);
@@ -343,7 +357,67 @@ function insights(){
     <div class="cd"><h3>أصعب الدروس على الطلاب</h3><p class="s">أقل نسبة إجابات صحيحة (٣ محاولات أو أكثر)</p>${list(hard, r => line(esc(tt(r.k)), ar(r.p) + "٪", ar(r.n) + " محاولة · " + esc(gName(grade[r.k]))))}</div>
     <div class="cd"><h3>أسهل الدروس</h3><p class="s">أعلى نسبة إجابات صحيحة</p>${list(easy, r => line(esc(tt(r.k)), ar(r.p) + "٪", ar(r.n) + " محاولة"))}</div>
   </div>
+  ${insights2(E)}
   <p class="note">كل الأرقام مجهولة: لا أسماء ولا بريد إلكتروني. الزائر الذي رفض الإحصاءات غير محسوب.</p>`;
+}
+/* إحصاءات إضافية: مقارنات، ساعات، دروس محدش فتحها، أسئلة صعبة، الفيديو، الرجوع، البحث، التثبيت */
+function insights2(E){
+  const now = new Date(), D = 864e5;
+  const uniq = arr => new Set(arr.map(e => e.sid)).size;
+  const span = (a, b) => E.filter(e => now - e.d >= a * D && now - e.d < b * D);
+  const sod = new Date(now); sod.setHours(0, 0, 0, 0); const today = E.filter(e => e.d >= sod), yest = E.filter(e => e.d >= new Date(sod - D) && e.d < sod);
+  const cmp = (t, a, b) => { const x = uniq(a), y = uniq(b), dl = y ? Math.round((x - y) / y * 100) : null; return `<div class="kv"><span>${t}</span><span><b>${ar(x)}</b> <small style="color:${dl == null ? "var(--muted)" : dl >= 0 ? "#1aa260" : "#c02f3a"}">${dl == null ? "" : (dl >= 0 ? "↑" : "↓") + ar(Math.abs(dl)) + "٪"} (قبلها ${ar(y)})</small></span></div>`; };
+  const hrs = Array(24).fill(0); E.forEach(e => hrs[e.d.getHours()]++); const hm = Math.max(1, ...hrs);
+  const days = {}; E.forEach(e => { (days[e.sid] = days[e.sid] || new Set()).add(dayKey(e.d)); });
+  const vis = Object.keys(days).length, back = Object.values(days).filter(s => s.size >= 2).length;
+  const vs = E.filter(e => e.type === "video_start"), vd = E.filter(e => e.type === "video_done");
+  const inst = E.filter(e => e.type === "installed").length;
+  const srch = E.filter(e => e.type === "search"), cnt = list => { const m = {}; list.forEach(e => { const k = (e.msg || "").trim(); if (k) m[k] = (m[k] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 10); };
+  const sAll = cnt(srch), sNone = cnt(srch.filter(e => e.kind === "none"));
+  // أسئلة بيغلطوا فيها
+  const miss = {}; E.filter(e => e.type === "quiz_done" && /^w:/.test(e.msg || "")).forEach(e => e.msg.slice(2).split(",").forEach(i => { const k = e.lesson + "|" + (e.kind === "test" ? "test" : e.level) + "|" + i; miss[k] = (miss[k] || 0) + 1; }));
+  const topMiss = Object.entries(miss).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  // صح حسب الصف والمادة
+  const byG = {}, byS = {}; E.filter(e => e.type === "quiz_done").forEach(e => { const l = LBY(e.lesson); if (!l) return; [[byG, l.grade], [byS, l.subject]].forEach(([m, k]) => { const o = m[k] || (m[k] = { s: 0, t: 0 }); o.s += e.score || 0; o.t += e.total || 0; }); });
+  const pr = m => Object.entries(m).filter(([, o]) => o.t).map(([k, o]) => [k, Math.round(o.s / o.t * 100)]).sort((a, b) => a[1] - b[1]);
+  // دروس محدش فتحها
+  const opened = new Set(E.filter(e => e.type === "lesson_open").map(e => e.lesson));
+  const never = LESSONS.filter(l => l.grade && !opened.has(l.id)), ng = {}; never.forEach(l => ng[l.grade] = (ng[l.grade] || 0) + 1);
+  const row = (l, r, sub) => `<div class="kv"><span>${l}${sub ? `<br><small style="color:var(--muted)">${sub}</small>` : ""}</span><span><b>${r}</b></span></div>`;
+  const none = `<div class="empty">لا توجد بيانات بعد</div>`;
+  const vTop = (() => { const m = {}; vs.forEach(e => m[e.lesson] = (m[e.lesson] || 0) + 1); const d = {}; vd.forEach(e => d[e.lesson] = (d[e.lesson] || 0) + 1); return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k, n]) => [k, n, d[k] || 0]); })();
+  setTimeout(fillQ, 50);
+  return `<div class="grid2">
+    <div class="cd"><h3>مقارنة الزوار</h3><p class="s">زوار مختلفين، مقارنة بالفترة اللي قبلها</p>${cmp("النهارده", today, yest)}${cmp("آخر ٧ أيام", span(0, 7), span(7, 14))}${cmp("آخر ٣٠ يوم", span(0, 30), span(30, 60))}
+      ${row("زوار رجعوا تاني (يومين أو أكثر)", vis ? ar(Math.round(back / vis * 100)) + "٪" : "—", ar(back) + " من " + ar(vis))}${row("ثبّتوا المنصة كتطبيق", ar(inst))}</div>
+    <div class="cd"><h3>أكثر ساعات المذاكرة</h3><p class="s">كل الأحداث حسب الساعة</p><div class="bars" style="height:150px">${hrs.map((n, h) => `<div class="br"><em>${n ? ar(n) : ""}</em><i style="height:${Math.round(n / hm * 100)}px"></i><span>${h % 3 === 0 ? ar(h) : ""}</span></div>`).join("")}</div></div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>الأسئلة اللي أغلب الطلاب بيغلطوا فيها</h3><p class="s">من نتائج الأنشطة</p>${topMiss.length ? topMiss.map(([k, n]) => { const [lid, lv, i] = k.split("|"); return row(`<span data-qk="${esc(k)}">السؤال ${ar(+i + 1)}</span>`, ar(n) + " مرة", esc(lessonTitle(lid)) + " · " + (lv === "test" ? "اختبار" : LV[lv] || "")); }).join("") : none}</div>
+    <div class="cd"><h3>الإجابات الصحيحة حسب الصف والمادة</h3><p class="s">الأقل أولًا</p>${pr(byG).length ? pr(byG).map(([k, p]) => row(esc(gName(k)), ar(p) + "٪")).join("") + "<hr style='border:0;border-top:1px solid var(--line);margin:8px 0'>" + pr(byS).map(([k, p]) => row(esc(sName(k)), ar(p) + "٪")).join("") : none}</div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>الشرح المتحرك</h3><p class="s">بدأوه وكمّلوه لآخره</p>${row("بدأوا فيديو", ar(vs.length))}${row("كمّلوا لآخره", ar(vd.length), vs.length ? "نسبة الإكمال " + ar(Math.round(vd.length / vs.length * 100)) + "٪" : "")}
+      ${vTop.map(([k, n, d]) => row(esc(lessonTitle(k)), ar(n) + " / " + ar(d), "بدأوه / كمّلوه")).join("")}</div>
+    <div class="cd"><h3>البحث</h3><p class="s">أكثر الكلمات، واللي مالقوش ليها نتايج</p>${sAll.length ? sAll.map(([k, n]) => row(esc(k), ar(n))).join("") : none}
+      ${sNone.length ? `<p style="margin:12px 0 4px;font-weight:700;color:#c02f3a">مالقوش نتايج</p>` + sNone.map(([k, n]) => row(esc(k), ar(n))).join("") : ""}</div>
+  </div>
+  <div class="grid2">
+    <div class="cd"><h3>دروس محدش فتحها</h3><p class="s">في الأحداث المحمّلة · ${LESSONS.length ? ar(never.length) + " من " + ar(LESSONS.filter(l => l.grade).length) + " درس" : "جارٍ تحميل قائمة الدروس…"}</p>
+      ${Object.keys(ng).sort((a, b) => +a.slice(1) - +b.slice(1)).map(g => row(esc(gName(g)), ar(ng[g]) + " درس")).join("")}</div>
+    <div class="cd"><h3>تقرير</h3><p class="s">اطبعه أو احفظه PDF وشاركه</p><button class="btn p" id="prt">طباعة / حفظ PDF</button></div>
+  </div>`;
+}
+/* يكتب نص السؤال جنب رقمه بعد تحميل ملف الأسئلة */
+async function fillQ(){
+  const els = [...document.querySelectorAll("[data-qk]")]; if (!els.length) return;
+  await loadLessons();
+  for (const el of els) {
+    const [lid, lv, i] = el.dataset.qk.split("|"), l = LBY(lid); if (!l) continue;
+    await loadQ(l.grade + "-" + l.subject);
+    const d = QDATA[lid], arr = d ? (lv === "test" ? d.test : (d.levels || {})[lv]) : null, q = arr && arr[+i];
+    if (q && q.q && document.body.contains(el)) el.textContent = "«" + String(q.q).slice(0, 90) + "»";
+  }
 }
 /* ---------- النقاط والحسابات: حسابات جوجل فقط (التقدّم بدون حساب على جهاز الطالب وحده) ---------- */
 const PADK = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
@@ -357,12 +431,14 @@ async function loadUsers(){
       opened: Object.keys(p.opened || {}).length, badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; })
     .sort((a, b) => b.pts - a.pts);
 }
+/* حساب مشكوك فيه: نقاط كتير مع أيام أو دروس قليلة */
+const sus = u => (u.pts >= 300 && (u.p.days || []).length <= 1) || (u.opened > 0 && u.pts / u.opened > 80) || (u.pts >= 200 && !u.opened);
 function points(){
   if (!S.users) return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>حسابات جوجل فقط</p></div></div><div class="cd"><div class="empty">${S.usersErr ? esc(S.usersErr) : "جارٍ التحميل…"}</div></div>`;
   const U = S.users, sel = U.find(u => u.uid === S.usel) || null, ed = canEdit() ? "" : "disabled";
   const stu = U.filter(u => u.role === "student");
   const rows = U.length ? `<div class="tw"><table><thead><tr><th>#</th><th>الحساب</th><th>النوع</th><th>الصف</th><th>النقاط</th><th>السلسلة</th><th>دروس</th><th>أخطاء</th><th>آخر حفظ</th></tr></thead><tbody>${U.map((u, i) =>
-    `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(u.pts)}</b></td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
+    `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(u.pts)}</b>${sus(u) ? ' <span title="نقاط كتير في وقت قليل" style="color:#c02f3a">⚠️</span>' : ""}</td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
   let side = `<div class="cd"><div class="empty">اختر حسابًا من الجدول للتحكم فيه</div></div>`;
   if (sel) side = `<div class="cd"><h3 style="margin:0">${accName(sel.uid)}</h3><div style="font-size:.8rem;color:var(--muted)">${sel.role === "teacher" ? "معلّم" : "طالب"}${sel.grade ? " · " + esc(gName(sel.grade)) : ""}${sel.g ? " · وليّ الأمر وافق" : ""}</div>
     <div style="margin-top:10px"><div class="kv"><span>النقاط</span><span>${ar(sel.pts)}</span></div><div class="kv"><span>السلسلة</span><span>${ar(sel.streak)} يوم</span></div><div class="kv"><span>الشارات</span><span>${ar(sel.badges)}</span></div><div class="kv"><span>دروس مفتوحة</span><span>${ar(sel.opened)}</span></div><div class="kv"><span>أسئلة غلط محفوظة</span><span>${ar(sel.wrong)}</span></div><div class="kv"><span>مذكرات</span><span>${ar(sel.notes)}</span></div></div>
@@ -374,8 +450,15 @@ function points(){
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">مسح</p>
     <div class="row"><button class="btn" data-uact="wrong" ${ed}>مسح الأخطاء المحفوظة</button><button class="btn" data-uact="badges" ${ed}>مسح الشارات</button></div>
     <div class="row" style="margin-top:6px"><button class="btn" data-uact="reset" ${ed} style="color:#c02f3a">تصفير كل التقدّم</button><button class="btn" data-uact="del" ${ed} style="color:#c02f3a">حذف بيانات الحساب</button></div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">نشاطه</p>
+    <div class="kv"><span>آخر حفظ على النت</span><span>${sel.at ? fmtFull(sel.at) : "—"}</span></div><div class="kv"><span>أيام مذاكرة</span><span>${ar((sel.p.days || []).length)}</span></div>
+    ${Object.entries(sel.p.best || {}).slice(-12).reverse().map(([k, b]) => { const [lid, lv] = k.replace(/^test:/, "").split(":"); return `<div class="kv"><span style="font-size:.82rem">${esc(lessonTitle(lid))}${lv ? " · " + (LV[lv] || esc(lv)) : " · اختبار"}</span><span>${ar(b.s || 0)}${b.p ? " ✓" : ""}</span></div>`; }).join("") || `<div class="empty">لا أنشطة بعد</div>`}
     <p class="note">التعديل يظهر عند الطالب أول ما يفتح المنصة وهو متصل بالإنترنت. كل تعديل يُسجَّل في سجل الإدارة.</p></div>`;
-  return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>${ar(U.length)} حساب جوجل · ${ar(stu.length)} طالب · ${ar(U.length - stu.length)} معلّم. التقدّم بدون حساب محفوظ على جهاز الطالب فقط ولا يظهر هنا.</p></div><button class="btn" id="uRf">تحديث</button></div>
+  return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>${ar(U.length)} حساب جوجل · ${ar(stu.length)} طالب · ${ar(U.length - stu.length)} معلّم. التقدّم بدون حساب محفوظ على جهاز الطالب فقط ولا يظهر هنا.</p></div><button class="btn" id="uRf">تحديث</button><button class="btn p" id="uCsv">تصدير Excel</button></div>
+    ${(() => { const T = U.filter(u => u.role === "teacher"), m = {}; T.forEach(u => (pj((u.raw.d || {}).mp_teach, {}).subjects || []).forEach(s => m[s] = (m[s] || 0) + 1));
+      const top = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6); const nS = U.filter(sus).length;
+      return `<div class="grid2" style="margin-top:0"><div class="cd"><h3>المعلّمون</h3><p class="s">${ar(T.length)} معلّم بحساب جوجل</p>${top.length ? top.map(([s, n]) => `<div class="kv"><span>${esc(sName(s))}</span><span><b>${ar(n)}</b></span></div>`).join("") : `<div class="empty">لا يوجد معلّمون بعد</div>`}</div>
+        <div class="cd"><h3>حسابات مشكوك فيها</h3><p class="s">نقاط كتير في وقت قليل (علامة ⚠️ في الجدول)</p><div class="kv"><span>العدد</span><span><b>${ar(nS)}</b></span></div></div></div>`; })()}
     <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div>${side}</div>`;
 }
 async function userAct(act, n){
@@ -403,7 +486,8 @@ function overview(){
   const s = stats(), max = Math.max(1, ...s.days.map(d => d.n));
   const delta = s.vY ? Math.round((s.vToday - s.vY) / s.vY * 100) : null;
   const last = S.events.slice(0, 6);
-  return `<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
+  const errH = S.events.filter(e => e.type === "error" && Date.now() - e.d < 3600e3).length;
+  return `${errH >= 10 ? `<div class="cd" style="background:#c02f3a;color:#fff;margin-bottom:14px"><b>⚠️ ${ar(errH)} خطأ في الموقع آخر ساعة.</b> افتح «سجل النشاط ← أخطاء» وابعتها للمطوّر.</div>` : ""}<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
   <div class="grid4">
     <div class="kp" style="background:var(--blue);color:#fff"><span>زوار اليوم</span><b>${ar(s.vToday)}</b><small>${delta===null?"لا مقارنة بعد":(delta>=0?"↑ ":"↓ ")+ar(Math.abs(delta))+"٪ عن أمس"}</small></div>
     <div class="kp" style="background:var(--orange);color:#3b2600"><span>نشطون الآن</span><b>${ar(s.active)}</b><small>آخر ٥ دقائق</small></div>
@@ -515,7 +599,9 @@ function controls(){
   <div class="cd"><h3>تشجيع الطلاب</h3><p class="s">درس الأسبوع ونقاط مضاعفة</p>
     ${lab("درس الأسبوع (رابط الدرس)")}<div class="row"><input class="fi" id="fl" dir="ltr" placeholder="https://…/#/lesson/…" value="${esc(st.featured||"")}" ${dis}><button class="btn p" id="flSave" ${dis}>حفظ</button><button class="btn" id="flDel" ${dis}>إزالة</button></div>
     ${lab("نقاط مضاعفة لحد يوم")}<div class="row"><input class="fi" id="x2" type="date" value="${esc(st.x2Until||"")}" ${dis}><button class="btn p" data-set="x2Until" data-from="x2" ${dis}>حفظ</button><button class="btn" data-clear="x2Until" ${dis}>إيقاف</button></div>
-    <p class="note">النقاط المضاعفة بتتحسب من وقت ما الطالب يفتح المنصة.</p></div></div>`;
+    ${lab("حد أقصى للنقاط في اليوم (فاضي = بدون حد)")}<div class="row"><input class="fi" id="dc" type="number" min="0" max="5000" value="${esc(st.dailyCap||"")}" ${dis}><button class="btn p" id="dcSave" ${dis}>حفظ</button></div>
+    ${sw("backOff","إيقاف رسالة «وحشتنا»","الرسالة اللي بتظهر للطالب لما يرجع بعد أسبوع غياب")}
+    <p class="note">النقاط المضاعفة والحد اليومي بيتحسبوا من وقت ما الطالب يفتح المنصة.</p></div></div>`;
 }
 
 /* ---------- الإشعارات (تُنشر عبر ملف notices.js) ---------- */
@@ -610,6 +696,13 @@ function bind(){
   on("[data-uact]", b => b.onclick = () => userAct(b.dataset.uact, +(b.dataset.n || 0)));
   const urf = $("#uRf"); if (urf) urf.onclick = async () => { urf.disabled = true; S.users = null; S.usersErr = ""; S.usersBusy = true; render(); try { await loadUsers(); } catch (e) { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; } S.usersBusy = false; render(); };
   if (S.tab === "points" && !S.users && !S.usersBusy && !S.usersErr) { S.usersBusy = true; S.usersErr = ""; loadUsers().catch(() => { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; S.users = null; }).then(() => { S.usersBusy = false; if (S.users || S.usersErr) render(); }); }
+  const prt = $("#prt"); if (prt) prt.onclick = () => window.print();
+  if ((S.tab === "insights" || S.tab === "points") && !LESSONS.length && !S.lessonsBusy) { S.lessonsBusy = true; loadLessons().then(() => render()); }
+  const ucsv = $("#uCsv"); if (ucsv) ucsv.onclick = () => {
+    const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+    const rows = (S.users || []).map((u, i) => [i + 1, accName(u.uid), u.role === "teacher" ? "معلّم" : "طالب", gName(u.grade), u.pts, u.streak, u.opened, u.wrong, u.at ? u.at.toISOString() : ""].map(q).join(","));
+    const blob = new Blob(["\ufeff" + ["#","الحساب","النوع","الصف","النقاط","السلسلة","دروس","أخطاء","آخر حفظ"].join(",") + "\n" + rows.join("\n")], {type:"text/csv;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "points-ranking.csv"; a.click(); logAdmin("تصدير ترتيب النقاط", ar(rows.length) + " حساب"); };
   const mo = $("#more"); if (mo) mo.onclick = async () => { mo.disabled = true; mo.textContent = "جارٍ التحميل…"; try { await loadMore(); toast("تم تحميل " + ar(S.events.length) + " حدث"); } catch (e) { toast("تعذّر التحميل"); } render(); };
   on("[data-sid]", r => r.onclick = () => { S.sel = r.dataset.sid; render(); });
   on("[data-f]", b => b.onclick = () => { S.filter = b.dataset.f; render(); });
@@ -626,6 +719,7 @@ function bind(){
     setSetting({offGrades: og, offSubjects: oss, offLessons: ol, offMsg: $("#om").value.trim()}, "إخفاء محتوى: " + og.length + " صف، " + oss.length + " مادة، " + ol.length + " درس"); };
   const exs = $("#exSave"); if (exs) exs.onclick = () => setSetting({examDate: $("#exD").value, examLabel: $("#exL").value.trim(), examCount: $("#exC").value ? +$("#exC").value : "", examTime: $("#exT").value === "" ? "" : +$("#exT").value}, "إعدادات امتحانات الترم");
   const fls = $("#flSave"); if (fls) fls.onclick = () => { const v = lid($("#fl").value); if (!v) return toast("الصق رابط الدرس"); setSetting({featured: v}, "درس الأسبوع: " + v); };
+  const dcs = $("#dcSave"); if (dcs) dcs.onclick = () => { const v = Math.max(0, Math.round(+$("#dc").value || 0)); setSetting({dailyCap: v || ""}, "حد النقاط اليومي = " + (v || "بدون")); };
   const fld = $("#flDel"); if (fld) fld.onclick = () => setSetting({featured: ""}, "إزالة درس الأسبوع");
   const pp = $("#pinPub"); if (pp) pp.onclick = () => { const t = $("#pt").value.trim(); if (!t) return toast("اكتب العنوان"); setSetting({pinTitle: t, pinBody: $("#pb").value.trim(), pinId: Date.now()}, "تثبيت إشعار: " + t); };
   const pd = $("#pinDel"); if (pd) pd.onclick = () => setSetting({pinTitle: "", pinBody: "", pinId: ""}, "إزالة الإشعار المثبّت");

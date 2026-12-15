@@ -755,6 +755,22 @@ function goalHTML(){
     ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}`;
 }
 
+/* كلمات البحث (بعد موافقة الزائر بس، وأقل من ٤٠ حرف): بتتبعت لما يبطّل كتابة ثانيتين */
+let _sT = null, _sLast = "";
+function searchTrack(q, n){ clearTimeout(_sT); _sT = setTimeout(() => { q = String(q || "").trim(); if (q.length < 2 || q.length > 40 || q === _sLast) return; _sLast = q; track("search", { msg: q, kind: n ? "ok" : "none" }); }, 2000); }
+/* الفيديوهات المتحركة: بداية ونهاية (من موضع التوقف اللي بتحفظه صفحة الدرس) + التطبيق المثبّت */
+function bgEvents(){
+  try {
+    const pos = JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {}, seen = JSON.parse(localStorage.getItem("mp_vseen") || "{}") || {};
+    let n = 0;
+    for (const id in pos) { if (n >= 6) break; const st = pos[id] && pos[id].done ? 2 : 1;
+      if ((seen[id] || 0) < 1) { track("video_start", { lesson: id }); n++; }
+      if (st === 2 && (seen[id] || 0) < 2) { track("video_done", { lesson: id }); n++; }
+      seen[id] = Math.max(seen[id] || 0, st); }
+    localStorage.setItem("mp_vseen", JSON.stringify(seen));
+    if (window.matchMedia && matchMedia("(display-mode: standalone)").matches && !localStorage.getItem("mp_inst")) { track("installed", {}); localStorage.setItem("mp_inst", "1"); }
+  } catch (e) {}
+}
 function home(){
   document.title = SITE.name;
   const PF = PREF.load(), myG = PF.grade && GRADES.some(x => x.id === PF.grade) ? PF.grade : "";
@@ -818,6 +834,9 @@ function home(){
     ${countdown}
     ${(() => { const out = [];
       if (SETTINGS.homeMsg) out.push(`<div class="hmsg">${esc(SETTINGS.homeMsg)}</div>`);
+      try { const t = dayKey(new Date()), ls = localStorage.getItem("mp_lastseen");
+        if (ls && ls !== t) { const gap = Math.round((new Date(t + "T12:00:00") - new Date(ls + "T12:00:00")) / 864e5); if (gap >= 7 && !SETTINGS.backOff) out.push(`<div class="hmsg" style="background:#ffd3de;color:#5a1030">وحشتنا${nm ? " يا " + esc(nm) : ""}! رجعت بعد ${ar(gap)} يوم. يلا نكمّل من حيث وقفت 💪</div>`); }
+        localStorage.setItem("mp_lastseen", t); } catch (e) {}
       let pc = ""; try { pc = localStorage.getItem("mp_pin_closed") || ""; } catch (e) {}
       if (SETTINGS.pinTitle && String(SETTINGS.pinId || "") !== pc) out.push(`<div class="hpin"><button type="button" class="x" id="pinX" aria-label="إغلاق">×</button><b>📌 ${esc(SETTINGS.pinTitle)}</b>${SETTINGS.pinBody ? `<p>${esc(SETTINGS.pinBody)}</p>` : ""}</div>`);
       const F = SETTINGS.featured && byId(SETTINGS.featured);
@@ -838,6 +857,7 @@ function home(){
     <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a></p></div>
   </main>`;
   $("#shareBtn").onclick = share;
+  setTimeout(bgEvents, 1500);
   { const px = document.getElementById("pinX"); if (px) px.onclick = () => { try { localStorage.setItem("mp_pin_closed", String(SETTINGS.pinId || "")); } catch (e) {} px.parentNode.remove(); }; }
   paintTheme();
   $("#themeBtn").onclick = cycleTheme;
@@ -849,6 +869,7 @@ function home(){
     sr.innerHTML = r.length
       ? `<div class="list">` + r.map(l => `<a class="li" href="#/lesson/${esc(l.id)}">${STAR("star")}<span class="t">${esc(l.title)}<small>${esc(subjOf(l.subject).name)} · ${esc(gradeOf(l.grade).name)} · ${termName(l.term)}</small></span><span class="chev">‹</span></a>`).join("") + `</div>`
       : `<div class="empty" style="padding:20px">لا توجد نتائج. جرّب كلمة أخرى.</div>`;
+    searchTrack(q, r.length);
   };
 }
 
@@ -984,7 +1005,7 @@ function runSession(cfg){
 
   function result(){
     const pct = score / qs.length;
-    track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length });
+    { const w = res.map((v, k) => v === false ? k : -1).filter(k => k >= 0).join(","); track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length, msg: w ? ("w:" + w).slice(0, 120) : "" }); }
     const msg = pct === 1 ? "ممتاز، كل إجاباتك صحيحة!" : pct >= 0.6 ? "جيد، راجع الأسئلة التي أخطأت فيها." : "راجع الدرس وحاول مرة أخرى.";
     let reward = "";
     if (cfg.review) {
@@ -1443,7 +1464,9 @@ function privacy(){
     <h2>ما الذي نسجّله؟</h2>
     <ul>
       <li>معرّف عشوائي يخص متصفحك فقط، لا يرتبط باسمك.</li>
-      <li>الصفحات والدروس التي تفتحها (مع صف الدرس ومادته).</li>
+      <li>الصفحات والدروس التي تفتحها (مع صف الدرس ومادته)، وبداية ونهاية الشرح المتحرك.</li>
+      <li>كلمات البحث القصيرة التي تكتبها (حتى ٤٠ حرفًا) لمعرفة ما لا يجده الطلاب. لا تكتب اسمك أو بيانات شخصية في البحث.</li>
+      <li>أرقام الأسئلة التي أخطأت فيها داخل النشاط (لمعرفة الأسئلة الصعبة)، وتثبيت المنصة كتطبيق.</li>
       <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
@@ -1543,10 +1566,17 @@ const PG = {
     let j = null;
     try { j = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
     j = j && typeof j === "object" ? j : {};
-    this.d = { pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
+    this.d = { today: j.today || null, pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
       opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [] };
   },
   save(){ try { localStorage.setItem(PKEY, JSON.stringify(this.d)); } catch (e) {} },
+  /* نقاط النهارده: مضاعفة لو المشرف مفعّلها، ومحدودة بحد يومي لو المشرف حطه */
+  gain(n){
+    n = Math.max(0, Math.round(n * ptsX())); if (!n) return 0;
+    const t = dayKey(new Date()); if (!this.d.today || this.d.today.day !== t) this.d.today = { day: t, pts: 0 };
+    const cap = +SETTINGS.dailyCap || 0; if (cap > 0) n = Math.max(0, Math.min(n, cap - this.d.today.pts));
+    this.d.today.pts += n; this.d.pts += n; return n;
+  },
   touch(){ const t = dayKey(new Date()); if (!this.d.days.includes(t)) { this.d.days.push(t); this.d.days = this.d.days.slice(-400); } },
   streak(){
     const set = new Set(this.d.days), c = new Date(); c.setHours(12, 0, 0, 0);
@@ -1588,12 +1618,12 @@ const PG = {
     let g = this.d.goal;
     if (!g || g.day !== t) g = this.d.goal = { day: t, lesson: false, quiz: false, paid: false };
     g[kind] = true;
-    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.d.pts += 10 * ptsX(); return true; }
+    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.gain(10); return true; }
     return false;
   },
   visit(id){
     const first = !this.d.opened[id];
-    if (first) { this.d.opened[id] = 1; this.d.pts += 2 * ptsX(); }
+    if (first) { this.d.opened[id] = 1; this.gain(2); }
     this.d.lastLesson = id;
     this.touch();
     const bonus = this.goalTick("lesson");
@@ -1607,9 +1637,8 @@ const PG = {
     const perfect = o.total > 0 && o.score === o.total;
     let gain = Math.max(0, o.score - prev.s) * 5;
     if (perfect && !prev.p) gain += 10;
-    gain *= ptsX();
     this.d.best[o.key] = { s: Math.max(prev.s, o.score), p: prev.p || perfect };
-    this.d.pts += gain; this.touch();
+    gain = this.gain(gain); this.touch();
     const bonus = this.goalTick("quiz");
     this.d.last = { title: o.title, grade: o.grade, subject: o.subject, level: o.level, score: o.score, total: o.total, gain, ts: Date.now() };
     const nb = this.earn(); this.save();
