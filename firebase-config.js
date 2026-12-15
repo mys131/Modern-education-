@@ -5,3 +5,6 @@ window.FIREBASE_CONFIG = {
   projectId: "modern-platform-4b948",
   appId: "1:697068237369:web:7d4696fbd337c2ee02d3e8"
 };
+// رقم عميل جوجل (Web client ID) للدخول بجوجل من غير نافذة Firebase. رقم عام مش سر.
+// لازم رابط الموقع يكون مضاف عند جوجل: Authorized JavaScript origins + Authorized redirect URIs.
+window.GOOGLE_CLIENT_ID = "";

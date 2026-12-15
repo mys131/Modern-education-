@@ -29,6 +29,19 @@
     set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   };
   var J = function (s, d) { try { var x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
+  /* الدخول بالتحويل لصفحة جوجل نفسها والرجوع بالدخول في الرابط (من غير نافذة Firebase اللي بتعلق على الموبايل).
+     محتاج GOOGLE_CLIENT_ID في firebase-config.js، ورابط الموقع مضاف في إعدادات عميل OAuth عند جوجل. */
+  var GCID = window.GOOGLE_CLIENT_ID || "";
+  var RET = (function () {
+    var h = location.hash || ""; if (!/^#(?:.*&)?(?:id_token|error)=/.test(h)) return null;
+    var q = {}; h.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); });
+    var o = J(ls.get("mp_oauth"), {}); ls.set("mp_oauth", null);
+    var ok = false;
+    if (q.id_token && o.state && q.state === o.state) { try { var p = JSON.parse(decodeURIComponent(escape(atob(q.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); ok = p.nonce === o.nonce && p.aud === GCID; } catch (e) {} }
+    try { history.replaceState(null, "", location.pathname + location.search + (ok && o.back ? o.back : "#/login")); } catch (e) { location.hash = "#/login"; }
+    return { ok: ok, token: q.id_token, err: q.error || (ok ? "" : "auth/state") };
+  })();
+  function rnd() { var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h) + ":" + s.length; }
 
   /* لقطة من بيانات الجهاز (من غير الاسم) */
@@ -175,6 +188,14 @@
           throw e;
         });
       }
+      if (GCID) {
+        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: w ? "#/account" : "#/welcome" };
+        ls.set("mp_oauth", JSON.stringify(o));
+        location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + [["client_id", GCID], ["redirect_uri", location.origin + location.pathname.replace(/index\.html$/, "")],
+          ["response_type", "id_token"], ["scope", "openid email"], ["prompt", "select_account"], ["state", o.state], ["nonce", o.nonce]]
+          .map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+        return new Promise(function () {});   // الصفحة رايحة لجوجل
+      }
       return (AUTH ? go(AUTH) : loadAuth().then(go)).then(function () { return sync(); });
     },
     signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); }); },
@@ -187,6 +208,13 @@
   };
 
   if (window.ACC.on()) loadAuth().catch(function () { st.status = "err"; changed(); });
+  /* راجع من صفحة جوجل ومعاه الدخول في الرابط */
+  if (RET) {
+    var tell = function (m) { var t = function () { if (typeof window.toast === "function") window.toast(m); else setTimeout(t, 300); }; setTimeout(t, 600); };
+    if (RET.ok) loadAuth().then(function (a) { return a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)); })
+      .then(function () { tell("تمام! دخلت بحساب جوجل"); }, function (e) { st.status = "err"; st.err = (e && e.code) || "err"; changed(); tell("تعذّر الدخول. جرّب تاني."); });
+    else if (RET.err !== "access_denied") tell("تعذّر الدخول. جرّب تاني.");
+  }
   /* راجع من صفحة جوجل (طريقة التحويل): نكمّل الدخول */
   else if (ls.get("mp_auth_pend") === "1") loadAuth().then(function (a) { return a.getRedirectResult(); }).then(function () { ls.set("mp_auth_pend", null); },
     function (e) { ls.set("mp_auth_pend", null); st.status = "err"; st.err = (e && e.code) || "err"; changed(); });
