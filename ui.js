@@ -352,7 +352,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
           ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}</div>
         <div style="flex:1"></div>
         <button class="u-btn" id="wNext">التالي</button>
-        ${window.ACC && !ACC.on() ? `<div style="text-align:center;font-size:.98rem;margin-top:-4px">عندك حساب؟ <a href="#/login" style="font-weight:800;color:var(--accent)">ادخل بجوجل</a></div>` : ""}</div>`;
+        ${window.ACC && !ACC.on() && !SETTINGS.accountsOff ? `<div style="text-align:center;font-size:.98rem;margin-top:-4px">عندك حساب؟ <a href="#/login" style="font-weight:800;color:var(--accent)">ادخل بجوجل</a></div>` : ""}</div>`;
       view.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
         try { localStorage.setItem("mp_role", b.dataset.r); } catch (e) {}
         view.querySelectorAll("[data-r]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
@@ -452,7 +452,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   }
   /* كارت الحساب في «حسابي» */
   function accCard() {
-    if (!window.ACC) return "";
+    if (!window.ACC || (SETTINGS.accountsOff && !ACC.on())) return "";
     if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
     const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
     const dot = s.status === "err" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
@@ -604,7 +604,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
       </div>
       <div class="list" style="margin-top:16px">
-        ${role() === "teacher" ? r("#/prep", "book", "قسم التحضيرات", "") + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
+        ${role() === "teacher" ? (SETTINGS.prepOff ? "" : r("#/prep", "book", "قسم التحضيرات", "")) + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
         ${r("#/welcome", "user", "نوع الحساب", role() === "teacher" ? "معلّم" : "طالب")}
         ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
         ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}

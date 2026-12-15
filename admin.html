@@ -475,16 +475,47 @@ function manage(){
 function controls(){
   const st = S.settings, dis = canEdit() ? "" : "disabled";
   const sw = (k, t, d) => `<div class="cm"><div class="x"><b>${t}</b><small>${d}</small></div><button class="sw ${st[k]?"on":""}" role="switch" aria-checked="${!!st[k]}" aria-label="${t}" data-sw="${k}" ${dis}></button></div>`;
+  const opt = (v, t, cur) => `<option value="${esc(v)}"${String(cur == null ? "" : cur) === String(v) ? " selected" : ""}>${t}</option>`;
+  const chip = (k, v, t, on) => `<button type="button" class="ch ${on ? "on" : ""}" data-${k}="${esc(v)}" ${dis}>${esc(t)}</button>`;
+  const G = (typeof GRADES !== "undefined" ? GRADES : []), SB = (typeof SUBJECTS !== "undefined" ? SUBJECTS : []);
+  const lab = t => `<p style="margin:14px 0 6px;font-weight:700">${t}</p>`;
   return `<div class="head"><div class="t"><h1>الأوامر والتحكم</h1><p>كل إجراء يُسجَّل في سجل النشاط ${canEdit()?"":"· دورك لا يسمح بالتعديل"}</p></div></div>
-  <div class="grid2e" style="margin-top:0"><div class="cd"><h3>الموقع</h3><p class="s">تطبق خلال لحظات على كل الطلاب</p>
+  <div class="grid2e" style="margin-top:0"><div class="cd"><h3>الموقع</h3><p class="s">تطبق خلال لحظات على كل الزوار</p>
     ${sw("maintenance","وضع الصيانة","يعرض للطلاب رسالة «نعود قريبًا»")}${sw("hideDiff","إخفاء أنشطة التمايز","تبقى الدروس متاحة")}
-    <p style="margin:16px 0 6px;font-weight:700">إعلان لكل الطلاب</p>
-    <div class="row"><input class="fi" id="an" maxlength="140" placeholder="اكتب رسالة تظهر أعلى الموقع" value="${esc(st.announcement||"")}" ${dis}><button class="btn o" id="ap" ${dis}>نشر</button><button class="btn" id="ac" ${dis}>إزالة</button></div></div>
+    ${sw("hideExams","إخفاء اختبارات الترم","الصفحة تعرض «متوقفة مؤقتًا»")}${sw("hideSummaries","إخفاء الملخصات","الصفحة تعرض «متوقفة مؤقتًا»")}
+    ${sw("accountsOff","إيقاف الدخول بجوجل","اللي داخل يفضل داخل، ومحدش جديد يقدر يدخل")}${sw("chatOff","إيقاف زر «تحدث مع المسؤول»","يظهر للطالب أن الشات متوقف")}
+    ${sw("prepOff","إيقاف قسم التحضيرات","يختفي من عند المعلّمين")}</div>
   <div class="cd"><h3>الطلاب</h3><p class="s">حظر جهاز مسيء أو تصدير البيانات</p>
     <p style="margin:0 0 6px;font-weight:700">حظر بمعرّف الجهاز</p>
     <div class="row"><input class="fi" id="bs" dir="ltr" placeholder="المعرّف من صفحة الطالب" ${dis}>${banForm("g", dis)}<button class="btn d" id="bb" ${dis}>حظر</button></div>
     <p class="note">المحظورون الآن: ${ar(S.blocked.size)}. لإلغاء الحظر افتح الطالب من تبويب «الطلاب».</p>
-    <div class="row" style="margin-top:14px"><button class="btn" id="csv">تصدير السجل CSV</button></div></div></div>`;
+    <div class="row" style="margin-top:14px"><button class="btn" id="csv">تصدير السجل CSV</button></div></div></div>
+  <div class="grid2e"><div class="cd"><h3>إعلان أعلى الموقع</h3><p class="s">لجمهور معيّن ولمدة محددة</p>
+    <div class="row"><input class="fi" id="an" maxlength="140" placeholder="اكتب رسالة تظهر أعلى الموقع" value="${esc(st.announcement||"")}" ${dis}></div>
+    <div class="row" style="margin-top:8px"><select class="fi" id="anT" ${dis} aria-label="لمين">${opt("","للكل",st.annTarget)}${opt("student","للطلاب بس",st.annTarget)}${opt("teacher","للمعلّمين بس",st.annTarget)}${G.map(g => opt(g.id, esc(g.name) + " بس", st.annTarget)).join("")}</select>
+      <select class="fi" id="anY" ${dis} aria-label="النوع">${opt("info","عادي (أصفر)",st.annType)}${opt("warn","مهم (أحمر)",st.annType)}${opt("eid","تهنئة (أخضر)",st.annType)}</select></div>
+    <div class="row" style="margin-top:8px"><label style="flex:1;font-size:.85rem">من<input class="fi" id="anF" type="date" value="${esc(st.annFrom||"")}" ${dis}></label><label style="flex:1;font-size:.85rem">لحد<input class="fi" id="anU" type="date" value="${esc(st.annTo||"")}" ${dis}></label></div>
+    <div class="row" style="margin-top:8px"><button class="btn o" id="ap" ${dis}>نشر</button><button class="btn" id="ac" ${dis}>إزالة</button></div>
+    ${lab("رسالة ترحيب في الرئيسية")}<div class="row"><input class="fi" id="hm" maxlength="160" placeholder="مثلًا: بالتوفيق في الامتحانات!" value="${esc(st.homeMsg||"")}" ${dis}><button class="btn p" data-set="homeMsg" data-from="hm" ${dis}>حفظ</button></div>
+    ${lab("إشعار مثبّت في الرئيسية (لحد ما الطالب يقفله)")}<input class="fi" id="pt" maxlength="80" placeholder="العنوان" value="${esc(st.pinTitle||"")}" ${dis}>
+    <textarea class="fi" id="pb" maxlength="300" rows="2" style="margin-top:6px" placeholder="التفاصيل (اختياري)" ${dis}>${esc(st.pinBody||"")}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="pinPub" ${dis}>تثبيت</button><button class="btn" id="pinDel" ${dis}>إزالة</button></div></div>
+  <div class="cd"><h3>إخفاء محتوى مؤقتًا</h3><p class="s">وقت تصليح المحتوى. الطالب يشوف «متوقف مؤقتًا».</p>
+    ${lab("صفوف")}<div class="chips" style="margin:0">${G.map(g => chip("og", g.id, g.name.replace(/^الصف\s+/, ""), (st.offGrades||[]).includes(g.id))).join("")}</div>
+    ${lab("مواد")}<div class="chips" style="margin:0">${SB.map(x => chip("os", x.id, x.name, (st.offSubjects||[]).includes(x.id))).join("")}</div>
+    ${lab("دروس (رابط الدرس أو رقمه، كل واحد في سطر)")}<textarea class="fi" id="ol" rows="3" dir="ltr" ${dis}>${esc((st.offLessons||[]).join("\n"))}</textarea>
+    ${lab("الرسالة اللي تظهر")}<input class="fi" id="om" maxlength="140" placeholder="بنحدّث المحتوى ده دلوقتي، وهيرجع قريب إن شاء الله." value="${esc(st.offMsg||"")}" ${dis}>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="offSave" ${dis}>حفظ</button></div></div></div>
+  <div class="grid2e"><div class="cd"><h3>امتحانات الترم</h3><p class="s">العدّاد في الرئيسية وإعدادات الامتحان الافتراضية</p>
+    ${lab("تاريخ بداية الامتحانات")}<input class="fi" id="exD" type="date" value="${esc(st.examDate||"")}" ${dis}>
+    ${lab("الكلام اللي على العدّاد")}<input class="fi" id="exL" maxlength="60" placeholder="باقي على امتحانات الترم الأول" value="${esc(st.examLabel||"")}" ${dis}>
+    <div class="row" style="margin-top:8px"><label style="flex:1;font-size:.85rem">عدد الأسئلة<select class="fi" id="exC" ${dis}>${opt("","افتراضي (٤٠)",st.examCount)}${[20,40,60].map(n => opt(n, ar(n), st.examCount)).join("")}</select></label>
+      <label style="flex:1;font-size:.85rem">الوقت<select class="fi" id="exT" ${dis}>${opt("","تلقائي (٣ دقائق للسؤال)",st.examTime)}${opt(0,"بدون وقت",st.examTime)}${[30,60,90,120,180].map(n => opt(n, ar(n) + " دقيقة", st.examTime)).join("")}</select></label></div>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="exSave" ${dis}>حفظ</button></div></div>
+  <div class="cd"><h3>تشجيع الطلاب</h3><p class="s">درس الأسبوع ونقاط مضاعفة</p>
+    ${lab("درس الأسبوع (رابط الدرس)")}<div class="row"><input class="fi" id="fl" dir="ltr" placeholder="https://…/#/lesson/…" value="${esc(st.featured||"")}" ${dis}><button class="btn p" id="flSave" ${dis}>حفظ</button><button class="btn" id="flDel" ${dis}>إزالة</button></div>
+    ${lab("نقاط مضاعفة لحد يوم")}<div class="row"><input class="fi" id="x2" type="date" value="${esc(st.x2Until||"")}" ${dis}><button class="btn p" data-set="x2Until" data-from="x2" ${dis}>حفظ</button><button class="btn" data-clear="x2Until" ${dis}>إيقاف</button></div>
+    <p class="note">النقاط المضاعفة بتتحسب من وقت ما الطالب يفتح المنصة.</p></div></div>`;
 }
 
 /* ---------- الإشعارات (تُنشر عبر ملف notices.js) ---------- */
@@ -583,7 +614,21 @@ function bind(){
   on("[data-sid]", r => r.onclick = () => { S.sel = r.dataset.sid; render(); });
   on("[data-f]", b => b.onclick = () => { S.filter = b.dataset.f; render(); });
   on("[data-sw]", b => b.onclick = () => { const k = b.dataset.sw; setSetting({[k]: !S.settings[k]}, k + " = " + (!S.settings[k])); });
-  const ap = $("#ap"); if (ap) ap.onclick = () => { const v = $("#an").value.trim(); if (!v) return toast("اكتب الإعلان أولًا"); setSetting({announcement:v}, "نشر إعلان"); };
+  const ap = $("#ap"); if (ap) ap.onclick = () => { const v = $("#an").value.trim(); if (!v) return toast("اكتب الإعلان أولًا");
+    setSetting({announcement:v, annTarget:$("#anT").value, annType:$("#anY").value, annFrom:$("#anF").value, annTo:$("#anU").value}, "نشر إعلان"); };
+  const lid = v => { v = String(v || "").trim(); const m = v.match(/lesson\/([^/?#\s]+)/); return m ? decodeURIComponent(m[1]) : v.replace(/^#?\/?/, ""); };
+  on("[data-og],[data-os]", b => b.onclick = () => b.classList.toggle("on"));
+  on("[data-set]", b => b.onclick = () => { const k = b.dataset.set, v = ($("#" + b.dataset.from).value || "").trim(); setSetting({[k]: v}, k + " = " + v); });
+  on("[data-clear]", b => b.onclick = () => setSetting({[b.dataset.clear]: ""}, "إيقاف " + b.dataset.clear));
+  const os = $("#offSave"); if (os) os.onclick = () => {
+    const og = [...document.querySelectorAll("[data-og].on")].map(x => x.dataset.og), oss = [...document.querySelectorAll("[data-os].on")].map(x => x.dataset.os);
+    const ol = $("#ol").value.split(/\n+/).map(lid).filter(Boolean).slice(0, 300);
+    setSetting({offGrades: og, offSubjects: oss, offLessons: ol, offMsg: $("#om").value.trim()}, "إخفاء محتوى: " + og.length + " صف، " + oss.length + " مادة، " + ol.length + " درس"); };
+  const exs = $("#exSave"); if (exs) exs.onclick = () => setSetting({examDate: $("#exD").value, examLabel: $("#exL").value.trim(), examCount: $("#exC").value ? +$("#exC").value : "", examTime: $("#exT").value === "" ? "" : +$("#exT").value}, "إعدادات امتحانات الترم");
+  const fls = $("#flSave"); if (fls) fls.onclick = () => { const v = lid($("#fl").value); if (!v) return toast("الصق رابط الدرس"); setSetting({featured: v}, "درس الأسبوع: " + v); };
+  const fld = $("#flDel"); if (fld) fld.onclick = () => setSetting({featured: ""}, "إزالة درس الأسبوع");
+  const pp = $("#pinPub"); if (pp) pp.onclick = () => { const t = $("#pt").value.trim(); if (!t) return toast("اكتب العنوان"); setSetting({pinTitle: t, pinBody: $("#pb").value.trim(), pinId: Date.now()}, "تثبيت إشعار: " + t); };
+  const pd = $("#pinDel"); if (pd) pd.onclick = () => setSetting({pinTitle: "", pinBody: "", pinId: ""}, "إزالة الإشعار المثبّت");
   const ac = $("#ac"); if (ac) ac.onclick = () => setSetting({announcement:""}, "إزالة الإعلان");
   const doBlock = async (sid, yes, k) => {
     if (!sid) return toast("اكتب المعرّف");

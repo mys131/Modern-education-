@@ -117,7 +117,8 @@
     return chosen;
   }
 
-  const pref = () => Object.assign({ count: 40, time: -1 }, lsGet(EXPREF, {}));
+  const ST = () => (typeof SETTINGS !== "undefined" && SETTINGS) || {};
+  const pref = () => Object.assign({ count: [20, 40, 60].indexOf(+ST().examCount) >= 0 ? +ST().examCount : 40, time: ST().examTime != null && ST().examTime !== "" ? +ST().examTime : -1 }, lsGet(EXPREF, {}));
   const timeFor = (p, count) => p.time >= 0 ? p.time : count * PER_Q;
   const minTxt = m => m === 0 ? "من غير وقت" : m >= 60 && m % 60 === 0 ? (m === 60 ? "ساعة" : m === 120 ? "ساعتين" : ar(m / 60) + " ساعات") : ar(m) + " دقيقة";
 

@@ -5,6 +5,35 @@
   window.mpReport = function () { return Promise.reject(new Error("tracking off")); };
   var cfg = window.FIREBASE_CONFIG;
   if (!cfg || !/^AIza/.test(cfg.apiKey || "")) return;
+  /* إعدادات الموقع (صيانة، إعلانات، إخفاء محتوى) لكل الزوار: قراءة بس من غير ما نبعت أي بيانات عن الزائر */
+  (function () {
+    function val(v) {
+      if (!v) return null;
+      if ("stringValue" in v) return v.stringValue;
+      if ("booleanValue" in v) return v.booleanValue;
+      if ("integerValue" in v) return +v.integerValue;
+      if ("doubleValue" in v) return v.doubleValue;
+      if ("timestampValue" in v) return v.timestampValue;
+      if ("arrayValue" in v) return (v.arrayValue.values || []).map(val);
+      if ("mapValue" in v) { var o = {}, f = v.mapValue.fields || {}; for (var k in f) o[k] = val(f[k]); return o; }
+      return null;
+    }
+    try {
+      fetch("https://firestore.googleapis.com/v1/projects/" + encodeURIComponent(cfg.projectId) + "/databases/(default)/documents/settings/site?key=" + encodeURIComponent(cfg.apiKey), { credentials: "omit", referrerPolicy: "no-referrer" })
+        .then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          if (!j || !j.fields) return;
+          var s = {}; for (var k in j.fields) s[k] = val(j.fields[k]);
+          window.SITE_SETTINGS = s;
+          if (typeof window.onSettings === "function") window.onSettings(s);
+          if (s.maintenance && !document.getElementById("mpMaint")) {
+            var d = document.createElement("div"); d.id = "mpMaint";
+            d.style.cssText = "position:fixed;inset:0;z-index:9999;background:#f4f7ff;color:#14213d;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+            d.innerHTML = '<div><h1 style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:0 0 8px">نعود قريبًا</h1><p style="margin:0;color:#4a5878;line-height:1.8">الموقع تحت الصيانة الآن. شكرًا لصبرك.</p></div>';
+            (document.body ? Promise.resolve() : new Promise(function (r) { document.addEventListener("DOMContentLoaded", r); })).then(function () { document.body.appendChild(d); });
+          }
+        }).catch(function () {});
+    } catch (e) {}
+  })();
   if (navigator.doNotTrack === "1" || window.doNotTrack === "1") return;
   window.mpCanTrack = true;
 
@@ -84,7 +113,7 @@
     if (b && (!until || until > new Date())) overlay("تم تعليق الوصول",
       "تم إيقاف الوصول من هذا الجهاز" + (until ? " حتى " + until.toLocaleDateString("ar-OM", { day: "numeric", month: "long", year: "numeric" }) : "") + "." +
       (b.reason ? " السبب: " + String(b.reason).slice(0, 140) + "." : "") + " تواصل مع المسؤول إن كان هذا بالخطأ.");
-    else if (s.maintenance) overlay("نعود قريبًا", "الموقع تحت الصيانة الآن. شكرًا لصبرك.");
+    else if (s.maintenance && !document.getElementById("mpMaint")) overlay("نعود قريبًا", "الموقع تحت الصيانة الآن. شكرًا لصبرك.");
   }).catch(function () {});
   }
 

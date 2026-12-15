@@ -237,6 +237,12 @@
   .score b{display:block;font-family:var(--f-display);font-weight:900;font-size:3rem;line-height:1.2;color:var(--accent)}
   .score span{color:var(--muted)}
 
+  .hmsg{margin:12px 20px 0;padding:12px 14px;border-radius:16px;background:var(--gold-soft);color:var(--on-gold);font-weight:700;line-height:1.7}
+  .hpin{position:relative;margin:12px 20px 0;padding:14px 16px 14px 44px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--btn);line-height:1.7}
+  .hpin p{margin:4px 0 0;color:var(--muted)}
+  .hpin .x{position:absolute;inset-inline-end:auto;left:6px;top:6px;width:36px;height:36px;border:0;background:none;font-size:1.4rem;color:var(--muted);cursor:pointer}
+  .hfeat{display:flex;flex-direction:column;gap:2px;margin:12px 20px 0;padding:14px 16px;border-radius:16px;background:var(--btn);color:#fff;text-decoration:none}
+  .hfeat b{font-size:1.1rem}
   #banner{max-width:520px;margin:0 auto;padding:10px 16px;background:var(--gold);color:var(--on-gold);font-weight:700;text-align:center;border-radius:0 0 18px 18px}
   .legal{max-width:60ch}
   .legal h2{font-family:var(--f-display);font-weight:900;font-size:1.15rem;margin:22px 0 4px;color:var(--accent)}
@@ -605,9 +611,38 @@ const termName = t => t == 2 ? "الفصل الثاني" : "الفصل الأو�
 const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
 let SETTINGS = window.SITE_SETTINGS || {};
 const EXAM_DATE_DEFAULT = "2026-12-25"; // بداية امتحانات الترم الأول لو لوحة التحكم مفيهاش تاريخ
+/* تحكم المشرف (settings/site): إخفاء صف/مادة/درس، أقسام، أزرار، إعلانات بميعاد ولجمهور معيّن */
+const OFF = {
+  grade: g => !!g && (SETTINGS.offGrades || []).indexOf(g) >= 0,
+  subj: s => !!s && (SETTINGS.offSubjects || []).indexOf(s) >= 0,
+  lesson: id => !!id && (SETTINGS.offLessons || []).indexOf(id) >= 0,
+  any(l) { return !!l && (this.grade(l.grade) || this.subj(l.subject) || this.lesson(l.id)); }
+};
+const ROLE_NOW = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
+const ptsX = () => { const u = SETTINGS.x2Until ? new Date(SETTINGS.x2Until + "T23:59:59") : null; return u && !isNaN(u) && u >= new Date() ? 2 : 1; };
+function offView(msg){
+  document.title = SITE.name;
+  view.innerHTML = `<div class="u-wel" style="min-height:70vh;justify-content:center;text-align:center;align-items:center">
+    <div style="font-size:3rem" aria-hidden="true">🛠️</div><h1>${esc(msg || "متوقف مؤقتًا")}</h1>
+    <p>${esc(SETTINGS.offMsg || "بنحدّث المحتوى ده دلوقتي، وهيرجع قريب إن شاء الله.")}</p>
+    <a class="u-btn" href="#/" style="min-width:200px">الرئيسية</a></div>`;
+}
+function annVisible(){
+  const s = SETTINGS; if (!s.announcement) return false;
+  const now = new Date(), from = s.annFrom ? new Date(s.annFrom + "T00:00:00") : null, to = s.annTo ? new Date(s.annTo + "T23:59:59") : null;
+  if (from && !isNaN(from) && now < from) return false;
+  if (to && !isNaN(to) && now > to) return false;
+  const t = s.annTarget || "";
+  if (!t) return true;
+  if (t === "teacher" || t === "student") return (ROLE_NOW() || "student") === t;
+  return PREF.load().grade === t;
+}
 function applySettings(){
   const b = document.getElementById("banner");
-  if (SETTINGS.announcement) { b.textContent = SETTINGS.announcement; b.hidden = false; } else { b.hidden = true; }
+  if (annVisible()) {
+    const C = { warn: ["#c02f3a", "#fff"], eid: ["#1aa260", "#fff"], info: ["", ""] }[SETTINGS.annType || "info"] || ["", ""];
+    b.textContent = SETTINGS.announcement; b.style.background = C[0]; b.style.color = C[1]; b.hidden = false;
+  } else { b.hidden = true; }
 }
 window.onSettings = s => {
   SETTINGS = s || {}; applySettings();
@@ -630,6 +665,7 @@ function barHtml(title){
   return `<div class="bar patterned"><button onclick="history.length>1?history.back():(location.hash='')" aria-label="رجوع">→</button><h2>${esc(title)}</h2></div>`;
 }
 function openChat(){
+  if (SETTINGS.chatOff) { toast("الشات متوقف مؤقتًا. جرّب بعدين."); return; }
   if (typeof Tawk_API.maximize === "function") { try { Tawk_API.maximize(); return; } catch (e) {} }
   Tawk_API.onLoad = function(){ try { Tawk_API.maximize(); } catch (e) {} };
   toast("جارٍ فتح الشات…");
@@ -745,14 +781,14 @@ function home(){
     ? { k: "كمّل من حيث وقفت", t: last.title, m: subjOf(last.subject).name + " · " + gradeOf(last.grade).name, h: "#/lesson/" + last.id, pct: (function(){ try { const p = (JSON.parse(localStorage.getItem("mp_pos_v1") || "{}") || {})[last.id]; if (!p || !p.total) return -1; return p.done ? 100 : Math.max(0, Math.min(99, Math.round(p.t / p.total * 100))); } catch (e) { return -1; } })() }
     : { k: "ابدأ الآن", t: "اختر أول درس لك", m: "من " + GRADES[0].name + " إلى " + GRADES[GRADES.length - 1].name, h: "#/grades" };
   const have = new Set(LESSONS.map(l => l.subject));
-  const subs = SUBJECTS.filter(s => have.has(s.id)).map(s => {
+  const subs = SUBJECTS.filter(s => have.has(s.id) && !OFF.subj(s.id)).map(s => {
     const u = SUBJ_UI[s.id] || SUBJ_UI._;
     const pc = myG && window.UI && UI.pct ? UI.pct(myG, s.id) : -1;
     return `<a class="sub" href="#/subject/${esc(s.id)}"><span class="si" style="background:${u.bg};color:${u.fg}">${sv(u.ic)}</span>${esc(s.name)}${pc >= 0 ? `<span class="spct" role="progressbar" aria-label="خلصت ${pc}٪ من ${esc(s.name)}" aria-valuenow="${pc}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pc}%"></i></span><small class="spn">خلصت ${ar(pc)}٪</small>` : ""}</a>`;
   }).join("");
   const tiles = [
-    window.EXAMS && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
-    window.EXAMS && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
+    window.EXAMS && !SETTINGS.hideExams && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
+    window.EXAMS && !SETTINGS.hideSummaries && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
     hasDiff && ["o", "bars", esc(modeTitle("diff")), "اختر مستواك", "#/diff"],
     hasTests && ["p", "check", esc(SITE.quizLabel || "اختبارات"), "نهاية الوحدات", "#/tests"],
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
@@ -780,12 +816,20 @@ function home(){
     <a class="cont" href="${esc(cont.h)}"><span class="d1"></span><span class="d2"></span>
       <span class="cr"><span class="ct"><small>${esc(cont.k)}</small><b>${esc(cont.t)}</b><small>${esc(cont.m)}</small></span><span class="play">${sv("play")}</span></span>${cont.pct >= 0 ? `<span class="cbar" role="progressbar" aria-label="تقدّمك في الدرس" aria-valuenow="${cont.pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${cont.pct}%"></i></span><small class="cpct">${cont.pct >= 100 ? "أنهيت مشاهدة الدرس" : "شاهدت " + ar(cont.pct) + "٪"}</small>` : ""}</a>
     ${countdown}
+    ${(() => { const out = [];
+      if (SETTINGS.homeMsg) out.push(`<div class="hmsg">${esc(SETTINGS.homeMsg)}</div>`);
+      let pc = ""; try { pc = localStorage.getItem("mp_pin_closed") || ""; } catch (e) {}
+      if (SETTINGS.pinTitle && String(SETTINGS.pinId || "") !== pc) out.push(`<div class="hpin"><button type="button" class="x" id="pinX" aria-label="إغلاق">×</button><b>📌 ${esc(SETTINGS.pinTitle)}</b>${SETTINGS.pinBody ? `<p>${esc(SETTINGS.pinBody)}</p>` : ""}</div>`);
+      const F = SETTINGS.featured && byId(SETTINGS.featured);
+      if (F && F.grade && !OFF.any(F)) out.push(`<a class="hfeat" href="#/lesson/${esc(F.id)}"><small>⭐ درس الأسبوع</small><b>${esc(F.title)}</b><small>${esc(subjOf(F.subject).name)} · ${esc(gradeOf(F.grade).name)}</small></a>`);
+      if (ptsX() === 2) out.push(`<div class="hmsg" style="background:#d7f5e4;color:#0b3a22">🎉 النقاط مضاعفة دلوقتي${SETTINGS.x2Until ? " لحد " + esc(new Date(SETTINGS.x2Until + "T12:00:00").toLocaleDateString("ar-OM", { day: "numeric", month: "long" })) : ""}!</div>`);
+      return out.join(""); })()}
     ${(() => { const a = accGet(); if (!a) return ""; const T = [];
       if (a.ok && (a.role === "driver" || a.role === "principal")) T.push(["o", "bus", "الباص المدرسي", a.role === "driver" ? "ابدأ رحلتك" : "تتبّع كل الباصات", "#/bus"]);
       if (a.role === "principal") T.push(["p", "user", "حسابات المدرسة", "المعلمون وحسابات الباصات", "#/school"]);
       else T.push(["b", "user", "حسابي", ROLE_AR[a.role] || "", "#/school"]);
       return `<div class="sh"><b>مدرستي${a.school ? " · " + esc(a.school) : ""}</b></div><div class="qt2">${T.map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("")}</div>`; })()}
-    ${window.UI && UI.role && UI.role() === "teacher" ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
+    ${window.UI && UI.role && UI.role() === "teacher" && !SETTINGS.prepOff ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
     <div class="sh"><b>موادي</b><a href="#/grades">عرض الكل</a></div>
     <div class="subs" role="list" aria-label="موادي">${subs}</div>
     <div class="qt2">${tiles}</div>
@@ -794,6 +838,7 @@ function home(){
     <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a></p></div>
   </main>`;
   $("#shareBtn").onclick = share;
+  { const px = document.getElementById("pinX"); if (px) px.onclick = () => { try { localStorage.setItem("mp_pin_closed", String(SETTINGS.pinId || "")); } catch (e) {} px.parentNode.remove(); }; }
   paintTheme();
   $("#themeBtn").onclick = cycleTheme;
   const qi = $("#q"), sr = $("#sres");
@@ -1407,6 +1452,8 @@ function privacy(){
     <h2>موافقتك</h2>
     <p>لا نسجّل أي شيء قبل أن تضغط «أوافق» في الشريط الذي يظهر عند أول زيارة. وإذا كان عمرك أقل من ١٨ سنة فنطلب منك الرجوع إلى وليّ أمرك قبل الموافقة. وإذا اخترت «لا أوافق» فيبقى الموقع يعمل بكل دروسه ولا نسجّل شيئًا.</p>
     <p><button type="button" id="mpreset" style="font:700 1rem Tajawal,sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--btn);cursor:pointer">تغيير اختيارك</button></p>
+    <h2>إعدادات الموقع</h2>
+    <p>عند فتح المنصة يقرأ المتصفح إعدادات الموقع العامة (مثل وضع الصيانة والإعلانات) من خدمة Firebase التابعة لـ Google. هذه قراءة فقط ولا نرسل فيها أي بيانات عنك، لكن خوادم Google ترى عنوان الاتصال كأي موقع تفتحه.</p>
     <h2>الحساب بجوجل (اختياري)</h2>
     <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ اسمك ولا صورتك. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يُطلب تأكيد موافقة وليّ الأمر قبل الدخول. تستطيع في أي وقت تسجيل الخروج، أو مسح نسختك من النت من «حسابي ← امسح بياناتي».</p>
     <h2>ما الذي يُحفظ على جهازك فقط؟</h2>
@@ -1541,12 +1588,12 @@ const PG = {
     let g = this.d.goal;
     if (!g || g.day !== t) g = this.d.goal = { day: t, lesson: false, quiz: false, paid: false };
     g[kind] = true;
-    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.d.pts += 10; return true; }
+    if (g.lesson && g.quiz && !g.paid) { g.paid = true; this.d.pts += 10 * ptsX(); return true; }
     return false;
   },
   visit(id){
     const first = !this.d.opened[id];
-    if (first) { this.d.opened[id] = 1; this.d.pts += 2; }
+    if (first) { this.d.opened[id] = 1; this.d.pts += 2 * ptsX(); }
     this.d.lastLesson = id;
     this.touch();
     const bonus = this.goalTick("lesson");
@@ -1560,6 +1607,7 @@ const PG = {
     const perfect = o.total > 0 && o.score === o.total;
     let gain = Math.max(0, o.score - prev.s) * 5;
     if (perfect && !prev.p) gain += 10;
+    gain *= ptsX();
     this.d.best[o.key] = { s: Math.max(prev.s, o.score), p: prev.p || perfect };
     this.d.pts += gain; this.touch();
     const bonus = this.goalTick("quiz");
@@ -1854,6 +1902,12 @@ function route(){
     else grades(mode);
     return;
   }
+  applySettings();
+  { const L = ["lesson", "run", "test", "print"].indexOf(p) >= 0 ? (byId(a) || byId(b)) : null;
+    if (L && OFF.any(L)) { offView(OFF.lesson(L.id) ? "الدرس ده متوقف مؤقتًا" : "المحتوى ده متوقف مؤقتًا"); return; }
+    if ((p === "grade" && OFF.grade(a)) || (p === "list" && (OFF.grade(a) || OFF.subj(b))) || (p === "subject" && OFF.subj(a))) { offView("المحتوى ده متوقف مؤقتًا"); return; }
+    if ((p === "exams" && SETTINGS.hideExams) || ((p === "summaries" || p === "summary") && SETTINGS.hideSummaries)) { offView(p === "exams" ? "اختبارات الترم متوقفة مؤقتًا" : "الملخصات متوقفة مؤقتًا"); return; }
+    if ((p === "prep" && SETTINGS.prepOff) || (p === "login" && SETTINGS.accountsOff)) { offView(p === "prep" ? "قسم التحضيرات متوقف مؤقتًا" : "الدخول بالحساب متوقف مؤقتًا"); return; } }
   if (window.UI && UI.route(p, a, b, c)) {}
   else if (window.EXAMS && EXAMS.route(p, a, b, c, parts[4])) {}
   else if (p === "me") meView(a);
