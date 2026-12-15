@@ -145,7 +145,7 @@ const ago = d => { const s = Math.max(0,(Date.now()-d)/1000); return s<60?"ال�
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2200); }
 
 const S = { user:null, role:null, events:[], adminLog:[], admins:[], blocked:new Set(), settings:{}, tab:"overview", filter:"all", sel:null, err:"", db:null, auth:null };
-const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
+const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["points","النقاط والحسابات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
 const canEdit = () => S.role === "owner" || S.role === "editor";
 
 /* ---------- Firebase ---------- */
@@ -250,7 +250,7 @@ function shell(){
 }
 function render(){
   const m = $("#main");
-  const f = {overview, insights, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
+  const f = {overview, insights, points, students, log: logTab, manage, controls, notices: noticesTab, schools: schoolsTab}[S.tab];
   m.innerHTML = f();
   bind();
 }
@@ -344,6 +344,59 @@ function insights(){
     <div class="cd"><h3>أسهل الدروس</h3><p class="s">أعلى نسبة إجابات صحيحة</p>${list(easy, r => line(esc(tt(r.k)), ar(r.p) + "٪", ar(r.n) + " محاولة"))}</div>
   </div>
   <p class="note">كل الأرقام مجهولة: لا أسماء ولا بريد إلكتروني. الزائر الذي رفض الإحصاءات غير محسوب.</p>`;
+}
+/* ---------- النقاط والحسابات: حسابات جوجل فقط (التقدّم بدون حساب على جهاز الطالب وحده) ---------- */
+const PADK = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const pj = (s, d) => { try { const x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
+const streakOf = days => { const set = new Set(days || []), c = new Date(); c.setHours(12, 0, 0, 0); if (!set.has(PADK(c))) c.setDate(c.getDate() - 1); let n = 0; while (set.has(PADK(c))) { n++; c.setDate(c.getDate() - 1); } return n; };
+const accName = uid => "حساب " + ar(String(parseInt(String(uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000));
+async function loadUsers(){
+  const snap = await S.db.collection("users").limit(1000).get();
+  S.users = snap.docs.map(x => { const o = x.data() || {}, d = o.d || {}, p = pj(d.mp_progress_v1, {}), pr = pj(d.mp_prefs_v1, {});
+    return { uid: x.id, raw: o, p, pts: +p.pts || 0, streak: streakOf(p.days), wrong: (p.wrong || []).length, notes: (p.notes || []).length,
+      opened: Object.keys(p.opened || {}).length, badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; })
+    .sort((a, b) => b.pts - a.pts);
+}
+function points(){
+  if (!S.users) return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>حسابات جوجل فقط</p></div></div><div class="cd"><div class="empty">${S.usersErr ? esc(S.usersErr) : "جارٍ التحميل…"}</div></div>`;
+  const U = S.users, sel = U.find(u => u.uid === S.usel) || null, ed = canEdit() ? "" : "disabled";
+  const stu = U.filter(u => u.role === "student");
+  const rows = U.length ? `<div class="tw"><table><thead><tr><th>#</th><th>الحساب</th><th>النوع</th><th>الصف</th><th>النقاط</th><th>السلسلة</th><th>دروس</th><th>أخطاء</th><th>آخر حفظ</th></tr></thead><tbody>${U.map((u, i) =>
+    `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(u.pts)}</b></td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
+  let side = `<div class="cd"><div class="empty">اختر حسابًا من الجدول للتحكم فيه</div></div>`;
+  if (sel) side = `<div class="cd"><h3 style="margin:0">${accName(sel.uid)}</h3><div style="font-size:.8rem;color:var(--muted)">${sel.role === "teacher" ? "معلّم" : "طالب"}${sel.grade ? " · " + esc(gName(sel.grade)) : ""}${sel.g ? " · وليّ الأمر وافق" : ""}</div>
+    <div style="margin-top:10px"><div class="kv"><span>النقاط</span><span>${ar(sel.pts)}</span></div><div class="kv"><span>السلسلة</span><span>${ar(sel.streak)} يوم</span></div><div class="kv"><span>الشارات</span><span>${ar(sel.badges)}</span></div><div class="kv"><span>دروس مفتوحة</span><span>${ar(sel.opened)}</span></div><div class="kv"><span>أسئلة غلط محفوظة</span><span>${ar(sel.wrong)}</span></div><div class="kv"><span>مذكرات</span><span>${ar(sel.notes)}</span></div></div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">النقاط</p>
+    <div class="row"><input class="fi" id="uPts" type="number" min="0" max="100000" value="${sel.pts}" ${ed} aria-label="النقاط"><button class="btn p" data-uact="pts" ${ed}>حفظ</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn" data-uact="add" data-n="10" ${ed}>+١٠</button><button class="btn" data-uact="add" data-n="50" ${ed}>+٥٠</button><button class="btn" data-uact="add" data-n="-10" ${ed}>−١٠</button></div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">السلسلة (أيام متتالية حتى اليوم)</p>
+    <div class="row"><input class="fi" id="uStr" type="number" min="0" max="365" value="${sel.streak}" ${ed} aria-label="السلسلة"><button class="btn p" data-uact="streak" ${ed}>حفظ</button></div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">مسح</p>
+    <div class="row"><button class="btn" data-uact="wrong" ${ed}>مسح الأخطاء المحفوظة</button><button class="btn" data-uact="badges" ${ed}>مسح الشارات</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn" data-uact="reset" ${ed} style="color:#c02f3a">تصفير كل التقدّم</button><button class="btn" data-uact="del" ${ed} style="color:#c02f3a">حذف بيانات الحساب</button></div>
+    <p class="note">التعديل يظهر عند الطالب أول ما يفتح المنصة وهو متصل بالإنترنت. كل تعديل يُسجَّل في سجل الإدارة.</p></div>`;
+  return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>${ar(U.length)} حساب جوجل · ${ar(stu.length)} طالب · ${ar(U.length - stu.length)} معلّم. التقدّم بدون حساب محفوظ على جهاز الطالب فقط ولا يظهر هنا.</p></div><button class="btn" id="uRf">تحديث</button></div>
+    <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div>${side}</div>`;
+}
+async function userAct(act, n){
+  const u = S.users.find(x => x.uid === S.usel); if (!u) return;
+  const p = JSON.parse(JSON.stringify(u.p || {})), d = Object.assign({}, u.raw.d || {});
+  let what = "";
+  if (act === "pts") { const v = Math.max(0, Math.min(100000, Math.round(+$("#uPts").value || 0))); p.pts = v; what = "النقاط = " + v; }
+  else if (act === "add") { p.pts = Math.max(0, (+p.pts || 0) + n); what = "النقاط " + (n > 0 ? "+" : "") + n; }
+  else if (act === "streak") { const v = Math.max(0, Math.min(365, Math.round(+$("#uStr").value || 0))); const set = new Set((p.days || []).filter(k => { const t = new Date(); t.setDate(t.getDate() - v - 1); return k < PADK(t); }));
+    for (let i = 0; i < v; i++) { const t = new Date(); t.setDate(t.getDate() - i); set.add(PADK(t)); } p.days = [...set].sort().slice(-400); what = "السلسلة = " + v; }
+  else if (act === "wrong") { if (!confirm("مسح كل الأسئلة الغلط المحفوظة لهذا الحساب؟")) return; p.wrong = []; what = "مسح الأخطاء"; }
+  else if (act === "badges") { if (!confirm("مسح كل الشارات؟")) return; p.badges = {}; what = "مسح الشارات"; }
+  else if (act === "reset") { if (!confirm("تصفير كل تقدّم هذا الحساب؟ لا يمكن التراجع.")) return; Object.keys(p).forEach(k => delete p[k]); Object.assign(p, { pts: 0, days: [], badges: {}, best: {}, opened: {}, notes: [], wrong: [] }); delete d.mp_pos_v1; delete d.mp_exam_v1; what = "تصفير التقدّم"; }
+  else if (act === "del") { if (!confirm("حذف بيانات هذا الحساب من النت؟ ما على جهاز الطالب يبقى.")) return;
+    try { await S.db.collection("users").doc(u.uid).delete(); S.users = S.users.filter(x => x !== u); S.usel = null; await logAdmin("حذف بيانات حساب", accName(u.uid)); toast("تم الحذف"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
+    render(); return; }
+  d.mp_progress_v1 = JSON.stringify(p);
+  const body = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) body.g = true;
+  try { await S.db.collection("users").doc(u.uid).set(body); await logAdmin("تعديل حساب", accName(u.uid) + " · " + what); toast("تم الحفظ");
+    await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
+  render();
 }
 /* ---------- التبويبات ---------- */
 function overview(){
@@ -522,6 +575,10 @@ function bind(){
   nlBind(); scBind();
   const rf = $("#rf"); if (rf) rf.onclick = async () => { rf.disabled = true; try { await loadAll(); toast("تم التحديث"); } catch(e){ toast("تعذّر التحديث"); } render(); };
   const csv = $("#csv"); if (csv) csv.onclick = exportCsv;
+  on("[data-uid]", r => r.onclick = () => { S.usel = r.dataset.uid; render(); });
+  on("[data-uact]", b => b.onclick = () => userAct(b.dataset.uact, +(b.dataset.n || 0)));
+  const urf = $("#uRf"); if (urf) urf.onclick = async () => { urf.disabled = true; S.users = null; S.usersErr = ""; S.usersBusy = true; render(); try { await loadUsers(); } catch (e) { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; } S.usersBusy = false; render(); };
+  if (S.tab === "points" && !S.users && !S.usersBusy && !S.usersErr) { S.usersBusy = true; S.usersErr = ""; loadUsers().catch(() => { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; S.users = null; }).then(() => { S.usersBusy = false; if (S.users || S.usersErr) render(); }); }
   const mo = $("#more"); if (mo) mo.onclick = async () => { mo.disabled = true; mo.textContent = "جارٍ التحميل…"; try { await loadMore(); toast("تم تحميل " + ar(S.events.length) + " حدث"); } catch (e) { toast("تعذّر التحميل"); } render(); };
   on("[data-sid]", r => r.onclick = () => { S.sel = r.dataset.sid; render(); });
   on("[data-f]", b => b.onclick = () => { S.filter = b.dataset.f; render(); });

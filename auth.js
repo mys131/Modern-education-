@@ -129,6 +129,7 @@
       var L = snap(), h = hash(JSON.stringify(L)), S = J(ls.get(SYNC), null);
       if (!doc.exists) { try { if (window.track) track("signup", { kind: ls.get("mp_role") === "teacher" ? "teacher" : "student" }); } catch (e) {} return push(L); }
       var c = doc.data() || {}, C = c.d || {};
+      if (c.force) { apply(C); return push(snap()).then(function () { return "pulled"; }); }   // تعديل من المشرف: نسخة النت تكسب
       if (S && S.at === c.at) return h !== S.h ? push(L) : null;          // ما حدش غيّر على النت
       if (S && h === S.h) { apply(C); ls.set(SYNC, JSON.stringify({ at: c.at, h: hash(JSON.stringify(snap())) })); return "pulled"; } // الجهاز ده ما اتغيّرش
       var M = merge(L, C); apply(M); return push(M).then(function () { return "pulled"; });
