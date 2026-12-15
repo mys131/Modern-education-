@@ -1,0 +1,172 @@
+/* حساب اختياري بجوجل: يحفظ تقدّم الطالب أو اختيارات المعلّم على النت ويرجّعها على أي جهاز.
+   لا يُحمَّل Firebase إلا لو الزائر داس «الدخول بجوجل» أو كان داخل قبل كده.
+   في قاعدة البيانات: users/{uid} = { v, d: {مفتاح: نص}, at, g, t } فقط — لا اسم ولا إيميل ولا صورة.
+   (الإيميل يبقى عند Firebase Auth نفسه لأنه وسيلة الدخول.) */
+(function () {
+  var cfg = window.FIREBASE_CONFIG;
+  var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
+  var got = {};
+  function js(src) {
+    return got[src] || (got[src] = new Promise(function (res, rej) {
+      var s = document.createElement("script"); s.src = src; s.onload = res;
+      s.onerror = function () { delete got[src]; rej(new Error("load " + src)); };
+      document.head.appendChild(s);
+    }));
+  }
+  var appP = null;
+  /* محمّل مشترك مع tracker.js عشان مكتبة Firebase ما تتحمّلش مرتين */
+  window.mpFbApp = function () {
+    if (!appP) appP = js(SDK + "firebase-app-compat.js").then(function () { return js(SDK + "firebase-firestore-compat.js"); })
+      .then(function () { if (!firebase.apps.length) firebase.initializeApp(cfg); return firebase; });
+    appP.catch(function () { appP = null; });
+    return appP;
+  };
+  if (!cfg || !/^AIza/.test(cfg.apiKey || "")) { window.ACC = null; return; }
+
+  var KEYS = ["mp_progress_v1", "mp_pos_v1", "mp_prefs_v1", "mp_role", "mp_teach", "mp_welcomed", "mp_exam_v1", "mp_exam_pref_v1", "mp_theme"];
+  var ls = {
+    get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  };
+  var J = function (s, d) { try { var x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
+  function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h) + ":" + s.length; }
+
+  /* لقطة من بيانات الجهاز (من غير الاسم) */
+  function snap() {
+    var o = {};
+    KEYS.forEach(function (k) {
+      var v = ls.get(k); if (v == null) return;
+      if (k === "mp_prefs_v1") { var p = J(v, {}); delete p.name; v = JSON.stringify(p); }
+      o[k] = v;
+    });
+    return o;
+  }
+  function apply(o) {
+    KEYS.forEach(function (k) {
+      if (o[k] == null) return;
+      var v = o[k];
+      if (k === "mp_prefs_v1") { var p = J(v, {}), mine = J(ls.get(k), {}); if (mine.name) p.name = mine.name; v = JSON.stringify(p); }
+      ls.set(k, v);
+    });
+    try { if (typeof PREF !== "undefined") PREF.d = null; if (typeof PG !== "undefined") PG.load(); } catch (e) {}
+  }
+
+  /* دمج بيانات جهازين: نقاط أكبر، أيام وشارات ودروس مفتوحة مجمّعة، أحسن نتيجة لكل نشاط */
+  function maxObj(a, b) {
+    var o = {}, k;
+    for (k in b) o[k] = b[k];
+    for (k in a) {
+      var x = a[k], y = o[k];
+      if (typeof x === "number" && typeof y === "number") o[k] = Math.max(x, y);
+      else if (x && y && typeof x === "object" && typeof y === "object" && !Array.isArray(x)) o[k] = maxObj(x, y);
+      else if (x === true || y === true) o[k] = true;
+      else o[k] = x;
+    }
+    return o;
+  }
+  function byId(a, b, key) {
+    var seen = {}, out = [];
+    a.concat(b).forEach(function (x) { var id = x && (x[key] != null ? x[key] : JSON.stringify(x)); if (!seen[id]) { seen[id] = 1; out.push(x); } });
+    return out;
+  }
+  function merge(L, C) {
+    var o = {}, k;
+    KEYS.forEach(function (k) {
+      var a = L[k], b = C[k];
+      if (a == null || b == null) { if (a != null || b != null) o[k] = a != null ? a : b; return; }
+      if (k === "mp_progress_v1") {
+        var x = J(a, {}), y = J(b, {}), m = {};
+        m.pts = Math.max(+x.pts || 0, +y.pts || 0);
+        m.days = Array.from(new Set([].concat(y.days || [], x.days || []))).sort().slice(-400);
+        m.badges = maxObj(x.badges || {}, y.badges || {});
+        m.best = {};
+        [y.best || {}, x.best || {}].forEach(function (bb) { for (var q in bb) { var p = m.best[q] || { s: 0, p: false }; m.best[q] = { s: Math.max(p.s || 0, bb[q].s || 0), p: !!(p.p || bb[q].p) }; } });
+        m.opened = maxObj(x.opened || {}, y.opened || {});
+        m.notes = byId(x.notes || [], y.notes || [], "id");
+        m.wrong = byId(x.wrong || [], y.wrong || [], "ts").slice(-60);
+        m.last = x.last || y.last || null; m.lastLesson = x.lastLesson || y.lastLesson || ""; m.goal = x.goal || y.goal || null;
+        o[k] = JSON.stringify(m);
+      } else if (k === "mp_pos_v1") {
+        var px = J(a, {}), py = J(b, {}), pm = {};
+        for (var i in py) pm[i] = py[i];
+        for (i in px) { var u = px[i], w = pm[i]; pm[i] = !w || u.done || (!w.done && (u.t || 0) >= (w.t || 0)) ? u : w; }
+        o[k] = JSON.stringify(pm);
+      } else if (k === "mp_exam_v1") o[k] = JSON.stringify(maxObj(J(a, {}), J(b, {})));
+      else o[k] = a;   // باقي الاختيارات: الجهاز الحالي يكسب
+    });
+    return o;
+  }
+
+  var st = { user: null, status: "off", last: 0, err: "" };
+  var SYNC = "mp_sync";
+  function changed() { try { if (typeof window.onAccChange === "function") window.onAccChange(st); } catch (e) {} }
+  var authP = null;
+  function loadAuth() {
+    if (!authP) authP = window.mpFbApp().then(function () { return js(SDK + "firebase-auth-compat.js"); }).then(function () {
+      var a = firebase.auth();
+      a.onAuthStateChanged(function (u) {
+        st.user = u ? { uid: u.uid, email: u.email || "" } : null;
+        if (u) { ls.set("mp_auth", "1"); sync(); }
+        else { ls.set("mp_auth", null); st.status = "off"; changed(); }
+      });
+      return a;
+    });
+    authP.catch(function () { authP = null; });
+    return authP;
+  }
+  function docRef() { return firebase.firestore().collection("users").doc(st.user.uid); }
+  function push(o) {
+    var at = Date.now(), body = { v: 1, d: o, at: at, t: firebase.firestore.FieldValue.serverTimestamp() };
+    if (ls.get("mp_guard") === "1") body.g = true;
+    return docRef().set(body).then(function () { ls.set(SYNC, JSON.stringify({ at: at, h: hash(JSON.stringify(o)) })); });
+  }
+  var busy = null;
+  function sync() {
+    if (!st.user) return Promise.resolve();
+    if (busy) return busy;
+    st.status = "sync"; changed();
+    busy = docRef().get().then(function (doc) {
+      var L = snap(), h = hash(JSON.stringify(L)), S = J(ls.get(SYNC), null);
+      if (!doc.exists) return push(L);
+      var c = doc.data() || {}, C = c.d || {};
+      if (S && S.at === c.at) return h !== S.h ? push(L) : null;          // ما حدش غيّر على النت
+      if (S && h === S.h) { apply(C); ls.set(SYNC, JSON.stringify({ at: c.at, h: hash(JSON.stringify(snap())) })); return "pulled"; } // الجهاز ده ما اتغيّرش
+      var M = merge(L, C); apply(M); return push(M).then(function () { return "pulled"; });
+    }).then(function (r) {
+      st.status = "ok"; st.last = Date.now(); st.err = ""; busy = null; changed();
+      if (r === "pulled" && typeof window.route === "function") { try { window.route(); } catch (e) {} }
+    }, function (e) {
+      st.status = "err"; st.err = (e && e.code) || "err"; busy = null; changed();
+    });
+    return busy;
+  }
+
+  window.ACC = {
+    state: function () { return st; },
+    on: function () { return ls.get("mp_auth") === "1"; },
+    signIn: function () {
+      return loadAuth().then(function (a) {
+        var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
+        return a.signInWithPopup(p).catch(function (e) {
+          if (e && (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment")) return a.signInWithRedirect(p);
+          throw e;
+        });
+      }).then(function () { return sync(); });
+    },
+    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); }); },
+    /* يمسح نسخة النت بس؛ اللي على الجهاز يفضل */
+    wipe: function () {
+      if (!st.user) return Promise.reject(new Error("no user"));
+      return docRef().delete().then(function () { ls.set(SYNC, null); ls.set("mp_guard", null); return window.ACC.signOut(); });
+    },
+    sync: sync
+  };
+
+  if (window.ACC.on()) loadAuth().catch(function () { st.status = "err"; changed(); });
+  setInterval(function () {
+    if (!st.user || busy) return;
+    var S = J(ls.get(SYNC), null);
+    if (!S || hash(JSON.stringify(snap())) !== S.h) sync();
+  }, 30000);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && st.user) { var S = J(ls.get(SYNC), null); if (!S || hash(JSON.stringify(snap())) !== S.h) sync(); } });
+})();

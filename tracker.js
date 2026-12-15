@@ -36,8 +36,9 @@
 
   var SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
   function load(src) { return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
-  var dbp = load(SDK + "firebase-app-compat.js").then(function () { return load(SDK + "firebase-firestore-compat.js"); })
-    .then(function () { firebase.initializeApp(cfg); return firebase.firestore(); });
+  var dbp = (window.mpFbApp ? window.mpFbApp() : load(SDK + "firebase-app-compat.js").then(function () { return load(SDK + "firebase-firestore-compat.js"); })
+    .then(function () { if (!firebase.apps.length) firebase.initializeApp(cfg); }))
+    .then(function () { return firebase.firestore(); });
   dbp.catch(function () {});
 
   function overlay(title, text) {

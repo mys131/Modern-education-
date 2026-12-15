@@ -227,6 +227,17 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 .u-pill.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .u-tbox{padding:14px;border-radius:14px;background:var(--paper);font-size:.95rem;line-height:1.7}
 .u-tbox a{font-weight:800;color:var(--accent)}
+.u-gbtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:56px;border-radius:16px;border:2px solid var(--line);background:#fff;color:#1f1f1f;font:inherit;font-weight:800;font-size:1.05rem;text-decoration:none;cursor:pointer}
+.u-gbtn:disabled{opacity:.6}
+.u-guard{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--surface);line-height:1.7;cursor:pointer}
+.u-guard:has(input:checked){border-color:var(--btn)}
+.u-guard input{flex:none;width:24px;height:24px;margin:2px 0 0;accent-color:var(--btn)}
+.u-guard small{color:var(--muted)}
+.u-btn2{background:transparent!important;color:var(--accent)!important;box-shadow:inset 0 0 0 2px var(--line)!important}
+.u-acc{margin-top:14px;padding:16px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);display:flex;flex-direction:column;gap:12px}
+.u-acc.soft{background:var(--paper);box-shadow:none}
+.u-acc small{color:var(--muted);line-height:1.7}
+.u-btn2s{flex:1;min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
 .u-wel input[type=text]{height:54px;border-radius:16px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:1.05rem;background:var(--surface);color:var(--ink)}
 .u-badges{display:flex;gap:10px}
 .u-badges > *{flex:1;min-width:0;border-radius:18px;box-shadow:inset 0 0 0 1.5px var(--line);background:var(--surface);padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.78rem;font-weight:700;line-height:1.35;color:var(--ink);text-decoration:none}
@@ -317,7 +328,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       `<a href="${x[1]}"${x[0] === active ? ' class="on" aria-current="page"' : ""}>${sv(x[3])}${x[2]}</a>`).join("") + `</nav>`);
   }
   const NAV_OF = { "": "home", grades: "lessons", grade: "lessons", list: "lessons", subject: "lessons", exams: "exams", summaries: "summaries", summary: "summaries",
-    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home" };
+    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home", login: "account" };
 
   /* ---------- أول مرة: طالب ولا معلّم، ثم الصف أو المواد، ثم الاسم ---------- */
   const role = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
@@ -340,7 +351,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
           ${rc("student", IC_STU, "أنا طالب", "أذاكر دروسي، وأحل الأنشطة والاختبارات، وأتابع إنجازاتي.")}
           ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}</div>
         <div style="flex:1"></div>
-        <button class="u-btn" id="wNext">التالي</button></div>`;
+        <button class="u-btn" id="wNext">التالي</button>
+        ${window.ACC && !ACC.on() ? `<div style="text-align:center;font-size:.98rem;margin-top:-4px">عندك حساب؟ <a href="#/login" style="font-weight:800;color:var(--accent)">ادخل بجوجل</a></div>` : ""}</div>`;
       view.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
         try { localStorage.setItem("mp_role", b.dataset.r); } catch (e) {}
         view.querySelectorAll("[data-r]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
@@ -401,6 +413,61 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       location.hash = tea ? "#/prep" : "#/";
     };
   }
+
+  /* ---------- الدخول بجوجل (اختياري) ---------- */
+  const GLOGO = '<svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.8 6C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z"/><path fill="#FBBC05" d="M10.5 28.7c-.5-1.4-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.8-6z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.5-5.8c-2.1 1.4-4.9 2.3-8.4 2.3-6.3 0-11.6-4.2-13.5-9.9l-7.8 6C6.6 42.6 14.6 48 24 48z"/></svg>';
+  const gBtn = id => `<button type="button" class="u-gbtn" id="${id}">${GLOGO}الدخول بحساب جوجل</button>`;
+  const LOGIN_ERR = { "auth/popup-closed-by-user": "قفلت نافذة جوجل قبل ما تختار حسابك.", "auth/cancelled-popup-request": "قفلت نافذة جوجل قبل ما تختار حسابك.",
+    "auth/network-request-failed": "مفيش اتصال بالنت. جرّب تاني.", "auth/unauthorized-domain": "الدخول مش متفعّل على الموقع ده لسه.", "permission-denied": "دخلت، بس الحفظ على النت لسه مش متفعّل." };
+  function doLogin(btn, after) {
+    btn.disabled = true;
+    ACC.signIn().then(() => {
+      const s = ACC.state();
+      if (s.status === "err") { toast(LOGIN_ERR[s.err] || "دخلت، بس تعذّر الحفظ دلوقتي. هنحاول تاني لوحدنا."); }
+      else toast("تمام! تقدّمك بقى محفوظ على النت");
+      after();
+    }, e => { btn.disabled = false; toast(LOGIN_ERR[e && e.code] || "تعذّر الدخول. جرّب تاني."); });
+  }
+  function login() {
+    document.title = "احفظ تقدّمك · " + SITE.name;
+    if (!window.ACC) { location.replace("#/account"); return; }
+    if (ACC.on()) { location.replace("#/account"); return; }
+    const tea = role() === "teacher";
+    view.innerHTML = `<div class="u-wel">
+      <div class="steps"><div></div><a href="#/" onclick="if(history.length>1){history.back();return false}">رجوع</a></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h1>احفظ تقدّمك</h1><p>${tea ? "ادخل بحساب جوجل عشان موادك وصفوفك تتحفظ، وتلاقيها على أي جهاز." : "ادخل بحساب جوجل عشان نقاطك ودروسك وغلطاتك تتحفظ، وتلاقيها لو فتحت من موبايل تاني."}</p></div>
+      <div class="u-tbox"><b>هنحفظ:</b> ${tea ? "موادك وصفوفك، وتقدّمك لو ذاكرت." : "تقدّمك في الدروس، النقاط والشارات، الغلطات والمذكرات، وصفّك."}<br><b>مش هنحفظ:</b> اسمك ولا صورتك ولا رقمك ولا مكانك.</div>
+      ${tea ? "" : `<label class="u-guard"><input type="checkbox" id="lgG"><span><b>وليّ أمري موافق</b><br><small>لو عمرك أقل من ١٨ سنة، خلّي بابا أو ماما يوافقوا قبل ما تدخل.</small></span></label>`}
+      ${gBtn("lgGo")}
+      <div style="flex:1"></div>
+      <a class="u-btn u-btn2" href="#/" id="lgSkip">كمّل من غير حساب</a></div>`;
+    const go = document.getElementById("lgGo");
+    go.onclick = () => {
+      const g = document.getElementById("lgG");
+      if (g && !g.checked) { toast("لازم وليّ أمرك يوافق الأول"); g.focus(); return; }
+      try { if (g) localStorage.setItem("mp_guard", "1"); } catch (e) {}
+      doLogin(go, () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} location.hash = w ? "#/" : "#/welcome"; });
+    };
+    document.getElementById("lgSkip").onclick = () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.hash = "#/welcome"; return false; } };
+  }
+  /* كارت الحساب في «حسابي» */
+  function accCard() {
+    if (!window.ACC) return "";
+    if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
+    const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
+    const dot = s.status === "err" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
+    const msg = s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
+      <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
+      <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;
+  }
+  function accBind() {
+    const o = document.getElementById("acOut"), d = document.getElementById("acDel");
+    if (o) o.onclick = () => ACC.signOut().then(() => { toast("خرجت. تقدّمك لسه على الجهاز ده"); account(); }, () => toast("تعذّر الخروج. جرّب تاني."));
+    if (d) d.onclick = () => { if (!confirm("نمسح نسخة تقدّمك اللي على النت؟ اللي على الجهاز ده هيفضل.")) return;
+      ACC.wipe().then(() => { toast("اتمسحت بياناتك من النت"); account(); }, () => toast("تعذّر المسح. جرّب تاني.")); };
+  }
+  window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
 
   /* ---------- قسم التحضيرات (للمعلّم) — قسم فاضي لحد ما المالك يحدد محتواه ---------- */
   function prep() {
@@ -527,6 +594,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
     view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
       <div class="set-card"><span class="set-av" aria-hidden="true">${esc(nm ? nm.charAt(0) : "؟")}</span><div class="f"><b class="u-nm">${nm ? esc(nm) : "حسابي"}</b><small style="color:var(--muted)">${sub0}</small></div></div>
+      ${accCard()}
       <div style="margin-top:14px">${pcardHtml(true)}</div>
       ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
       <div class="list" style="margin-top:16px">
@@ -543,6 +611,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
         ${r("#/privacy", "shield", "سياسة الخصوصية", "")}
       </div><div style="height:16px"></div></div>`;
+    accBind();
   }
 
   /* ---------- غلطاتي ---------- */
@@ -644,6 +713,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         return false;
       }
       if (p === "welcome") { welcome(a); return true; }
+      if (p === "login") { login(); return true; }
       if (p === "prep") { if (role() !== "teacher") { location.replace("#/"); return true; } prep(); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }

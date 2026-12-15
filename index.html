@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://*.tawk.to; frame-src https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://*.tawk.to; frame-src https://modern-platform-4b948.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2457d6">
 <title>المنصة الحديثة</title>
@@ -489,6 +489,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
+<script src="auth.js?v=1"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -1405,6 +1406,8 @@ function privacy(){
     <h2>موافقتك</h2>
     <p>لا نسجّل أي شيء قبل أن تضغط «أوافق» في الشريط الذي يظهر عند أول زيارة. وإذا كان عمرك أقل من ١٨ سنة فنطلب منك الرجوع إلى وليّ أمرك قبل الموافقة. وإذا اخترت «لا أوافق» فيبقى الموقع يعمل بكل دروسه ولا نسجّل شيئًا.</p>
     <p><button type="button" id="mpreset" style="font:700 1rem Tajawal,sans-serif;padding:8px 18px;border-radius:999px;border:2px solid var(--btn);background:transparent;color:var(--btn);cursor:pointer">تغيير اختيارك</button></p>
+    <h2>الحساب بجوجل (اختياري)</h2>
+    <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ اسمك ولا صورتك. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يُطلب تأكيد موافقة وليّ الأمر قبل الدخول. تستطيع في أي وقت تسجيل الخروج، أو مسح نسختك من النت من «حسابي ← امسح بياناتي».</p>
     <h2>ما الذي يُحفظ على جهازك فقط؟</h2>
     <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. هذه البيانات لا تُرسل إلينا، وتستطيع حذفها من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
     <h2>ما الذي لا نسجّله؟</h2>
@@ -1873,7 +1876,7 @@ function route(){
   else if (p === "subject" && a) subjectView(a);
   else home();
   if (window.UI) {
-    const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "search", "notices", "summary", "bus"].indexOf(p) >= 0
+    const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
       || (p === "review" && a) || (p === "exams" && c) || (p === "summaries" && c);
     if (!hide && !view.querySelector(".tabnav")) UI.navMount(UI.navKey(p) || "home");
     return;
