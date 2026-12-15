@@ -644,7 +644,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         return false;
       }
       if (p === "welcome") { welcome(a); return true; }
-      if (p === "prep") { prep(); return true; }
+      if (p === "prep") { if (role() !== "teacher") { location.replace("#/"); return true; } prep(); return true; }
       if (p === "search") { search(a); return true; }
       if (p === "account") { account(); return true; }
       if (p === "review") { review(a, b); return true; }
