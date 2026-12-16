@@ -335,6 +335,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   const teachGet = () => { const t = lsGet("mp_teach", {}); return { subjects: Array.isArray(t.subjects) ? t.subjects : [], grades: Array.isArray(t.grades) ? t.grades : [] }; };
   const RIC = d => `<svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   const IC_STU = RIC('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>');
+  const IC_PAR = RIC('<circle cx="9" cy="7" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1"/><circle cx="17.5" cy="10" r="2.5"/><path d="M15.5 20v-.5a4.5 4.5 0 0 1 6.5-4"/>');
   const IC_TEA = RIC('<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4"/><path d="M7 9h6M7 12h4"/>');
   const wSteps = (k, link, txt) => `<div class="steps"><div>${[1, 2, 3].map(i => `<i${i <= k ? ' class="on"' : ""}></i>`).join("")}</div>${link}</div>`;
   const wHead = (k, h, p) => `<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:.9rem;font-weight:700;color:var(--accent)">الخطوة ${ar(k)} من ${ar(3)}</span><h1>${h}</h1><p>${p}</p></div>`;
@@ -349,7 +350,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${wHead(1, "أهلًا بيك! إنت مين؟", "اختار عشان نجهّزلك المنصة على قدّك. تقدر تغيّر اختيارك بعدين من حسابي.")}
         <div style="display:flex;flex-direction:column;gap:14px" role="group" aria-label="إنت مين؟">
           ${rc("student", IC_STU, "أنا طالب", "أذاكر دروسي، وأحل الأنشطة والاختبارات، وأتابع إنجازاتي.")}
-          ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}</div>
+          ${rc("teacher", IC_TEA, "أنا معلّم", "أجهّز أوراق عمل واختبارات لفصلي، وأوصل لحساب مدرستي.")}
+          ${window.GUARD ? rc("guardian", IC_PAR, "أنا ولي أمر", "أتابع مستوى ولدي أو بنتي بكود الربط اللي في حسابهم.") : ""}</div>
         <div style="flex:1"></div>
         <button class="u-btn" id="wNext">التالي</button>
         ${window.ACC && !ACC.on() && !SETTINGS.accountsOff ? `<div style="text-align:center;font-size:.98rem;margin-top:-4px">عندك حساب؟ <a href="#/login" style="font-weight:800;color:var(--accent)">ادخل بجوجل</a></div>` : ""}</div>`;
@@ -359,7 +361,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       });
       document.getElementById("wNext").onclick = () => {
         const r = role();
-        if (!r) { toast("اختار: طالب ولا معلّم"); return; }
+        if (!r) { toast(window.GUARD ? "اختار: طالب ولا معلّم ولا ولي أمر" : "اختار: طالب ولا معلّم"); return; }
+        if (r === "guardian") { try { localStorage.setItem("mp_welcomed", "1"); } catch (e) {} track("welcome_done", { kind: "guardian" }); location.hash = "#/guardian"; return; }
         location.hash = r === "teacher" ? "#/welcome/teach" : "#/welcome/grade";
       };
       return;
@@ -478,8 +481,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (!window.ACC || (SETTINGS.accountsOff && !ACC.on())) return "";
     if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
     const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
-    const dot = s.status === "err" || s.status === "frozen" || s.status === "devlock" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
-    const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    const dot = s.status === "err" || s.status === "frozen" || s.status === "devlock" ? "#d93025" : s.status === "ok" || s.status === "guard" ? "#1aa260" : "#f2a600";
+    const msg = s.status === "guard" ? "داخل بحساب ولي الأمر" : s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
     return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
       <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
       ${s.user && s.user.uid ? `<small>رقم حسابك: <b style="letter-spacing:1px">${ar(parseInt(String(s.user.uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000)}</b> · ابعته للمسؤول لو احتجت مساعدة</small>` : ""}
@@ -615,7 +618,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.title = "حسابي · " + SITE.name;
     const P = PREF.load(), nm = P.name.trim(), a = accGet();
     const gname = P.grade ? esc(gradeOf(P.grade).name) : "لسه مااخترتش";
-    const sub0 = role() === "teacher" ? "معلّم" : gname;
+    const sub0 = role() === "teacher" ? "معلّم" : role() === "guardian" ? "ولي أمر" : gname;
+    const ROLE_NAME = { teacher: "معلّم", guardian: "ولي أمر" };
     const r = (h, ic, t, sub, end) => `<a class="setrow" href="${h}">${sv(ic)}<b>${t}${sub ? `<small>${sub}</small>` : ""}</b>${end || ""}</a>`;
     const cnt = n => `<span class="u-cnt">${ar(n)}</span>`;
     view.innerHTML = `<div class="bar patterned"><h2>حسابي</h2></div><div class="page">
@@ -624,7 +628,9 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       ${accCard()}
       <div style="margin-top:14px">${pcardHtml(true)}</div>
       ${typeof goalHTML === "function" ? `<div class="mplan" style="margin-top:16px"><b>خطتك النهاردة</b>${goalHTML()}</div>` : ""}
+      ${window.GUARD && role() === "guardian" ? `<div class="list" style="margin-top:16px">${r("#/guardian", "user", "متابعة أولادي", "تقدّمهم ونتايجهم بكود الربط")}</div>` : ""}
       <div class="list" style="margin-top:16px">
+        ${window.GUARD && role() !== "guardian" && role() !== "teacher" ? r("#/link", "user", "ربط ولي الأمر", "بابا أو ماما يتابعوا تقدّمك بكود") : ""}
         ${r("#/me", "star", "إنجازاتي", "الشارات والسلسلة والمستويات")}
         ${r("#/review", "refresh", "أسئلة غلطت فيها", "", cnt(PG.d.wrong.length))}
         ${r("#/notes", "book", "مذكراتي وملاحظاتي", "", cnt(PG.d.notes.length))}
@@ -632,7 +638,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       </div>
       <div class="list" style="margin-top:16px">
         ${role() === "teacher" ? (SETTINGS.prepOff ? "" : r("#/prep", "book", "قسم التحضيرات", "")) + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}
-        ${r("#/welcome", "user", "نوع الحساب", role() === "teacher" ? "معلّم" : "طالب")}
+        ${r("#/welcome", "user", "نوع الحساب", ROLE_NAME[role()] || "طالب")}
         ${r("#/settings", "gear", "الإعدادات", "الاسم، الصوت، الاهتزاز، التثبيت، مسح التقدّم")}
         ${r("#/school", "user", a ? esc(a.name || "حساب المدرسة") : "دخول المدارس والمعلمين", a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "")}
         ${window.mpCanTrack ? r("#/suggest", "help", "اقترح فكرة", "رأيك بيوصل لإدارة المنصة") : ""}

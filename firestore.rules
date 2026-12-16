@@ -1,0 +1,185 @@
+// قواعد Firestore كاملة لمنصة التعليم الحديث (مع متابعة ولي الأمر).
+// الطريقة: Firebase Console ← Firestore Database ← Rules، امسح كل اللي في الصندوق، والصق الملف ده كله، واضغط Publish.
+// مبنية على آخر نسخة قواعد اتكتبت لك (قفل الجهاز، ١٥ ديسمبر ٢٠٢٦)، ومضاف عليها:
+//   ١) قسم «متابعة ولي الأمر» (روابط الكود وصفحة ولي الأمر)
+//   ٢) نوع الحدث 'guardian_link' في الإحصاءات
+// لو كنت غيّرت حاجة في القواعد بنفسك بعد ١٥ ديسمبر، قارنها قبل ما تمسح.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function adminDoc() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function role()     { return adminDoc().data.role; }
+    function canEdit()  { return isAdmin() && role() in ['owner', 'editor']; }
+    function isOwner()  { return isAdmin() && role() == 'owner'; }
+    function canReports() { return isAdmin() && role() in ['owner', 'editor', 'reports']; }
+    function lim(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
+
+    // الأحداث: أي زائر يكتب حدثًا بصيغة محددة فقط، والقراءة للمشرفين فقط
+    match /events/{id} {
+      allow create: if request.resource.data.keys().hasOnly(
+          ['t','type','sid','path','lesson','level','kind','msg','score','total','tz','country','dev','br'])
+        && request.resource.data.type in ['view','lesson_open','quiz_done','share','error','report','welcome_done','exam_start','exam_done','signup',
+            'video_start','video_done','installed','search','suggest','rate','survey','admin_denied','dev_block','guardian_link']
+        && request.resource.data.sid is string && request.resource.data.sid.size() <= 40
+        && request.resource.data.t == request.time
+        && lim(request.resource.data, 'path', 120) && lim(request.resource.data, 'lesson', 120)
+        && lim(request.resource.data, 'level', 20) && lim(request.resource.data, 'kind', 20)
+        && lim(request.resource.data, 'msg', 120) && lim(request.resource.data, 'tz', 40)
+        && lim(request.resource.data, 'country', 4) && lim(request.resource.data, 'dev', 12)
+        && lim(request.resource.data, 'br', 20)
+        && (!('score' in request.resource.data) || (request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100))
+        && (!('total' in request.resource.data) || (request.resource.data.total is int && request.resource.data.total >= 0 && request.resource.data.total <= 100));
+      allow read: if isAdmin();
+      allow update, delete: if false;
+    }
+
+    // إعدادات الموقع: الجميع يقرأ، المالك والمحرر يعدلان
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if canEdit();
+    }
+
+    // الأجهزة المحظورة: الجهاز يقرأ مستنده فقط، والمشرفون يقرؤون الكل
+    match /blocked/{sid} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow write: if canEdit();
+    }
+
+    // المشرفون: كل مشرف يقرأ مستنده، والمالك يدير الباقي
+    match /admins/{uid} {
+      allow get: if signedIn() && (request.auth.uid == uid || isOwner());
+      allow list: if isOwner();
+      allow write: if isOwner();
+    }
+
+    // سجل إجراءات الإدارة: يُضاف فقط ولا يُعدّل ولا يُحذف
+    match /adminLog/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.by == request.auth.token.email;
+      allow update, delete: if false;
+    }
+
+    // حساب الطالب أو المعلّم: صاحبه يقرأ ويكتب مستنده بس، والمشرفون يشوفون، والمالك والمحرر يعدّلون النقاط
+    match /users/{uid} {
+      function mine()  { return signedIn() && request.auth.uid == uid; }
+      function shape() { return request.resource.data.keys().hasOnly(['v','d','at','g','t','force','msg','frozen']); }
+      // الحساب المتجمّد أو المحظور ما يقدرش يكتب في مستنده (المشرف بس)
+      function free()  { return resource.data.get('frozen', false) != true && !exists(/databases/$(database)/documents/blocked/$(uid)); }
+      // ربط الحساب بجهاز واحد: كل حفظ لازم يبعت «إثبات» في نفس اللحظة، وبصمته تطابق الجهاز المربوط
+      function devOk() {
+        return !exists(/databases/$(database)/documents/users/$(uid)/lock/dev)
+          || (getAfter(/databases/$(database)/documents/users/$(uid)/proof/p).data.at == request.time
+              && hashing.sha256(getAfter(/databases/$(database)/documents/users/$(uid)/proof/p).data.k).toHexString().lower()
+                 == get(/databases/$(database)/documents/users/$(uid)/lock/dev).data.h);
+      }
+      function lockShape() {
+        return request.resource.data.keys().hasOnly(['h','at','n'])
+          && request.resource.data.h is string && request.resource.data.h.size() == 64
+          && request.resource.data.at == request.time && lim(request.resource.data, 'n', 40)
+          && getAfter(/databases/$(database)/documents/devices/$(request.resource.data.h)).data.u == request.auth.uid;
+      }
+      allow read: if mine() || isAdmin();
+      allow create: if mine() && shape() && !exists(/databases/$(database)/documents/blocked/$(uid)) && devOk();
+      allow update: if ((mine() && free() && devOk()) || canEdit()) && shape();
+      allow delete: if mine() || canEdit();
+
+      // الجهاز المربوط: يتنقل لجهاز جديد مرة كل ٣٠ يوم، والمشرف بس يفكّه
+      match /lock/{d} {
+        allow read: if mine() || isAdmin();
+        allow create: if mine() && d == 'dev' && lockShape();
+        allow update: if mine() && d == 'dev' && lockShape() && request.time > resource.data.at + duration.value(30, 'd');
+        allow delete: if canEdit();
+      }
+      // الإثبات: محدش يقدر يقراه
+      match /proof/{p} {
+        allow read: if false;
+        allow write: if mine() && p == 'p' && request.resource.data.keys().hasOnly(['k','at'])
+          && request.resource.data.k is string && request.resource.data.k.size() <= 64 && request.resource.data.at == request.time;
+      }
+    }
+
+    // كل جهاز عليه حساب واحد
+    match /devices/{h} {
+      allow get: if signedIn();
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['u','at'])
+        && request.resource.data.u == request.auth.uid && request.resource.data.at == request.time;
+      allow update: if false;
+      allow delete: if canEdit();
+    }
+
+    // البلاغات والاقتراحات اللي اتحلّت: المشرفون يشوفون، والمالك والمحرر و«بلاغات فقط» يعلّمون
+    match /reportsDone/{id} {
+      allow read: if isAdmin();
+      allow write: if canReports();
+    }
+
+    // ===== بداية: متابعة ولي الأمر =====
+    function gSigned() { return request.auth != null; }
+    function gMe() { return request.auth.uid; }
+
+    match /links/{code} {
+      allow get: if gSigned();
+      allow list: if false;
+      allow create: if gSigned()
+        && code.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['kid', 'n', 'g', 'at'])
+        && request.resource.data.kid == gMe()
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 10
+        && request.resource.data.g is string && request.resource.data.g.size() <= 4;
+      allow delete: if gSigned() && resource.data.kid == gMe();
+      allow update: if gSigned() && (
+        // الطالب: يصلّح العدد بس
+        (resource.data.kid == gMe()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'g'])
+          && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 10)
+        ||
+        // ولي الأمر: يزوّد واحد بس، في نفس الحفظ اللي بيضيف فيه نفسه للطالب
+        (resource.data.kid != gMe()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+          && resource.data.n < 10
+          && request.resource.data.n == resource.data.n + 1
+          && !exists(/databases/$(database)/documents/users/$(resource.data.kid)/guardians/$(gMe()))
+          && existsAfter(/databases/$(database)/documents/users/$(resource.data.kid)/guardians/$(gMe())))
+      );
+    }
+
+    match /users/{kid}/guardians/{gid} {
+      allow get, list: if gSigned() && (gMe() == kid || gMe() == gid);
+      allow create: if gSigned() && gMe() == gid && gid != kid
+        && request.resource.data.keys().hasOnly(['c', 'at', 'em', 'ok'])
+        && request.resource.data.ok == true
+        && request.resource.data.at == request.time
+        && request.resource.data.em is string && request.resource.data.em.size() <= 80
+        && request.resource.data.c is string
+        && get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.kid == kid
+        && getAfter(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n == get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n + 1;
+      allow update: if false;
+      allow delete: if gSigned() && (gMe() == kid || gMe() == gid);
+    }
+
+    match /users/{kid}/share/{doc} {
+      allow get: if gSigned() && (gMe() == kid || exists(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe())));
+      allow list: if false;
+      allow write: if gSigned() && gMe() == kid && doc == 'sum';
+    }
+
+    match /users/{kid}/meta/link {
+      allow read, write: if gSigned() && gMe() == kid;
+    }
+
+    match /guardians/{gid}/kids/{kid} {
+      allow get, list: if gSigned() && gMe() == gid;
+      allow create: if gSigned() && gMe() == gid
+        && request.resource.data.keys().hasOnly(['at'])
+        && existsAfter(/databases/$(database)/documents/users/$(kid)/guardians/$(gid));
+      allow update: if false;
+      allow delete: if gSigned() && (gMe() == gid || gMe() == kid);
+    }
+    // ===== نهاية: متابعة ولي الأمر =====
+  }
+}

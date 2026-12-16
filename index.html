@@ -495,7 +495,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=1"></script>
+<script src="auth.js?v=2"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -584,7 +584,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=2667ab219f"></script>
 <!-- data:end -->
 <script src="exams.js?v=5" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=4" onerror="window.UI=null"></script>
+<script src="ui.js?v=5" onerror="window.UI=null"></script>
+<script src="guardian.js?v=1"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -1640,7 +1641,7 @@ const PG = {
   },
   visit(id){
     const first = !this.d.opened[id];
-    if (first) { this.d.opened[id] = 1; this.gain(2); }
+    if (first) { this.d.opened[id] = Date.now(); this.gain(2); }   // وقت أول فتح: ولي الأمر يشوف دروس الأسبوع الجديدة
     this.d.lastLesson = id;
     this.touch();
     const bonus = this.goalTick("lesson");
