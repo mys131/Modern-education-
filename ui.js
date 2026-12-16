@@ -482,6 +482,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
     return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
       <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
+      ${s.user && s.user.uid ? `<small>رقم حسابك: <b style="letter-spacing:1px">${ar(parseInt(String(s.user.uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000)}</b> · ابعته للمسؤول لو احتجت مساعدة</small>` : ""}
       <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;
   }
   function accBind() {
