@@ -1,0 +1,85 @@
+// قواعد Firestore لمتابعة ولي الأمر بكود الربط (guardian.js).
+//
+// مهم: ده مش ملف القواعد كله. القواعد الحالية بتاعة الموقع موجودة في Firebase Console بس، ومش في المشروع.
+// الطريقة: Firebase Console ← Firestore Database ← Rules، وانسخ الجزء اللي تحت (من «بداية» لـ«نهاية»)
+// والصقه جوّه   match /databases/{database}/documents { ... }   اللي عندك، جنب القواعد الموجودة،
+// من غير ما تمسح أي حاجة. بعدها اضغط Publish.
+// القواعد دي بتضيف مسارات جديدة بس، وما بتغيّرش أي مسار موجود (users/{uid} نفسه، devices، events، admins...).
+//
+// اللي بتسمح بيه:
+//   links/{code}                الطالب بس يعمل كوده ويغيّره. أي حد داخل بجوجل يقدر يقرا كود واحد لو عارفه،
+//                               لكن ما يقدرش يعرض كل الأكواد. ولي الأمر يزوّد العدد n بواحد بس وقت ما يربط، و١٠ بالكتير.
+//   users/{kid}/guardians/{gid} ولي الأمر يضيف نفسه بكود صحيح بس، والطالب أو ولي الأمر يشيلوه.
+//   users/{kid}/share/sum       الملخص: الطالب يكتبه، والطالب وأولياء أمره المربوطين بس يقروه.
+//   users/{kid}/meta/link       الكود الحالي: الطالب بس.
+//   guardians/{gid}/kids/{kid}  قائمة ولي الأمر: هو بس يقراها، والطالب يقدر يشيل نفسه منها.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===== بداية: متابعة ولي الأمر =====
+    function gSigned() { return request.auth != null; }
+    function gMe() { return request.auth.uid; }
+
+    match /links/{code} {
+      allow get: if gSigned();
+      allow list: if false;
+      allow create: if gSigned()
+        && code.matches('^[A-HJKMNP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['kid', 'n', 'g', 'at'])
+        && request.resource.data.kid == gMe()
+        && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 10
+        && request.resource.data.g is string && request.resource.data.g.size() <= 4;
+      allow delete: if gSigned() && resource.data.kid == gMe();
+      allow update: if gSigned() && (
+        // الطالب: يصلّح العدد بس
+        (resource.data.kid == gMe()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n', 'g'])
+          && request.resource.data.n is int && request.resource.data.n >= 0 && request.resource.data.n <= 10)
+        ||
+        // ولي الأمر: يزوّد واحد بس، في نفس الحفظ اللي بيضيف فيه نفسه للطالب
+        (resource.data.kid != gMe()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+          && resource.data.n < 10
+          && request.resource.data.n == resource.data.n + 1
+          && !exists(/databases/$(database)/documents/users/$(resource.data.kid)/guardians/$(gMe()))
+          && existsAfter(/databases/$(database)/documents/users/$(resource.data.kid)/guardians/$(gMe())))
+      );
+    }
+
+    match /users/{kid}/guardians/{gid} {
+      allow get, list: if gSigned() && (gMe() == kid || gMe() == gid);
+      allow create: if gSigned() && gMe() == gid && gid != kid
+        && request.resource.data.keys().hasOnly(['c', 'at', 'em', 'ok'])
+        && request.resource.data.ok == true
+        && request.resource.data.at == request.time
+        && request.resource.data.em is string && request.resource.data.em.size() <= 80
+        && request.resource.data.c is string
+        && get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.kid == kid
+        && getAfter(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n == get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n + 1;
+      allow update: if false;
+      allow delete: if gSigned() && (gMe() == kid || gMe() == gid);
+    }
+
+    match /users/{kid}/share/{doc} {
+      allow get: if gSigned() && (gMe() == kid || exists(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe())));
+      allow list: if false;
+      allow write: if gSigned() && gMe() == kid && doc == 'sum';
+    }
+
+    match /users/{kid}/meta/link {
+      allow read, write: if gSigned() && gMe() == kid;
+    }
+
+    match /guardians/{gid}/kids/{kid} {
+      allow get, list: if gSigned() && gMe() == gid;
+      allow create: if gSigned() && gMe() == gid
+        && request.resource.data.keys().hasOnly(['at'])
+        && existsAfter(/databases/$(database)/documents/users/$(kid)/guardians/$(gid));
+      allow update: if false;
+      allow delete: if gSigned() && (gMe() == gid || gMe() == kid);
+    }
+    // ===== نهاية: متابعة ولي الأمر =====
+  }
+}

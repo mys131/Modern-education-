@@ -41,6 +41,8 @@
     try { history.replaceState(null, "", location.pathname + location.search + (ok && o.back ? o.back : "#/login")); } catch (e) { location.hash = "#/login"; }
     return { ok: ok, token: q.id_token, err: q.error || (ok ? "" : "auth/state") };
   })();
+  /* ولي الأمر: يدخل بجوجل بس، من غير نسخة تقدّم ولا قفل الجهاز الواحد (الصفحة بتاعته في guardian.js) */
+  function isG() { return ls.get("mp_role") === "guardian"; }
   function rnd() { var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h) + ":" + s.length; }
 
@@ -212,6 +214,7 @@
   var busy = null;
   function sync() {
     if (!st.user) return Promise.resolve();
+    if (isG()) { st.status = "guard"; changed(); return Promise.resolve(); }
     if (busy) return busy;
     st.status = "sync"; changed();
     busy = devCheck().then(function (d) { if (!d.ok) return { dev: d }; hideLock(); return docRef().get(); }).then(function (doc) {
@@ -251,7 +254,7 @@
         });
       }
       if (GCID) {
-        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: w ? "#/account" : "#/welcome" };
+        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: isG() ? "#/guardian" : w ? "#/account" : "#/welcome" };
         ls.set("mp_oauth", JSON.stringify(o));
         location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + [["client_id", GCID], ["redirect_uri", location.origin + location.pathname.replace(/index\.html$/, "")],
           ["response_type", "id_token"], ["scope", "openid email"], ["prompt", "select_account"], ["state", o.state], ["nonce", o.nonce]]
@@ -264,7 +267,8 @@
     /* يمسح نسخة النت بس؛ اللي على الجهاز يفضل */
     wipe: function () {
       if (!st.user) return Promise.reject(new Error("no user"));
-      return docRef().delete().then(function () { ls.set(SYNC, null); ls.set("mp_guard", null); return window.ACC.signOut(); });
+      var pre = window.GUARD && window.GUARD.cleanup ? window.GUARD.cleanup() : Promise.resolve();   // كود الربط والملخص والمرتبطين
+      return pre.then(function () { return docRef().delete(); }).then(function () { ls.set(SYNC, null); ls.set("mp_guard", null); return window.ACC.signOut(); });
     },
     sync: sync,
     moveHere: moveHere,
@@ -283,9 +287,9 @@
   else if (ls.get("mp_auth_pend") === "1") loadAuth().then(function (a) { return a.getRedirectResult(); }).then(function () { ls.set("mp_auth_pend", null); },
     function (e) { ls.set("mp_auth_pend", null); st.status = "err"; st.err = (e && e.code) || "err"; changed(); });
   setInterval(function () {
-    if (!st.user || busy || st.status === "devlock") return;
+    if (!st.user || busy || st.status === "devlock" || isG()) return;
     var S = J(ls.get(SYNC), null);
     if (!S || hash(JSON.stringify(snap())) !== S.h) sync();
   }, 30000);
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && st.user && st.status !== "devlock") { var S = J(ls.get(SYNC), null); if (!S || hash(JSON.stringify(snap())) !== S.h) sync(); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && st.user && st.status !== "devlock" && !isG()) { var S = J(ls.get(SYNC), null); if (!S || hash(JSON.stringify(snap())) !== S.h) sync(); } });
 })();
