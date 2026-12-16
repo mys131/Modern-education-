@@ -3,6 +3,7 @@
 // مبنية على آخر نسخة قواعد اتكتبت لك (قفل الجهاز، ١٥ ديسمبر ٢٠٢٦)، ومضاف عليها:
 //   ١) قسم «متابعة ولي الأمر» (روابط الكود وصفحة ولي الأمر)
 //   ٢) نوع الحدث 'guardian_link' في الإحصاءات
+//   ٣) مدة حفظ الزيارات ٩٠ يوم: خانة exp في الإحصاءات، والمالك بس يقدر يمسح الزيارات
 // لو كنت غيّرت حاجة في القواعد بنفسك بعد ١٥ ديسمبر، قارنها قبل ما تمسح.
 rules_version = '2';
 service cloud.firestore {
@@ -20,11 +21,13 @@ service cloud.firestore {
     // الأحداث: أي زائر يكتب حدثًا بصيغة محددة فقط، والقراءة للمشرفين فقط
     match /events/{id} {
       allow create: if request.resource.data.keys().hasOnly(
-          ['t','type','sid','path','lesson','level','kind','msg','score','total','tz','country','dev','br'])
+          ['t','exp','type','sid','path','lesson','level','kind','msg','score','total','tz','country','dev','br'])
         && request.resource.data.type in ['view','lesson_open','quiz_done','share','error','report','welcome_done','exam_start','exam_done','signup',
             'video_start','video_done','installed','search','suggest','rate','survey','admin_denied','dev_block','guardian_link']
         && request.resource.data.sid is string && request.resource.data.sid.size() <= 40
         && request.resource.data.t == request.time
+        // تاريخ الانتهاء (اللي قاعدة TTL بتمسح بيه) ما يزيدش عن ٩٠ يوم من دلوقتي
+        && (!('exp' in request.resource.data) || (request.resource.data.exp is timestamp && request.resource.data.exp <= request.time + duration.value(91, 'd')))
         && lim(request.resource.data, 'path', 120) && lim(request.resource.data, 'lesson', 120)
         && lim(request.resource.data, 'level', 20) && lim(request.resource.data, 'kind', 20)
         && lim(request.resource.data, 'msg', 120) && lim(request.resource.data, 'tz', 40)
@@ -33,7 +36,8 @@ service cloud.firestore {
         && (!('score' in request.resource.data) || (request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100))
         && (!('total' in request.resource.data) || (request.resource.data.total is int && request.resource.data.total >= 0 && request.resource.data.total <= 100));
       allow read: if isAdmin();
-      allow update, delete: if false;
+      allow update: if false;
+      allow delete: if isOwner();   // زر «امسح الزيارات الأقدم من ٩٠ يوم» في لوحة الإدارة
     }
 
     // إعدادات الموقع: الجميع يقرأ، المالك والمحرر يعدلان
