@@ -1,4 +1,4 @@
-/* إحصاءات مجهولة للمنصة (لا تبدأ إلا بعد موافقة الزائر أو وليّ أمره): لا اسم ولا IP ولا إيميل. معرّف عشوائي + الصفحة + النتيجة + الدولة من المنطقة الزمنية + نوع الجهاز. */
+/* إحصاءات مجهولة للمنصة (لا تبدأ إلا بعد موافقة الزائر أو وليّ أمره): لا اسم ولا IP ولا إيميل، وكل زيارة تتمسح بعد ٩٠ يوم. معرّف عشوائي + الصفحة + النتيجة + الدولة من المنطقة الزمنية + نوع الجهاز. */
 (function () {
   window.track = function () {};
   window.mpCanTrack = false;   // false: no Firebase config or «عدم التتبّع» is on, so nothing can be sent
@@ -79,6 +79,10 @@
     document.body.appendChild(d);
   }
 
+  /* تاريخ انتهاء الزيارة: بعد ٩٠ يوم. قاعدة TTL في Firestore على الخانة exp بتمسحها لوحدها بعدها */
+  var KEEP_DAYS = 90;
+  function EXP() { return firebase.firestore.Timestamp.fromMillis(Date.now() + KEEP_DAYS * 864e5); }
+
   var lastKey = "", lastAt = 0;
   window.track = function (type, data) {
     data = data || {};
@@ -87,7 +91,7 @@
     if (key === lastKey && now - lastAt < 2000) return;
     lastKey = key; lastAt = now;
     dbp.then(function (db) {
-      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
       ["path", "lesson", "level", "kind", "msg"].forEach(function (k) { if (data[k] != null) ev[k] = String(data[k]).slice(0, 120); });
       ["score", "total"].forEach(function (k) { if (typeof data[k] === "number") ev[k] = data[k]; });
       return db.collection("events").add(ev);
@@ -96,7 +100,7 @@
   /* بلاغ عن سؤال: يُرجع وعدًا يفشل إن لم يُحفظ، حتى لا نشكر الطالب على بلاغ لم يصل */
   window.mpReport = function (data) {
     return dbp.then(function (db) {
-      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
       ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, k === "level" ? 20 : 120); });
       if (data && data.kind) ev.kind = String(data.kind).slice(0, 20);
       return db.collection("events").add(ev);
@@ -105,7 +109,7 @@
   /* إرسال يرجّع وعد (اقتراح، تقييم درس، استبيان) عشان نقول للطالب «وصل» بس لو وصل فعلًا */
   window.mpSend = function (type, data) {
     return dbp.then(function (db) {
-      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
       ["path", "lesson", "level", "kind", "msg"].forEach(function (k) { if (data && data[k] != null && data[k] !== "") ev[k] = String(data[k]).slice(0, k === "kind" || k === "level" ? 20 : 120); });
       if (data && typeof data.score === "number") ev.score = Math.max(0, Math.min(100, Math.round(data.score)));
       return db.collection("events").add(ev);

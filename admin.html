@@ -248,9 +248,9 @@ function loginScreen(msg){
   };
 }
 function denied(){
-  // نسجّل محاولة الدخول من حساب مش مشرف (مرة واحدة في الجلسة) علشان المالك يشوفها
+  // نسجّل إن فيه محاولة دخول من حساب مش مشرف (مرة واحدة في الجلسة)، من غير إيميل ولا أي بيانات عن صاحبها
   try { if (S.db && S.user && !S.err && !sessionStorage.getItem("adm_den")) { sessionStorage.setItem("adm_den", "1");
-    S.db.collection("events").add({t: ts(), type: "admin_denied", sid: "admin", msg: String(S.user.email || S.user.uid).slice(0, 120)}).catch(() => {}); } } catch (e) {}
+    S.db.collection("events").add({t: ts(), exp: firebase.firestore.Timestamp.fromMillis(Date.now() + 90 * 864e5), type: "admin_denied", sid: "admin"}).catch(() => {}); } } catch (e) {}
   root.innerHTML = gate(`<h2 style="margin-top:18px;font-size:1.1rem">ليس لديك صلاحية</h2>
     <p class="note" style="font-size:.95rem">${esc(S.err || "هذا الحساب غير مضاف كمشرف. اطلب من المالك إضافته بالمعرّف التالي.")}</p>
     <label class="fl">البريد</label><div class="fi" dir="ltr" style="text-align:right;overflow-wrap:anywhere">${esc(S.user.email||"")}</div>
@@ -659,7 +659,9 @@ function manage(){
     <div class="kv"><span><span class="tg" style="background:#ffe9bd;color:#4a3000">عرض فقط</span></span><span>مشاهدة الإحصاءات والسجل</span></div>
     <div class="kv"><span><span class="tg" style="background:#c9d6fb;color:#14213d">إحصاءات فقط</span></span><span>نظرة عامة وإحصاءات بس</span></div>
     <div class="kv"><span><span class="tg" style="background:#ffd3de;color:#5a1030">بلاغات فقط</span></span><span>البلاغات والاقتراحات ويعلّم «اتحل»</span></div>
-    <h3 style="margin-top:18px">الأمان</h3><p class="note" style="margin-top:4px">القواعد في الخادم تمنع أي شخص غير مشرف من قراءة السجل، مهما فتح الصفحة. كل دخول وإجراء يُسجَّل باسم صاحبه.</p></div></div>`;
+    <h3 style="margin-top:18px">الأمان</h3><p class="note" style="margin-top:4px">القواعد في الخادم تمنع أي شخص غير مشرف من قراءة السجل، مهما فتح الصفحة. كل دخول وإجراء يُسجَّل باسم صاحبه.</p></div></div>
+  ${S.role==="owner" ? `<div class="cd" style="margin-top:14px"><h3>تنظيف سجل الزيارات</h3><p class="s">كل زيارة جديدة تتمسح لوحدها بعد ٩٠ يوم (لو قاعدة TTL متفعّلة في Firebase). الزر ده يمسح الزيارات الأقدم من ٩٠ يوم اللي اتسجلت قبل كده، وكل محاولات الدخول المرفوضة المسجلة (القديمة منها كان فيها إيميل).</p>
+    <button class="btn p" id="cleanOld">امسح الزيارات الأقدم من ٩٠ يوم</button> <span class="note" id="cleanMsg"></span></div>` : ""}`;
 }
 function controls(){
   const st = S.settings, dis = canEdit() ? "" : "disabled";
@@ -896,6 +898,20 @@ function bind(){
   on("[data-blocku]", b => b.onclick = () => { if (confirm("حظر الحساب ده؟ مش هيقدر يستخدم المنصة وهو داخل بيه.")) doBlock(b.dataset.blocku, true, "u"); });
   const bb = $("#bb"); if (bb) bb.onclick = () => { const v = $("#bs").value.trim(); if (v && confirm("تأكيد الحظر؟")) doBlock(v, true, "g"); };
   on("[data-role]", s => s.onchange = async () => { try { await S.db.doc("admins/"+s.dataset.role).update({role:s.value}); const a = S.admins.find(x => x.uid === s.dataset.role); if (a) a.role = s.value; await logAdmin("تغيير دور", (a&&a.email||s.dataset.role)+" → "+s.value); toast("تم تغيير الدور"); } catch(e){ toast("تعذّر التنفيذ"); } });
+  const co = $("#cleanOld"); if (co) co.onclick = async () => {
+    if (S.role !== "owner") return;
+    if (!confirm("مسح كل الزيارات الأقدم من ٩٠ يوم، وكل محاولات الدخول المرفوضة المسجلة؟ لا يمكن التراجع.")) return;
+    co.disabled = true; const msg = $("#cleanMsg"); const say = t => { if (msg) msg.textContent = t; };
+    let n = 0;
+    const sweep = async q => { for (let i = 0; i < 100; i++) { const snap = await q.limit(400).get(); if (snap.empty) return; const b = S.db.batch(); snap.docs.forEach(d => b.delete(d.ref)); await b.commit(); n += snap.size; say("اتمسح " + ar(n) + "…"); if (snap.size < 400) return; } };
+    try {
+      await sweep(S.db.collection("events").where("t", "<", new Date(Date.now() - 90 * 864e5)));
+      await sweep(S.db.collection("events").where("type", "==", "admin_denied"));
+      await logAdmin("تنظيف سجل الزيارات", "اتمسح " + n + " سطر");
+      say(n ? "خلاص، اتمسح " + ar(n) + " سطر." : "مفيش حاجة قديمة تتمسح."); toast("تم التنظيف");
+    } catch (e) { say("وقف بعد " + ar(n) + " سطر. لو الحد اليومي خلص كمّل بكرة، أو اتأكد إن القواعد الجديدة منشورة."); }
+    co.disabled = false;
+  };
   const na = $("#na"); if (na) na.onclick = async () => {
     const uid = $("#nu").value.trim(), email = $("#ne").value.trim(), role = $("#nr").value;
     if (!uid || !email) return toast("أكمل UID والبريد");
