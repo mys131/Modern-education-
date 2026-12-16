@@ -479,7 +479,8 @@ const pj = (s, d) => { try { const x = JSON.parse(s); return x == null ? d : x; 
 const streakOf = days => { const set = new Set(days || []), c = new Date(); c.setHours(12, 0, 0, 0); if (!set.has(PADK(c))) c.setDate(c.getDate() - 1); let n = 0; while (set.has(PADK(c))) { n++; c.setDate(c.getDate() - 1); } return n; };
 const weekKey = d => { const x = new Date(d); x.setHours(12, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return dayKey(x); };
 const wkPts = p => p && p.week && p.week.wk === weekKey(new Date()) ? +p.week.pts || 0 : 0;
-const accName = uid => "حساب " + ar(String(parseInt(String(uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000));
+const accNo = uid => String(parseInt(String(uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000);
+const accName = uid => "حساب " + ar(accNo(uid));
 async function loadUsers(){
   const snap = await S.db.collection("users").limit(1000).get();
   S.users = snap.docs.map(x => { const o = x.data() || {}, d = o.d || {}, p = pj(d.mp_progress_v1, {}), pr = pj(d.mp_prefs_v1, {});
@@ -524,6 +525,8 @@ function points(){
     ${Object.entries(sel.p.best || {}).slice(-12).reverse().map(([k, b]) => { const [lid, lv] = k.replace(/^test:/, "").split(":"); return `<div class="kv"><span style="font-size:.82rem">${esc(lessonTitle(lid))}${lv ? " · " + (LV[lv] || esc(lv)) : " · اختبار"}</span><span>${ar(b.s || 0)}${b.p ? " ✓" : ""}</span></div>`; }).join("") || `<div class="empty">لا أنشطة بعد</div>`}
     <p class="note">التعديل يظهر عند الطالب أول ما يفتح المنصة وهو متصل بالإنترنت. كل تعديل يُسجَّل في سجل الإدارة.</p></div>`;
   return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>${ar(U.length)} حساب جوجل · ${ar(stu.length)} طالب · ${ar(U.length - stu.length)} معلّم. التقدّم بدون حساب محفوظ على جهاز الطالب فقط ولا يظهر هنا.</p></div><button class="btn" id="uRf">تحديث</button><button class="btn p" id="uCsv">تصدير Excel</button></div>
+    <div class="cd"><h3>ابحث عن حساب</h3><p class="s">اكتب رقم الحساب اللي ظاهر للطالب أو المعلّم في صفحة «حسابي»</p>
+      <div class="row"><input class="fi" id="uQ" inputmode="numeric" maxlength="8" placeholder="مثلًا: ٥٦٣٢١" aria-label="رقم الحساب"><button class="btn p" id="uQgo">بحث</button></div></div>
     <div class="chips"><button class="ch ${S.pweek ? "" : "on"}" data-pw="0">ترتيب كل الوقت</button><button class="ch ${S.pweek ? "on" : ""}" data-pw="1">ترتيب الأسبوع ده</button></div>
     ${(() => { const T = U.filter(u => u.role === "teacher"), m = {}; T.forEach(u => (pj((u.raw.d || {}).mp_teach, {}).subjects || []).forEach(s => m[s] = (m[s] || 0) + 1));
       const top = Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 6); const nS = U.filter(sus).length;
@@ -531,7 +534,7 @@ function points(){
         <div class="cd"><h3>حسابات مشكوك فيها</h3><p class="s">نقاط كتير في وقت قليل (علامة ⚠️ في الجدول)</p><div class="kv"><span>العدد</span><span><b>${ar(nS)}</b></span></div>
           <h3 style="margin-top:16px">نقاط لصف كامل</h3><p class="s">تتضاف لكل طلاب الصف اللي عندهم حساب جوجل</p>
           <div class="row"><select class="fi" id="gpG" ${ed} aria-label="الصف">${(typeof GRADES !== "undefined" ? GRADES : []).map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select><input class="fi" id="gpN" type="number" min="1" max="1000" value="10" style="max-width:90px" ${ed} aria-label="النقاط"><button class="btn p" id="gpGo" ${ed}>إضافة</button></div></div></div>`; })()}
-    <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div>${side}</div>`;
+    <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div><div id="uSide">${side}</div></div>`;
 }
 /* الجهاز المربوط بالحساب (users/{uid}/lock/dev) */
 async function loadLock(uid){
@@ -822,6 +825,12 @@ function bind(){
   const rf = $("#rf"); if (rf) rf.onclick = async () => { rf.disabled = true; try { await loadAll(); toast("تم التحديث"); } catch(e){ toast("تعذّر التحديث"); } render(); };
   const csv = $("#csv"); if (csv) csv.onclick = exportCsv;
   on("[data-uid]", r => r.onclick = () => { S.usel = r.dataset.uid; render(); });
+  { const q = document.getElementById("uQ"), go = document.getElementById("uQgo");
+    const find = () => { const v = (q.value || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g, ""); if (!v) return toast("اكتب رقم الحساب");
+      const m = (S.users || []).filter(u => accNo(u.uid) === v); if (!m.length) return toast("مفيش حساب بالرقم ده");
+      if (m.length > 1) toast("في " + ar(m.length) + " حسابات بنفس الرقم، اتأكد من الصف والنوع");
+      S.usel = m[0].uid; render(); const sd = document.getElementById("uSide"); if (sd) sd.scrollIntoView({ behavior: "smooth", block: "start" }); };
+    if (go) go.onclick = find; if (q) q.onkeydown = e => { if (e.key === "Enter") find(); }; }
   on("[data-uact]", b => b.onclick = () => userAct(b.dataset.uact, +(b.dataset.n || 0)));
   const urf = $("#uRf"); if (urf) urf.onclick = async () => { urf.disabled = true; S.users = null; S.usersErr = ""; S.usersBusy = true; render(); try { await loadUsers(); } catch (e) { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; } S.usersBusy = false; render(); };
   if (S.tab === "points" && !S.users && !S.usersBusy && !S.usersErr) { S.usersBusy = true; S.usersErr = ""; loadUsers().catch(() => { S.usersErr = "تعذّر التحميل. تأكد من نشر قواعد الأمان الجديدة."; S.users = null; }).then(() => { S.usersBusy = false; if (S.users || S.usersErr) render(); }); }
