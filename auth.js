@@ -29,6 +29,19 @@
     set: function (k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
   };
   var J = function (s, d) { try { var x = JSON.parse(s); return x == null ? d : x; } catch (e) { return d; } };
+  /* الدخول بالتحويل لصفحة جوجل نفسها والرجوع بالدخول في الرابط (من غير نافذة Firebase اللي بتعلق على الموبايل).
+     محتاج GOOGLE_CLIENT_ID في firebase-config.js، ورابط الموقع مضاف في إعدادات عميل OAuth عند جوجل. */
+  var GCID = window.GOOGLE_CLIENT_ID || "";
+  var RET = (function () {
+    var h = location.hash || ""; if (!/^#(?:.*&)?(?:id_token|error)=/.test(h)) return null;
+    var q = {}; h.slice(1).split("&").forEach(function (kv) { var i = kv.indexOf("="); if (i > 0) q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1).replace(/\+/g, " ")); });
+    var o = J(ls.get("mp_oauth"), {}); ls.set("mp_oauth", null);
+    var ok = false;
+    if (q.id_token && o.state && q.state === o.state) { try { var p = JSON.parse(decodeURIComponent(escape(atob(q.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))))); ok = p.nonce === o.nonce && p.aud === GCID; } catch (e) {} }
+    try { history.replaceState(null, "", location.pathname + location.search + (ok && o.back ? o.back : "#/login")); } catch (e) { location.hash = "#/login"; }
+    return { ok: ok, token: q.id_token, err: q.error || (ok ? "" : "auth/state") };
+  })();
+  function rnd() { var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h) + ":" + s.length; }
 
   /* لقطة من بيانات الجهاز (من غير الاسم) */
@@ -131,17 +144,78 @@
     }).catch(function () {});
   }
   function docRef() { return firebase.firestore().collection("users").doc(st.user.uid); }
+
+  /* ---------- ربط الحساب بجهاز واحد ----------
+     كل جهاز له رقم عشوائي (mp_dev_id) ما بيتبعتش أبدًا غير جوه «إثبات» ما حدش يقدر يقراه.
+     users/{uid}/lock/dev = {h: بصمة الرقم, at, n: نوع الجهاز}  ← الجهاز اللي الحساب مربوط بيه
+     devices/{h} = {u: uid}  ← الحساب اللي الجهاز ده مربوط بيه (حساب واحد لكل جهاز)
+     users/{uid}/proof/p = {k: الرقم نفسه}  ← القواعد بتقارن بصمته بـ lock.h قبل أي حفظ */
+  var MOVE_DAYS = 30, DAY = 864e5;
+  function devId() { var v = ls.get("mp_dev_id"); if (!v || v.length < 16) { v = rnd() + rnd(); ls.set("mp_dev_id", v); } return v; }
+  function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
+  function devName() { var u = navigator.userAgent || "", os = /iPhone|iPad/.test(u) ? "آيفون" : /Android/.test(u) ? "أندرويد" : /Windows/.test(u) ? "ويندوز" : /Mac/.test(u) ? "ماك" : "جهاز";
+    var br = /SamsungBrowser/.test(u) ? "سامسونج" : /Edg\//.test(u) ? "إيدج" : /Firefox|FxiOS/.test(u) ? "فايرفوكس" : /CriOS|Chrome/.test(u) ? "كروم" : /Safari/.test(u) ? "سفاري" : ""; return (os + (br ? " · " + br : "")).slice(0, 30); }
+  var DEV = null;   // {ok:true} أو {other:true} أو {locked:true, days, n}
+  function fs() { return firebase.firestore(); }
+  function lockRef() { return docRef().collection("lock").doc("dev"); }
+  function claim(h) {
+    var b = fs().batch(), TS = firebase.firestore.FieldValue.serverTimestamp();
+    b.set(fs().collection("devices").doc(h), { u: st.user.uid, at: TS });
+    b.set(lockRef(), { h: h, at: TS, n: devName() });
+    return b.commit();
+  }
+  function devCheck() {
+    if (DEV && DEV.ok) return Promise.resolve(DEV);
+    var raw = devId(), h;
+    return sha(raw).then(function (x) { h = x; return Promise.all([fs().collection("devices").doc(h).get(), lockRef().get()]); }).then(function (r) {
+      var D = r[0], L = r[1];
+      if (D.exists && (D.data() || {}).u !== st.user.uid) return (DEV = { other: true });
+      if (!L.exists) return (D.exists ? (function () { var b = fs().batch(); b.set(lockRef(), { h: h, at: firebase.firestore.FieldValue.serverTimestamp(), n: devName() }); return b.commit(); })() : claim(h)).then(function () { return (DEV = { ok: true, h: h }); });
+      var l = L.data() || {}; if (l.h === h) return (DEV = { ok: true, h: h });
+      var at = l.at && l.at.toDate ? l.at.toDate().getTime() : Date.now(), left = Math.ceil((at + MOVE_DAYS * DAY - Date.now()) / DAY);
+      return (DEV = { locked: true, days: Math.max(0, left), n: l.n || "", h: h, D: D.exists });
+    });
+  }
+  /* نقل الحساب للجهاز ده (مرة كل ٣٠ يوم): الجهاز القديم يطلع لوحده */
+  function moveHere() {
+    var h = DEV && DEV.h; if (!h) return Promise.reject(new Error("no dev"));
+    var b = fs().batch(), TS = firebase.firestore.FieldValue.serverTimestamp();
+    if (!DEV.D) b.set(fs().collection("devices").doc(h), { u: st.user.uid, at: TS });
+    b.set(lockRef(), { h: h, at: TS, n: devName() });
+    return b.commit().then(function () { DEV = { ok: true, h: h }; hideLock(); return sync(); });
+  }
+  var AR = function (n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); };
+  function hideLock() { var o = document.getElementById("mpDevLock"); if (o) o.remove(); }
+  function showLock() {
+    hideLock(); if (!document.body) { document.addEventListener("DOMContentLoaded", showLock); return; }
+    var o = document.createElement("div"); o.id = "mpDevLock";
+    o.style.cssText = "position:fixed;inset:0;z-index:9998;background:#f4f7ff;color:#14213d;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+    var btn = "font:700 16px Tajawal,sans-serif;padding:11px 22px;border-radius:999px;border:2px solid #2457d6;margin:6px;cursor:pointer";
+    o.innerHTML = '<div style="max-width:420px"><div style="font-size:46px">📱</div><h1 style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:6px 0 8px;font-size:1.5rem"></h1><p style="margin:0 0 18px;color:#4a5878;line-height:1.9"></p><div></div></div>';
+    var h1 = o.querySelector("h1"), p = o.querySelector("p"), box = o.querySelector("div > div");
+    if (DEV.other) { h1.textContent = "الجهاز ده عليه حساب تاني"; p.textContent = "كل جهاز يدخل بحساب واحد بس. اطلع وادخل بالحساب المربوط بالجهاز ده، أو كمّل من غير حساب."; }
+    else { h1.textContent = "الحساب ده مربوط بجهاز تاني"; p.textContent = (DEV.n ? "الحساب مفتوح على: " + DEV.n + ". " : "") + (DEV.days > 0 ? "تقدر تنقله للجهاز ده بعد " + AR(DEV.days) + " يوم، أو كلّم المسؤول لو غيّرت موبايلك." : "تقدر تنقله للجهاز ده دلوقتي، والجهاز القديم هيطلع منه. النقل مسموح مرة كل ٣٠ يوم."); }
+    if (DEV.locked && DEV.days <= 0) { var mv = document.createElement("button"); mv.type = "button"; mv.style.cssText = btn + ";background:#2457d6;color:#fff"; mv.textContent = "انقل حسابي للجهاز ده";
+      mv.onclick = function () { if (!confirm("تنقل الحساب للجهاز ده؟ الجهاز القديم هيطلع، ومش هتقدر تنقله تاني قبل ٣٠ يوم.")) return; mv.disabled = true; moveHere().catch(function () { mv.disabled = false; alert("تعذّر النقل. جرّب تاني."); }); }; box.appendChild(mv); }
+    var out = document.createElement("button"); out.type = "button"; out.style.cssText = btn + ";background:#fff;color:#2457d6"; out.textContent = "تسجيل الخروج";
+    out.onclick = function () { window.ACC.signOut().then(function () { location.replace(location.pathname + "#/"); location.reload(); }); }; box.appendChild(out);
+    document.body.appendChild(o);
+    try { if (window.track && !DEV.sent) { DEV.sent = 1; track("dev_block", { kind: DEV.other ? "other" : "locked" }); } } catch (e) {}
+  }
+
   function push(o) {
     var at = Date.now(), body = { v: 1, d: o, at: at, t: firebase.firestore.FieldValue.serverTimestamp() };
     if (ls.get("mp_guard") === "1") body.g = true;
-    return docRef().set(body).then(function () { ls.set(SYNC, JSON.stringify({ at: at, h: hash(JSON.stringify(o)) })); });
+    var b = fs().batch(); b.set(docRef().collection("proof").doc("p"), { k: devId(), at: firebase.firestore.FieldValue.serverTimestamp() }); b.set(docRef(), body);   // الإثبات: القواعد تتأكد إن ده الجهاز المربوط
+    return b.commit().then(function () { ls.set(SYNC, JSON.stringify({ at: at, h: hash(JSON.stringify(o)) })); });
   }
   var busy = null;
   function sync() {
     if (!st.user) return Promise.resolve();
     if (busy) return busy;
     st.status = "sync"; changed();
-    busy = docRef().get().then(function (doc) {
+    busy = devCheck().then(function (d) { if (!d.ok) return { dev: d }; hideLock(); return docRef().get(); }).then(function (doc) {
+      if (doc && doc.dev) return "devlock";
       var L = snap(), h = hash(JSON.stringify(L)), S = J(ls.get(SYNC), null);
       if (!doc.exists) { try { if (window.track) track("signup", { kind: ls.get("mp_role") === "teacher" ? "teacher" : "student" }); } catch (e) {} return push(L); }
       var c = doc.data() || {}, C = c.d || {};
@@ -153,6 +227,7 @@
       var M = merge(L, C); apply(M); return push(M).then(function () { return "pulled"; });
     }).then(function (r) {
       if (r === "frozen") { st.status = "frozen"; busy = null; changed(); return; }
+      if (r === "devlock") { st.status = "devlock"; busy = null; changed(); showLock(); return; }
       st.status = "ok"; st.last = Date.now(); st.err = ""; busy = null; changed();
       if (r === "pulled" && typeof window.route === "function") { try { window.route(); } catch (e) {} }
     }, function (e) {
@@ -175,25 +250,42 @@
           throw e;
         });
       }
+      if (GCID) {
+        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: w ? "#/account" : "#/welcome" };
+        ls.set("mp_oauth", JSON.stringify(o));
+        location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + [["client_id", GCID], ["redirect_uri", location.origin + location.pathname.replace(/index\.html$/, "")],
+          ["response_type", "id_token"], ["scope", "openid email"], ["prompt", "select_account"], ["state", o.state], ["nonce", o.nonce]]
+          .map(function (x) { return x[0] + "=" + encodeURIComponent(x[1]); }).join("&");
+        return new Promise(function () {});   // الصفحة رايحة لجوجل
+      }
       return (AUTH ? go(AUTH) : loadAuth().then(go)).then(function () { return sync(); });
     },
-    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); }); },
+    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); DEV = null; hideLock(); }); },
     /* يمسح نسخة النت بس؛ اللي على الجهاز يفضل */
     wipe: function () {
       if (!st.user) return Promise.reject(new Error("no user"));
       return docRef().delete().then(function () { ls.set(SYNC, null); ls.set("mp_guard", null); return window.ACC.signOut(); });
     },
-    sync: sync
+    sync: sync,
+    moveHere: moveHere,
+    dev: function () { return DEV; }
   };
 
   if (window.ACC.on()) loadAuth().catch(function () { st.status = "err"; changed(); });
+  /* راجع من صفحة جوجل ومعاه الدخول في الرابط */
+  if (RET) {
+    var tell = function (m) { var t = function () { if (typeof window.toast === "function") window.toast(m); else setTimeout(t, 300); }; setTimeout(t, 600); };
+    if (RET.ok) loadAuth().then(function (a) { return a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)); })
+      .then(function () { tell("تمام! دخلت بحساب جوجل"); }, function (e) { st.status = "err"; st.err = (e && e.code) || "err"; changed(); tell("تعذّر الدخول. جرّب تاني."); });
+    else if (RET.err !== "access_denied") tell("تعذّر الدخول. جرّب تاني.");
+  }
   /* راجع من صفحة جوجل (طريقة التحويل): نكمّل الدخول */
   else if (ls.get("mp_auth_pend") === "1") loadAuth().then(function (a) { return a.getRedirectResult(); }).then(function () { ls.set("mp_auth_pend", null); },
     function (e) { ls.set("mp_auth_pend", null); st.status = "err"; st.err = (e && e.code) || "err"; changed(); });
   setInterval(function () {
-    if (!st.user || busy) return;
+    if (!st.user || busy || st.status === "devlock") return;
     var S = J(ls.get(SYNC), null);
     if (!S || hash(JSON.stringify(snap())) !== S.h) sync();
   }, 30000);
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && st.user) { var S = J(ls.get(SYNC), null); if (!S || hash(JSON.stringify(snap())) !== S.h) sync(); } });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && st.user && st.status !== "devlock") { var S = J(ls.get(SYNC), null); if (!S || hash(JSON.stringify(snap())) !== S.h) sync(); } });
 })();

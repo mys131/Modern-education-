@@ -478,8 +478,8 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (!window.ACC || (SETTINGS.accountsOff && !ACC.on())) return "";
     if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
     const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
-    const dot = s.status === "err" || s.status === "frozen" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
-    const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    const dot = s.status === "err" || s.status === "frozen" || s.status === "devlock" ? "#d93025" : s.status === "ok" ? "#1aa260" : "#f2a600";
+    const msg = s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
     return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
       <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
       <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;

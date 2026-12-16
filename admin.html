@@ -205,7 +205,7 @@ async function loadAll(){
   S.reports = rp.docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d);
   // أنواع نادرة لكل واحد استعلام لوحده (اقتراحات، تقييمات، استطلاع، محاولات دخول اللوحة)
   const byType = async (type, n) => { try { return (await S.db.collection("events").where("type","==",type).limit(n).get()).docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d); } catch (e) { return []; } };
-  [S.sugg, S.rates, S.surveys, S.deniedEv] = await Promise.all([byType("suggest", 300), byType("rate", 2000), byType("survey", 2000), byType("admin_denied", 200)]);
+  [S.sugg, S.rates, S.surveys, S.deniedEv, S.devEv] = await Promise.all([byType("suggest", 300), byType("rate", 2000), byType("survey", 2000), byType("admin_denied", 200), byType("dev_block", 500)]);
   try { S.done = new Set((await S.db.collection("reportsDone").limit(2000).get()).docs.map(x => x.id)); } catch (e) { S.done = S.done || new Set(); }
   S.events = ev; S.adminLog = lg; S.settings = st.exists ? st.data() : {};
   S.blockInfo = new Map(bl.docs.map(x => [x.id, x.data() || {}]));
@@ -318,11 +318,12 @@ function describe(e){
   if (e.type === "suggest") return "اقتراح: " + (e.msg || "");
   if (e.type === "rate") return "تقييم " + "★".repeat(Math.max(0, Math.min(5, e.score || 0))) + " · " + lessonTitle(e.lesson);
   if (e.type === "survey") return "استطلاع: " + (e.msg || "");
+  if (e.type === "dev_block") return e.kind === "other" ? "محاولة دخول بحساب تاني من جهاز مربوط" : "محاولة دخول لحساب من جهاز غير جهازه";
   if (e.type === "admin_denied") return "محاولة دخول اللوحة: " + (e.msg || "");
   if (e.type === "report") return "بلاغ عن سؤال: " + lessonTitle(e.lesson) + (LV[e.level] ? " · " + LV[e.level] : e.level === "test" ? " · اختبار" : "") + " · " + (e.path||"") + " ← " + (e.msg||"");
   return e.type;
 }
-const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00", welcome_done:"#8a5cf6", signup:"#14213d", exam_start:"#c9d6fb", exam_done:"#1aa260", suggest:"#2ec4b6", rate:"#ffd166", survey:"#9b5de5", admin_denied:"#c02f3a"};
+const COLOR = {view:"#2457d6", lesson_open:"#ffb02e", quiz_done:"#7be0a8", share:"#ff8fb1", error:"#c02f3a", report:"#ff6a00", welcome_done:"#8a5cf6", signup:"#14213d", exam_start:"#c9d6fb", exam_done:"#1aa260", suggest:"#2ec4b6", rate:"#ffd166", survey:"#9b5de5", admin_denied:"#c02f3a", dev_block:"#e76f51"};
 const bars = (rows, colors) => rows.length ? rows.map((r,i) => `<div class="rw"><span class="l">${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(r.p,3)}%;background:${colors[i%colors.length]}"></i></div><b>${ar(r.p)}٪</b></div>`).join("") : `<div class="empty">لا توجد بيانات بعد</div>`;
 
 /* ---------- إحصاءات: من الأحداث المحمّلة (مجهولة، بعد موافقة الزائر) ---------- */
@@ -511,6 +512,10 @@ function points(){
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">رسالة للحساب ده (تظهر له في الرئيسية)</p>
     <textarea class="fi" id="uMsg" maxlength="300" rows="2" placeholder="مثلًا: برافو عليك، كمّل كده!" ${ed}></textarea>
     <div class="row" style="margin-top:6px"><button class="btn p" data-uact="msg" ${ed}>إرسال</button>${sel.raw.msg && sel.raw.msg.body ? `<span style="font-size:.8rem;color:var(--muted)">آخر رسالة: ${esc(String(sel.raw.msg.body).slice(0, 60))}</span>` : ""}</div>
+    <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">الجهاز المربوط</p>
+    ${(() => { const L = (S.ulock || {})[sel.uid]; if (L === undefined) { setTimeout(() => loadLock(sel.uid), 0); return `<div class="note">جارٍ التحميل…</div>`; }
+      if (!L) return `<div class="note">لسه ما اتربطش بجهاز (هيتربط أول ما يدخل).</div>`;
+      return `<div class="kv"><span>${esc(L.n || "جهاز")}</span><span>من ${L.at ? fmtFull(L.at) : "—"}</span></div><div class="row" style="margin-top:6px"><button class="btn" data-uact="unbind" ${ed}>فكّ ربط الجهاز</button></div><p class="note" style="margin-top:4px">بعد الفك، أول جهاز يدخل بالحساب يتربط بيه.</p>`; })()}
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">إيقاف الحساب</p>
     <div class="row"><button class="btn" data-uact="freeze" ${ed}>${sel.raw.frozen ? "فكّ التجميد" : "تجميد (يفضل يذاكر بس ما يتحفظش حاجة)"}</button></div>
     <div class="row" style="margin-top:6px">${S.blocked.has(sel.uid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.uid)))}</span><button class="btn" data-unblock="${esc(sel.uid)}" ${ed}>إلغاء الحظر</button>` : `${banForm("u", ed)}<button class="btn d" data-blocku="${esc(sel.uid)}" ${ed}>حظر الحساب</button>`}</div>
@@ -528,6 +533,13 @@ function points(){
           <div class="row"><select class="fi" id="gpG" ${ed} aria-label="الصف">${(typeof GRADES !== "undefined" ? GRADES : []).map(g => `<option value="${esc(g.id)}">${esc(g.name)}</option>`).join("")}</select><input class="fi" id="gpN" type="number" min="1" max="1000" value="10" style="max-width:90px" ${ed} aria-label="النقاط"><button class="btn p" id="gpGo" ${ed}>إضافة</button></div></div></div>`; })()}
     <div class="split"><div class="cd"><h3>ترتيب الحسابات حسب النقاط</h3>${rows}</div>${side}</div>`;
 }
+/* الجهاز المربوط بالحساب (users/{uid}/lock/dev) */
+async function loadLock(uid){
+  S.ulock = S.ulock || {}; if (S.ulock[uid] !== undefined) return;
+  try { const d = await S.db.collection("users").doc(uid).collection("lock").doc("dev").get(); const x = d.exists ? d.data() : null; S.ulock[uid] = x ? { h: x.h, n: x.n, at: x.at && x.at.toDate ? x.at.toDate() : null } : null; }
+  catch (e) { S.ulock[uid] = null; }
+  if (S.tab === "points" && S.usel === uid) render();
+}
 /* كتابة إجبارية: نسخة السحابة تكسب عند الطالب، ونحافظ على التجميد والرسالة */
 const userBody = (u, d) => { const b = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) b.g = true; if (u.raw.frozen) b.frozen = true; if (u.raw.msg) b.msg = u.raw.msg; return b; };
 async function groupPts(g, n){
@@ -543,6 +555,10 @@ async function userAct(act, n){
   let what = "";
   const prev = JSON.stringify(u.raw), undo = { k: "user", uid: u.uid, v: prev };
   const upd = async (patch, label) => { try { await S.db.collection("users").doc(u.uid).update(patch); await logAdmin(label, accName(u.uid), undo); toast("تم"); await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); };
+  if (act === "unbind") { const L = (S.ulock || {})[u.uid]; if (!L || !confirm("فكّ ربط الحساب ده من جهازه؟ أول جهاز يدخل بيه بعد كده هيتربط بيه.")) return;
+    try { const b = S.db.batch(); b.delete(S.db.collection("users").doc(u.uid).collection("lock").doc("dev")); if (L.h) b.delete(S.db.collection("devices").doc(L.h)); await b.commit();
+      delete S.ulock[u.uid]; await logAdmin("فكّ ربط جهاز", accName(u.uid) + " · " + (L.n || "")); toast("تم فكّ الربط"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
+    render(); return; }
   if (act === "msg") { const t = ($("#uMsg").value || "").trim().slice(0, 300); if (!t) return toast("اكتب الرسالة"); return upd({ msg: { id: Date.now(), body: t } }, "رسالة لحساب: " + t.slice(0, 40)); }
   if (act === "freeze") { const f = !u.raw.frozen; if (f && !confirm("تجميد الحساب؟ تقدّمه مش هيتحفظ على النت لحد ما تفكّه.")) return; return upd({ frozen: f }, f ? "تجميد حساب" : "فك تجميد حساب"); }
   if (act === "special") { const t = ($("#uSp").value || "").trim().slice(0, 30); if (!t) return toast("اكتب اسم الشارة"); p.special = (p.special || []).filter(x => x.t !== t).concat({ t, at: Date.now() }); what = "شارة خاصة: " + t; }
@@ -569,8 +585,9 @@ function overview(){
   const delta = s.vY ? Math.round((s.vToday - s.vY) / s.vY * 100) : null;
   const last = S.events.slice(0, 6);
   const errH = S.events.filter(e => e.type === "error" && Date.now() - e.d < 3600e3).length;
+  const devB = (S.devEv || []).filter(e => Date.now() - e.d < 7 * 864e5).length;
   const den = (S.deniedEv || []).filter(e => Date.now() - e.d < 7 * 864e5), denWho = [...new Set(den.map(e => e.msg || "?"))].slice(0, 5);
-  return `${errH >= 10 ? `<div class="cd" style="background:#c02f3a;color:#fff;margin-bottom:14px"><b>⚠️ ${ar(errH)} خطأ في الموقع آخر ساعة.</b> افتح «سجل النشاط ← أخطاء» وابعتها للمطوّر.</div>` : ""}${den.length ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>🔒 ${ar(den.length)} محاولة دخول للوحة من حسابات مش مشرفين (آخر ٧ أيام)</b><div style="font-size:.85rem;color:var(--muted);margin-top:4px" dir="ltr">${denWho.map(esc).join(" · ")}</div></div>` : ""}<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
+  return `${errH >= 10 ? `<div class="cd" style="background:#c02f3a;color:#fff;margin-bottom:14px"><b>⚠️ ${ar(errH)} خطأ في الموقع آخر ساعة.</b> افتح «سجل النشاط ← أخطاء» وابعتها للمطوّر.</div>` : ""}${den.length ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>🔒 ${ar(den.length)} محاولة دخول للوحة من حسابات مش مشرفين (آخر ٧ أيام)</b><div style="font-size:.85rem;color:var(--muted);margin-top:4px" dir="ltr">${denWho.map(esc).join(" · ")}</div></div>` : ""}${devB ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>📱 ${ar(devB)} محاولة دخول لحسابات من غير أجهزتها (آخر ٧ أيام)</b><div style="font-size:.85rem;color:var(--muted);margin-top:4px">يعني غالبًا حد بيحاول يشارك حسابه مع حد تاني.</div></div>` : ""}<div class="head"><div class="t"><h1>نظرة عامة</h1><p>آخر ١٤ يومًا · أحدث ${ar(S.events.length)} حدثًا</p></div><button class="btn" id="rf">تحديث</button><span class="pill"><i></i>الموقع يعمل</span></div>
   <div class="grid4">
     <div class="kp" style="background:var(--blue);color:#fff"><span>زوار اليوم</span><b>${ar(s.vToday)}</b><small>${delta===null?"لا مقارنة بعد":(delta>=0?"↑ ":"↓ ")+ar(Math.abs(delta))+"٪ عن أمس"}</small></div>
     <div class="kp" style="background:var(--orange);color:#3b2600"><span>نشطون الآن</span><b>${ar(s.active)}</b><small>آخر ٥ دقائق</small></div>
