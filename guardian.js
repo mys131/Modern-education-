@@ -73,6 +73,21 @@
 .g-row .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .g-row .t small{color:var(--muted);font-size:.82rem}
 .g-row .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--bad,#c02f3a)}
+.g-wk{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1.5px solid var(--line)}
+.g-wk .h{display:flex;gap:10px;align-items:flex-start}
+.g-wk .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.g-wk .t b{line-height:1.5;overflow-wrap:anywhere}
+.g-wk .t small{color:var(--muted);font-size:.82rem}
+.g-wk .p{font-family:var(--f-display);font-size:1.15rem;color:var(--mid,#b45309);flex:none}
+.g-wk .p.lo{color:var(--bad,#c02f3a)}
+.g-wk .bar{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.g-wk .bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--mid,#b45309);min-width:6px}
+.g-wk .bar i.lo{background:var(--bad,#c02f3a)}
+.g-wk .bar s{position:absolute;inset-block:-3px;inset-inline-start:60%;width:3px;border-radius:2px;background:var(--ink);opacity:.5}
+.g-wk .r{display:flex;gap:8px;flex-wrap:wrap}
+.g-wkb{flex:1 1 130px;min-height:44px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer;background:color-mix(in srgb,var(--btn) 14%,var(--surface));color:var(--accent)}
+.g-wkb.wa{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.g-wkb svg,.g-gold svg{width:18px;height:18px}
 .g-bars{height:120px;display:flex;align-items:flex-end;gap:6px}
 .g-bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--btn);min-height:4px}
 .g-bars i.z{background:var(--line)}
@@ -133,6 +148,8 @@
       wk: d.week && d.week.wk === dayKey(new Date(wk0 + 12 * 36e5)) ? d.week.pts || 0 : 0,
       nw: opened.filter(t => t > wk0).length, op: opened.length,
       subs, tests, wrong,
+      // الدروس اللي أعلى درجة فيها تحت ٦٠٪ (نفس قايمة صفحة «نقاط ضعفي» عند الطالب)
+      weak: PG.weak().slice(0, 20).map(x => ({ id: x.l.id, t: String(x.l.title || "").slice(0, 60), sj: x.l.subject || "", p: x.pct, at: x.at || 0, w: x.w })),
       last: d.last ? { t: String(d.last.title || "").slice(0, 60), s: d.last.score || 0, n: d.last.total || 0, ts: d.last.ts || 0 } : null
     };
   }
@@ -326,6 +343,12 @@
         if (G.kids.length) dash(); else location.hash = "#/guardian/add";
       }, e => toast(ERR(e)));
     });
+    const send = t => { if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+    const wl = (S && S.weak) || [], link = id => location.href.split("#")[0] + "#/lesson/" + encodeURIComponent(id);
+    view.querySelectorAll("[data-rem]").forEach(b => b.onclick = () => { const x = wl[+b.dataset.rem]; if (!x) return;
+      send("يا " + kidName(k.id) + "، درجتك في درس «" + x.t + "» " + ar(x.p) + "٪. راجعه وحلّ أنشطته تاني لحد ما تعدّي ٦٠٪: " + link(x.id)); });
+    const wa = document.getElementById("gWkAll");
+    if (wa) wa.onclick = () => send("يا " + kidName(k.id) + "، دي الدروس اللي محتاج تراجعها في " + SITE.name + ":\n" + wl.slice(0, 8).map((x, i) => ar(i + 1) + ". " + x.t + " (" + ar(x.p) + "٪)").join("\n") + "\nراجعها وحلّ أنشطتها تاني لحد ما تعدّي ٦٠٪.");
     const sh = document.getElementById("gShare");
     if (sh) sh.onclick = () => {
       const days = weekDays(S.days).filter(Boolean).length;
@@ -354,7 +377,13 @@
     const subs = (S.subs || []).length ? `<div class="g-card"><h3>المواد${S.g ? " · " + esc(gradeOf(S.g).name) : ""}</h3>${S.subs.map(x => { const p = x.n ? Math.round(x.o / x.n * 100) : 0;
       return `<div class="g-sub"><div class="h"><b>${esc(subjOf(x.id).name || x.id)}</b><span>${x.a >= 0 ? "معدّل الأنشطة <b style=\"color:" + (x.a < 60 ? "var(--bad,#c02f3a)" : "var(--ink)") + "\">" + ar(x.a) + "٪</b>" : "لسه ما حلّش أنشطة"}</span></div><div class="g-meter"><i style="width:${p}%"></i></div><small>فتح ${ar(x.o)} من ${ar(x.n)} درس</small></div>`; }).join("")}</div>` : "";
     const rev = Object.keys(S.wrong || {}).filter(s => S.wrong[s].n > 0).sort((a, b) => S.wrong[b].w - S.wrong[a].w || S.wrong[b].n - S.wrong[a].n).slice(0, 4);
-    const review = rev.length ? `<div class="g-card" style="gap:4px"><h3 style="margin-bottom:6px">محتاج مراجعة</h3>${rev.map(s => `<div class="g-row"><span class="dot"></span><span class="t"><b>${esc(s === "_" ? "مواد متنوعة" : subjOf(s).name || s)}</b><small>${ar(S.wrong[s].n)} سؤال غلط لسه ما اتصلحش${S.wrong[s].w ? "، منهم " + ar(S.wrong[s].w) + " الأسبوع ده" : ""}</small></span></div>`).join("")}</div>` : "";
+    const wk = (S.weak || []).slice(0, 8), oldRev = rev.map(s => `<div class="g-row"><span class="dot"></span><span class="t"><b>${esc(s === "_" ? "مواد متنوعة" : subjOf(s).name || s)}</b><small>${ar(S.wrong[s].n)} سؤال غلط لسه ما اتصلحش${S.wrong[s].w ? "، منهم " + ar(S.wrong[s].w) + " الأسبوع ده" : ""}</small></span></div>`).join("");
+    const wkRow = (x, i) => `<div class="g-wk"><div class="h"><span class="t"><b>${esc(x.t)}</b><small>${esc(subjOf(x.sj).name || "")}${x.at ? " · آخر محاولة " + esc(ago(x.at)) : ""}</small></span><b class="p${x.p < 40 ? " lo" : ""}">${ar(x.p)}٪</b></div>
+      <div class="bar"><i class="${x.p < 40 ? "lo" : ""}" style="width:${x.p}%"></i><s></s></div>
+      <div class="r"><a class="g-wkb" href="#/lesson/${esc(x.id)}">افتح الدرس</a><button type="button" class="g-wkb wa" data-rem="${i}">${I_WA}ابعت له تذكير</button></div></div>`;
+    const review = wk.length || rev.length ? `<div class="g-card" style="gap:10px"><div class="g-sh"><h3>محتاج مراجعة</h3>${wk.length ? `<span>${ar((S.weak || []).length)} ${(S.weak || []).length === 1 ? "درس" : "دروس"} تحت ٦٠٪</span>` : ""}</div>
+      ${wk.length ? `<small style="color:var(--muted);line-height:1.6">دروس حلّ أنشطتها وأعلى درجة له فيها أقل من ٦٠٪.</small>${wk.map(wkRow).join("")}<button type="button" class="g-gold" id="gWkAll">${I_WA}ابعت له القايمة كلها</button>` : ""}
+      ${rev.length ? `${wk.length ? `<b style="font-family:var(--f-display);margin-top:4px">أسئلة غلط لسه ما اتصلحتش</b>` : ""}<div>${oldRev}</div>` : ""}</div>` : "";
     const tests = (S.tests || []).length ? `<div class="g-card" style="gap:4px"><h3 style="margin-bottom:6px">اختبارات الوحدات</h3>${S.tests.slice().reverse().map(x => `<div class="g-row"><span class="t"><b>${esc(x.t)}</b><small>${esc(subjOf(x.sj).name || "")}</small></span><b style="font-family:var(--f-display)">${ar(x.s)}${x.n ? " من " + ar(x.n) : ""}</b></div>`).join("")}</div>` : "";
     const lastA = S.last ? `<div class="u-tbox">آخر نشاط: <b>${esc(S.last.t)}</b>، جاب ${ar(S.last.s)} من ${ar(S.last.n)}${last ? " · " + esc(ago(last)) : ""}</div>` : "";
     const set = new Set(S.days || []), w0 = weekStart(Date.now());
