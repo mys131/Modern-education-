@@ -8,6 +8,9 @@ on:
 permissions:
   contents: write
 concurrency: tts-trial
+defaults:
+  run:
+    shell: bash
 jobs:
   voice:
     runs-on: ubuntu-latest
@@ -17,8 +20,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Piper
-        run: pip install piper-tts==1.9.2 numpy
+      - name: Install Piper and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install piper-tts==1.9.2 numpy
       - name: Get the Arabic voice
         run: |
           mkdir -p voices
@@ -36,7 +41,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio tools/tts
+          git add audio/*.mp3 audio/*.json tools/tts
           git commit -m "TTS trial: generated narration audio" || echo "nothing to commit"
           git pull --rebase origin claude/tts-trial
           git push origin HEAD:claude/tts-trial
