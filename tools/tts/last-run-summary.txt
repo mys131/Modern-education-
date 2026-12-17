@@ -1,0 +1,3 @@
+lesson-g3-arabic-ar-1-1.html {"clips": 50, "squeezed": 6, "over": 2, "speech": 258.90870748299324, "mp3_kb": 781, "length_s": 266}
+lesson-g8-math-m-1-2.html {"clips": 26, "squeezed": 8, "over": 7, "speech": 208.66426303854868, "mp3_kb": 623, "length_s": 213}
+lesson-g10-chem-alkanes.html {"clips": 52, "squeezed": 15, "over": 9, "speech": 279.8751020408164, "mp3_kb": 843, "length_s": 288}
