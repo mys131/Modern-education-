@@ -122,8 +122,10 @@ def make_page(voice, page, outdir, log):
         w.setframerate(rate)
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype('<i2').tobytes())
     mp3 = os.path.join(outdir, stem + '.mp3')
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1',
-                    '-codec:a', 'libmp3lame', '-b:a', '40k', mp3], check=True)
+    # Speech needs little detail: mono 22 kHz at a constant 24 kbps keeps it clear,
+    # and a constant bitrate lets the browser jump to each caption's clip exactly.
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '22050',
+                    '-codec:a', 'libmp3lame', '-b:a', '24k', mp3], check=True)
     with open(os.path.join(outdir, stem + '.json'), 'w', encoding='utf8') as f:
         json.dump({'v': 1, 'c': index}, f, ensure_ascii=False, separators=(',', ':'))
     stats['mp3_kb'] = round(os.path.getsize(mp3) / 1024)
