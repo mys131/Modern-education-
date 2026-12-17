@@ -739,7 +739,10 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (fc) fc.onclick = e => { const bt = e.target.closest("button[data-f]"); if (!bt) return;
       fc.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === bt));
       view.querySelectorAll(".u-sec [data-s]").forEach(c => c.hidden = !!bt.dataset.f && c.dataset.s !== bt.dataset.f);
-      const rr = document.getElementById("rRun"); if (rr) rr.href = "#/review/run" + (bt.dataset.f ? "/" + encodeURIComponent(bt.dataset.f) : ""); };
+      const rr = document.getElementById("rRun"); if (!rr) return;
+      const n = bt.dataset.f ? w.filter(x => sk(x.subject) === bt.dataset.f).length : w.length;
+      rr.hidden = !n; rr.href = "#/review/run" + (bt.dataset.f ? "/" + encodeURIComponent(bt.dataset.f) : "");
+      rr.innerHTML = sv("refresh") + (n === 1 ? "حلّ السؤال تاني" : n === 2 ? "راجع السؤالين" : "راجع " + ar(Math.min(10, n)) + " أسئلة عشوائية"); };
   }
 
   /* ---------- البحث ---------- */
