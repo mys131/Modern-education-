@@ -1,0 +1,55 @@
+# Makes recorded Arabic narration for the pages listed in tools/tts/runs/<branch>/pages.txt
+# with a free Piper voice, puts the mp3 files on a GitHub Release (narration-audio-v1, or the tag in release.txt), and commits the
+# timing files back to the branch. One branch (and one pull request) per batch.
+name: TTS batch
+on:
+  push:
+    branches: ['claude/tts-batch-*']
+    paths: ['tools/tts/runs/**']
+permissions:
+  contents: write
+concurrency: tts-batch-${{ github.ref_name }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Piper and ffmpeg
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install piper-tts==1.9.2 numpy
+      - name: Get the Arabic voice
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices ar_JO-kareem-medium --download-dir voices
+      - name: Make audio
+        run: |
+          RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
+          python tools/tts/gen.py --voice voices/ar_JO-kareem-medium.onnx --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
+      - name: Put the mp3 files on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
+          REL=$(cat "$RUN/release.txt" 2>/dev/null || echo narration-audio-v1)
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --prerelease --target "$GITHUB_SHA" \
+            --title "Lesson narration audio ($REL)" \
+            --notes "Recorded narration for the lesson videos. The lesson pages load these files, so please don't delete them."
+          gh release upload "$REL" audio/*.mp3 --clobber
+          ls -l audio/*.mp3 | awk '{print $5, $9}' > "$RUN/mp3-sizes.txt"
+      - name: Commit timings to this branch
+        run: |
+          RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/*.json "$RUN"
+          git commit -m "TTS batch: narration timings" || echo "nothing to commit"
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
