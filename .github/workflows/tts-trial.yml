@@ -35,8 +35,8 @@ jobs:
         continue-on-error: true
         timeout-minutes: 45
         run: |
-          pip install faster-whisper
-          python tools/tts/asr_check.py audio tools/tts/last-run.tsv > tools/tts/asr-check.txt
+          pip install faster-whisper 2>&1 | tail -1
+          python tools/tts/asr_check.py audio tools/tts/last-run.tsv > tools/tts/asr-check.txt 2>&1
       - name: Commit audio to this branch
         run: |
           git config user.name "github-actions[bot]"

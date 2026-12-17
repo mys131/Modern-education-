@@ -33,7 +33,7 @@ except ImportError:
 
 GAP = 0.15          # silence between clips in the mp3 (seconds)
 MARGIN = 0.25       # a clip should end this long before the next caption
-MIN_SCALE = 0.78    # never speed speech up more than this (lower = faster)
+MIN_SCALE = 0.9     # never speed speech up more than this (lower = faster); the player waits for longer clips
 
 
 def fnv(s):

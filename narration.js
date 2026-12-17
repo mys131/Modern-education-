@@ -7,7 +7,8 @@
   var base = (me && me.getAttribute('data-base')) || 'audio/';
   var stem = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
   var N = { has: false, ready: false };
-  var idx = null, raw = null, buf = null, ctx = null, src = null, want = null, decoding = false, broken = false;
+  var idx = null, raw = null, buf = null, ctx = null, src = null, want = null, decoding = false, broken = false, ends = 0;
+  var WAIT_MS = 10000; // longest the video waits for the recording to load
 
   function hash(s) {
     var x = 0x811c9dc5;
@@ -48,6 +49,7 @@
     try {
       src = ctx.createBufferSource(); src.buffer = buf; src.connect(ctx.destination);
       src.start(0, c[0] + Math.max(0, off), c[1] - Math.max(0, off));
+      ends = ctx.currentTime + c[1] - Math.max(0, off);
     } catch (e) {}
   }
 
@@ -67,8 +69,15 @@
     if (buf) start(si, ci, off); else want = { si: si, ci: ci, off: off, at: performance.now(), text: text };
     return true;
   };
+  // Seconds of narration still to come for the current caption; the player
+  // holds the next caption until it is done, so a sentence is never cut off.
+  N.left = function () {
+    if (want) return (performance.now() - want.at < WAIT_MS) ? 1 : 0;
+    if (!src || !ctx) return 0;
+    return Math.max(0, ends - ctx.currentTime);
+  };
   N.stop = function () {
-    want = null;
+    want = null; ends = 0;
     if (src) { try { src.stop(); } catch (e) {} try { src.disconnect(); } catch (e) {} src = null; }
   };
   window.NARR = N;

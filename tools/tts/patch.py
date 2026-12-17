@@ -21,6 +21,13 @@ EDITS = [
      'function hush(){ try{ if(window.NARR) NARR.stop(); window.speechSynthesis.cancel(); }catch(e){} }'),
     ('if(api.playing) speak(sc.caps[ci][1]);',
      'if(api.playing) speak(sc.caps[ci][1],i,ci,t-sc.caps[ci][0]);'),
+    # wait for the recorded sentence to finish before moving to the next caption
+    ('var dt=Math.min(0.1,(now-last)/1000); last=now; T+=dt;',
+     'var dt=Math.min(0.1,(now-last)/1000); last=now;\n'
+     '      if(sound&&window.NARR&&NARR.left()>0.05){ var w0=where(T), s0=S[w0[0]], nb=s0.dur;'
+     ' for(var c0=0;c0<s0.caps.length;c0++){ if(s0.caps[c0][0]>w0[1]+1e-6){ nb=s0.caps[c0][0]; break; } }'
+     ' if(w0[1]+dt>nb-0.02) dt=Math.max(0,nb-0.02-w0[1]); }\n'
+     '      T+=dt;'),
     # the "no Arabic voice on this device" note is not needed when a recording exists
     ('sndNote.hidden=vOK!==false;', 'sndNote.hidden=vOK!==false||!!(window.NARR&&NARR.has);'),
 ]
@@ -29,7 +36,7 @@ EDITS = [
 def patch(path):
     s = open(path, encoding='utf8').read()
     if TAG in s:
-        return 'already'
+        return 'already'  # restore the page first to re-apply a newer version of this patch
     for old, new in EDITS:
         if s.count(old) != 1:
             return 'skip: %r found %d times' % (old[:40], s.count(old))
