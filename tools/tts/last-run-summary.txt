@@ -1,3 +1,3 @@
-lesson-g3-arabic-ar-1-1.html {"clips": 50, "squeezed": 7, "over": 1, "speech": 258.3491609977324, "mp3_kb": 1299, "length_s": 266}
-lesson-g8-math-m-1-2.html {"clips": 26, "squeezed": 8, "over": 7, "speech": 209.49451247165536, "mp3_kb": 1042, "length_s": 213}
-lesson-g10-chem-alkanes.html {"clips": 52, "squeezed": 16, "over": 9, "speech": 280.08657596371876, "mp3_kb": 1406, "length_s": 288}
+lesson-g3-arabic-ar-1-1.html {"clips": 50, "squeezed": 6, "over": 0, "speech": 259.0360090702947, "mp3_kb": 1302, "length_s": 267}
+lesson-g8-math-m-1-2.html {"clips": 26, "squeezed": 9, "over": 7, "speech": 209.37999999999997, "mp3_kb": 1042, "length_s": 213}
+lesson-g10-chem-alkanes.html {"clips": 52, "squeezed": 15, "over": 10, "speech": 279.49641723356, "mp3_kb": 1403, "length_s": 287}
