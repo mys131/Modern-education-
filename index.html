@@ -410,6 +410,7 @@
   .sh a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--accent)}
   .subs{display:flex;gap:10px;overflow-x:auto;padding:4px 20px 4px;scrollbar-width:none}
   .subs::-webkit-scrollbar{display:none}
+  @media (min-width:760px){.subs{flex-wrap:wrap;overflow:visible}}
   .cdn{margin:12px 20px 0;display:flex;align-items:center;gap:12px;background:var(--gold-soft);color:var(--on-gold);border-radius:22px;padding:14px;text-decoration:none}
   .cdn .cdd{flex:none;width:58px;height:58px;border-radius:16px;background:var(--gold);color:#3b2600;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-display);line-height:1}
   .cdn .cdd b{font-size:1.5rem}.cdn .cdd small{font-size:.72rem}
@@ -1011,7 +1012,7 @@ function runSession(cfg){
   const qs = OI.length ? OI.map(k => cfg.questions[k]) : cfg.questions;
   if (!OI.length) cfg.questions.forEach((_, k) => OI.push(k));
   let i = 0, score = 0, fixed = 0, res = [];
-  view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}${cfg.printId ? `<a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}">ورقة عمل للطباعة أو PDF</a> <a class="pill" style="margin-bottom:10px" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}/key">الحل فقط</a>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
+  view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}${cfg.printId ? `<div class="pills" style="margin-bottom:14px"><a class="pill" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}">ورقة عمل للطباعة أو PDF</a><a class="pill" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}/key">الحل فقط</a></div>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
   window.scrollTo(0, 0);
   const prog = () => { $("#qbar").innerHTML = qs.map((_, k) => `<i class="${res[k] === true ? "done rok" : res[k] === false ? "done rbad" : k < i ? "done" : k === i ? "cur" : ""}"></i>`).join(""); };
 
