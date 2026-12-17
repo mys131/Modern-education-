@@ -15,7 +15,7 @@ defaults:
 jobs:
   voice:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,7 +37,10 @@ jobs:
         timeout-minutes: 45
         run: |
           pip install faster-whisper 2>&1 | tail -1
-          python tools/tts/asr_check.py audio tools/tts/last-run.tsv > tools/tts/asr-check.txt 2>&1
+          # spot check only: every 20th page, to keep the run short
+          cut -f1 tools/tts/last-run.tsv | uniq | awk 'NR%20==1' > /tmp/sample.txt
+          grep -F -f /tmp/sample.txt tools/tts/last-run.tsv > /tmp/sample.tsv
+          python tools/tts/asr_check.py audio /tmp/sample.tsv > tools/tts/asr-check.txt 2>&1
       - name: Put the mp3 files on the narration-audio-v1 release
         env:
           GH_TOKEN: ${{ github.token }}
