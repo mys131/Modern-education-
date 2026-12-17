@@ -1,3 +1,5 @@
-863442 audio/lesson-g10-chem-alkanes.mp3
-799651 audio/lesson-g3-arabic-ar-1-1.mp3
-638136 audio/lesson-g8-math-m-1-2.mp3
+716739 audio/lesson-g1-science-sc-1-1.mp3
+706316 audio/lesson-g10-phy-calculating-moments.mp3
+806078 audio/lesson-g4-math-2d-shapes.mp3
+748634 audio/lesson-g6-social-g6-arab-resources.mp3
+717366 audio/lesson-g7-sci-sci-1-1.mp3

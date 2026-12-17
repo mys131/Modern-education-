@@ -1,3 +1,5 @@
-lesson-g3-arabic-ar-1-1.html
-lesson-g8-math-m-1-2.html
-lesson-g10-chem-alkanes.html
+lesson-g1-science-sc-1-1.html
+lesson-g4-math-2d-shapes.html
+lesson-g6-social-g6-arab-resources.html
+lesson-g7-sci-sci-1-1.html
+lesson-g10-phy-calculating-moments.html
