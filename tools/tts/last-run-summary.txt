@@ -1,5 +1,3 @@
-lesson-g1-science-sc-1-1.html {"clips": 50, "squeezed": 9, "over": 2, "speech": 231.28344671201813, "mp3_kb": 700, "length_s": 239}
-lesson-g4-math-2d-shapes.html {"clips": 51, "squeezed": 10, "over": 8, "speech": 260.90721088435373, "mp3_kb": 787, "length_s": 269}
-lesson-g6-social-g6-arab-resources.html {"clips": 50, "squeezed": 9, "over": 3, "speech": 241.8997278911564, "mp3_kb": 731, "length_s": 249}
-lesson-g7-sci-sci-1-1.html {"clips": 53, "squeezed": 4, "over": 3, "speech": 231.03687074829924, "mp3_kb": 701, "length_s": 239}
-lesson-g10-phy-calculating-moments.html {"clips": 41, "squeezed": 3, "over": 2, "speech": 229.15274376417236, "mp3_kb": 690, "length_s": 235}
+lesson-g3-arabic-ar-1-1.html {"clips": 50, "squeezed": 6, "over": 2, "speech": 258.90870748299324, "mp3_kb": 781, "length_s": 266}
+lesson-g8-math-m-1-2.html {"clips": 26, "squeezed": 8, "over": 7, "speech": 208.66426303854868, "mp3_kb": 623, "length_s": 213}
+lesson-g10-chem-alkanes.html {"clips": 52, "squeezed": 15, "over": 9, "speech": 279.8751020408164, "mp3_kb": 843, "length_s": 288}
