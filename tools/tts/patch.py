@@ -24,9 +24,9 @@ EDITS = [
     # wait for the recorded sentence to finish before moving to the next caption
     ('var dt=Math.min(0.1,(now-last)/1000); last=now; T+=dt;',
      'var dt=Math.min(0.1,(now-last)/1000); last=now;\n'
-     '      if(sound&&window.NARR&&NARR.left()>0.05){ var w0=where(T), s0=S[w0[0]], nb=s0.dur;'
-     ' for(var c0=0;c0<s0.caps.length;c0++){ if(s0.caps[c0][0]>w0[1]+1e-6){ nb=s0.caps[c0][0]; break; } }'
-     ' if(w0[1]+dt>nb-0.02) dt=Math.max(0,nb-0.02-w0[1]); }\n'
+     '      if(sound&&window.NARR&&NARR.left()>0.05){ var w0=where(T), s0=S[w0[0]], t0=Math.max(0,w0[1]), nb=s0.dur;'
+     ' for(var c0=0;c0<s0.caps.length;c0++){ if(s0.caps[c0][0]>t0+1e-6){ nb=s0.caps[c0][0]; break; } }'
+     ' if(t0+dt>nb-0.02) dt=Math.max(0,nb-0.02-t0); }\n'
      '      T+=dt;'),
     # the "no Arabic voice on this device" note is not needed when a recording exists
     ('sndNote.hidden=vOK!==false;', 'sndNote.hidden=vOK!==false||!!(window.NARR&&NARR.has);'),

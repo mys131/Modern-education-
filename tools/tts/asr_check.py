@@ -7,7 +7,10 @@ Usage: python3 tools/tts/asr_check.py audio tools/tts/last-run.tsv
 import collections
 import os
 import re
+import subprocess
 import sys
+
+import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import normalize  # noqa: E402
@@ -39,7 +42,10 @@ def main(audio_dir, log):
         want.setdefault(parts[0], []).append(parts[-1])
     model = WhisperModel('large-v3-turbo', device='cpu', compute_type='int8')
     for stem, lines in want.items():
-        segs, _ = model.transcribe(os.path.join(audio_dir, stem + '.mp3'), language='ar', beam_size=5,
+        pcm = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.path.join(audio_dir, stem + '.mp3'),
+                              '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'], check=True, capture_output=True).stdout
+        audio = np.frombuffer(pcm, dtype=np.float32)
+        segs, _ = model.transcribe(audio, language='ar', beam_size=5,
                                    vad_filter=False, condition_on_previous_text=False)
         heard = ' '.join(s.text for s in segs)
         ref, hyp = plain(' '.join(lines)).split(), plain(heard).split()
