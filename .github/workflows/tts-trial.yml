@@ -1,0 +1,42 @@
+# Trial: makes recorded Arabic narration for the pages in tools/tts/trial-pages.txt
+# with a free Piper voice, and commits the audio back to this branch.
+name: TTS trial
+on:
+  push:
+    branches: [claude/tts-trial]
+    paths: ['tools/tts/**', '.github/workflows/tts-trial.yml']
+permissions:
+  contents: write
+concurrency: tts-trial
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Piper
+        run: pip install piper-tts==1.9.2 numpy
+      - name: Get the Arabic voice
+        run: |
+          mkdir -p voices
+          python -m piper.download_voices ar_JO-kareem-medium --download-dir voices
+          curl -sfL -o tools/tts/VOICE_MODEL_CARD.txt "https://huggingface.co/rhasspy/piper-voices/resolve/main/ar/ar_JO/kareem/medium/MODEL_CARD" || true
+      - name: Make audio
+        run: python tools/tts/gen.py --voice voices/ar_JO-kareem-medium.onnx --out audio $(cat tools/tts/trial-pages.txt) | tee tools/tts/last-run-summary.txt
+      - name: Listening check with speech recognition
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          pip install faster-whisper
+          python tools/tts/asr_check.py audio tools/tts/last-run.tsv > tools/tts/asr-check.txt
+      - name: Commit audio to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio tools/tts
+          git commit -m "TTS trial: generated narration audio" || echo "nothing to commit"
+          git pull --rebase origin claude/tts-trial
+          git push origin HEAD:claude/tts-trial
