@@ -1,0 +1,3 @@
+lesson-g10-english-en-1-1.html {"clips": 47, "squeezed": 3, "over": 2, "en_parts": 32, "verses_skipped": 0, "mp3_kb": 630, "length_s": 215}
+lesson-g10-bio-ecology.html {"clips": 43, "squeezed": 14, "over": 11, "en_parts": 17, "verses_skipped": 0, "mp3_kb": 948, "length_s": 324}
+lesson-g6-islamic-isl-1-4.html {"clips": 49, "squeezed": 5, "over": 3, "en_parts": 0, "verses_skipped": 3, "mp3_kb": 695, "length_s": 237}
