@@ -1,5 +1,5 @@
-# Makes recorded Arabic narration for the pages listed in tools/tts/runs/<branch>/pages.txt
-# with a free Piper voice, puts the mp3 files on a GitHub Release (narration-audio-v1, or the tag in release.txt), and commits the
+# Makes recorded narration for the pages listed in tools/tts/runs/<branch>/pages.txt
+# with free Piper voices (Arabic, plus English when engine.txt says gen2), puts the mp3 files on a GitHub Release (narration-audio-v1, or the tag in release.txt), and commits the
 # timing files back to the branch. One branch (and one pull request) per batch.
 name: TTS batch
 on:
@@ -29,10 +29,20 @@ jobs:
         run: |
           mkdir -p voices
           python -m piper.download_voices ar_JO-kareem-medium --download-dir voices
+          RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
+          if [ "$(cat "$RUN/engine.txt" 2>/dev/null)" = gen2 ]; then
+            python -m piper.download_voices en_GB-alan-medium --download-dir voices
+          fi
       - name: Make audio
         run: |
           RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
-          python tools/tts/gen.py --voice voices/ar_JO-kareem-medium.onnx --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
+          if [ "$(cat "$RUN/engine.txt" 2>/dev/null)" = gen2 ]; then
+            # Arabic voice for Arabic, English voice for English words and sentences
+            python tools/tts/gen2.py --voice voices/ar_JO-kareem-medium.onnx --en-voice voices/en_GB-alan-medium.onnx \
+              --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
+          else
+            python tools/tts/gen.py --voice voices/ar_JO-kareem-medium.onnx --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
+          fi
       - name: Put the mp3 files on the release
         env:
           GH_TOKEN: ${{ github.token }}
