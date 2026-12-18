@@ -263,6 +263,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   </section>
 </main>
 
+<script src="narration.js" data-audio="https://github.com/mys131/Modern-education-/releases/download/narration-audio-v4/"></script>
 <script>
 (function(){
   var AR='٠١٢٣٤٥٦٧٨٩';
@@ -438,7 +439,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   var T=0, cur=-1, capIdx=-1, last=0, sound=true, started=false;
   var actx=null, voice=null, vOK=null;
 
-  function ensureAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); }catch(e){} }
+  function ensureAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); if(window.NARR) NARR.ctx(actx); }catch(e){} }
   api.beep=function(f,d){
     if(!sound||!actx) return;
     try{
@@ -452,11 +453,12 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     try{
       var v=window.speechSynthesis.getVoices(); if(!v||!v.length) return;
       var a=v.filter(function(x){ return /^ar/i.test(x.lang); });
-      vOK=a.length>0; voice=a[0]||null; sndNote.hidden=vOK!==false;
+      vOK=a.length>0; voice=a[0]||null; sndNote.hidden=vOK!==false||!!(window.NARR&&NARR.has);
     }catch(e){}
   }
   try{ if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.addEventListener('voiceschanged',loadVoices); } }catch(e){}
-  function speak(text){
+  function speak(text,si,ci,off){
+    if(sound&&si!==undefined&&window.NARR&&NARR.play(si,ci,off||0,text)){ try{ window.speechSynthesis.cancel(); }catch(e){} return; }
     if(!sound||vOK===false||!('speechSynthesis' in window)) return;
     try{
       window.speechSynthesis.cancel();
@@ -464,7 +466,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
       window.speechSynthesis.speak(u);
     }catch(e){}
   }
-  function hush(){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  function hush(){ try{ if(window.NARR) NARR.stop(); window.speechSynthesis.cancel(); }catch(e){} }
 
   function where(x){
     for(var k=0;k<S.length;k++){ if(x<S[k].off+S[k].dur) return [k, x-S[k].off]; }
@@ -498,7 +500,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     var ci=0; for(var c=0;c<sc.caps.length;c++){ if(sc.caps[c][0]<=t) ci=c; }
     if(ci!==capIdx){
       capIdx=ci; capEl.textContent=sc.caps[ci][1];
-      if(api.playing) speak(sc.caps[ci][1]);
+      if(api.playing) speak(sc.caps[ci][1],i,ci,t-sc.caps[ci][0]);
     }
     fills.forEach(function(f,k){ f.style.transform='scaleX('+(k<i?1:k>i?0:Math.min(1,t/sc.dur))+')'; });
     chapEl.textContent='المشهد '+ar(i+1)+' من '+ar(S.length)+' · '+sc.title;
@@ -543,7 +545,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   function loop(now){
     if(api.playing){
-      var dt=Math.min(0.1,(now-last)/1000); last=now; T+=dt;
+      var dt=Math.min(0.1,(now-last)/1000); last=now;
+      if(sound&&window.NARR&&NARR.left()>0.05){ var w0=where(T), s0=S[w0[0]], t0=Math.max(0,w0[1]), nb=s0.dur; for(var c0=0;c0<s0.caps.length;c0++){ if(s0.caps[c0][0]>t0+1e-6){ nb=s0.caps[c0][0]; break; } } if(t0+dt>nb-0.02) dt=Math.max(0,nb-0.02-t0); }
+      T+=dt;
       if(T>=total){ T=total; api.playing=false; hush(); playUI(); }
       render();
     }
