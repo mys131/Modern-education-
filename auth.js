@@ -41,8 +41,15 @@
     try { history.replaceState(null, "", location.pathname + location.search + (ok && o.back ? o.back : "#/login")); } catch (e) { location.hash = "#/login"; }
     return { ok: ok, token: q.id_token, err: q.error || (ok ? "" : "auth/state") };
   })();
+  /* «امسح بياناتي» بيرجع لجوجل يتأكد إنه صاحب الحساب. لو رجع من غير ما يكمّل، نشيل العلامة ونكمّل عادي */
+  if (!RET) ls.set("mp_wipe", null);
   /* ولي الأمر: يدخل بجوجل بس، من غير نسخة تقدّم ولا قفل الجهاز الواحد (الصفحة بتاعته في guardian.js) */
   function isG() { return ls.get("mp_role") === "guardian"; }
+  /* العمر والموافقة: الطالب الأقل من ١٨ سنة يدخل عادي، بس تقدّمه يفضل على جهازه لحد ما ولي أمره يوافق من حسابه بكود الربط،
+     والطالب نفسه يأكّد إن ده فعلًا ولي أمره (guardian.js). قبل كده ما بنحفظش أي حاجة عنه على النت (لا تقدّم ولا ربط جهاز).
+     mp_age = "a" (١٨ أو أكتر) أو "k" (أقل من ١٨). mp_consent = {u, t} آخر مرة اتأكدنا فيها إن فيه ولي أمر موافق. */
+  function age() { var a = ls.get("mp_age"); return a === "a" || a === "k" ? a : ""; }
+  function approvedG(v) { return !!(v && v.ok === true && v.ak); }
   function rnd() { var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h) + ":" + s.length; }
 
@@ -205,9 +212,39 @@
     try { if (window.track && !DEV.sent) { DEV.sent = 1; track("dev_block", { kind: DEV.other ? "other" : "locked" }); } } catch (e) {}
   }
 
+  /* فيه ولي أمر وافق والطالب أكّده؟ بنسأل النت مرة كل ٦ ساعات بالكتير */
+  function consentOk() {
+    if (age() !== "k") return Promise.resolve(true);
+    var C = J(ls.get("mp_consent"), null);
+    if (C && C.u === st.user.uid && Date.now() - (C.t || 0) < 6 * 36e5) return Promise.resolve(true);
+    return docRef().collection("guardians").where("ok", "==", true).get().then(function (q) {
+      var ok = q.docs.some(function (d) { return approvedG(d.data()); });
+      ls.set("mp_consent", ok ? JSON.stringify({ u: st.user.uid, t: Date.now() }) : null);
+      return ok;
+    });
+  }
+  /* حساب قديم ما اتسألش عن عمره: نسأله مرة قبل ما نحفظ أي حاجة */
+  function hideAge() { var o = document.getElementById("mpAge"); if (o) o.remove(); }
+  function showAge() {
+    hideAge(); if (!document.body) { document.addEventListener("DOMContentLoaded", showAge); return; }
+    var o = document.createElement("div"); o.id = "mpAge";
+    o.style.cssText = "position:fixed;inset:0;z-index:9997;background:#f4f7ff;color:#14213d;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+    var btn = "display:block;width:100%;font:700 16px Tajawal,sans-serif;padding:12px 22px;border-radius:999px;border:2px solid #2457d6;margin:8px 0;cursor:pointer";
+    o.innerHTML = '<div style="max-width:420px"><h1 style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:0 0 8px;font-size:1.5rem">عمرك كام؟</h1><p style="margin:0 0 16px;color:#4a5878;line-height:1.9">قبل ما نكمّل حفظ تقدّمك على النت. لو عمرك أقل من ١٨ سنة، تقدّمك هيفضل على جهازك لحد ما بابا أو ماما يوافقوا من حسابهم بكود الربط.</p></div>';
+    var box = o.firstChild;
+    [["a", "عمري ١٨ سنة أو أكتر", "#2457d6", "#fff"], ["k", "عمري أقل من ١٨ سنة", "#fff", "#2457d6"]].forEach(function (x) {
+      var b = document.createElement("button"); b.type = "button"; b.style.cssText = btn + ";background:" + x[2] + ";color:" + x[3]; b.textContent = x[1];
+      b.onclick = function () { ls.set("mp_age", x[0]); ls.set("mp_consent", null); hideAge(); sync(); if (x[0] === "k") location.hash = "#/link"; };
+      box.appendChild(b);
+    });
+    var out = document.createElement("button"); out.type = "button"; out.style.cssText = "margin-top:8px;border:0;background:none;color:#4a5878;font:500 15px Tajawal,sans-serif;text-decoration:underline;cursor:pointer"; out.textContent = "تسجيل الخروج";
+    out.onclick = function () { window.ACC.signOut().then(function () { hideAge(); }); }; box.appendChild(out);
+    document.body.appendChild(o);
+  }
+
   function push(o) {
     var at = Date.now(), body = { v: 1, d: o, at: at, t: firebase.firestore.FieldValue.serverTimestamp() };
-    if (ls.get("mp_guard") === "1") body.g = true;
+    if (age() === "k") body.g = true;   // طالب أقل من ١٨ وولي أمره موافق
     var b = fs().batch(); b.set(docRef().collection("proof").doc("p"), { k: devId(), at: firebase.firestore.FieldValue.serverTimestamp() }); b.set(docRef(), body);   // الإثبات: القواعد تتأكد إن ده الجهاز المربوط
     return b.commit().then(function () { ls.set(SYNC, JSON.stringify({ at: at, h: hash(JSON.stringify(o)) })); });
   }
@@ -215,9 +252,15 @@
   function sync() {
     if (!st.user) return Promise.resolve();
     if (isG()) { st.status = "guard"; changed(); return Promise.resolve(); }
+    if (ls.get("mp_wipe")) return Promise.resolve();   // راجع من جوجل عشان يمسح حسابه: ما نرفعش حاجة
+    if (!age()) { st.status = "age"; changed(); showAge(); return Promise.resolve(); }
     if (busy) return busy;
     st.status = "sync"; changed();
-    busy = devCheck().then(function (d) { if (!d.ok) return { dev: d }; hideLock(); return docRef().get(); }).then(function (doc) {
+    busy = consentOk().then(function (ok) { return ok ? devCheck() : { consent: true }; }).then(function (d) {
+      if (d.consent) return { consent: true };
+      if (!d.ok) return { dev: d }; hideLock(); return docRef().get();
+    }).then(function (doc) {
+      if (doc && doc.consent) return "consent";
       if (doc && doc.dev) return "devlock";
       var L = snap(), h = hash(JSON.stringify(L)), S = J(ls.get(SYNC), null);
       if (!doc.exists) { try { if (window.track) track("signup", { kind: ls.get("mp_role") === "teacher" ? "teacher" : "student" }); } catch (e) {} return push(L); }
@@ -229,6 +272,7 @@
       if (S && h === S.h) { apply(C); ls.set(SYNC, JSON.stringify({ at: c.at, h: hash(JSON.stringify(snap())) })); return "pulled"; } // الجهاز ده ما اتغيّرش
       var M = merge(L, C); apply(M); return push(M).then(function () { return "pulled"; });
     }).then(function (r) {
+      if (r === "consent") { st.status = "consent"; busy = null; changed(); return; }
       if (r === "frozen") { st.status = "frozen"; busy = null; changed(); return; }
       if (r === "devlock") { st.status = "devlock"; busy = null; changed(); showLock(); return; }
       st.status = "ok"; st.last = Date.now(); st.err = ""; busy = null; changed();
@@ -239,13 +283,29 @@
     return busy;
   }
 
+  /* المسح الكامل: ربط ولي الأمر (من الناحيتين) → الأجهزة المربوطة بالحساب + قفل الجهاز + الإثبات + نسخة التقدّم → الحساب نفسه */
+  function wipeAll(u) {
+    var uid = u.uid, pre = window.GUARD && window.GUARD.cleanup ? window.GUARD.cleanup() : Promise.resolve();
+    return pre.then(function () {
+      return fs().collection("devices").where("u", "==", uid).get();
+    }).then(function (q) {
+      var b = fs().batch();
+      q.docs.forEach(function (d) { b.delete(d.ref); });
+      b.delete(lockRef()); b.delete(docRef().collection("proof").doc("p")); b.delete(docRef());
+      return b.commit();
+    }).then(function () { return u.delete(); }).then(function () {
+      ["mp_wipe", "mp_consent", "mp_guard", "mp_link", "mp_sum_h", SYNC].forEach(function (k) { ls.set(k, null); });
+      DEV = null; hideLock(); hideAge();
+    });
+  }
+
   window.ACC = {
     state: function () { return st; },
     on: function () { return ls.get("mp_auth") === "1"; },
     /* نحمّل كود الدخول أول ما صفحة الدخول تفتح: نافذة جوجل لازم تتفتح في نفس لحظة الضغطة، وإلا الموبايل يمنعها */
     prepare: function () { return loadAuth().catch(function () {}); },
     ready: function () { return !!AUTH; },
-    signIn: function () {
+    signIn: function (back) {
       function go(a) {
         var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
         return a.signInWithPopup(p).catch(function (e) {
@@ -254,7 +314,7 @@
         });
       }
       if (GCID) {
-        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: isG() ? "#/guardian" : w ? "#/account" : "#/welcome" };
+        var w = ls.get("mp_welcomed") === "1", o = { state: rnd(), nonce: rnd(), back: back || (isG() ? "#/guardian" : age() === "k" && !w ? "#/welcome" : age() === "k" ? "#/link" : w ? "#/account" : "#/welcome") };
         ls.set("mp_oauth", JSON.stringify(o));
         location.href = "https://accounts.google.com/o/oauth2/v2/auth?" + [["client_id", GCID], ["redirect_uri", location.origin + location.pathname.replace(/index\.html$/, "")],
           ["response_type", "id_token"], ["scope", "openid email"], ["prompt", "select_account"], ["state", o.state], ["nonce", o.nonce]]
@@ -263,12 +323,17 @@
       }
       return (AUTH ? go(AUTH) : loadAuth().then(go)).then(function () { return sync(); });
     },
-    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); DEV = null; hideLock(); }); },
-    /* يمسح نسخة النت بس؛ اللي على الجهاز يفضل */
+    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); ls.set("mp_consent", null); DEV = null; hideLock(); hideAge(); }); },
+    /* «امسح بياناتي»: يمسح كل اللي على النت، والحساب نفسه من Firebase. اللي على الجهاز يفضل.
+       Firebase ما بيمسحش حساب إلا بعد دخول جديد، فلو الدخول قديم بنروح لجوجل يتأكد إنه هو، وبعدين المسح يكمّل لوحده.
+       بيرجع "away" لو الصفحة رايحة لجوجل. */
     wipe: function () {
-      if (!st.user) return Promise.reject(new Error("no user"));
-      var pre = window.GUARD && window.GUARD.cleanup ? window.GUARD.cleanup() : Promise.resolve();   // كود الربط والملخص والمرتبطين
-      return pre.then(function () { return docRef().delete(); }).then(function () { ls.set(SYNC, null); ls.set("mp_guard", null); return window.ACC.signOut(); });
+      var u = AUTH && AUTH.currentUser;
+      if (!st.user || !u) return Promise.reject(new Error("no user"));
+      var t = Date.parse((u.metadata && u.metadata.lastSignInTime) || "") || 0;
+      if (Date.now() - t < 4 * 6e4) return wipeAll(u);
+      if (GCID) { ls.set("mp_wipe", u.uid); window.ACC.signIn("#/account"); return Promise.resolve("away"); }
+      return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return wipeAll(u); });
     },
     sync: sync,
     moveHere: moveHere,
@@ -279,7 +344,17 @@
   /* راجع من صفحة جوجل ومعاه الدخول في الرابط */
   if (RET) {
     var tell = function (m) { var t = function () { if (typeof window.toast === "function") window.toast(m); else setTimeout(t, 300); }; setTimeout(t, 600); };
-    if (RET.ok) loadAuth().then(function (a) { return a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)); })
+    var W = ls.get("mp_wipe");
+    /* راجع من جوجل عشان يمسح حسابه: نتأكد إنه نفس الحساب (من غير ما نبدّل الحساب) وبعدين نمسح */
+    if (W && RET.ok) loadAuth().then(function (a) { return new Promise(function (res) { var un = a.onAuthStateChanged(function (u) { un(); res(u); }); }); }).then(function (u) {
+      if (!u || u.uid !== W) { var e = new Error("mismatch"); e.code = "auth/user-mismatch"; throw e; }
+      return u.reauthenticateWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)).then(function () { return wipeAll(u); });
+    }).then(function () { tell("اتمسح حسابك وكل بياناتك من النت. اللي على الجهاز ده لسه موجود."); }, function (e) {
+      ls.set("mp_wipe", null); sync();
+      tell(e && e.code === "auth/user-mismatch" ? "اخترت حساب جوجل غير الحساب اللي داخل بيه، فما مسحناش حاجة." : "تعذّر المسح. جرّب تاني.");
+    });
+    else if (W) { ls.set("mp_wipe", null); loadAuth().then(function () { sync(); }); if (RET.err !== "access_denied") tell("تعذّر التأكد من حسابك، فما مسحناش حاجة."); }
+    else if (RET.ok) loadAuth().then(function (a) { return a.signInWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)); })
       .then(function () { tell("تمام! دخلت بحساب جوجل"); }, function (e) { st.status = "err"; st.err = (e && e.code) || "err"; changed(); tell("تعذّر الدخول. جرّب تاني."); });
     else if (RET.err !== "access_denied") tell("تعذّر الدخول. جرّب تاني.");
   }
