@@ -95,7 +95,7 @@
         m.days = Array.from(new Set([].concat(y.days || [], x.days || []))).sort().slice(-400);
         m.badges = maxObj(x.badges || {}, y.badges || {});
         m.best = {};
-        [y.best || {}, x.best || {}].forEach(function (bb) { for (var q in bb) { var p = m.best[q] || { s: 0, p: false }; m.best[q] = { s: Math.max(p.s || 0, bb[q].s || 0), p: !!(p.p || bb[q].p) }; } });
+        [y.best || {}, x.best || {}].forEach(function (bb) { for (var q in bb) { var p = m.best[q] || { s: 0, p: false }, at = Math.max(p.at || 0, bb[q].at || 0); m.best[q] = { s: Math.max(p.s || 0, bb[q].s || 0), p: !!(p.p || bb[q].p) }; if (at) m.best[q].at = at; } });
         m.opened = maxObj(x.opened || {}, y.opened || {});
         m.notes = byId(x.notes || [], y.notes || [], "id");
         m.wrong = byId(x.wrong || [], y.wrong || [], "ts").slice(-60);

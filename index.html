@@ -495,7 +495,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=2"></script>
+<script src="auth.js?v=3"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -584,8 +584,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=2667ab219f"></script>
 <!-- data:end -->
 <script src="exams.js?v=5" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=5" onerror="window.UI=null"></script>
-<script src="guardian.js?v=2"></script>
+<script src="ui.js?v=6" onerror="window.UI=null"></script>
+<script src="guardian.js?v=3"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -748,12 +748,12 @@ const modeTitle = m => m === "diff" ? (SITE.diffLabel || "أنشطة التما�
 /* ---------- الشاشة الرئيسية ---------- */
 /* خطتك النهاردة: هدف اليوم + مراجعة الغلطات (بتظهر في حسابي وإنجازاتي) */
 function goalHTML(){
-  const g = PG.goalState(), done = g.paid ? 2 : (g.lesson ? 1 : 0) + (g.quiz ? 1 : 0);
+  const g = PG.goalState(), done = g.paid ? 2 : (g.lesson ? 1 : 0) + (g.quiz ? 1 : 0), wk = PG.weak().length;
   const goalTitle = g.paid ? "أنجزت هدف اليوم" : "هدف اليوم";
   const goalSub = g.paid ? "ربحت ١٠ نقاط. عُد غدًا لهدف جديد." : "افتح درسًا وأنهِ نشاطًا لتربح ١٠ نقاط";
   return `<div class="goal"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="23" fill="none" stroke-width="6" style="stroke:var(--line)"/><circle cx="28" cy="28" r="23" fill="none" stroke="#ffb02e" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="${144.5 * (1 - done / 2)}"/></svg>
       <div class="gt"><b>${goalTitle}</b><small>${goalSub}</small><small>${g.lesson || g.paid ? "✓" : "–"} فتح درس · ${g.quiz || g.paid ? "✓" : "–"} إنهاء نشاط</small></div><div class="gn">${ar(done)} / ${ar(2)}</div></div>
-    ${PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>مراجعة اليوم</b><small>لديك ${ar(PG.d.wrong.length)} سؤال أخطأت فيه. أعد حلّها وصحّحها</small></div></a>` : ""}`;
+    ${wk || PG.d.wrong.length ? `<a class="goal" href="#/review" style="text-decoration:none;color:inherit"><span class="ico" style="color:var(--gold)">${sv("flag")}</span><div class="gt"><b>نقاط ضعفك</b><small>${[wk ? "دروس تحت ٦٠٪: " + ar(wk) : "", PG.d.wrong.length ? "أسئلة أخطأت فيها: " + ar(PG.d.wrong.length) : ""].filter(Boolean).join(" · ")}. راجعها وصحّحها</small></div></a>` : ""}`;
 }
 
 /* كلمات البحث (بعد موافقة الزائر بس، وأقل من ٤٠ حرف): بتتبعت لما يبطّل كتابة ثانيتين */
@@ -1310,7 +1310,9 @@ const NOTI = {
   },
   smart(){
     const out = [], g = PG.goalState(), st = PG.streak(), t = dayKey(new Date()), wr = PG.d.wrong.length;
-    if (wr) out.push({ t: "مراجعة اليوم", b: "لديك " + ar(wr) + " سؤال أخطأت فيه. صحّحها لتربح نقاطًا.", h: "#/review" });
+    const wk = PG.weak().length;
+    if (wk) out.push({ t: "نقاط ضعفك", b: "دروس درجتك فيها أقل من ٦٠٪: " + ar(wk) + ". راجعها وحلّ أنشطتها تاني.", h: "#/review" });
+    else if (wr) out.push({ t: "مراجعة اليوم", b: "لديك " + ar(wr) + " سؤال أخطأت فيه. صحّحها لتربح نقاطًا.", h: "#/review" });
     if (!g.paid) out.push({ t: "هدف اليوم", b: "افتح درسًا وأنهِ نشاطًا لتربح ١٠ نقاط.", h: "#/" });
     if (st > 0 && !PG.d.days.includes(t)) out.push({ t: "حافظ على سلسلتك", b: "سلسلتك " + ar(st) + " يوم. ادرس اليوم حتى لا تنقطع.", h: "#/" });
     return out;
@@ -1657,13 +1659,35 @@ const PG = {
     const perfect = o.total > 0 && o.score === o.total;
     let gain = Math.max(0, o.score - prev.s) * 5;
     if (perfect && !prev.p) gain += 10;
-    this.d.best[o.key] = { s: Math.max(prev.s, o.score), p: prev.p || perfect };
+    this.d.best[o.key] = { s: Math.max(prev.s, o.score), p: prev.p || perfect, at: Date.now() };   // at: آخر محاولة (يظهر لولي الأمر)
     gain = this.gain(gain); this.touch();
     const bonus = this.goalTick("quiz");
     this.d.last = { title: o.title, grade: o.grade, subject: o.subject, level: o.level, score: o.score, total: o.total, gain, ts: Date.now() };
     const nb = this.earn(); this.save();
     const lv = this.level();
     return { gain, bonus, badges: nb, up: lv.cur.n > before ? lv.cur : null };
+  },
+  /* نقاط الضعف: الدروس اللي أعلى درجة فيها (في أي مستوى أنشطة) أقل من ٦٠٪، من الأضعف للأقوى.
+     نفس حد «خلّص الدرس» في صفحة المادة، فالدرس بيطلع من القايمة أول ما يجيب ٦٠٪ في أي مستوى. */
+  weak(){
+    const out = [];
+    LESSONS.forEach(l => {
+      let best = -1, lv = null, s = 0, n = 0, at = 0;
+      LEVELS.forEach(v => {
+        const b = this.d.best["lesson:" + l.id + ":" + v.id], c = lvCount(l, v.id);
+        if (!b || !c) return;
+        if ((b.at || 0) > at) at = b.at;
+        const r = Math.min(1, (b.s || 0) / c);
+        if (r > best) { best = r; lv = v; s = b.s || 0; n = c; }
+      });
+      if (best >= 0 && best < 0.6) out.push({ l, pct: Math.round(best * 100), lv, s, n, at, w: this.d.wrong.filter(x => x.lesson === l.id).length });
+    });
+    return out.sort((a, b) => a.pct - b.pct || b.w - a.w);
+  },
+  /* دروس فتحها ولسه ما حلّش ولا نشاط فيها (الأحدث الأول) */
+  untried(){
+    return Object.keys(this.d.opened).map(id => byId(id)).filter(l => l && l.grade && hasLv(l) && !LEVELS.some(v => this.d.best["lesson:" + l.id + ":" + v.id]))
+      .sort((a, b) => (this.d.opened[b.id] || 0) - (this.d.opened[a.id] || 0));
   },
   qid(q){ let h = 0; const t = String(q.q || ""); for (let i = 0; i < t.length; i++) h = (h * 31 + t.charCodeAt(i)) | 0; return "q" + (h >>> 0).toString(36); },
   miss(o){
