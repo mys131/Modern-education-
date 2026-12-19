@@ -177,14 +177,47 @@ def fractions(t):
     t = re.sub(r'(?<![\d/])(?<!\d[.٫])(\d+)\s+(?=\d+/\d+(?![\d/]|[.٫]\d))', r'\1 و ', t)  # mixed number 2 1/2
     t = re.sub(r'(?<![\d/])(?<!\d[.٫])(\d+)/(\d+)(?![\d/]|[.٫]\d)', lambda m: ' ' + frac_words(int(m.group(1)), int(m.group(2))) + ' ', t)
     one = r'(?<![\u0621-\u064a\u064b-\u0652])[\u0621-\u064a](?![\u0621-\u064a\u064b-\u0652])'
-    t = re.sub(r'(?<=[\d)π])\s*/\s*(?=[\d(]|' + one + ')', ' على ', t)  # 10 / 4, (a+b)/2, 3/س
+    t = re.sub(r'(?<=[\d)π])\s*/\s*(?=[\d(]|' + one + r'|\s*فراغ)', ' على ', t)
+    t = re.sub(r'(?<=فراغ)\s*/\s*(?=\d)', ' على ', t)  # 10 / 4, (a+b)/2, 3/س
     t = re.sub(r'(' + one + r')\s*/\s*(?=[\d(])', r'\1 على ', t)  # ر/100
     return t
 
 
+_LAT = re.compile(r"[A-Za-z'’]")
+
+
+def _blank_word(t, start, end):
+    """'blank' inside English text (read by the English voice), «فراغ» elsewhere."""
+    punct = r'[\s"“”«»()\[\]:;,.!?،؛—–-]+'
+    before = re.sub(punct + '$', '', t[:start])[-1:]
+    after = re.sub('^' + punct, '', t[end:])[:1]
+    near_b = re.sub(r'[\s"“”«»‘’]+$', '', t[:start])[-1:]   # directly before, a colon stops it
+    near_a = re.sub(r'^[\s"“”«»‘’]+', '', t[end:])[:1]
+    ar = lambda c: bool(c and re.match('[\u0621-\u064a]', c))
+    if after and _LAT.match(after) and not ar(near_b):
+        return ' blank '
+    if before and _LAT.match(before) and not ar(near_a):
+        return ' blank '
+    return ' فراغ '
+
+
+def blanks(t):
+    """Fill-in gaps: ____, _ _ in spelling, ...... or " ... " mid-sentence, □ or ؟ standing for a number."""
+    pats = [r'_{2,}', r'(?<=\s)_(?=\s|$)', r'\.{5,}', r'(?<=\s)(?:\.{3,4}|…)(?=\s+[\w\u0621-\u064a])',
+            r'□(?=\s*[\d+×÷=/−-])|(?<=[\d+×÷=/−-])\s*□', r'(?<=[+×÷=/−-])\s*؟|؟(?=\s*[=/])']
+    rx = re.compile('|'.join('(?:%s)' % p for p in pats))
+    out, i = [], 0
+    for m in rx.finditer(t):
+        out.append(t[i:m.start()])
+        out.append(_blank_word(t, m.start(), m.end()))
+        i = m.end()
+    out.append(t[i:])
+    return ''.join(out)
+
+
 def pre(text):
     """Fixes applied to the whole caption before English is split out."""
-    t = text.translate(AR_DIGITS)
+    t = blanks(text.translate(AR_DIGITS))
     t = re.sub(r'(?<=\d)[٬,](?=\d{3}(?!\d))', '', t)          # 400,000 -> 400000
     t = re.sub(r'(?<=\d)[٬,](?=\d{3}(?!\d))', '', t)
     t = re.sub(r'((?:ال)?(?:درس|وحدة|فصل))\s+\d+\s*[-–]\s*\d+', r'\1', t)  # الدرس 1-1
