@@ -151,6 +151,37 @@ def _sup(m):
     return ' أس ' + s.translate(SUP) + ' '
 
 
+FRAC_ONE = {2: 'نِصْف', 3: 'ثُلُث', 4: 'رُبْع', 5: 'خُمْس', 6: 'سُدْس', 7: 'سُبْع', 8: 'ثُمْن', 9: 'تُسْع', 10: 'عُشْر'}
+FRAC_TWO = {2: 'نِصْفَيْن', 3: 'ثُلُثَيْن', 4: 'رُبْعَيْن', 5: 'خُمْسَيْن', 6: 'سُدْسَيْن', 7: 'سُبْعَيْن', 8: 'ثُمْنَيْن',
+            9: 'تُسْعَيْن', 10: 'عُشْرَيْن'}
+FRAC_PL = {2: 'أَنْصاف', 3: 'أَثْلاث', 4: 'أَرْباع', 5: 'أَخْماس', 6: 'أَسْداس', 7: 'أَسْباع', 8: 'أَثْمان', 9: 'أَتْساع',
+           10: 'أَعْشار'}
+
+
+def frac_words(a, b):
+    """3/4 -> ثلاثة أرباع, 1/2 -> نصف; bigger ones as "18 على 24"."""
+    if 2 <= b <= 10:
+        if a == 1:
+            return FRAC_ONE[b]
+        if a == 2:
+            return FRAC_TWO[b]
+        if 3 <= a <= 10:
+            return int_words(a) + ' ' + FRAC_PL[b]
+    return int_words(a) + ' على ' + int_words(b)
+
+
+def fractions(t):
+    t = re.sub(r'(?<=\d)\s*[−-]\s*(?=\d)', ' ناقص ', t)  # before the digits become words
+    t = re.sub(r'(?<![\d/.])\d+(?:/\d+){2,}(?![\d/])', lambda m: '، '.join(m.group(0).split('/')), t)  # date 15/3/2026
+    t = re.sub(r'(الانسحاب\s*\(\s*[−-]?\d+)\s*/\s*([−-]?\d+)', r'\1، \2', t)  # translation vector (1 / 2)
+    t = re.sub(r'(?<![\d/])(?<!\d[.٫])(\d+)\s+(?=\d+/\d+(?![\d/]|[.٫]\d))', r'\1 و ', t)  # mixed number 2 1/2
+    t = re.sub(r'(?<![\d/])(?<!\d[.٫])(\d+)/(\d+)(?![\d/]|[.٫]\d)', lambda m: ' ' + frac_words(int(m.group(1)), int(m.group(2))) + ' ', t)
+    one = r'(?<![\u0621-\u064a\u064b-\u0652])[\u0621-\u064a](?![\u0621-\u064a\u064b-\u0652])'
+    t = re.sub(r'(?<=[\d)π])\s*/\s*(?=[\d(]|' + one + ')', ' على ', t)  # 10 / 4, (a+b)/2, 3/س
+    t = re.sub(r'(' + one + r')\s*/\s*(?=[\d(])', r'\1 على ', t)  # ر/100
+    return t
+
+
 def pre(text):
     """Fixes applied to the whole caption before English is split out."""
     t = text.translate(AR_DIGITS)
@@ -176,6 +207,7 @@ def pre(text):
     t = re.sub(r'(?<!\d)(\d{3,4})م(?![\u0621-\u064a\u064b-\u0652²³])', r'\1 للميلاد', t)
     t = re.sub(r'((?:عام|سنة|العام)\s+\d{3,4})\s+م(?![\u0621-\u064a\u064b-\u0652²³])', r'\1 للميلاد', t)
     t = re.sub(r'(?<=\d)\s+م(?![\u0621-\u064a\u064b-\u0652²³])', ' متر', t)
+    t = fractions(t)
     return t
 
 
