@@ -73,6 +73,21 @@
 .g-row .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .g-row .t small{color:var(--muted);font-size:.82rem}
 .g-row .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--bad,#c02f3a)}
+.g-wk{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1.5px solid var(--line)}
+.g-wk .h{display:flex;gap:10px;align-items:flex-start}
+.g-wk .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.g-wk .t b{line-height:1.5;overflow-wrap:anywhere}
+.g-wk .t small{color:var(--muted);font-size:.82rem}
+.g-wk .p{font-family:var(--f-display);font-size:1.15rem;color:var(--mid,#b45309);flex:none}
+.g-wk .p.lo{color:var(--bad,#c02f3a)}
+.g-wk .bar{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.g-wk .bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--mid,#b45309);min-width:6px}
+.g-wk .bar i.lo{background:var(--bad,#c02f3a)}
+.g-wk .bar s{position:absolute;inset-block:-3px;inset-inline-start:60%;width:3px;border-radius:2px;background:var(--ink);opacity:.5}
+.g-wk .r{display:flex;gap:8px;flex-wrap:wrap}
+.g-wkb{flex:1 1 130px;min-height:44px;border-radius:12px;border:0;font:inherit;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;cursor:pointer;background:color-mix(in srgb,var(--btn) 14%,var(--surface));color:var(--accent)}
+.g-wkb.wa{background:none;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.g-wkb svg,.g-gold svg{width:18px;height:18px}
 .g-bars{height:120px;display:flex;align-items:flex-end;gap:6px}
 .g-bars i{flex:1;border-radius:6px 6px 2px 2px;background:var(--btn);min-height:4px}
 .g-bars i.z{background:var(--line)}
@@ -133,24 +148,57 @@
       wk: d.week && d.week.wk === dayKey(new Date(wk0 + 12 * 36e5)) ? d.week.pts || 0 : 0,
       nw: opened.filter(t => t > wk0).length, op: opened.length,
       subs, tests, wrong,
+      // الدروس اللي أعلى درجة فيها تحت ٦٠٪ (نفس قايمة صفحة «نقاط ضعفي» عند الطالب)
+      weak: PG.weak().slice(0, 20).map(x => ({ id: x.l.id, t: String(x.l.title || "").slice(0, 60), sj: x.l.subject || "", p: x.pct, at: x.at || 0, w: x.w })),
       last: d.last ? { t: String(d.last.title || "").slice(0, 60), s: d.last.score || 0, n: d.last.total || 0, ts: d.last.ts || 0 } : null
     };
   }
-  let sumChecked = false, sumBusy = false;
-  /* يرفع الملخص لو الطالب عنده كود ربط، ولو اتغيّر من آخر مرة */
+  let sumBusy = false, sumAgain = false, linkAt = 0, sumTry = 0;
+  /* كود الربط: نصدّق النسخة المحفوظة على الجهاز لو بتاعة نفس الحساب، ولو مش موجودة نسأل النت (مرة كل دقيقتين بالكتير) */
+  function linkOf(uid, force) {
+    const L = lsGet("mp_link", null);
+    if (L && L.u === uid && L.c) return Promise.resolve(L);
+    if (!force && Date.now() - linkAt < 2 * 6e4) return Promise.resolve(null);
+    return db().collection("users").doc(uid).collection("meta").doc("link").get().then(x => {
+      linkAt = Date.now();
+      const c = x.exists ? (x.data() || {}).c : "";
+      if (!c) return null;
+      lsSet("mp_link", { u: uid, c }); return { u: uid, c };
+    });
+  }
+  /* يرفع الملخص لو الطالب عنده كود ربط، ولو اتغيّر من آخر مرة.
+     ما بنستناش المزامنة تخلص "ok": الملخص ليه قاعدة لوحده، فلو المزامنة اتعطلت لأي سبب ولي الأمر برضه يشوف. */
   function pushSum(force) {
-    if (role() === "guardian" || !window.ACC || !ACC.on() || sumBusy) return Promise.resolve();
-    const s = ACC.state(); if (!s.user || s.status !== "ok") return Promise.resolve();
+    if (role() === "guardian" || !window.ACC || !ACC.on() || typeof PG === "undefined") return Promise.resolve();
+    if (sumBusy) { sumAgain = true; return Promise.resolve(); }
+    const s = ACC.state(); if (!s.user || /^(off|sync|devlock|guard)$/.test(s.status || "")) return Promise.resolve();
     const uid = s.user.uid, body = buildSum(), h = JSON.stringify(body), was = lsGet("mp_sum_h", null);
     if (!force && was && was.u === uid && was.h === h && Date.now() - was.t < 6 * 36e5) return Promise.resolve();
     sumBusy = true;
-    const go = (force || sumChecked) ? Promise.resolve(lsGet("mp_link", null)) : db().collection("users").doc(uid).collection("meta").doc("link").get().then(x => { sumChecked = true; const c = x.exists ? (x.data() || {}).c : null; lsSet("mp_link", c ? { u: uid, c } : null); return c ? { u: uid, c } : null; });
-    return go.then(L => {
-      if (!L || L.u !== uid) return;
+    return linkOf(uid, force).then(L => {
+      if (!L) return;
       body.at = Date.now(); body.t = TS();
-      return db().collection("users").doc(uid).collection("share").doc("sum").set(body).then(() => lsSet("mp_sum_h", { u: uid, h, t: Date.now() }));
-    }).catch(() => { sumChecked = true; }).then(() => { sumBusy = false; });
+      return db().collection("users").doc(uid).collection("share").doc("sum").set(body).then(() => { sumTry = 0; lsSet("mp_sum_h", { u: uid, h, t: Date.now() }); });
+    }).catch(() => {
+      if (sumTry < 4) { sumTry++; setTimeout(() => pushSum(true), 15000 * sumTry); }   // النت قطع أو حاجة: نجرّب تاني بعد شوية
+    }).then(() => {
+      sumBusy = false;
+      if (sumAgain) { sumAgain = false; setTimeout(() => pushSum(false), 500); }
+    });
   }
+  /* بعد كل حفظ للتقدّم (درس اتفتح، نشاط اتحل) نرفع الملخص بعد ثواني */
+  let sumTimer = 0;
+  const soonSum = () => { clearTimeout(sumTimer); sumTimer = setTimeout(() => pushSum(false), 3000); };
+  /* PG بيتعرّف في index.html بعد الملف ده، فنركّب الربط لما الصفحة تخلص تحميل */
+  (function hookSave(n) {
+    if (typeof PG !== "undefined" && typeof PG.save === "function") {
+      if (PG.save._g) return;
+      const baseSave = PG.save;
+      PG.save = function () { const r = baseSave.apply(this, arguments); try { soonSum(); } catch (e) {} return r; };
+      PG.save._g = 1; return;
+    }
+    if (n < 40) setTimeout(() => hookSave(n + 1), 250);
+  })(0);
 
   /* ---------- صفحة الطالب: ربط ولي الأمر ---------- */
   function linkPage() {
@@ -309,12 +357,13 @@
     let body = "";
     if (S === undefined) body = `<p class="g-p">جاري التحميل…</p>`;
     else if (S && S.err) body = `<div class="g-card"><b>${esc(S.err)}</b>${S.gone ? `<button class="g-red" data-un="1">شيله من القائمة</button>` : ""}</div>`;
-    else if (!S) body = `<div class="g-card"><h3>لسه مفيش بيانات</h3><p class="g-p">البيانات بتظهر أول ما ولدك يفتح المنصة وهو داخل بحسابه. اطلب منه يفتحها.</p></div>`;
+    else if (!S) body = `<div class="g-card"><h3>مستنّيين أول تحديث من ولدك</h3><p class="g-p">أول ما ولدك يفتح المنصة وهو داخل بنفس الحساب اللي طلع منه كود الربط، الصفحة دي هتتحدّث لوحدها خلال ثواني. لو فاتت دقيقة ولسه، خليه يفتح صفحة «ربط ولي الأمر» من حسابه مرة.</p><button type="button" class="u-btn line" id="gRef">حدّث دلوقتي</button></div>`;
     else body = sumHtml(S, k.id);
     view.innerHTML = `<div class="g-wrap">${head}${chips}${body}
       ${S && !S.err ? `<button type="button" class="g-gold" style="flex:none;height:50px;font-size:1rem" id="gShare">${SVG('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3M7 8l5-5 5 5"/>')}شارك ملخص الأسبوع</button>` : ""}
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="g-lnk" id="gRen">غيّر الاسم</button><button type="button" class="g-red" data-un="1">فك الربط مع ${esc(kidName(k.id))}</button></div></div>`;
     view.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { G.sel = b.dataset.k; dash(); loadSum(G.sel); });
+    const rf = document.getElementById("gRef"); if (rf) rf.onclick = () => { rf.disabled = true; rf.textContent = "جاري التحديث…"; refreshSum(k.id); };
     document.getElementById("gRen").onclick = () => { const nm = prompt("الاسم (بيتحفظ على جهازك بس)", labels()[k.id] || ""); if (nm == null) return; const L = labels(); if (nm.trim()) L[k.id] = nm.trim().slice(0, 20); else delete L[k.id]; lsSet("mp_kid_names", L); dash(); };
     view.querySelectorAll("[data-un]").forEach(b => b.onclick = () => {
       if (!confirm("نفك الربط مع " + kidName(k.id) + "؟ مش هتشوف تقدّمه تاني إلا لو كتبت كود جديد.")) return;
@@ -322,10 +371,16 @@
       B.delete(db().collection("users").doc(k.id).collection("guardians").doc(G.uid));
       B.delete(db().collection("guardians").doc(G.uid).collection("kids").doc(k.id));
       B.commit().catch(() => db().collection("guardians").doc(G.uid).collection("kids").doc(k.id).delete()).then(() => {
-        G.kids = G.kids.filter(x => x.id !== k.id); delete G.sums[k.id]; G.sel = ""; toast("اتفك الربط");
+        stopSum(); G.kids = G.kids.filter(x => x.id !== k.id); delete G.sums[k.id]; G.sel = ""; toast("اتفك الربط");
         if (G.kids.length) dash(); else location.hash = "#/guardian/add";
       }, e => toast(ERR(e)));
     });
+    const send = t => { if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener"); };
+    const wl = (S && S.weak) || [], link = id => location.href.split("#")[0] + "#/lesson/" + encodeURIComponent(id);
+    view.querySelectorAll("[data-rem]").forEach(b => b.onclick = () => { const x = wl[+b.dataset.rem]; if (!x) return;
+      send("يا " + kidName(k.id) + "، درجتك في درس «" + x.t + "» " + ar(x.p) + "٪. راجعه وحلّ أنشطته تاني لحد ما تعدّي ٦٠٪: " + link(x.id)); });
+    const wa = document.getElementById("gWkAll");
+    if (wa) wa.onclick = () => send("يا " + kidName(k.id) + "، دي الدروس اللي محتاج تراجعها في " + SITE.name + ":\n" + wl.slice(0, 8).map((x, i) => ar(i + 1) + ". " + x.t + " (" + ar(x.p) + "٪)").join("\n") + "\nراجعها وحلّ أنشطتها تاني لحد ما تعدّي ٦٠٪.");
     const sh = document.getElementById("gShare");
     if (sh) sh.onclick = () => {
       const days = weekDays(S.days).filter(Boolean).length;
@@ -354,7 +409,13 @@
     const subs = (S.subs || []).length ? `<div class="g-card"><h3>المواد${S.g ? " · " + esc(gradeOf(S.g).name) : ""}</h3>${S.subs.map(x => { const p = x.n ? Math.round(x.o / x.n * 100) : 0;
       return `<div class="g-sub"><div class="h"><b>${esc(subjOf(x.id).name || x.id)}</b><span>${x.a >= 0 ? "معدّل الأنشطة <b style=\"color:" + (x.a < 60 ? "var(--bad,#c02f3a)" : "var(--ink)") + "\">" + ar(x.a) + "٪</b>" : "لسه ما حلّش أنشطة"}</span></div><div class="g-meter"><i style="width:${p}%"></i></div><small>فتح ${ar(x.o)} من ${ar(x.n)} درس</small></div>`; }).join("")}</div>` : "";
     const rev = Object.keys(S.wrong || {}).filter(s => S.wrong[s].n > 0).sort((a, b) => S.wrong[b].w - S.wrong[a].w || S.wrong[b].n - S.wrong[a].n).slice(0, 4);
-    const review = rev.length ? `<div class="g-card" style="gap:4px"><h3 style="margin-bottom:6px">محتاج مراجعة</h3>${rev.map(s => `<div class="g-row"><span class="dot"></span><span class="t"><b>${esc(s === "_" ? "مواد متنوعة" : subjOf(s).name || s)}</b><small>${ar(S.wrong[s].n)} سؤال غلط لسه ما اتصلحش${S.wrong[s].w ? "، منهم " + ar(S.wrong[s].w) + " الأسبوع ده" : ""}</small></span></div>`).join("")}</div>` : "";
+    const wk = (S.weak || []).slice(0, 8), oldRev = rev.map(s => `<div class="g-row"><span class="dot"></span><span class="t"><b>${esc(s === "_" ? "مواد متنوعة" : subjOf(s).name || s)}</b><small>${ar(S.wrong[s].n)} سؤال غلط لسه ما اتصلحش${S.wrong[s].w ? "، منهم " + ar(S.wrong[s].w) + " الأسبوع ده" : ""}</small></span></div>`).join("");
+    const wkRow = (x, i) => `<div class="g-wk"><div class="h"><span class="t"><b>${esc(x.t)}</b><small>${esc(subjOf(x.sj).name || "")}${x.at ? " · آخر محاولة " + esc(ago(x.at)) : ""}</small></span><b class="p${x.p < 40 ? " lo" : ""}">${ar(x.p)}٪</b></div>
+      <div class="bar"><i class="${x.p < 40 ? "lo" : ""}" style="width:${x.p}%"></i><s></s></div>
+      <div class="r"><a class="g-wkb" href="#/lesson/${esc(x.id)}">افتح الدرس</a><button type="button" class="g-wkb wa" data-rem="${i}">${I_WA}ابعت له تذكير</button></div></div>`;
+    const review = wk.length || rev.length ? `<div class="g-card" style="gap:10px"><div class="g-sh"><h3>محتاج مراجعة</h3>${wk.length ? `<span>${ar((S.weak || []).length)} ${(S.weak || []).length === 1 ? "درس" : "دروس"} تحت ٦٠٪</span>` : ""}</div>
+      ${wk.length ? `<small style="color:var(--muted);line-height:1.6">دروس حلّ أنشطتها وأعلى درجة له فيها أقل من ٦٠٪.</small>${wk.map(wkRow).join("")}<button type="button" class="g-gold" id="gWkAll">${I_WA}ابعت له القايمة كلها</button>` : ""}
+      ${rev.length ? `${wk.length ? `<b style="font-family:var(--f-display);margin-top:4px">أسئلة غلط لسه ما اتصلحتش</b>` : ""}<div>${oldRev}</div>` : ""}</div>` : "";
     const tests = (S.tests || []).length ? `<div class="g-card" style="gap:4px"><h3 style="margin-bottom:6px">اختبارات الوحدات</h3>${S.tests.slice().reverse().map(x => `<div class="g-row"><span class="t"><b>${esc(x.t)}</b><small>${esc(subjOf(x.sj).name || "")}</small></span><b style="font-family:var(--f-display)">${ar(x.s)}${x.n ? " من " + ar(x.n) : ""}</b></div>`).join("")}</div>` : "";
     const lastA = S.last ? `<div class="u-tbox">آخر نشاط: <b>${esc(S.last.t)}</b>، جاب ${ar(S.last.s)} من ${ar(S.last.n)}${last ? " · " + esc(ago(last)) : ""}</div>` : "";
     const set = new Set(S.days || []), w0 = weekStart(Date.now());
@@ -362,10 +423,24 @@
     const bars = `<div class="g-card"><div class="g-sh"><h3>أيام المذاكرة في آخر ١٢ أسبوع</h3><span>الأصفر: الأسبوع ده</span></div><div class="g-bars" role="img" aria-label="أيام المذاكرة في كل أسبوع">${wks.map((c, i) => `<i class="${i === 11 ? "now" : c ? "" : "z"}" style="height:${Math.max(4, c / 7 * 100)}%" title="${ar(c)} أيام"></i>`).join("")}</div></div>`;
     return week + lastA + level + subs + review + tests + bars;
   }
+  /* صفحة ولي الأمر بتسمع للملخص على طول: أول ما جهاز الطالب يرفع تحديث، الصفحة تتغيّر لوحدها من غير ما حد يحدّثها */
+  let sumWatch = null;
+  function stopSum() { if (sumWatch) { try { sumWatch.un(); } catch (e) {} sumWatch = null; } }
+  const onDash = kid => location.hash.indexOf("#/guardian") === 0 && G.sel === kid && !/\/(add|consent)$/.test(location.hash);
   function loadSum(kid) {
-    return db().collection("users").doc(kid).collection("share").doc("sum").get().then(x => { G.sums[kid] = x.exists ? x.data() : null; },
-      e => { G.sums[kid] = e && e.code === "permission-denied" ? { err: "ولدك شال الربط، أو الربط لسه مش متفعّل على المنصة.", gone: true } : { err: ERR(e) }; })
-      .then(() => { if (location.hash.indexOf("#/guardian") === 0 && G.sel === kid && !/\/add$/.test(location.hash)) dash(); });
+    stopSum();
+    const ref = db().collection("users").doc(kid).collection("share").doc("sum");
+    const put = v => { const was = G.sums[kid]; G.sums[kid] = v; if (JSON.stringify(was === undefined ? "?" : was) !== JSON.stringify(v) && onDash(kid)) dash(); };
+    const bad = e => e && e.code === "permission-denied" ? { err: "ولدك شال الربط، أو الربط لسه مش متفعّل على المنصة.", gone: true } : { err: ERR(e) };
+    const w = { kid, un: () => {} };
+    w.un = ref.onSnapshot(x => put(x.exists ? x.data() : null), e => { if (sumWatch === w) sumWatch = null; put(bad(e)); });
+    sumWatch = w;
+    return Promise.resolve();
+  }
+  /* زرار "حدّث": نجيب آخر نسخة من النت ونرجّع السماع من الأول */
+  function refreshSum(kid) {
+    return db().collection("users").doc(kid).collection("share").doc("sum").get({ source: "server" })
+      .then(x => { G.sums[kid] = x.exists ? x.data() : null; }, () => {}).then(() => { if (onDash(kid)) dash(); loadSum(kid); });
   }
   function guardian(step) {
     document.title = "متابعة أولادك · " + SITE.name;
@@ -402,6 +477,7 @@
   /* ---------- الربط مع الموقع ---------- */
   const baseRoute = UI.route, baseNav = UI.navKey;
   UI.route = function (p, a, b, c) {
+    if (p !== "guardian") stopSum();   // سبنا صفحة المتابعة: نوقف السماع
     if (!p && role() === "guardian") { location.replace("#/guardian"); return true; }   // صفحة ولي الأمر هي الرئيسية بتاعته
     if (p === "guardian") { guardian(a); return true; }
     if (p === "link") { linkPage(); return true; }
@@ -411,10 +487,15 @@
   UI.navKey = p => p === "guardian" ? "home" : p === "link" ? "account" : baseNav(p);
   const baseChange = window.onAccChange;
   window.onAccChange = function (s) {
-    if (typeof baseChange === "function") baseChange(s);
-    if (s && s.status === "ok") pushSum(false);
+    try { if (typeof baseChange === "function") baseChange(s); } catch (e) {}   // لو حاجة تانية وقعت، الملخص برضه يترفع
+    if (s && s.user && /^(ok|err|frozen)$/.test(s.status || "")) pushSum(false);
     if (s && s.user && document.getElementById("gIn") && location.hash.indexOf("#/guardian") === 0) route();   // رجع من جوجل: نكمّل على صفحة ولي الأمر
   };
   setTimeout(() => pushSum(false), 4000);
+  setTimeout(() => pushSum(false), 20000);   // لو الدخول اتأخر على النت البطيء
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") pushSum(false);   // الطالب قفل المنصة أو راح تطبيق تاني
+    else if (G.sel && !sumWatch && location.hash.indexOf("#/guardian") === 0 && role() === "guardian") loadSum(G.sel);   // ولي الأمر رجع والسماع كان واقف
+  });
   window.GUARD = { pushSum, cleanup, _t: { buildSum, sumHtml, cleanCode, newCode, weekDays, fmt, AL } };
 })();

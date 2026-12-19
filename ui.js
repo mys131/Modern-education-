@@ -1,4 +1,4 @@
-/* الشاشات الجديدة: الرئيسية، أول مرة، صفحة المادة، الدرس، حسابي، غلطاتي، البحث، الإشعارات، شريط التنقل.
+/* الشاشات الجديدة: الرئيسية، أول مرة، صفحة المادة، الدرس، حسابي، نقاط ضعفي، البحث، الإشعارات، شريط التنقل.
    تعتمد على دوال index.html العامة وقت الاستدعاء فقط، وعلى EXAMS.unitsOf من exams.js. */
 (function () {
   "use strict";
@@ -177,6 +177,44 @@ details.u-unit .in{border-top:1px solid var(--line);padding:2px 14px 8px}
 .u-empty{border-radius:20px;box-shadow:inset 0 0 0 2px var(--line);padding:22px 16px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;color:var(--muted);line-height:1.7}
 .u-empty svg.g{width:36px;height:36px;color:var(--ok)}
 .u-empty b{color:var(--ink);font-family:var(--f-display)}
+/* نقاط ضعفي */
+:root{--mid:#b45309}
+:root[data-theme="dark"]{--mid:#ffb35c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mid:#ffb35c}}
+.u-wkh{display:flex;flex-direction:column;gap:2px;margin:18px 2px 10px}
+.u-wkh h2{margin:0;font-family:var(--f-display);font-size:1.08rem}
+.u-wkh span{color:var(--muted);font-size:.86rem;line-height:1.6}
+.u-wkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;align-items:start}
+.u-wkgrid+.u-btn,.u-btn+.u-wkgrid{margin-top:10px}
+.u-wk{padding:14px;display:flex;flex-direction:column;gap:8px;border-inline-start:5px solid var(--mid);min-width:0}
+.u-wk.lo{border-inline-start-color:var(--bad)}
+.u-wk .m{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.u-wk .m .sj{font-weight:700;color:var(--ink)}
+.u-wk .t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.u-wk .t b{line-height:1.6;font-size:1rem;min-width:0;overflow-wrap:anywhere}
+.u-wk .t .p{font-family:var(--f-display);font-size:1.3rem;color:var(--mid);flex:none}
+.u-wk.lo .t .p{color:var(--bad)}
+.u-wk .bar{position:relative;height:10px;border-radius:99px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.u-wk .bar i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:99px;background:var(--mid);min-width:6px}
+.u-wk.lo .bar i{background:var(--bad)}
+.u-wk .bar s{position:absolute;inset-block:-4px;inset-inline-start:60%;width:3px;border-radius:2px;background:var(--ink);opacity:.55}
+.u-wk small{color:var(--muted);font-size:.82rem;line-height:1.6}
+.u-wk .r{display:flex;gap:8px;flex-wrap:wrap}
+.u-wk .r a{flex:1 1 130px;min-height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:.88rem;text-decoration:none;padding:0 10px}
+.u-wk .r a svg.g{width:18px;height:18px}
+.u-wk .r .a{background:var(--btn);color:#fff}
+.u-wk .r .b{box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink)}
+.u-utl{padding:4px 14px;display:flex;flex-direction:column}
+.u-ut{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.u-ut:last-child{border-bottom:0}
+.u-ut .dot{width:10px;height:10px;border-radius:50%;background:var(--gold);flex:none}
+.u-ut .t{flex:1;min-width:0;display:flex;flex-direction:column}
+.u-ut .t b{font-size:.94rem;line-height:1.5;overflow-wrap:anywhere}
+.u-ut .t small{color:var(--muted);font-size:.8rem}
+.u-ut a{flex:none;min-height:40px;padding:0 12px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:.85rem;text-decoration:none;color:var(--accent);background:color-mix(in srgb,var(--btn) 14%,var(--surface))}
+.u-wktip{display:flex;gap:10px;align-items:flex-start;background:var(--gold-soft);color:var(--on-gold);border-radius:16px;padding:12px 14px;margin-top:16px;font-size:.92rem;line-height:1.6}
+.u-wktip svg.g{width:20px;height:20px;flex:none}
+.u-sec [hidden]{display:none!important}
 .u-sbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1.5px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
 .u-sbar .r1{display:flex;align-items:center;gap:6px}
 .u-sbar label{flex:1;height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--btn);display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--surface)}
@@ -564,7 +602,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     view.innerHTML = `<div class="u-band"><div class="r1">${back("#/grade/" + g)}<span class="ttl"><h1>${esc(subjOf(s).name)}</h1><span>${esc(gradeOf(g).name)}</span></span>
         <span class="u-ring" style="background:conic-gradient(var(--gold) 0 ${deg}deg,rgba(255,255,255,.22) ${deg}deg 360deg)" role="img" aria-label="فتحت ${pc}٪ من دروس الفصل"><span>${ar(pc)}٪</span></span></div>
       <div class="u-seg" role="group" aria-label="الفصل الدراسي">${[1, 2].map(x => hasT(x) ? `<a class="${x === t ? "on" : ""}" aria-current="${x === t}" href="#/list/${esc(g)}/${esc(s)}/${x}">${termName(x)}</a>` : `<a aria-disabled="true" style="opacity:.5">${termName(x)}</a>`).join("")}</div>
-      <div class="u-short">${window.EXAMS ? `<a href="#/exams/${esc(g)}/${t}/${esc(s)}">${sv("flag")}اختبار الترم</a><a href="#/summaries/${esc(g)}/${t}/${esc(s)}">${sv("openbook")}الملخصات</a>` : ""}<a href="#/review">${sv("refresh")}غلطاتي${wr ? " (" + ar(wr) + ")" : ""}</a></div></div>
+      <div class="u-short">${window.EXAMS ? `<a href="#/exams/${esc(g)}/${t}/${esc(s)}">${sv("flag")}اختبار الترم</a><a href="#/summaries/${esc(g)}/${t}/${esc(s)}">${sv("openbook")}الملخصات</a>` : ""}<a href="#/review">${sv("refresh")}نقاط ضعفي${wr ? " (" + ar(wr) + ")" : ""}</a></div></div>
       <div class="u-sec">${unitHtml || `<div class="empty">لا يوجد محتوى هنا بعد.</div>`}</div><div style="height:20px"></div>`;
   }
 
@@ -632,7 +670,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       <div class="list" style="margin-top:16px">
         ${window.GUARD && role() !== "guardian" && role() !== "teacher" ? r("#/link", "user", "ربط ولي الأمر", "بابا أو ماما يتابعوا تقدّمك بكود") : ""}
         ${r("#/me", "star", "إنجازاتي", "الشارات والسلسلة والمستويات")}
-        ${r("#/review", "refresh", "أسئلة غلطت فيها", "", cnt(PG.d.wrong.length))}
+        ${r("#/review", "refresh", "نقاط ضعفي", "دروس تحت ٦٠٪ وأسئلة غلطت فيها", cnt(PG.weak().length + PG.d.wrong.length))}
         ${r("#/notes", "book", "مذكراتي وملاحظاتي", "", cnt(PG.d.notes.length))}
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
       </div>
@@ -648,37 +686,63 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     accBind();
   }
 
-  /* ---------- غلطاتي ---------- */
+  /* ---------- نقاط ضعفي (كانت «غلطاتي»): الدروس اللي درجتك فيها أقل من ٦٠٪ + الأسئلة اللي غلطت فيها ---------- */
   function review(a, b) {
-    document.title = "غلطاتي · " + SITE.name;
+    document.title = "نقاط ضعفي · " + SITE.name;
     const w = PG.d.wrong;
-    const asQ = x => Object.assign({}, x.q, { _lid: x.lesson || "", _lv: x.level || "" });
-    if (a === "run" && w.length) {
-      const pool = b ? w.filter(x => x.subject === b) : w;
-      const pick = pool.slice().sort(() => Math.random() - 0.5).slice(0, 10);
-      return runSession({ title: "غلطاتي", sub: "صحّح أسئلة غلطت فيها قبل كده", questions: pick.map(asQ), seconds: 0, review: true,
-        extra: `<button class="btn2" onclick="location.hash='#/review'">رجوع لغلطاتي</button>` });
-    }
-    if (a === "q" && w[+b]) return runSession({ title: "غلطاتي", sub: w[+b].title || "", questions: [asQ(w[+b])], seconds: 0, review: true,
-      extra: `<button class="btn2" onclick="location.hash='#/review'">رجوع لغلطاتي</button>` });
-    const week = Date.now() - 7 * 864e5;
-    const subs = [...new Set(w.map(x => x.subject).filter(Boolean))];
+    /* المادة محفوظة في الغلطات أحيانًا بالاسم وأحيانًا بالرمز: نوحّدها على الرمز */
+    const sk = x => { const s = SUBJECTS.find(v => v.id === x || v.name === x); return s ? s.id : (x || ""); };
     const subjName = x => (SUBJECTS.find(s => s.id === x) || {}).name || x;
-    const card = (x, i) => { const l = x.lesson && byId(x.lesson);
-      return `<div class="u-box u-wq" data-s="${esc(x.subject || "")}"><div class="m"><span>${esc(x.title || (l && l.title) || "")}${x.level ? " · " + esc((LEVELS.find(v => v.id === x.level) || {}).name || "") : ""}</span></div>
+    const asQ = x => Object.assign({}, x.q, { _lid: x.lesson || "", _lv: x.level || "" });
+    const backBtn = `<button class="btn2" onclick="location.hash='#/review'">رجوع لنقاط ضعفي</button>`;
+    if (a === "run" && w.length) {
+      const pool = b ? w.filter(x => sk(x.subject) === b) : w;
+      const pick = (pool.length ? pool : w).slice().sort(() => Math.random() - 0.5).slice(0, 10);
+      return runSession({ title: "نقاط ضعفي", sub: "صحّح أسئلة غلطت فيها قبل كده", questions: pick.map(asQ), seconds: 0, review: true, extra: backBtn });
+    }
+    if (a === "lesson" && b) {
+      const pool = w.filter(x => x.lesson === b), l = byId(b);
+      if (pool.length) return runSession({ title: "نقاط ضعفي", sub: (l && l.title) || pool[0].title || "", questions: pool.slice(-10).map(asQ), seconds: 0, review: true, extra: backBtn });
+    }
+    if (a === "q" && w[+b]) return runSession({ title: "نقاط ضعفي", sub: w[+b].title || "", questions: [asQ(w[+b])], seconds: 0, review: true, extra: backBtn });
+
+    const weak = PG.weak(), untried = PG.untried().slice(0, 5), week = Date.now() - 7 * 864e5;
+    const subs = [...new Set(weak.map(x => x.l.subject).concat(w.map(x => sk(x.subject))).filter(Boolean))];
+    const cntS = s => weak.filter(x => x.l.subject === s).length + w.filter(x => sk(x.subject) === s).length;
+    const wkCard = x => { const lo = x.pct < 40;
+      return `<div class="u-box u-wk ${lo ? "lo" : "mid"}" data-s="${esc(x.l.subject)}">
+        <div class="m"><span class="sj">${esc(subjName(x.l.subject))}</span><span>أعلى درجة: ${esc(x.lv.name)}</span></div>
+        <div class="t"><b>${esc(x.l.title)}</b><b class="p">${ar(x.pct)}٪</b></div>
+        <div class="bar" role="img" aria-label="درجتك ${ar(x.pct)}٪، والمطلوب ٦٠٪"><i style="width:${x.pct}%"></i><s></s></div>
+        <small>جبت ${ar(x.s)} من ${ar(x.n)} في المستوى ${esc(x.lv.name)}${x.w ? " · " + (x.w === 1 ? "سؤال غلط لسه" : x.w === 2 ? "سؤالين غلط لسه" : ar(x.w) + " أسئلة غلط لسه") : ""}</small>
+        <div class="r"><a class="a" href="#/lesson/${esc(x.l.id)}">${sv("openbook")}راجع الدرس</a>${x.w ? `<a class="b" href="#/review/lesson/${esc(x.l.id)}">حلّ غلطاته (${ar(x.w)})</a>` : ""}</div></div>`; };
+    const wqCard = (x, i) => { const l = x.lesson && byId(x.lesson);
+      return `<div class="u-box u-wq" data-s="${esc(sk(x.subject))}"><div class="m"><span>${esc(x.title || (l && l.title) || "")}${x.level ? " · " + esc((LEVELS.find(v => v.id === x.level) || {}).name || "") : ""}</span></div>
         <b>${esc(x.q.q)}</b><div class="r"><a class="a" href="#/review/q/${i}">حلّه تاني</a>${l && l.grade ? `<a class="b" href="#/lesson/${esc(l.id)}">افتح الدرس</a>` : ""}</div></div>`; };
-    view.innerHTML = `<div class="u-band pink"><div class="r1">${back()}<span class="ttl" style="text-align:center"><h1>غلطاتي</h1></span><span style="width:44px"></span></div>
-      <p style="margin:0;text-align:center;line-height:1.6">كل سؤال تحلّه صح هنا بيتشال من القايمة</p>
-      <div class="u-stats"><div style="background:rgba(255,255,255,.45)"><b>${ar(w.length)}</b><small>سؤال لسه</small></div><div style="background:rgba(255,255,255,.45)"><b>${ar(w.filter(x => x.ts > week).length)}</b><small>اتضافوا الأسبوع ده</small></div><div style="background:rgba(255,255,255,.45)"><b>${ar(subs.length)}</b><small>${subs.length === 1 ? "مادة" : "مواد"}</small></div></div></div>
-      <div class="u-sec">${w.length ? `<a class="u-btn" id="rRun" href="#/review/run">${sv("refresh")}${w.length === 1 ? "حلّ السؤال تاني" : w.length === 2 ? "راجع السؤالين" : "راجع " + ar(Math.min(10, w.length)) + " أسئلة عشوائية"}</a>
-        ${subs.length > 1 ? `<div class="u-fchips" role="group" aria-label="المادة"><button class="on" data-f="">الكل ${ar(w.length)}</button>${subs.map(s => `<button data-f="${esc(s)}">${esc(subjName(s))} ${ar(w.filter(x => x.subject === s).length)}</button>`).join("")}</div>` : ""}
-        <div id="rList" style="display:flex;flex-direction:column;gap:10px">${w.map(card).reverse().join("")}</div>`
-        : `<div class="u-empty">${sv("check")}<b>مفيش غلطات، برافو!</b><span>الأسئلة اللي بتغلط فيها في الأنشطة والاختبارات بتتحفظ هنا عشان تحلها تاني.</span><a class="u-btn" style="margin-top:8px" href="${myGrade() ? "#/grade/" + esc(myGrade()) : "#/grades"}">افتح درس جديد</a></div>`}</div><div style="height:20px"></div>`;
+    const utRow = l => { const d = Math.floor((Date.now() - (PG.d.opened[l.id] || Date.now())) / 864e5);
+      return `<div class="u-ut" data-s="${esc(l.subject)}"><span class="dot"></span><span class="t"><b>${esc(l.title)}</b><small>${esc(subjName(l.subject))} · ${d < 1 ? "فتحته النهارده" : d === 1 ? "فتحته أمس" : "فتحته من " + ar(d) + " أيام"}</small></span><a href="#/lesson/${esc(l.id)}">حلّ نشاط</a></div>`; };
+    const empty = !weak.length && !w.length;
+
+    view.innerHTML = `<div class="u-band"><div class="r1">${back()}<span class="ttl" style="text-align:center"><h1>نقاط ضعفي</h1><span>الدروس اللي درجتك فيها أقل من ٦٠٪</span></span><span style="width:44px"></span></div>
+      <div class="u-stats"><div><b>${ar(weak.length)}</b><small>${weak.length === 1 ? "درس تحت ٦٠٪" : "دروس تحت ٦٠٪"}</small></div><div><b>${ar(w.length)}</b><small>سؤال غلط لسه</small></div><div><b>${ar(w.filter(x => x.ts > week).length)}</b><small>غلطات الأسبوع ده</small></div></div></div>
+      <div class="u-sec">
+        ${subs.length > 1 ? `<div class="u-fchips" role="group" aria-label="المادة"><button class="on" data-f="">الكل</button>${subs.map(s => `<button data-f="${esc(s)}">${esc(subjName(s))} ${ar(cntS(s))}</button>`).join("")}</div>` : ""}
+        ${empty ? `<div class="u-empty">${sv("check")}<b>مفيش نقاط ضعف، برافو!</b><span>الدروس اللي تجيب فيها أقل من ٦٠٪ والأسئلة اللي بتغلط فيها بتظهر هنا عشان تراجعها.</span><a class="u-btn" style="margin-top:8px" href="${myGrade() ? "#/grade/" + esc(myGrade()) : "#/grades"}">افتح درس جديد</a></div>` : ""}
+        ${weak.length ? `<div class="u-wkh"><h2>دروس تحت ٦٠٪</h2><span>مرتّبة من الأضعف. ابدأ بأول درس.</span></div><div class="u-wkgrid" id="wkList">${weak.map(wkCard).join("")}</div>` : ""}
+        ${w.length ? `<div class="u-wkh"><h2>أسئلة غلطت فيها</h2><span>كل سؤال تحلّه صح هنا بيتشال من القايمة.</span></div>
+          <a class="u-btn" id="rRun" href="#/review/run">${sv("refresh")}${w.length === 1 ? "حلّ السؤال تاني" : w.length === 2 ? "راجع السؤالين" : "راجع " + ar(Math.min(10, w.length)) + " أسئلة عشوائية"}</a>
+          <div class="u-wkgrid" id="rList">${w.map(wqCard).reverse().join("")}</div>` : ""}
+        ${untried.length ? `<div class="u-wkh"><h2>فتحتها ولسه ما حلّيتش أنشطتها</h2><span>حلّ نشاط واحد، عشان نعرف مستواك فيها.</span></div><div class="u-box u-utl">${untried.map(utRow).join("")}</div>` : ""}
+        ${weak.length ? `<div class="u-wktip">${sv("star")}<span>لما تجيب ٦٠٪ أو أكثر في أي مستوى من الدرس، بيطلع من القايمة.</span></div>` : ""}
+      </div><div style="height:20px"></div>`;
     const fc = view.querySelector(".u-fchips");
     if (fc) fc.onclick = e => { const bt = e.target.closest("button[data-f]"); if (!bt) return;
       fc.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === bt));
-      view.querySelectorAll("#rList [data-s]").forEach(c => c.hidden = !!bt.dataset.f && c.dataset.s !== bt.dataset.f);
-      document.getElementById("rRun").href = "#/review/run" + (bt.dataset.f ? "/" + encodeURIComponent(bt.dataset.f) : ""); };
+      view.querySelectorAll(".u-sec [data-s]").forEach(c => c.hidden = !!bt.dataset.f && c.dataset.s !== bt.dataset.f);
+      const rr = document.getElementById("rRun"); if (!rr) return;
+      const n = bt.dataset.f ? w.filter(x => sk(x.subject) === bt.dataset.f).length : w.length;
+      rr.hidden = !n; rr.href = "#/review/run" + (bt.dataset.f ? "/" + encodeURIComponent(bt.dataset.f) : "");
+      rr.innerHTML = sv("refresh") + (n === 1 ? "حلّ السؤال تاني" : n === 2 ? "راجع السؤالين" : "راجع " + ar(Math.min(10, n)) + " أسئلة عشوائية"); };
   }
 
   /* ---------- البحث ---------- */
