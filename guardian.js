@@ -1,13 +1,16 @@
 /* متابعة ولي الأمر بكود الربط.
    الطالب: صفحة #/link فيها كود ربط من ٦ حروف (مش رقم الحساب)، يبعته لأهله. الكود يربط ١٠ حسابات بالكتير،
            ويقدر يغيّره (الكود القديم يوقف والمرتبطين يفضلوا)، ويشوف المرتبطين ويشيل أي حد.
-   ولي الأمر: يختار «ولي أمر» في أول شاشة، يدخل بجوجل بتاعه، يكتب الكود، يوافق، ويشوف صفحة #/guardian.
+   ولي الأمر: يختار «ولي أمر» في أول شاشة، يدخل بجوجل بتاعه، يكتب الكود، ويوافق. ده بيبعت طلب للطالب،
+           والطالب لازم يوافق عليه من صفحة #/link قبل ما ولي الأمر يشوف أي حاجة (الكود لوحده مش كفاية).
+           موافقة ولي الأمر + تأكيد الطالب هي اللي بتسمح بحفظ تقدّم الطالب الأقل من ١٨ سنة على النت (auth.js).
    ما فيش أي إيميلات من Firebase. ولي الأمر مش مربوط بقفل الجهاز الواحد، ومالوش نسخة تقدّم.
 
    في قاعدة البيانات (القواعد في firestore.rules):
      links/{code}                 = {kid, n, g, at}   الكود ← حساب الطالب، n = عدد المرتبطين (١٠ بالكتير)
      users/{kid}/meta/link        = {c}               الكود الحالي (الطالب بس)
-     users/{kid}/guardians/{gid}  = {c, at, em, ok}   ولي أمر مرتبط + وقت موافقته (em = إيميله مخفي)
+     users/{kid}/guardians/{gid}  = {c, at, em, ok, ak} طلب ولي الأمر + وقت موافقته (em = إيميله مخفي)،
+                                                     ok:true + ak = الطالب وافق (قبلها الطلب مستني)
      users/{kid}/share/sum        = ملخص التقدّم اللي ولي الأمر يشوفه (من غير المذكرات ولا الاسم)
      guardians/{gid}/kids/{kid}   = {at}              قائمة أولاد ولي الأمر */
 (function () {
@@ -117,6 +120,7 @@
   }
   const weekStart = t => { const x = new Date(t); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return x.getTime(); };   // الأسبوع يبدأ الأحد، زي باقي المنصة
   const ago = ms => { if (!ms) return ""; const m = Math.round((Date.now() - ms) / 6e4); if (m < 2) return "دلوقتي"; if (m < 60) return "من " + ar(m) + " دقيقة"; const h = Math.round(m / 60); if (h < 24) return "من " + ar(h) + " ساعة"; const d = Math.round(h / 24); return d === 1 ? "أمس" : "من " + ar(d) + " يوم"; };
+  const approved = v => !!(v && v.ok === true && v.ak);   // ولي الأمر وافق، والطالب أكّد إنه هو
   const ERR = e => e && e.code === "permission-denied" ? "متابعة ولي الأمر لسه مش متفعّلة على المنصة. جرّب بعدين." : e && /unavailable|network/.test(e.code || e.message || "") ? "مفيش اتصال بالنت. جرّب تاني." : "حصلت مشكلة. جرّب تاني.";
 
   /* Firebase: نستعمل نفس المحمّل والدخول بتوع auth.js */
@@ -171,7 +175,7 @@
   function pushSum(force) {
     if (role() === "guardian" || !window.ACC || !ACC.on() || typeof PG === "undefined") return Promise.resolve();
     if (sumBusy) { sumAgain = true; return Promise.resolve(); }
-    const s = ACC.state(); if (!s.user || /^(off|sync|devlock|guard)$/.test(s.status || "")) return Promise.resolve();
+    const s = ACC.state(); if (!s.user || /^(off|sync|devlock|guard|consent|age)$/.test(s.status || "")) return Promise.resolve();
     const uid = s.user.uid, body = buildSum(), h = JSON.stringify(body), was = lsGet("mp_sum_h", null);
     if (!force && was && was.u === uid && was.h === h && Date.now() - was.t < 6 * 36e5) return Promise.resolve();
     sumBusy = true;
@@ -215,15 +219,20 @@
     const ref = () => db().collection("users").doc(uid);
     function paint() {
       if (location.hash.indexOf("#/link") !== 0) return;
-      const n = list.length;
+      const n = list.length, pend = list.filter(x => !x.ok), done = list.filter(x => x.ok);
+      const waitC = ACC.state().status === "consent";
       view.innerHTML = `<div class="g-wrap">${top("ربط ولي الأمر", "#/account")}
-        <p class="g-p">ابعت الكود لأبوك أو أمك. يختاروا «أنا ولي أمر» في المنصة ويكتبوه، وبعدها يقدروا يشوفوا تقدّمك. الكود ما بيفتحش حسابك.</p>
+        ${waitC ? `<div class="g-warn">${I_WARN}<span>تقدّمك محفوظ على جهازك بس لحد ما بابا أو ماما يوافقوا، لأن عمرك أقل من ١٨ سنة. ابعتلهم الكود، ولما طلبهم يوصل هنا وافق عليه.</span></div>` : ""}
+        <p class="g-p">ابعت الكود لأبوك أو أمك. يختاروا «أنا ولي أمر» في المنصة ويكتبوه، وهيوصلك طلب هنا توافق عليه. محدش يقدر يشوف تقدّمك إلا لو إنت وافقت. الكود ما بيفتحش حسابك.</p>
+        ${pend.length ? `<div class="g-sh"><b>طلبات مستنية موافقتك</b><span>${ar(pend.length)}</span></div>
+        <div class="g-list">${pend.map(x => `<div class="g-li"><span class="g-av">؟</span><span class="t"><b dir="ltr" style="text-align:right">${esc(x.em || "ولي أمر")}</b><small>${x.at ? "طلب " + esc(ago(x.at)) : ""}</small></span><button type="button" class="g-gold" data-ok="${esc(x.id)}" style="flex:none;padding:8px 14px">وافق</button><button type="button" class="g-del" data-g="${esc(x.id)}">ارفض</button></div>`).join("")}</div>
+        <small class="g-p" style="font-size:.88rem;margin-top:-8px">وافق بس لو ده إيميل بابا أو ماما فعلًا. لو مش عارفه، ارفضه وغيّر الكود.</small>` : ""}
         <div class="g-code"><small>كود الربط بتاعك</small><div class="c">${esc(fmt(code))}</div>
           <div class="r"><button type="button" class="g-gold" id="lkWa">${I_WA}ابعته بالواتساب</button><button type="button" class="g-white" id="lkCp">نسخ</button></div></div>
         <div class="g-sh"><b>الحسابات المرتبطة</b><span>${ar(n)} من ${ar(MAX)}</span></div>
         <div class="g-meter" style="margin-top:-8px"><i style="width:${n / MAX * 100}%"></i></div>
-        ${n ? `<div class="g-list">${list.map((x, i) => `<div class="g-li"><span class="g-av">${ar(i + 1)}</span><span class="t"><b dir="ltr" style="text-align:right">${esc(x.em || "ولي أمر")}</b><small>${x.at ? "اترّبط " + esc(ago(x.at)) : ""}</small></span><button type="button" class="g-del" data-g="${esc(x.id)}">شيل</button></div>`).join("")}</div>`
-          : `<div class="u-tbox">لسه مفيش حد مربوط. لما حد يكتب الكود ويوافق، هيظهر هنا.</div>`}
+        ${done.length ? `<div class="g-list">${done.map((x, i) => `<div class="g-li"><span class="g-av">${ar(i + 1)}</span><span class="t"><b dir="ltr" style="text-align:right">${esc(x.em || "ولي أمر")}</b><small>${x.at ? "اترّبط " + esc(ago(x.at)) : ""}</small></span><button type="button" class="g-del" data-g="${esc(x.id)}">شيل</button></div>`).join("")}</div>`
+          : `<div class="u-tbox">لسه مفيش حد مربوط. لما حد يكتب الكود ويبعت طلب، هيظهر هنا عشان توافق عليه.</div>`}
         <div class="g-warn">${I_WARN}<span>شفت حساب ما تعرفوش؟ شيله، وبعدها غيّر الكود عشان محدش تاني يستعمله.</span></div>
         <button type="button" class="u-btn line" id="lkNew">غيّر الكود</button></div>`;
       const msg = "ده كود الربط بتاعي في " + SITE.name + ": " + code + "\nافتح المنصة واختار «أنا ولي أمر» واكتب الكود: " + location.origin + location.pathname + "#/guardian";
@@ -233,13 +242,24 @@
         if (!confirm("نغيّر الكود؟ الكود القديم هيوقف، واللي مربوطين هيفضلوا مربوطين.")) return;
         makeCode(code).then(paint, e => toast(ERR(e)));
       };
+      view.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => {
+        const x = list.find(y => y.id === b.dataset.ok); if (!x) return;
+        if (!confirm("توافق إن " + (x.em || "ولي الأمر ده") + " يشوف تقدّمك؟ وافق بس لو ده بابا أو ماما.")) return;
+        b.disabled = true;
+        ref().collection("guardians").doc(x.id).update({ ok: true, ak: TS() }).then(() => {
+          x.ok = true; toast("تمام! ولي أمرك يقدر يتابعك دلوقتي");
+          try { localStorage.removeItem("mp_consent"); } catch (e) {}
+          if (window.ACC && ACC.sync) ACC.sync(); pushSum(true); paint();
+        }, e => { b.disabled = false; toast(ERR(e)); });
+      });
       view.querySelectorAll("[data-g]").forEach(b => b.onclick = () => {
-        if (!confirm("نشيل ولي الأمر ده؟ مش هيقدر يشوف تقدّمك تاني إلا لو كتب الكود من جديد.")) return;
+        const isP = !(list.find(y => y.id === b.dataset.g) || {}).ok;
+        if (!confirm(isP ? "نرفض الطلب ده؟" : "نشيل ولي الأمر ده؟ مش هيقدر يشوف تقدّمك تاني إلا لو بعت طلب جديد وإنت وافقت.")) return;
         b.disabled = true;
         const gid = b.dataset.g, B = db().batch();
         B.delete(ref().collection("guardians").doc(gid));
         B.delete(db().collection("guardians").doc(gid).collection("kids").doc(uid));
-        B.commit().then(() => { list = list.filter(x => x.id !== gid); return fixCount(); }).then(paint, e => { b.disabled = false; toast(ERR(e)); });
+        B.commit().then(() => { list = list.filter(x => x.id !== gid); try { localStorage.removeItem("mp_consent"); } catch (e) {} return fixCount(); }).then(paint, e => { b.disabled = false; toast(ERR(e)); });
       });
     }
     /* كود جديد: لو الكود موجود عند حد تاني القواعد بترفض، فنجرّب كود تاني */
@@ -257,7 +277,7 @@
       if (!u) { location.replace("#/login"); return; }
       uid = u.uid;
       return Promise.all([ref().collection("meta").doc("link").get(), ref().collection("guardians").get()]).then(r => {
-        list = r[1].docs.map(x => { const v = x.data() || {}; return { id: x.id, em: v.em || "", at: v.at && v.at.toMillis ? v.at.toMillis() : 0 }; }).sort((a, b) => a.at - b.at);
+        list = r[1].docs.map(x => { const v = x.data() || {}; return { id: x.id, em: v.em || "", ok: approved(v), at: v.at && v.at.toMillis ? v.at.toMillis() : 0 }; }).sort((a, b) => a.at - b.at);
         const c = r[0].exists ? (r[0].data() || {}).c : "";
         if (!c) return makeCode("");
         code = c; lsSet("mp_link", { u: uid, c });
@@ -326,22 +346,22 @@
       <ul class="g-ul"><li>${I_OK}<span>الأيام اللي ذاكر فيها والنقاط والمستوى</span></li><li>${I_OK}<span>الدروس اللي فتحها ونتائج الاختبارات لكل مادة</span></li><li>${I_OK}<span>المواد اللي محتاج يراجعها</span></li></ul>
       <b style="font-family:var(--f-display)">مش هتشوف</b>
       <ul class="g-ul"><li>${I_NO}<span>مذكراته وملاحظاته الخاصة</span></li><li>${I_NO}<span>ومش هتقدر تغيّر أي حاجة في حسابه</span></li></ul>
-      <div class="u-tbox">بموافقتك إنت وليّ أمره، وبتسمح للمنصة تحفظ تقدّمه على النت لأنه أقل من ١٨ سنة. تقدر تفك الربط في أي وقت، وولدك بيشوف إنك مربوط وممكن يشيلك.</div>
+      <div class="u-tbox">لما تضغط «أوافق وابعت الطلب»، إنت بتأكّد إنك وليّ أمره، وبتسمح للمنصة تحفظ تقدّمه على النت لو عمره أقل من ١٨ سنة. هيوصل طلبك لولدك في صفحة «ربط ولي الأمر»، ولما يوافق عليه هتشوف تقدّمه. تقدر تفك الربط في أي وقت، وولدك بيشوف إنك مربوط وممكن يشيلك.</div>
       <div style="flex:1"></div>
-      <button class="u-btn" id="gYes">أوافق وأربط</button>
+      <button class="u-btn" id="gYes">أوافق وابعت الطلب</button>
       <button class="g-lnk" id="gNo">مش دلوقتي</button></div>`;
     document.getElementById("gNo").onclick = () => { G.pend = null; location.hash = G.kids.length ? "#/guardian" : "#/"; };
     const y = document.getElementById("gYes");
     y.onclick = () => {
       y.disabled = true;
       const B = db().batch();
-      B.set(db().collection("users").doc(P.kid).collection("guardians").doc(G.uid), { c: P.c, at: TS(), em: mask(G.em).slice(0, 80), ok: true });
+      B.set(db().collection("users").doc(P.kid).collection("guardians").doc(G.uid), { c: P.c, at: TS(), em: mask(G.em).slice(0, 80), ok: false });   // طلب: الطالب لازم يوافق
       B.update(db().collection("links").doc(P.c), { n: firebase.firestore.FieldValue.increment(1) });
       B.set(db().collection("guardians").doc(G.uid).collection("kids").doc(P.kid), { at: TS() });
       B.commit().then(() => {
         try { if (window.track) track("guardian_link", {}); } catch (e) {}
         G.kids.push({ id: P.kid, at: Date.now() }); G.sel = P.kid; G.pend = null;
-        toast("تمام! اترّبطت بحساب ولدك");
+        toast("اتبعت الطلب. أول ما ولدك يوافق عليه من حسابه، هتشوف تقدّمه هنا");
         const nm = prompt("تحب تسمّيه إيه؟ (الاسم بيتحفظ على جهازك بس)", "");
         if (nm && nm.trim()) { const L = labels(); L[P.kid] = nm.trim().slice(0, 20); lsSet("mp_kid_names", L); }
         location.hash = "#/guardian";
@@ -356,7 +376,7 @@
     const head = `<div class="g-top"><div style="flex:1;display:flex;flex-direction:column"><small style="color:var(--muted)">أهلًا بيك</small><h1>متابعة أولادك</h1></div><a class="u-chipbtn" href="#/account" aria-label="حسابي">${sv("user")}</a></div>`;
     let body = "";
     if (S === undefined) body = `<p class="g-p">جاري التحميل…</p>`;
-    else if (S && S.err) body = `<div class="g-card"><b>${esc(S.err)}</b>${S.gone ? `<button class="g-red" data-un="1">شيله من القائمة</button>` : ""}</div>`;
+    else if (S && S.err) body = `<div class="g-card"><b>${esc(S.err)}</b>${S.gone || S.wait ? `<button class="g-red" data-un="1">${S.wait ? "الغي الطلب" : "شيله من القائمة"}</button>` : ""}</div>`;
     else if (!S) body = `<div class="g-card"><h3>مستنّيين أول تحديث من ولدك</h3><p class="g-p">أول ما ولدك يفتح المنصة وهو داخل بنفس الحساب اللي طلع منه كود الربط، الصفحة دي هتتحدّث لوحدها خلال ثواني. لو فاتت دقيقة ولسه، خليه يفتح صفحة «ربط ولي الأمر» من حسابه مرة.</p><button type="button" class="u-btn line" id="gRef">حدّث دلوقتي</button></div>`;
     else body = sumHtml(S, k.id);
     view.innerHTML = `<div class="g-wrap">${head}${chips}${body}
@@ -430,11 +450,21 @@
   function loadSum(kid) {
     stopSum();
     const ref = db().collection("users").doc(kid).collection("share").doc("sum");
+    const gref = db().collection("users").doc(kid).collection("guardians").doc(G.uid);
     const put = v => { const was = G.sums[kid]; G.sums[kid] = v; if (JSON.stringify(was === undefined ? "?" : was) !== JSON.stringify(v) && onDash(kid)) dash(); };
     const bad = e => e && e.code === "permission-denied" ? { err: "ولدك شال الربط، أو الربط لسه مش متفعّل على المنصة.", gone: true } : { err: ERR(e) };
     const w = { kid, un: () => {} };
-    w.un = ref.onSnapshot(x => put(x.exists ? x.data() : null), e => { if (sumWatch === w) sumWatch = null; put(bad(e)); });
     sumWatch = w;
+    /* الأول: ولدك وافق على الطلب؟ لو لسه، نستنى موافقته ونسمع لها، وأول ما يوافق نجيب الملخص */
+    let sub = null;
+    w.un = () => { if (sub) sub(); };
+    sub = gref.onSnapshot(g => {
+      if (sumWatch !== w) return;
+      if (!g.exists) { put(bad({ code: "permission-denied" })); return; }
+      if (!approved(g.data())) { put({ err: "طلبك وصل لولدك ومستني موافقته. خليه يفتح «حسابي ← ربط ولي الأمر» ويوافق عليه.", wait: true }); return; }
+      if (sub) sub();
+      sub = ref.onSnapshot(x => put(x.exists ? x.data() : null), e => { if (sumWatch === w) sumWatch = null; put(bad(e)); });
+    }, e => { if (sumWatch === w) sumWatch = null; put(bad(e)); });
     return Promise.resolve();
   }
   /* زرار "حدّث": نجيب آخر نسخة من النت ونرجّع السماع من الأول */
@@ -461,17 +491,19 @@
     }).catch(e => { if (location.hash.indexOf("#/guardian") === 0) view.innerHTML = `<div class="g-wrap">${top("متابعة ولدك", "#/")}<p class="g-p">${esc(ERR(e))}</p><button class="u-btn line" onclick="route()">جرّب تاني</button></div>`; });
   }
 
-  /* لما الطالب يمسح بياناته: نشيل الكود والملخص والمرتبطين كمان */
+  /* «امسح بياناتي»: نشيل الكود والملخص والمرتبطين بالطالب، ولو الحساب ولي أمر نشيل ربطه بأولاده كمان.
+     لو حاجة فشلت نوقف المسح كله (auth.js ما يكمّلش يمسح الحساب وفيه بيانات لسه على النت) */
   function cleanup() {
     const s = window.ACC && ACC.state(); if (!s || !s.user) return Promise.resolve();
     const uid = s.user.uid, U = db().collection("users").doc(uid);
-    return Promise.all([U.collection("meta").doc("link").get(), U.collection("guardians").get()]).then(r => {
+    return Promise.all([U.collection("meta").doc("link").get(), U.collection("guardians").get(), db().collection("guardians").doc(uid).collection("kids").get()]).then(r => {
       const B = db().batch(), c = r[0].exists ? (r[0].data() || {}).c : "";
       if (c) B.delete(db().collection("links").doc(c));
       r[1].docs.forEach(x => { B.delete(x.ref); B.delete(db().collection("guardians").doc(x.id).collection("kids").doc(uid)); });
+      r[2].docs.forEach(x => { B.delete(x.ref); B.delete(db().collection("users").doc(x.id).collection("guardians").doc(uid)); });
       B.delete(U.collection("meta").doc("link")); B.delete(U.collection("share").doc("sum"));
       return B.commit();
-    }).then(() => { lsSet("mp_link", null); lsSet("mp_sum_h", null); }, () => {});
+    }).then(() => { lsSet("mp_link", null); lsSet("mp_sum_h", null); });
   }
 
   /* ---------- الربط مع الموقع ---------- */

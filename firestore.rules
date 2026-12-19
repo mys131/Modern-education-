@@ -4,6 +4,8 @@
 //   ١) قسم «متابعة ولي الأمر» (روابط الكود وصفحة ولي الأمر)
 //   ٢) نوع الحدث 'guardian_link' في الإحصاءات
 //   ٣) مدة حفظ الزيارات ٩٠ يوم: خانة exp في الإحصاءات، والمالك بس يقدر يمسح الزيارات
+//   ٤) الخصوصية (١٩ ديسمبر ٢٠٢٦): «امسح بياناتي» يمسح قفل الجهاز والأجهزة كمان، ولي الأمر ما يشوفش حاجة إلا بعد ما الطالب يوافق
+//      على طلبه، وإيميل المشرف ما يتكتبش في إعدادات الموقع ولا في مستندات الحظر (الاتنين الكل يقدر يقراهم)
 // لو كنت غيّرت حاجة في القواعد بنفسك بعد ١٥ ديسمبر، قارنها قبل ما تمسح.
 rules_version = '2';
 service cloud.firestore {
@@ -40,17 +42,19 @@ service cloud.firestore {
       allow delete: if isOwner();   // زر «امسح الزيارات الأقدم من ٩٠ يوم» في لوحة الإدارة
     }
 
-    // إعدادات الموقع: الجميع يقرأ، المالك والمحرر يعدلان
+    // إعدادات الموقع: الجميع يقرأ، المالك والمحرر يعدلان، ومن غير إيميل المشرف (خانة by) لأن الكل يقدر يقراها
     match /settings/{doc} {
       allow read: if true;
-      allow write: if canEdit();
+      allow create, update: if canEdit() && !('by' in request.resource.data);
+      allow delete: if canEdit();
     }
 
     // الأجهزة المحظورة: الجهاز يقرأ مستنده فقط، والمشرفون يقرؤون الكل
     match /blocked/{sid} {
       allow get: if true;
       allow list: if isAdmin();
-      allow write: if canEdit();
+      allow create, update: if canEdit() && !('by' in request.resource.data);   // المحظور بيقرا مستنده، فمن غير إيميل المشرف
+      allow delete: if canEdit();
     }
 
     // المشرفون: كل مشرف يقرأ مستنده، والمالك يدير الباقي
@@ -96,20 +100,25 @@ service cloud.firestore {
         allow read: if mine() || isAdmin();
         allow create: if mine() && d == 'dev' && lockShape();
         allow update: if mine() && d == 'dev' && lockShape() && request.time > resource.data.at + duration.value(30, 'd');
-        allow delete: if canEdit();
+        // «امسح بياناتي»: صاحب الحساب يمسح القفل بس في نفس الحفظ اللي بيمسح فيه حسابه
+        allow delete: if canEdit() || (mine() && !existsAfter(/databases/$(database)/documents/users/$(uid)));
       }
       // الإثبات: محدش يقدر يقراه
       match /proof/{p} {
         allow read: if false;
         allow write: if mine() && p == 'p' && request.resource.data.keys().hasOnly(['k','at'])
           && request.resource.data.k is string && request.resource.data.k.size() <= 64 && request.resource.data.at == request.time;
+        allow delete: if mine();
       }
     }
 
     // كل جهاز عليه حساب واحد
     match /devices/{h} {
       allow get: if signedIn();
-      allow list: if isAdmin();
+      // صاحب الحساب يشوف أجهزته ويمسحها مع حسابه («امسح بياناتي»)
+      allow list: if isAdmin() || (signedIn() && resource.data.u == request.auth.uid);
+      allow delete: if signedIn() && resource.data.u == request.auth.uid
+        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid));
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['u','at'])
         && request.resource.data.u == request.auth.uid && request.resource.data.at == request.time;
       allow update: if false;
@@ -156,18 +165,27 @@ service cloud.firestore {
       allow get, list: if gSigned() && (gMe() == kid || gMe() == gid);
       allow create: if gSigned() && gMe() == gid && gid != kid
         && request.resource.data.keys().hasOnly(['c', 'at', 'em', 'ok'])
-        && request.resource.data.ok == true
+        && request.resource.data.ok == false   // طلب: الطالب لازم يوافق عليه
         && request.resource.data.at == request.time
         && request.resource.data.em is string && request.resource.data.em.size() <= 80
         && request.resource.data.c is string
         && get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.kid == kid
         && getAfter(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n == get(/databases/$(database)/documents/links/$(request.resource.data.c)).data.n + 1;
-      allow update: if false;
+      // الطالب بس يوافق على الطلب (ok + وقت موافقته ak)
+      allow update: if gSigned() && gMe() == kid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['ok', 'ak'])
+        && request.resource.data.ok == true && request.resource.data.ak == request.time;
       allow delete: if gSigned() && (gMe() == kid || gMe() == gid);
     }
 
+    function gApproved(kid) {
+      return exists(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe()))
+        && get(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe())).data.ok == true
+        && 'ak' in get(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe())).data;
+    }
+
     match /users/{kid}/share/{doc} {
-      allow get: if gSigned() && (gMe() == kid || exists(/databases/$(database)/documents/users/$(kid)/guardians/$(gMe())));
+      allow get: if gSigned() && (gMe() == kid || gApproved(kid));
       allow list: if false;
       allow write: if gSigned() && gMe() == kid && doc == 'sum';
     }
