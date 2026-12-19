@@ -610,6 +610,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   function lessonPage(id) {
     const l = LESSONS.find(x => x.id === id);
     if (!l) { location.hash = ""; return; }
+    if (needQ(l, () => lessonPage(id))) return;
     document.title = l.title + " · " + SITE.name;
     const ls = lessonsOf(l.grade, l.subject, l.term), k = ls.indexOf(l), prev = ls[k - 1], next = ls[k + 1];
     const units = unitsOf(l.grade, l.subject, l.term), u = units.find(x => x.lessons.indexOf(l) >= 0);

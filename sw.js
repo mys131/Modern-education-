@@ -22,6 +22,24 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;           // خارجي: بدون تدخل ولا تخزين
   if (req.headers.has("Authorization")) return;                // أي طلب بهوية مستخدم لا يُخزَّن
+  // ملفات d/ تحمل بصمة محتواها في ?v= فلا تتغير أبدًا: من الجهاز أولًا، والشبكة فقط أول مرة.
+  // وعند حفظ نسخة جديدة نحذف النسخ القديمة من نفس الملف حتى لا تتراكم.
+  if (/\/d\/[^/]+\.js$/.test(url.pathname) && url.searchParams.get("v")) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req).then((hit) => hit || fetch(req).then((res) => {
+          if (res.ok && res.type === "basic") {
+            const copy = res.clone();
+            cache.keys().then((keys) => Promise.all(keys
+              .filter((k) => { const u = new URL(k.url); return u.pathname === url.pathname && u.search !== url.search; })
+              .map((k) => cache.delete(k)))).then(() => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }))
+      )
+    );
+    return;
+  }
   event.respondWith(
     fetch(req)
       .then((res) => {

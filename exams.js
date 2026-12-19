@@ -651,7 +651,7 @@
       (s ? `<div class="ex-sec"><a class="ex-wide" style="background:#ffb02e;color:#3b2600;box-shadow:none" href="${H(["summary", g, String(t), s, "all"])}"><span class="ic2" style="background:rgba(255,255,255,.5)">${sv("openbook")}</span><span class="tx"><b>ملخص ${esc(subjOf(s).name)} ${esc(termName(t))} كامل</b><small style="color:#3b2600">${ar(units.length)} ${units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"} في صفحة واحدة، تقدر تطبعها أو تحفظها PDF</small></span></a>
         <a class="ex-wide" href="${H(["summary", g, String(t), s, "night"])}"><span class="ic2" style="background:#14213d;color:#fff">${sv("moon")}</span><span class="tx"><b>مراجعة ليلة الامتحان</b><small>أهم النقاط بس، من كل الوحدات</small></span></a>
         <div class="ex-seg" style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);margin-top:6px" role="group" aria-label="نوع الملخص">${[["sum", "ملخص الوحدات"], ["map", "الخرائط الذهنية"]].map(x => `<button class="${x[0] === mode ? "on" : ""}" style="${x[0] === mode ? "background:var(--btn);color:#fff" : "color:var(--ink)"}" aria-pressed="${x[0] === mode}" onclick="location.replace('${H(["summaries", g, String(t), s].concat(x[0] === "map" ? ["map"] : []))}')">${x[1]}</button>`).join("")}</div>
-        ${units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, (mode === "map" ? "map-" : "") + u.n])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes || []).length, 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
+        ${units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, (mode === "map" ? "map-" : "") + u.n])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes ? l.notes.length : (l.nn || 0)), 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
       `</div><div style="height:24px"></div>`;
     const qi = document.getElementById("exQ"), sr = document.getElementById("exSRes"), main = document.getElementById("exSMain");
     qi.oninput = () => {
@@ -671,6 +671,8 @@
     css();
     const units = unitsOf(g, s, t);
     if (!units.length) { location.hash = H(["summaries", g, String(t)]); return; }
+    // نقاط الدروس في ملف الصف والمادة، فحمّله قبل عرض الملخص
+    if (qMissing(units[0].lessons[0])) return loading("الملخصات", loadSubject(g, s, t), () => summaryView(g, t, s, un));
     if (/^map-/.test(un)) return mindMap(g, t, s, un.slice(4), units);
     const night = un === "night", all = un === "all" || night;
     const list = all ? units : units.filter(u => String(u.n) === String(un));

@@ -488,11 +488,16 @@
   @media (prefers-reduced-motion: reduce){
     details.sj summary .arrow{transition:none}
   }
+  /* يظهر فورًا قبل تحميل ملفات البيانات، ثم تستبدله الصفحة الأولى */
+  .boot{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);font-family:var(--f-display);font-weight:700}
+  .boot i{width:40px;height:40px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--btn);animation:bootspin .8s linear infinite}
+  @keyframes bootspin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.boot i{animation:none}}
 </style>
 </head>
 <body>
 <div id="banner" hidden></div>
-<div id="shell"><div id="view"><p style="padding:16px"><a href="lessons.html">كل الدروس مرتبة حسب الصف والمادة</a></p></div></div>
+<div id="shell"><div id="view"><div class="boot" role="status"><i aria-hidden="true"></i>جارٍ التحميل…<a href="lessons.html" style="font-weight:400;font-size:14px">كل الدروس مرتبة حسب الصف والمادة</a></div></div></div>
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
@@ -572,17 +577,17 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="bus-ui.js?v=4" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
-<script src="d/arabic.js?v=f18585f901"></script>
-<script src="d/math.js?v=3634e6131c"></script>
-<script src="d/biology.js?v=afc2db8f60"></script>
-<script src="d/physics.js?v=a33d4a106d"></script>
-<script src="d/chemistry.js?v=ad8ba7d2d5"></script>
-<script src="d/ict.js?v=c9b2219db7"></script>
-<script src="d/social.js?v=dbee016328"></script>
-<script src="d/islamic.js?v=44b97ea6f6"></script>
-<script src="d/science.js?v=60d614802f"></script>
-<script src="d/english.js?v=8b59a1fabf"></script>
-<script src="d/lifeskills.js?v=2667ab219f"></script>
+<script src="d/arabic.js?v=2acec8c413"></script>
+<script src="d/math.js?v=2dbb87e55d"></script>
+<script src="d/biology.js?v=31cb54a7d2"></script>
+<script src="d/physics.js?v=1fe642acc4"></script>
+<script src="d/chemistry.js?v=51d6ecd6b9"></script>
+<script src="d/ict.js?v=770d54195c"></script>
+<script src="d/social.js?v=a2546eb30a"></script>
+<script src="d/islamic.js?v=d6a4a9b8b0"></script>
+<script src="d/science.js?v=f949120d36"></script>
+<script src="d/english.js?v=eafa98255f"></script>
+<script src="d/lifeskills.js?v=380fe36db3"></script>
 <!-- data:end -->
 <script src="exams.js?v=5" onerror="window.EXAMS=null"></script>
 <script src="ui.js?v=6" onerror="window.UI=null"></script>
@@ -696,34 +701,39 @@ const hasLv = x => x.levels ? Object.keys(x.levels).some(k => (x.levels[k] || []
 const lvNames = x => LEVELS.filter(lv => lvCount(x, lv.id)).map(lv => lv.name).join("، ");
 const tCount = u => u.test ? u.test.length : (u.tn || 0);
 
-/* ---------- تحميل الأسئلة عند الحاجة ----------
-   d/<subject>.js تحمل الدروس بلا أسئلة، وأسئلة كل صف ومادة في d/q-<grade>-<subject>.js
-   تُحمَّل فقط عند فتح الأنشطة أو الاختبار أو ورقة العمل (انظر tools/build-data.py). */
+/* ---------- تحميل محتوى الدروس عند الحاجة ----------
+   d/<subject>.js فهرس صغير للدروس (العنوان والوصف وعدد الأسئلة)، وملخص كل درس وتمارينه وأسئلته
+   في d/q-<grade>-<subject>.js، ويُحمَّل الملف فقط عند فتح درس أو أنشطة أو اختبار أو ملخص
+   أو ورقة عمل من هذا الصف وهذه المادة (انظر tools/build-data.py). */
 let BYID = null;
-const QLOADING = {};
+const QLOADING = {}, QDONE = {};
 function byId(id){ if (!BYID) { BYID = new Map(); LESSONS.forEach(x => BYID.set(x.id, x)); UN.forEach(x => BYID.set(x.id, x)); } return BYID.get(id); }
 function QADD(map){ for (const id in map) { const t = byId(id); if (t) Object.assign(t, map[id]); } }
-const qMissing = t => !!t && !t.levels && !t.test && !!(t.lv || t.tn);
+const qKey = t => t.grade + "-" + t.subject;
+// ملف هذا الصف وهذه المادة لم يُحمَّل بعد
+const qMissing = t => !!t && !!QV[qKey(t)] && !QDONE[qKey(t)];
+// حُمِّل الملف لكن أسئلة الدرس غير موجودة فيه (ملفات غير متطابقة)
+const qBroken = t => !!t && !t.levels && !t.test && !!(t.lv || t.tn);
 function loadQ(t){
   if (!qMissing(t)) return Promise.resolve();
-  const key = t.grade + "-" + t.subject;
+  const key = qKey(t);
   if (!QLOADING[key]) QLOADING[key] = new Promise((res, rej) => {
     const s = document.createElement("script");
     s.src = "d/q-" + key + ".js?v=" + (QV[key] || "");
-    s.onload = res;
+    s.onload = () => { QDONE[key] = 1; res(); };
     s.onerror = () => { delete QLOADING[key]; s.remove(); rej(new Error("load " + key)); };
     document.head.appendChild(s);
   });
   return QLOADING[key];
 }
-/* إن لم تكن أسئلة هذا الدرس محمّلة: اعرض «جارٍ التحميل» وحمّلها ثم أعد رسم الصفحة */
+/* إن لم يكن محتوى هذا الدرس محمّلًا: اعرض «جارٍ التحميل» وحمّله ثم أعد رسم الصفحة */
 function needQ(t, again){
   if (!qMissing(t)) return false;
   const h = location.hash;
-  view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">جارٍ تحميل الأسئلة…</div></div>`;
-  const fail = () => { if (location.hash === h) view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">تعذّر تحميل الأسئلة. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2" style="margin-top:12px" onclick="location.reload()">أعد المحاولة</button></div></div>`; };
+  view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">جارٍ التحميل…</div></div>`;
+  const fail = () => { if (location.hash === h) view.innerHTML = barHtml(t.title || "") + `<div class="page"><div class="empty">تعذّر التحميل. تحقّق من اتصالك بالإنترنت ثم أعد المحاولة.<br><button class="btn2" style="margin-top:12px" onclick="location.reload()">أعد المحاولة</button></div></div>`; };
   // بعد التحميل: إن بقيت الأسئلة ناقصة (ملفات غير متطابقة) نعرض الخطأ بدل إعادة المحاولة بلا نهاية
-  loadQ(t).then(() => { if (location.hash !== h) return; if (qMissing(t)) fail(); else again(); }, fail);
+  loadQ(t).then(() => { if (location.hash !== h) return; if (qBroken(t)) fail(); else again(); }, fail);
   return true;
 }
 function entries(mode){
@@ -930,6 +940,7 @@ function list(mode, gid, sid, term){
 function lesson(id){
   const l = LESSONS.find(x => x.id === id);
   if (!l) { location.hash = ""; return; }
+  if (needQ(l, () => lesson(id))) return;
   const pts = a => a.map(i => `<li>${esc(i)}</li>`).join("");
   const hasNotes = l.notes && l.notes.length, hasEx = l.exercises && l.exercises.length;
   const diffLbl = esc(SITE.diffLabel || "أنشطة التمايز");

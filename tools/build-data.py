@@ -7,12 +7,14 @@ Usage (from the repository root):
 
 Why: the data-*.js files hold every grade's questions (tens of MB). Loading
 them all on every visit made the site slow on phones. The site now loads:
-  d/<subject>.js            every lesson and unit without its questions
-                            (titles, summaries, notes, page links, and
-                            question counts in "lv" and "tn")
-  d/q-<grade>-<subject>.js  the questions of one grade and subject, loaded
-                            only when a student opens activities, a test or
-                            a worksheet for that grade and subject.
+  d/<subject>.js            every lesson and unit as a small index: titles,
+                            summaries, page links, the number of notes in
+                            "nn" and question counts in "lv" and "tn"
+                            (no notes, exercises or questions)
+  d/q-<grade>-<subject>.js  the notes, exercises and questions of one grade
+                            and subject, loaded only when a student opens a
+                            lesson, activities, a test, a summary or a
+                            worksheet for that grade and subject.
 
 data-*.js stay the source of truth: edit them (or use merge2.py), then run
 this script and commit d/ and index.html with them. Every file name in
@@ -55,16 +57,22 @@ def build():
         questions = {}
         for kind, obj in read_source(src):
             levels, test = obj.pop('levels', None), obj.pop('test', None)
+            notes, exercises = obj.pop('notes', None), obj.pop('exercises', None)
             if levels:
                 obj['lv'] = {k: len(v or []) for k, v in levels.items()}
             if test:
                 obj['tn'] = len(test)
-            if levels or test:
-                q = {}
-                if levels:
-                    q['levels'] = levels
-                if test:
-                    q['test'] = test
+            q = {}
+            if notes:
+                obj['nn'] = len(notes)
+                q['notes'] = notes
+            if exercises:
+                q['exercises'] = exercises
+            if levels:
+                q['levels'] = levels
+            if test:
+                q['test'] = test
+            if q:
                 questions.setdefault(obj['grade'], {})[obj['id']] = q
             light[kind].append(obj)
         versions = {}
