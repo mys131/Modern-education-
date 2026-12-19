@@ -32,7 +32,8 @@ SEG_GAP = 0.06
 def segments(text):
     text = re.sub(r'(?:(?:و?قال|و?يقول)\s+(?:الله\s+)?تعالى|في\s+قوله\s+تعالى|قوله\s+تعالى)\s*:?\s*(?=﴿)', '', text)
     text = VERSE.sub(' ', text)
-    text = re.sub(r'«\s*\d+\s*[-–]\s*\d+\s*', '«', text)  # lesson number like 1-4 in a title
+    text = re.sub(r'«\s*[\d٠-٩]+\s*[-–]\s*[\d٠-٩]+\s*', '«', text)  # lesson number like 1-4 in a title
+    text = normalize.pre(text)  # thousands, ranges, units, years, sin/cos
     out, i = [], 0
     for m in EN.finditer(text):
         s = m.group(0)
@@ -79,7 +80,9 @@ def make_page(voices, page, outdir, log):
             stats['verses_skipped'] += len(VERSE.findall(text))
             segs = segments(text)
             if not segs:
-                row.append(None)
+                # A caption that is only a Quran verse stays silent (a zero-length
+                # clip), so the player does not fall back to the device voice.
+                row.append([round(pos, 3), 0, gen.fnv(text)] if VERSE.search(text) else None)
                 continue
             key = (tuple(segs), round(slot, 2))
             if key in cache:
