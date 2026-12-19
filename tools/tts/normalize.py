@@ -169,6 +169,7 @@ def pre(text):
                (' مربع' if m.group(2) == '²' else ' مكعب'), t)  # a bare cm² still names the unit
     t = _UNIT_RE.sub(lambda m: ' ' + _UNIT[m.group(2)], t)  # numbers are read by the Arabic voice, so are units
     t = re.sub(r'°\s*C(?![A-Za-z])', ' درجة سيليزية', t)
+    t = re.sub(r'°\s*[مس](?![\u0621-\u064a])', ' درجة مئوية', t)  # °م / °س = Celsius
     t = re.sub(r'°\s*F(?![A-Za-z])', ' درجة فهرنهايت', t)
     t = re.sub(r'(?<=\d)هـ|(?<=\d)\s+هـ', ' للهجرة', t)
     t = re.sub(r'(?<=\d)\s*ق\s*\.?\s*م(?![\u0621-\u064a])', ' قبل الميلاد', t)
