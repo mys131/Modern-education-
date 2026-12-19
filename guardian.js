@@ -153,21 +153,52 @@
       last: d.last ? { t: String(d.last.title || "").slice(0, 60), s: d.last.score || 0, n: d.last.total || 0, ts: d.last.ts || 0 } : null
     };
   }
-  let sumChecked = false, sumBusy = false;
-  /* يرفع الملخص لو الطالب عنده كود ربط، ولو اتغيّر من آخر مرة */
+  let sumBusy = false, sumAgain = false, linkAt = 0, sumTry = 0;
+  /* كود الربط: نصدّق النسخة المحفوظة على الجهاز لو بتاعة نفس الحساب، ولو مش موجودة نسأل النت (مرة كل دقيقتين بالكتير) */
+  function linkOf(uid, force) {
+    const L = lsGet("mp_link", null);
+    if (L && L.u === uid && L.c) return Promise.resolve(L);
+    if (!force && Date.now() - linkAt < 2 * 6e4) return Promise.resolve(null);
+    return db().collection("users").doc(uid).collection("meta").doc("link").get().then(x => {
+      linkAt = Date.now();
+      const c = x.exists ? (x.data() || {}).c : "";
+      if (!c) return null;
+      lsSet("mp_link", { u: uid, c }); return { u: uid, c };
+    });
+  }
+  /* يرفع الملخص لو الطالب عنده كود ربط، ولو اتغيّر من آخر مرة.
+     ما بنستناش المزامنة تخلص "ok": الملخص ليه قاعدة لوحده، فلو المزامنة اتعطلت لأي سبب ولي الأمر برضه يشوف. */
   function pushSum(force) {
-    if (role() === "guardian" || !window.ACC || !ACC.on() || sumBusy) return Promise.resolve();
-    const s = ACC.state(); if (!s.user || s.status !== "ok") return Promise.resolve();
+    if (role() === "guardian" || !window.ACC || !ACC.on() || typeof PG === "undefined") return Promise.resolve();
+    if (sumBusy) { sumAgain = true; return Promise.resolve(); }
+    const s = ACC.state(); if (!s.user || /^(off|sync|devlock|guard)$/.test(s.status || "")) return Promise.resolve();
     const uid = s.user.uid, body = buildSum(), h = JSON.stringify(body), was = lsGet("mp_sum_h", null);
     if (!force && was && was.u === uid && was.h === h && Date.now() - was.t < 6 * 36e5) return Promise.resolve();
     sumBusy = true;
-    const go = (force || sumChecked) ? Promise.resolve(lsGet("mp_link", null)) : db().collection("users").doc(uid).collection("meta").doc("link").get().then(x => { sumChecked = true; const c = x.exists ? (x.data() || {}).c : null; lsSet("mp_link", c ? { u: uid, c } : null); return c ? { u: uid, c } : null; });
-    return go.then(L => {
-      if (!L || L.u !== uid) return;
+    return linkOf(uid, force).then(L => {
+      if (!L) return;
       body.at = Date.now(); body.t = TS();
-      return db().collection("users").doc(uid).collection("share").doc("sum").set(body).then(() => lsSet("mp_sum_h", { u: uid, h, t: Date.now() }));
-    }).catch(() => { sumChecked = true; }).then(() => { sumBusy = false; });
+      return db().collection("users").doc(uid).collection("share").doc("sum").set(body).then(() => { sumTry = 0; lsSet("mp_sum_h", { u: uid, h, t: Date.now() }); });
+    }).catch(() => {
+      if (sumTry < 4) { sumTry++; setTimeout(() => pushSum(true), 15000 * sumTry); }   // النت قطع أو حاجة: نجرّب تاني بعد شوية
+    }).then(() => {
+      sumBusy = false;
+      if (sumAgain) { sumAgain = false; setTimeout(() => pushSum(false), 500); }
+    });
   }
+  /* بعد كل حفظ للتقدّم (درس اتفتح، نشاط اتحل) نرفع الملخص بعد ثواني */
+  let sumTimer = 0;
+  const soonSum = () => { clearTimeout(sumTimer); sumTimer = setTimeout(() => pushSum(false), 3000); };
+  /* PG بيتعرّف في index.html بعد الملف ده، فنركّب الربط لما الصفحة تخلص تحميل */
+  (function hookSave(n) {
+    if (typeof PG !== "undefined" && typeof PG.save === "function") {
+      if (PG.save._g) return;
+      const baseSave = PG.save;
+      PG.save = function () { const r = baseSave.apply(this, arguments); try { soonSum(); } catch (e) {} return r; };
+      PG.save._g = 1; return;
+    }
+    if (n < 40) setTimeout(() => hookSave(n + 1), 250);
+  })(0);
 
   /* ---------- صفحة الطالب: ربط ولي الأمر ---------- */
   function linkPage() {
@@ -326,12 +357,13 @@
     let body = "";
     if (S === undefined) body = `<p class="g-p">جاري التحميل…</p>`;
     else if (S && S.err) body = `<div class="g-card"><b>${esc(S.err)}</b>${S.gone ? `<button class="g-red" data-un="1">شيله من القائمة</button>` : ""}</div>`;
-    else if (!S) body = `<div class="g-card"><h3>لسه مفيش بيانات</h3><p class="g-p">البيانات بتظهر أول ما ولدك يفتح المنصة وهو داخل بحسابه. اطلب منه يفتحها.</p></div>`;
+    else if (!S) body = `<div class="g-card"><h3>مستنّيين أول تحديث من ولدك</h3><p class="g-p">أول ما ولدك يفتح المنصة وهو داخل بنفس الحساب اللي طلع منه كود الربط، الصفحة دي هتتحدّث لوحدها خلال ثواني. لو فاتت دقيقة ولسه، خليه يفتح صفحة «ربط ولي الأمر» من حسابه مرة.</p><button type="button" class="u-btn line" id="gRef">حدّث دلوقتي</button></div>`;
     else body = sumHtml(S, k.id);
     view.innerHTML = `<div class="g-wrap">${head}${chips}${body}
       ${S && !S.err ? `<button type="button" class="g-gold" style="flex:none;height:50px;font-size:1rem" id="gShare">${SVG('<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3M7 8l5-5 5 5"/>')}شارك ملخص الأسبوع</button>` : ""}
       <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><button type="button" class="g-lnk" id="gRen">غيّر الاسم</button><button type="button" class="g-red" data-un="1">فك الربط مع ${esc(kidName(k.id))}</button></div></div>`;
     view.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { G.sel = b.dataset.k; dash(); loadSum(G.sel); });
+    const rf = document.getElementById("gRef"); if (rf) rf.onclick = () => { rf.disabled = true; rf.textContent = "جاري التحديث…"; refreshSum(k.id); };
     document.getElementById("gRen").onclick = () => { const nm = prompt("الاسم (بيتحفظ على جهازك بس)", labels()[k.id] || ""); if (nm == null) return; const L = labels(); if (nm.trim()) L[k.id] = nm.trim().slice(0, 20); else delete L[k.id]; lsSet("mp_kid_names", L); dash(); };
     view.querySelectorAll("[data-un]").forEach(b => b.onclick = () => {
       if (!confirm("نفك الربط مع " + kidName(k.id) + "؟ مش هتشوف تقدّمه تاني إلا لو كتبت كود جديد.")) return;
@@ -339,7 +371,7 @@
       B.delete(db().collection("users").doc(k.id).collection("guardians").doc(G.uid));
       B.delete(db().collection("guardians").doc(G.uid).collection("kids").doc(k.id));
       B.commit().catch(() => db().collection("guardians").doc(G.uid).collection("kids").doc(k.id).delete()).then(() => {
-        G.kids = G.kids.filter(x => x.id !== k.id); delete G.sums[k.id]; G.sel = ""; toast("اتفك الربط");
+        stopSum(); G.kids = G.kids.filter(x => x.id !== k.id); delete G.sums[k.id]; G.sel = ""; toast("اتفك الربط");
         if (G.kids.length) dash(); else location.hash = "#/guardian/add";
       }, e => toast(ERR(e)));
     });
@@ -391,10 +423,24 @@
     const bars = `<div class="g-card"><div class="g-sh"><h3>أيام المذاكرة في آخر ١٢ أسبوع</h3><span>الأصفر: الأسبوع ده</span></div><div class="g-bars" role="img" aria-label="أيام المذاكرة في كل أسبوع">${wks.map((c, i) => `<i class="${i === 11 ? "now" : c ? "" : "z"}" style="height:${Math.max(4, c / 7 * 100)}%" title="${ar(c)} أيام"></i>`).join("")}</div></div>`;
     return week + lastA + level + subs + review + tests + bars;
   }
+  /* صفحة ولي الأمر بتسمع للملخص على طول: أول ما جهاز الطالب يرفع تحديث، الصفحة تتغيّر لوحدها من غير ما حد يحدّثها */
+  let sumWatch = null;
+  function stopSum() { if (sumWatch) { try { sumWatch.un(); } catch (e) {} sumWatch = null; } }
+  const onDash = kid => location.hash.indexOf("#/guardian") === 0 && G.sel === kid && !/\/(add|consent)$/.test(location.hash);
   function loadSum(kid) {
-    return db().collection("users").doc(kid).collection("share").doc("sum").get().then(x => { G.sums[kid] = x.exists ? x.data() : null; },
-      e => { G.sums[kid] = e && e.code === "permission-denied" ? { err: "ولدك شال الربط، أو الربط لسه مش متفعّل على المنصة.", gone: true } : { err: ERR(e) }; })
-      .then(() => { if (location.hash.indexOf("#/guardian") === 0 && G.sel === kid && !/\/add$/.test(location.hash)) dash(); });
+    stopSum();
+    const ref = db().collection("users").doc(kid).collection("share").doc("sum");
+    const put = v => { const was = G.sums[kid]; G.sums[kid] = v; if (JSON.stringify(was === undefined ? "?" : was) !== JSON.stringify(v) && onDash(kid)) dash(); };
+    const bad = e => e && e.code === "permission-denied" ? { err: "ولدك شال الربط، أو الربط لسه مش متفعّل على المنصة.", gone: true } : { err: ERR(e) };
+    const w = { kid, un: () => {} };
+    w.un = ref.onSnapshot(x => put(x.exists ? x.data() : null), e => { if (sumWatch === w) sumWatch = null; put(bad(e)); });
+    sumWatch = w;
+    return Promise.resolve();
+  }
+  /* زرار "حدّث": نجيب آخر نسخة من النت ونرجّع السماع من الأول */
+  function refreshSum(kid) {
+    return db().collection("users").doc(kid).collection("share").doc("sum").get({ source: "server" })
+      .then(x => { G.sums[kid] = x.exists ? x.data() : null; }, () => {}).then(() => { if (onDash(kid)) dash(); loadSum(kid); });
   }
   function guardian(step) {
     document.title = "متابعة أولادك · " + SITE.name;
@@ -431,6 +477,7 @@
   /* ---------- الربط مع الموقع ---------- */
   const baseRoute = UI.route, baseNav = UI.navKey;
   UI.route = function (p, a, b, c) {
+    if (p !== "guardian") stopSum();   // سبنا صفحة المتابعة: نوقف السماع
     if (!p && role() === "guardian") { location.replace("#/guardian"); return true; }   // صفحة ولي الأمر هي الرئيسية بتاعته
     if (p === "guardian") { guardian(a); return true; }
     if (p === "link") { linkPage(); return true; }
@@ -440,10 +487,15 @@
   UI.navKey = p => p === "guardian" ? "home" : p === "link" ? "account" : baseNav(p);
   const baseChange = window.onAccChange;
   window.onAccChange = function (s) {
-    if (typeof baseChange === "function") baseChange(s);
-    if (s && s.status === "ok") pushSum(false);
+    try { if (typeof baseChange === "function") baseChange(s); } catch (e) {}   // لو حاجة تانية وقعت، الملخص برضه يترفع
+    if (s && s.user && /^(ok|err|frozen)$/.test(s.status || "")) pushSum(false);
     if (s && s.user && document.getElementById("gIn") && location.hash.indexOf("#/guardian") === 0) route();   // رجع من جوجل: نكمّل على صفحة ولي الأمر
   };
   setTimeout(() => pushSum(false), 4000);
+  setTimeout(() => pushSum(false), 20000);   // لو الدخول اتأخر على النت البطيء
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") pushSum(false);   // الطالب قفل المنصة أو راح تطبيق تاني
+    else if (G.sel && !sumWatch && location.hash.indexOf("#/guardian") === 0 && role() === "guardian") loadSum(G.sel);   // ولي الأمر رجع والسماع كان واقف
+  });
   window.GUARD = { pushSum, cleanup, _t: { buildSum, sumHtml, cleanCode, newCode, weekDays, fmt, AL } };
 })();
