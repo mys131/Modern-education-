@@ -5,7 +5,9 @@ rebuild sitemap.xml.
 Usage (from the repository root):
   python3 -I tools/content-rewrite/addmeta.py
 
-Safe to run again: pages that already have og:title are left alone. Run it
+Safe to run again: pages that already have og:title are left alone. It also
+runs fixhead.py (moves the tags into <head>) and lessonindex.py (rebuilds
+lessons.html). Run it
 after mkpage.py so new lesson pages get the tags too. The sitemap lists the
 home page and every lesson page that a data-*.js file links to.
 """
@@ -61,7 +63,8 @@ def sitemap():
             for p in re.findall(r'"page"\s*:\s*"(lesson-[^"]+\.html)"', line):
                 pages.add(p)
     pages = sorted(p for p in pages if glob.glob(p))
-    urls = [SITE] + [SITE + p for p in pages]
+    extra = ['lessons.html'] if glob.glob('lessons.html') else []
+    urls = [SITE] + [SITE + p for p in extra + pages]
     body = ''.join(f'  <url><loc>{html.escape(u)}</loc></url>\n' for u in urls)
     open('sitemap.xml', 'w', encoding='utf-8').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -69,6 +72,18 @@ def sitemap():
     print(f'sitemap.xml: {len(urls)} urls')
 
 
+def run_tool(name):
+    # Run a sibling script; python -I leaves this folder off sys.path.
+    import importlib.util, os
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), name + '.py')
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 if __name__ == '__main__':
     add_tags()
+    run_tool('fixhead').main()       # keep <title>/<meta> inside <head>
+    run_tool('lessonindex').build()  # plain links to every lesson
     sitemap()
