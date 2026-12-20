@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A postcard usually starts with:",["The end.", "Once upon a time", "Dear..."],2,["الإجابة الصحيحة: Dear...."],8,
+  S.push(quiz(1,"A postcard usually starts with:",["Dear...", "The end.", "Once upon a time"],0,["الإجابة الصحيحة: Dear...."],8,
     qc("السؤال الأول: A postcard usually starts with:","الجواب الصحيح هو: Dear....")));
 
-  S.push(quiz(2,"A good ending for a postcard:",["Answer the questions.", "See you soon! Love, Mona", "Chapter two begins."],1,["الإجابة الصحيحة: See you soon! Love, Mona."],8,
+  S.push(quiz(2,"A good ending for a postcard:",["Answer the questions.", "See you soon! Love, Mona", "Chapter two begins now."],1,["الإجابة الصحيحة: See you soon! Love, Mona."],8,
     qc("السؤال الثاني: A good ending for a postcard:","الجواب الصحيح هو: See you soon! Love, Mona.")));
 
-  S.push(quiz(3,"Which postcard order is best?",["Dear... → place → activities → weather → feelings → ending", "feelings only", "activities → ending → Dear"],0,["الإجابة الصحيحة: Dear... → place → activities → weather → feelings → ending."],8,
+  S.push(quiz(3,"Which postcard order is best?",["feelings only, with no greeting and no ending", "activities → ending → Dear... → weather → feelings → place", "Dear... → place → activities → weather → feelings → ending"],2,["الإجابة الصحيحة: Dear... → place → activities → weather → feelings → ending."],8,
     qc("السؤال الثالث: Which postcard order is best?","الجواب الصحيح هو: Dear... → place → activities → weather → feelings → ending.")));
 
-  S.push(quiz(4,"\"It was sunny and hot.\" This sentence tells about the:",["weather", "food", "people"],0,["الإجابة الصحيحة: weather."],8,
+  S.push(quiz(4,"\"It was sunny and hot.\" This sentence tells about the:",["food", "weather", "people"],1,["الإجابة الصحيحة: weather."],8,
     qc("السؤال الرابع: \"It was sunny and hot.\" This sentence tells about the:","الجواب الصحيح هو: weather.")));
 
   /* ---------- credits ---------- */

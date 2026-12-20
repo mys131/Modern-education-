@@ -406,16 +406,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A camel lives in the:",["forest", "river", "desert"],2,["الإجابة الصحيحة: desert."],8,
+  S.push(quiz(1,"A camel lives in the:",["forest", "desert", "river"],1,["الإجابة الصحيحة: desert."],8,
     qc("السؤال الأول: A camel lives in the:","الجواب الصحيح هو: desert.")));
 
   S.push(quiz(2,"A dolphin lives in the:",["mountain", "desert", "sea"],2,["الإجابة الصحيحة: sea."],8,
     qc("السؤال الثاني: A dolphin lives in the:","الجواب الصحيح هو: sea.")));
 
-  S.push(quiz(3,"Which word is a habitat?",["nest", "forest", "eagle"],1,["الإجابة الصحيحة: forest."],8,
+  S.push(quiz(3,"Which word is a habitat?",["forest", "nest", "eagle"],0,["الإجابة الصحيحة: forest."],8,
     qc("السؤال الثالث: Which word is a habitat?","الجواب الصحيح هو: forest.")));
 
-  S.push(quiz(4,"Which group lives in the sea?",["turtle, shark, whale", "camel, fox, oryx", "lion, tiger, bear"],0,["الإجابة الصحيحة: turtle, shark, whale."],8,
+  S.push(quiz(4,"Which group lives in the sea?",["camel, desert fox, oryx", "turtle, shark, whale", "lion, tiger, brown bear"],1,["الإجابة الصحيحة: turtle, shark, whale."],8,
     qc("السؤال الرابع: Which group lives in the sea?","الجواب الصحيح هو: turtle, shark, whale.")));
 
   /* ---------- credits ---------- */

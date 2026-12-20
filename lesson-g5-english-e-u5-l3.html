@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"____ some apples on the table.",["There are", "There be", "Is there"],0,["الإجابة الصحيحة: There are."],8,
+  S.push(quiz(1,"____ some apples on the table.",["There be", "There are", "Is there"],1,["الإجابة الصحيحة: There are."],8,
     qc("السؤال الأول: ____ some apples on the table.","الجواب الصحيح هو: There are.")));
 
   S.push(quiz(2,"____ some milk in the glass.",["Are there", "There am", "There is"],2,["الإجابة الصحيحة: There is."],8,
     qc("السؤال الثاني: ____ some milk in the glass.","الجواب الصحيح هو: There is.")));
 
-  S.push(quiz(3,"Choose: There ____ an egg and some bread.",["am", "be", "is"],2,["الإجابة الصحيحة: is."],8,
+  S.push(quiz(3,"Choose: There ____ an egg and some bread.",["is", "am", "be"],0,["الإجابة الصحيحة: is."],8,
     qc("السؤال الثالث: Choose: There ____ an egg and some bread.","الجواب الصحيح هو: is.")));
 
-  S.push(quiz(4,"Is there ____ bread?",["any", "the any", "some many"],0,["الإجابة الصحيحة: any."],8,
+  S.push(quiz(4,"Is there ____ bread?",["the any", "some many", "any"],2,["الإجابة الصحيحة: any."],8,
     qc("السؤال الرابع: Is there ____ bread?","الجواب الصحيح هو: any.")));
 
   /* ---------- credits ---------- */
