@@ -401,13 +401,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"What's the matter?\" —",["I've got a headache.", "I'm nine.", "It's Monday."],0,[],8,
+  S.push(quiz(1,"\"What's the matter?\" —",["I'm nine years old.", "I've got a headache.", "It's Monday today."],1,[],8,
     qc("السؤال الأول: \"What's the matter?\" —","الجواب الصحيح: I've got a headache..")));
   S.push(quiz(2,"When your tooth hurts, you have a:",["headache", "earache", "toothache"],2,[],8,
     qc("السؤال الثاني: When your tooth hurts, you have a:","الجواب الصحيح: toothache.")));
-  S.push(quiz(3,"When your stomach hurts, you have a:",["cough", "toothache", "stomachache"],2,[],8,
+  S.push(quiz(3,"When your stomach hurts, you have a:",["stomachache", "bad cough", "toothache"],0,[],8,
     qc("السؤال الثالث: When your stomach hurts, you have a:","الجواب الصحيح: stomachache.")));
-  S.push(quiz(4,"A high temperature is a:",["sneeze", "cold", "fever"],2,[],8,
+  S.push(quiz(4,"A high temperature is a:",["sneeze", "fever", "cold"],1,[],8,
     qc("السؤال الرابع: A high temperature is a:","الجواب الصحيح: fever.")));
 
   /* ---------- credits ---------- */

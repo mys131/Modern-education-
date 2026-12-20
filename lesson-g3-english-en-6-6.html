@@ -405,13 +405,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which word has \"ar\"?",["stop", "her", "star"],2,[],8,
+  S.push(quiz(1,"Which word has \"ar\"?",["stop", "star", "her"],1,[],8,
     qc("السؤال الأول: Which word has \"ar\"?","الجواب الصحيح: star.")));
-  S.push(quiz(2,"Which word has \"or\"?",["hat", "horse", "car"],1,[],8,
+  S.push(quiz(2,"Which word has \"or\"?",["horse", "hat", "car"],0,[],8,
     qc("السؤال الثاني: Which word has \"or\"?","الجواب الصحيح: horse.")));
-  S.push(quiz(3,"Which word has \"er\"?",["teacher", "park", "tea"],0,[],8,
+  S.push(quiz(3,"Which word has \"er\"?",["parking", "teacup", "teacher"],2,[],8,
     qc("السؤال الثالث: Which word has \"er\"?","الجواب الصحيح: teacher.")));
-  S.push(quiz(4,"Complete: We eat with a f _ _ k.",["er", "oo", "or"],2,[],8,
+  S.push(quiz(4,"Complete: We eat with a f _ _ k.",["or", "er", "oo"],0,[],8,
     qc("السؤال الرابع: Complete: We eat with a f _ _ k.","الجواب الصحيح: or.")));
 
   /* ---------- credits ---------- */
