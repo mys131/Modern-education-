@@ -402,10 +402,10 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"A dolphin ...... swim very well.\"",["cans", "can", "can to"],1,["الإجابة الصحيحة: can."],8,
+  S.push(quiz(1,"\"A dolphin ...... swim very well.\"",["cans", "can to", "can"],2,["الإجابة الصحيحة: can."],8,
     qc("السؤال الأول: \"A dolphin ...... swim very well.\"","الجواب الصحيح هو: can.")));
 
-  S.push(quiz(2,"\"A camel ...... fly.\"",["cans", "doesn't can", "can't"],2,["الإجابة الصحيحة: can't."],8,
+  S.push(quiz(2,"\"A camel ...... fly.\"",["can't", "cans", "doesn't can"],0,["الإجابة الصحيحة: can't."],8,
     qc("السؤال الثاني: \"A camel ...... fly.\"","الجواب الصحيح هو: can't.")));
 
   S.push(quiz(3,"\"...... a leopard climb trees?\"",["Is", "Can", "Does"],1,["الإجابة الصحيحة: Can."],8,

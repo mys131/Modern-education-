@@ -402,13 +402,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A town description should start with:",["a recipe", "the name and location of the town", "a phone number"],1,["الإجابة الصحيحة: the name and location of the town."],8,
+  S.push(quiz(1,"A town description should start with:",["a recipe for a traditional dish", "a phone number and an email", "the name and location of the town"],2,["الإجابة الصحيحة: the name and location of the town."],8,
     qc("السؤال الأول: A town description should start with:","الجواب الصحيح هو: the name and location of the town.")));
 
-  S.push(quiz(2,"Which adjective describes a place with many people and cars?",["empty", "sleepy", "busy"],2,["الإجابة الصحيحة: busy."],8,
+  S.push(quiz(2,"Which adjective describes a place with many people and cars?",["busy", "empty", "sleepy"],0,["الإجابة الصحيحة: busy."],8,
     qc("السؤال الثاني: Which adjective describes a place with many people and cars?","الجواب الصحيح هو: busy.")));
 
-  S.push(quiz(3,"Find the mistake: \"there is a old fort in my town.\"",["\"there\" needs a capital and \"a old\" should be \"an old\"", "nothing", "\"town\" is wrong"],0,["الإجابة الصحيحة: \"there\" needs a capital and \"a old\" should be \"an old\"."],8,
+  S.push(quiz(3,"Find the mistake: \"there is a old fort in my town.\"",["nothing is wrong, the sentence is already fully correct", "\"there\" needs a capital and \"a old\" should be \"an old\"", "\"town\" should be \"towns\" and \"is\" should be changed to \"are\""],1,["الإجابة الصحيحة: \"there\" needs a capital and \"a old\" should be \"an old\"."],8,
     qc("السؤال الثالث: Find the mistake: \"there is a old fort in my town.\"","الجواب الصحيح هو: \"there\" needs a capital and \"a old\" should be \"an old\".")));
 
   S.push(quiz(4,"\"There ...... many palm trees in my village.\"",["am", "is", "are"],2,["الإجابة الصحيحة: are."],8,

@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"To give your opinion, you can say:",["Excuse me, where...", "In my opinion...", "How old..."],1,["الإجابة الصحيحة: In my opinion...."],8,
+  S.push(quiz(1,"To give your opinion, you can say:",["In my opinion...", "Excuse me, where...", "How old..."],0,["الإجابة الصحيحة: In my opinion...."],8,
     qc("السؤال الأول: To give your opinion, you can say:","الجواب الصحيح هو: In my opinion....")));
 
-  S.push(quiz(2,"To agree politely, you say:",["Be quiet.", "You're silly.", "That's true."],2,["الإجابة الصحيحة: That's true.."],8,
+  S.push(quiz(2,"To agree politely, you say:",["Be quiet now.", "That's true.", "You're silly."],1,["الإجابة الصحيحة: That's true.."],8,
     qc("السؤال الثاني: To agree politely, you say:","الجواب الصحيح هو: That's true..")));
 
-  S.push(quiz(3,"Survey: 12 students use tablets for homework, 8 use laptops, 4 use phones. How many students in total?",["20", "24", "12"],1,["الإجابة الصحيحة: 24."],8,
+  S.push(quiz(3,"Survey: 12 students use tablets for homework, 8 use laptops, 4 use phones. How many students in total?",["20", "12", "24"],2,["الإجابة الصحيحة: 24."],8,
     qc("السؤال الثالث: Survey: 12 students use tablets for homework, 8 use laptops, 4 use phones. How many students in total?","الجواب الصحيح هو: 24.")));
 
-  S.push(quiz(4,"Which is the best reason to support \"Online learning is useful\"?",["Because.", "I like the colour of my laptop.", "Students can learn from home when they can't come to school."],2,["الإجابة الصحيحة: Students can learn from home when they can't come to school.."],8,
+  S.push(quiz(4,"Which is the best reason to support \"Online learning is useful\"?",["Because it just is, and there is nothing more to say.", "Students can learn from home when they can't come to school.", "I really like the colour of my new laptop and its screen."],1,["الإجابة الصحيحة: Students can learn from home when they can't come to school.."],8,
     qc("السؤال الرابع: Which is the best reason to support \"Online learning is useful\"?","الجواب الصحيح هو: Students can learn from home when they can't come to school..")));
 
   /* ---------- credits ---------- */

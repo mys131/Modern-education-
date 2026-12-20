@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"You buy medicine at a:",["bank", "museum", "pharmacy"],2,["الإجابة الصحيحة: pharmacy."],8,
+  S.push(quiz(1,"You buy medicine at a:",["pharmacy", "bank", "museum"],0,["الإجابة الصحيحة: pharmacy."],8,
     qc("السؤال الأول: You buy medicine at a:","الجواب الصحيح هو: pharmacy.")));
 
-  S.push(quiz(2,"You borrow books from a:",["library", "hospital", "car park"],0,["الإجابة الصحيحة: library."],8,
+  S.push(quiz(2,"You borrow books from a:",["hospital", "car park", "library"],2,["الإجابة الصحيحة: library."],8,
     qc("السؤال الثاني: You borrow books from a:","الجواب الصحيح هو: library.")));
 
-  S.push(quiz(3,"Read: \"I need stamps and want to send a parcel to my cousin.\" Where should you go?",["the post office", "the museum", "the bakery"],0,["الإجابة الصحيحة: the post office."],8,
+  S.push(quiz(3,"Read: \"I need stamps and want to send a parcel to my cousin.\" Where should you go?",["the old museum", "the post office", "the corner bakery"],1,["الإجابة الصحيحة: the post office."],8,
     qc("السؤال الثالث: Read: \"I need stamps and want to send a parcel to my cousin.\" Where should you go?","الجواب الصحيح هو: the post office.")));
 
-  S.push(quiz(4,"Red, yellow and green lights that control cars are:",["traffic lights", "candles", "street lamps"],0,["الإجابة الصحيحة: traffic lights."],8,
+  S.push(quiz(4,"Red, yellow and green lights that control cars are:",["coloured candles", "traffic lights", "street lamps"],1,["الإجابة الصحيحة: traffic lights."],8,
     qc("السؤال الرابع: Red, yellow and green lights that control cars are:","الجواب الصحيح هو: traffic lights.")));
 
   /* ---------- credits ---------- */

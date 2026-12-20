@@ -402,7 +402,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A recipe begins with the:",["title", "tip", "method"],0,["الإجابة الصحيحة: title."],8,
+  S.push(quiz(1,"A recipe begins with the:",["tip", "title", "method"],1,["الإجابة الصحيحة: title."],8,
     qc("السؤال الأول: A recipe begins with the:","الجواب الصحيح هو: title.")));
 
   S.push(quiz(2,"Which verb fits: \"...... the carrots into small pieces.\"",["Sleep", "Read", "Cut"],2,["الإجابة الصحيحة: Cut."],8,
@@ -411,7 +411,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   S.push(quiz(3,"\"Serves 4\" means the recipe is enough for:",["four people", "four cups", "four minutes"],0,["الإجابة الصحيحة: four people."],8,
     qc("السؤال الثالث: \"Serves 4\" means the recipe is enough for:","الجواب الصحيح هو: four people.")));
 
-  S.push(quiz(4,"Feedback: \"You forgot the amounts.\" Your partner should:",["add amounts to the ingredients", "delete the method", "remove all ingredients"],0,["الإجابة الصحيحة: add amounts to the ingredients."],8,
+  S.push(quiz(4,"Feedback: \"You forgot the amounts.\" Your partner should:",["delete the method and the steps", "remove all the ingredients", "add amounts to the ingredients"],2,["الإجابة الصحيحة: add amounts to the ingredients."],8,
     qc("السؤال الرابع: Feedback: \"You forgot the amounts.\" Your partner should:","الجواب الصحيح هو: add amounts to the ingredients.")));
 
   /* ---------- credits ---------- */
