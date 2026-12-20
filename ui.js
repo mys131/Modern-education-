@@ -465,6 +465,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     ACC.signIn().then(() => {
       const s = ACC.state();
       if (s.status === "err") { toast(LOGIN_ERR[s.err] || "دخلت، بس تعذّر الحفظ دلوقتي. هنحاول تاني لوحدنا."); }
+      else if (s.status === "consent") toast("دخلت. ابعت كود الربط لولي أمرك عشان نحفظ تقدّمك على النت");
       else toast("تمام! تقدّمك بقى محفوظ على النت");
       after();
     }, e => { btn.disabled = false; toast(LOGIN_ERR[e && e.code] || "تعذّر الدخول. جرّب تاني."); });
@@ -479,15 +480,17 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       <div class="steps"><div></div><a href="#/" onclick="if(history.length>1){history.back();return false}">رجوع</a></div>
       <div style="display:flex;flex-direction:column;gap:6px"><h1>احفظ تقدّمك</h1><p>${tea ? "ادخل بحساب جوجل عشان موادك وصفوفك تتحفظ، وتلاقيها على أي جهاز." : "ادخل بحساب جوجل عشان نقاطك ودروسك وغلطاتك تتحفظ، وتلاقيها لو فتحت من موبايل تاني."}</p></div>
       <div class="u-tbox"><b>هنحفظ:</b> ${tea ? "موادك وصفوفك، وتقدّمك لو ذاكرت." : "تقدّمك في الدروس، النقاط والشارات، الغلطات والمذكرات، وصفّك."}<br><b>مش هنحفظ:</b> اسمك ولا صورتك ولا رقمك ولا مكانك.</div>
-      ${tea ? "" : `<label class="u-guard"><input type="checkbox" id="lgG"><span><b>وليّ أمري موافق</b><br><small>لو عمرك أقل من ١٨ سنة، خلّي بابا أو ماما يوافقوا قبل ما تدخل.</small></span></label>`}
+      <div role="radiogroup" aria-label="عمرك" style="display:flex;flex-direction:column;gap:8px">
+        <label class="u-guard"><input type="radio" name="lgA" value="a"><span><b>عمري ١٨ سنة أو أكتر</b></span></label>
+        <label class="u-guard"><input type="radio" name="lgA" value="k"><span><b>عمري أقل من ١٨ سنة</b><br><small>تقدر تدخل، بس تقدّمك هيفضل على جهازك لحد ما بابا أو ماما يوافقوا من حسابهم بكود الربط، وإنت توافق على طلبهم.</small></span></label></div>
       ${gBtn("lgGo")}
       <div style="flex:1"></div>
       <a class="u-btn u-btn2" href="#/" id="lgSkip">كمّل من غير حساب</a></div>`;
     const go = document.getElementById("lgGo");
     go.onclick = () => {
-      const g = document.getElementById("lgG");
-      if (g && !g.checked) { toast("لازم وليّ أمرك يوافق الأول"); g.focus(); return; }
-      try { if (g) localStorage.setItem("mp_guard", "1"); } catch (e) {}
+      const a = document.querySelector('input[name="lgA"]:checked');
+      if (!a) { toast("اختار عمرك الأول"); const f = document.querySelector('input[name="lgA"]'); if (f) f.focus(); return; }
+      try { localStorage.setItem("mp_age", a.value); localStorage.removeItem("mp_consent"); localStorage.removeItem("mp_guard"); } catch (e) {}
       doLogin(go, () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} location.hash = w ? "#/" : "#/welcome"; });
     };
     document.getElementById("lgSkip").onclick = () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.hash = "#/welcome"; return false; } };
@@ -520,17 +523,19 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (!ACC.on()) return `<div class="u-acc soft"><b>احفظ تقدّمك</b><small>ادخل بجوجل عشان ما يضيعش تقدّمك لو غيّرت الموبايل.</small><a class="u-gbtn" href="#/login">${GLOGO}الدخول بحساب جوجل</a></div>`;
     const s = ACC.state(), em = s.user && s.user.email ? s.user.email.replace(/^(.).*(@.*)$/, "$1•••••$2") : "";
     const dot = s.status === "err" || s.status === "frozen" || s.status === "devlock" ? "#d93025" : s.status === "ok" || s.status === "guard" ? "#1aa260" : "#f2a600";
-    const msg = s.status === "guard" ? "داخل بحساب ولي الأمر" : s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
+    const msg = s.status === "consent" ? "تقدّمك محفوظ على جهازك بس لحد ما ولي أمرك يوافق" : s.status === "age" ? "اختار عمرك عشان نكمّل الحفظ" : s.status === "guard" ? "داخل بحساب ولي الأمر" : s.status === "frozen" ? "حسابك موقوف مؤقتًا من الإدارة، والحفظ على النت متوقف" : s.status === "devlock" ? "الحساب مربوط بجهاز تاني، والحفظ من الجهاز ده متوقف" : s.status === "err" ? (s.err === "permission-denied" ? "الحفظ على النت لسه مش متفعّل" : "تعذّر الحفظ دلوقتي، هنحاول تاني") : s.status === "ok" ? "تقدّمك محفوظ على النت" : "جاري الحفظ…";
     return `<div class="u-acc"><div style="display:flex;gap:10px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${dot};flex:none"></span><b>${msg}</b></div>
       <small>${em ? "داخل بحساب جوجل: " + esc(em) : "داخل بحساب جوجل"}</small>
+      ${s.status === "consent" ? `<a class="u-btn2s" href="#/link" style="text-align:center;text-decoration:none">ابعت كود الربط لولي أمرك</a>` : ""}
       ${s.user && s.user.uid ? `<small>رقم حسابك: <b style="letter-spacing:1px">${ar(parseInt(String(s.user.uid).replace(/[^0-9a-f]/gi, "").slice(-6) || "0", 16) % 90000 + 10000)}</b> · ابعته للمسؤول لو احتجت مساعدة</small>` : ""}
       <div style="display:flex;gap:8px"><button type="button" class="u-btn2s" id="acOut">تسجيل الخروج</button><button type="button" class="u-btn2s" id="acDel">امسح بياناتي</button></div></div>`;
   }
   function accBind() {
     const o = document.getElementById("acOut"), d = document.getElementById("acDel");
     if (o) o.onclick = () => ACC.signOut().then(() => { toast("خرجت. تقدّمك لسه على الجهاز ده"); account(); }, () => toast("تعذّر الخروج. جرّب تاني."));
-    if (d) d.onclick = () => { if (!confirm("نمسح نسخة تقدّمك اللي على النت؟ اللي على الجهاز ده هيفضل.")) return;
-      ACC.wipe().then(() => { toast("اتمسحت بياناتك من النت"); account(); }, () => toast("تعذّر المسح. جرّب تاني.")); };
+    if (d) d.onclick = () => { if (!confirm("نمسح حسابك وكل بياناتك اللي على النت؟ ده يشمل نسخة تقدّمك، وربط الجهاز، وربط ولي الأمر، وحسابك نفسه. اللي على الجهاز ده هيفضل. ممكن نطلب منك تختار حساب جوجل تاني عشان نتأكد إنه إنت. لا يمكن التراجع.")) return;
+      d.disabled = true;
+      ACC.wipe().then(r => { if (r === "away") return; toast("اتمسح حسابك وكل بياناتك من النت"); account(); }, () => { d.disabled = false; toast("تعذّر المسح. جرّب تاني."); }); };
   }
   window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "login" && ACC.on()) { location.replace("#/account"); return; } if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
 

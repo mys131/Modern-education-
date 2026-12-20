@@ -167,6 +167,14 @@ const SDK = "https://www.gstatic.com/firebasejs/10.12.5/";
 const loadJs = src => new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
 const configured = () => window.FIREBASE_CONFIG && /^AIza/.test(window.FIREBASE_CONFIG.apiKey || "");
 const ts = () => firebase.firestore.FieldValue.serverTimestamp();
+/* إعدادات الموقع ومستندات الحظر الكل يقدر يقراها، فما بنكتبش فيها إيميل المشرف (اسمه بيتسجل في سجل الإدارة بس).
+   NOBY بيمسح خانة by القديمة مع كل حفظ */
+const NOBY = () => firebase.firestore.FieldValue.delete();
+async function scrubBy(){
+  if (!["owner","editor"].includes(S.role)) return;
+  try { if (S.settings && "by" in S.settings) { await S.db.doc("settings/site").update({by: NOBY()}); delete S.settings.by; } } catch (e) {}
+  for (const [id, d] of (S.blockInfo || new Map())) { if (d && "by" in d) { try { await S.db.collection("blocked").doc(id).update({by: NOBY()}); delete d.by; } catch (e) {} } }
+}
 /* الحظر: until فارغ = دائم، وإلا ينتهي تلقائيًا في ذلك الوقت */
 const banUntil = d => d && d.until && d.until.toDate ? d.until.toDate() : null;
 const banActive = d => !!d && (!banUntil(d) || banUntil(d) > new Date());
@@ -188,7 +196,7 @@ async function boot(){
       const d = await S.db.doc("admins/"+user.uid).get();
       if (!d.exists) { S.role = null; denied(); return; }
       S.role = d.data().role || "viewer";
-      await loadAll(); shell();
+      await loadAll(); shell(); scrubBy();
       try { if (!sessionStorage.getItem("adm_in")) { sessionStorage.setItem("adm_in","1"); logAdmin("دخول"); } } catch(e){}
     } catch (e) { S.err = "تعذّر قراءة الصلاحيات. تأكد من نشر قواعد الأمان."; denied(); }
   });
@@ -805,7 +813,7 @@ function scBind(){
 /* ---------- الأحداث ---------- */
 async function setSetting(patch, detail){
   const prev = {}; Object.keys(patch).forEach(k => prev[k] = S.settings[k] === undefined ? "" : S.settings[k]);
-  try { await S.db.doc("settings/site").set({...patch, updated: ts(), by: S.user.email}, {merge:true}); Object.assign(S.settings, patch); await logAdmin("تعديل إعداد", detail, { k: "settings", v: JSON.stringify(prev) }); toast("تم الحفظ"); }
+  try { await S.db.doc("settings/site").set({...patch, updated: ts(), by: NOBY()}, {merge:true}); Object.assign(S.settings, patch); await logAdmin("تعديل إعداد", detail, { k: "settings", v: JSON.stringify(prev) }); toast("تم الحفظ"); }
   catch (e) { toast("تعذّر الحفظ: ليست لديك صلاحية"); }
   render();
 }
@@ -814,7 +822,7 @@ async function undoAct(id){
   const a = S.adminLog.find(x => x.id === id); if (!a || !a.undo) return;
   if (!confirm("ترجّع «" + a.action + "» زي ما كان؟")) return;
   try { const v = JSON.parse(a.undo.v);
-    if (a.undo.k === "settings") { await S.db.doc("settings/site").update({...v, updated: ts(), by: S.user.email}); Object.assign(S.settings, v); }
+    if (a.undo.k === "settings") { await S.db.doc("settings/site").update({...v, updated: ts(), by: NOBY()}); Object.assign(S.settings, v); }
     else if (a.undo.k === "user") { const b = Object.assign({}, v || {}); b.force = true; b.at = Date.now(); b.t = ts(); delete b.server_; await S.db.collection("users").doc(a.undo.uid).set(b); S.users = null; }
     await logAdmin("تراجع", a.action + " · " + (a.detail || "")); toast("تم التراجع"); }
   catch (e) { toast("تعذّر التراجع: ليست لديك صلاحية"); }
@@ -851,7 +859,7 @@ function bind(){
   const svs = $("#svStop"); if (svs) svs.onclick = () => setSetting({ survey: null }, "إيقاف الاستطلاع");
   const yta = $("#ytAdd"); if (yta) yta.onclick = async () => { const l = lid($("#ytL").value), y = ytId($("#ytU").value); if (!l) return toast("الصق رابط الدرس"); if (!y) return toast("رابط يوتيوب مش صحيح");
     const prev = JSON.stringify({ videos: S.settings.videos || {} });
-    try { await S.db.doc("settings/site").set({ videos: { [l]: y }, updated: ts(), by: S.user.email }, { merge: true }); S.settings.videos = Object.assign({}, S.settings.videos || {}, { [l]: y }); await logAdmin("فيديو يوتيوب لدرس", lessonTitle(l) + " · " + y, { k: "settings", v: prev }); toast("تم الحفظ"); } catch (e) { toast("تعذّر الحفظ: ليست لديك صلاحية"); } render(); };
+    try { await S.db.doc("settings/site").set({ videos: { [l]: y }, updated: ts(), by: NOBY() }, { merge: true }); S.settings.videos = Object.assign({}, S.settings.videos || {}, { [l]: y }); await logAdmin("فيديو يوتيوب لدرس", lessonTitle(l) + " · " + y, { k: "settings", v: prev }); toast("تم الحفظ"); } catch (e) { toast("تعذّر الحفظ: ليست لديك صلاحية"); } render(); };
   on("[data-ytdel]", b => b.onclick = async () => { const l = b.dataset.ytdel, prev = JSON.stringify({ videos: S.settings.videos || {} });
     try { await S.db.doc("settings/site").update(new firebase.firestore.FieldPath("videos", l), firebase.firestore.FieldValue.delete()); const v = Object.assign({}, S.settings.videos); delete v[l]; S.settings.videos = v; await logAdmin("إزالة فيديو يوتيوب", lessonTitle(l), { k: "settings", v: prev }); toast("تم"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); });
   if (["insights", "points", "reports", "controls"].includes(S.tab) && !LESSONS.length && !S.lessonsBusy) { S.lessonsBusy = true; loadLessons().then(() => render()); }
@@ -885,7 +893,7 @@ function bind(){
     if (!sid) return toast("اكتب المعرّف");
     const days = yes ? +(($("#bd" + k) || {}).value || 0) : 0;
     const reason = yes ? (($("#br" + k) || {}).value || "").trim().slice(0, 140) : "";
-    const data = {t:ts(), by:S.user.email, reason, until: days ? firebase.firestore.Timestamp.fromDate(new Date(Date.now() + days * 864e5)) : null};
+    const data = {t:ts(), reason, until: days ? firebase.firestore.Timestamp.fromDate(new Date(Date.now() + days * 864e5)) : null};
     try { const r = S.db.collection("blocked").doc(sid); yes ? await r.set(data) : await r.delete();
       if (yes) { S.blocked.add(sid); S.blockInfo.set(sid, Object.assign({}, data, {until: data.until})); } else { S.blocked.delete(sid); S.blockInfo.delete(sid); }
       await logAdmin(yes ? "حظر جهاز" : "إلغاء حظر", sid + (yes ? " · " + (days ? days + " يوم" : "دائم") + (reason ? " · " + reason : "") : ""));
