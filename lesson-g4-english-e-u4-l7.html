@@ -398,16 +398,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"To ask politely, start with:",["Quick!", "Excuse me,", "Stop!"],1,["الإجابة الصحيحة: Excuse me,."],8,
+  S.push(quiz(1,"To ask politely, start with:",["Quick, you!", "Stop now!", "Excuse me,"],2,["الإجابة الصحيحة: Excuse me,."],8,
     qc("السؤال الأول: To ask politely, start with:","الجواب الصحيح هو: Excuse me,.")));
 
-  S.push(quiz(2,"\"Where is the post office?\" Choose the best answer:",["It's blue.", "It's Monday.", "It's next to the bank."],2,["الإجابة الصحيحة: It's next to the bank.."],8,
+  S.push(quiz(2,"\"Where is the post office?\" Choose the best answer:",["It's blue and very big.", "It's next to the bank.", "It's Monday morning."],1,["الإجابة الصحيحة: It's next to the bank.."],8,
     qc("السؤال الثاني: \"Where is the post office?\" Choose the best answer:","الجواب الصحيح هو: It's next to the bank..")));
 
-  S.push(quiz(3,"Put in order: (1) Thank you! (2) Excuse me, where is the bank? (3) It's next to the pharmacy.",["3 → 2 → 1", "2 → 3 → 1", "2 → 1 → 3"],1,["الإجابة الصحيحة: 2 → 3 → 1."],8,
+  S.push(quiz(3,"Put in order: (1) Thank you! (2) Excuse me, where is the bank? (3) It's next to the pharmacy.",["2 → 3 → 1", "3 → 2 → 1", "2 → 1 → 3"],0,["الإجابة الصحيحة: 2 → 3 → 1."],8,
     qc("السؤال الثالث: Put in order: (1) Thank you! (2) Excuse me, where is the bank? (3) It's next to the pharmacy.","الجواب الصحيح هو: 2 → 3 → 1.")));
 
-  S.push(quiz(4,"A: \"Excuse me, is there a pharmacy near here?\" B: ____",["No, I am.", "Yes, it does.", "Yes, there is. It's next to the supermarket."],2,["الإجابة الصحيحة: Yes, there is. It's next to the supermarket.."],8,
+  S.push(quiz(4,"A: \"Excuse me, is there a pharmacy near here?\" B: ____",["No, I am. Thank you very much for asking me.", "Yes, it does. I like it there very much.", "Yes, there is. It's next to the supermarket."],2,["الإجابة الصحيحة: Yes, there is. It's next to the supermarket.."],8,
     qc("السؤال الرابع: A: \"Excuse me, is there a pharmacy near here?\" B: ____","الجواب الصحيح هو: Yes, there is. It's next to the supermarket..")));
 
   /* ---------- credits ---------- */

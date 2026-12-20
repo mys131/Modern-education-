@@ -401,11 +401,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which heading tells where the animal lives?",["Body", "Habitat", "Food"],1,[],8,
+  S.push(quiz(1,"Which heading tells where the animal lives?",["Habitat", "Its body", "Its food"],0,[],8,
     qc("السؤال الأول: Which heading tells where the animal lives?","الجواب الصحيح: Habitat.")));
-  S.push(quiz(2,"A fact is:",["true information", "a question", "a joke"],0,[],8,
+  S.push(quiz(2,"A fact is:",["a question to ask", "true information", "a funny joke"],1,[],8,
     qc("السؤال الثاني: A fact is:","الجواب الصحيح: true information.")));
-  S.push(quiz(3,"\"It eats fish.\" This goes under:",["Body", "Food", "Name"],1,[],8,
+  S.push(quiz(3,"\"It eats fish.\" This goes under:",["Body", "Name", "Food"],2,[],8,
     qc("السؤال الثالث: \"It eats fish.\" This goes under:","الجواب الصحيح: Food.")));
   S.push(quiz(4,"\"It has got a long trunk.\" This goes under:",["Can", "Body", "Habitat"],1,[],8,
     qc("السؤال الرابع: \"It has got a long trunk.\" This goes under:","الجواب الصحيح: Body.")));

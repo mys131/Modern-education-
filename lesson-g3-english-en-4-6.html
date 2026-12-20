@@ -401,13 +401,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which word has \"ee\"?",["moon", "tree", "tea"],1,[],8,
+  S.push(quiz(1,"Which word has \"ee\"?",["tree", "moon", "tea"],0,[],8,
     qc("السؤال الأول: Which word has \"ee\"?","الجواب الصحيح: tree.")));
-  S.push(quiz(2,"Which word has \"ea\"?",["cook", "sea", "food"],1,[],8,
+  S.push(quiz(2,"Which word has \"ea\"?",["cook", "food", "sea"],2,[],8,
     qc("السؤال الثاني: Which word has \"ea\"?","الجواب الصحيح: sea.")));
-  S.push(quiz(3,"Which word has the long \"oo\" sound like \"moon\"?",["spoon", "cook", "look"],0,[],8,
+  S.push(quiz(3,"Which word has the long \"oo\" sound like \"moon\"?",["cook", "spoon", "look"],1,[],8,
     qc("السؤال الثالث: Which word has the long \"oo\" sound like \"moon\"?","الجواب الصحيح: spoon.")));
-  S.push(quiz(4,"Which word has the short \"oo\" sound like \"book\"?",["zoo", "look", "food"],1,[],8,
+  S.push(quiz(4,"Which word has the short \"oo\" sound like \"book\"?",["zoo", "food", "look"],2,[],8,
     qc("السؤال الرابع: Which word has the short \"oo\" sound like \"book\"?","الجواب الصحيح: look.")));
 
   /* ---------- credits ---------- */

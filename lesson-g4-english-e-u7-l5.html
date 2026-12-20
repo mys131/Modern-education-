@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Look! It ____ raining.",["be", "am", "is"],2,["الإجابة الصحيحة: is."],8,
+  S.push(quiz(1,"Look! It ____ raining.",["is", "be", "am"],0,["الإجابة الصحيحة: is."],8,
     qc("السؤال الأول: Look! It ____ raining.","الجواب الصحيح هو: is.")));
 
   S.push(quiz(2,"I ____ wearing a hat now.",["is", "be", "am"],2,["الإجابة الصحيحة: am."],8,
     qc("السؤال الثاني: I ____ wearing a hat now.","الجواب الصحيح هو: am.")));
 
-  S.push(quiz(3,"She is ____ an umbrella.",["held", "holds", "holding"],2,["الإجابة الصحيحة: holding."],8,
+  S.push(quiz(3,"She is ____ an umbrella.",["held", "holding", "holds"],1,["الإجابة الصحيحة: holding."],8,
     qc("السؤال الثالث: She is ____ an umbrella.","الجواب الصحيح هو: holding.")));
 
-  S.push(quiz(4,"Choose the correct sentence:",["The children are flying kites.", "The children are fly kites.", "The children flying kites."],0,["الإجابة الصحيحة: The children are flying kites.."],8,
+  S.push(quiz(4,"Choose the correct sentence:",["The children are flying kites.", "The children are fly kites now.", "The children flying their kites."],0,["الإجابة الصحيحة: The children are flying kites.."],8,
     qc("السؤال الرابع: Choose the correct sentence:","الجواب الصحيح هو: The children are flying kites..")));
 
   /* ---------- credits ---------- */

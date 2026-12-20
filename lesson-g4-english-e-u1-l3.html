@@ -398,16 +398,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"I ____ a student.",["is", "am", "be"],1,["الإجابة الصحيحة: am."],8,
+  S.push(quiz(1,"I ____ a student.",["is", "be", "am"],2,["الإجابة الصحيحة: am."],8,
     qc("السؤال الأول: I ____ a student.","الجواب الصحيح هو: am.")));
 
-  S.push(quiz(2,"She ____ my teacher.",["be", "are", "is"],2,["الإجابة الصحيحة: is."],8,
+  S.push(quiz(2,"She ____ my teacher.",["be", "is", "are"],1,["الإجابة الصحيحة: is."],8,
     qc("السؤال الثاني: She ____ my teacher.","الجواب الصحيح هو: is.")));
 
-  S.push(quiz(3,"____ your teacher kind?",["Be", "Am", "Is"],2,["الإجابة الصحيحة: Is."],8,
+  S.push(quiz(3,"____ your teacher kind?",["Is", "Be", "Am"],0,["الإجابة الصحيحة: Is."],8,
     qc("السؤال الثالث: ____ your teacher kind?","الجواب الصحيح هو: Is.")));
 
-  S.push(quiz(4,"Find the mistake: \"You is my best friend.\"",["friend → friends", "is → are", "You → I"],1,["الإجابة الصحيحة: is → are."],8,
+  S.push(quiz(4,"Find the mistake: \"You is my best friend.\"",["friend → friends", "You → I", "is → are"],2,["الإجابة الصحيحة: is → are."],8,
     qc("السؤال الرابع: Find the mistake: \"You is my best friend.\"","الجواب الصحيح هو: is → are.")));
 
   /* ---------- credits ---------- */

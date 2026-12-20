@@ -405,13 +405,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which word has \"sh\"?",["cat", "fish", "thin"],1,[],8,
+  S.push(quiz(1,"Which word has \"sh\"?",["fish", "cat", "thin"],0,[],8,
     qc("السؤال الأول: Which word has \"sh\"?","الجواب الصحيح: fish.")));
   S.push(quiz(2,"Which word has \"ch\"?",["dog", "chair", "three"],1,[],8,
     qc("السؤال الثاني: Which word has \"ch\"?","الجواب الصحيح: chair.")));
-  S.push(quiz(3,"Which word has \"th\"?",["three", "chicken", "shop"],0,[],8,
+  S.push(quiz(3,"Which word has \"th\"?",["chicken", "shop", "three"],2,[],8,
     qc("السؤال الثالث: Which word has \"th\"?","الجواب الصحيح: three.")));
-  S.push(quiz(4,"A digraph is:",["two letters with one sound", "a long word", "a number"],0,[],8,
+  S.push(quiz(4,"A digraph is:",["two letters with one sound", "a long word with many letters", "a number with two letters"],0,[],8,
     qc("السؤال الرابع: A digraph is:","الجواب الصحيح: two letters with one sound.")));
 
   /* ---------- credits ---------- */

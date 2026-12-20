@@ -398,16 +398,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"There ____ a big mosque in my town.",["are", "am", "is"],2,["الإجابة الصحيحة: is."],8,
+  S.push(quiz(1,"There ____ a big mosque in my town.",["are", "is", "am"],1,["الإجابة الصحيحة: is."],8,
     qc("السؤال الأول: There ____ a big mosque in my town.","الجواب الصحيح هو: is.")));
 
   S.push(quiz(2,"There ____ two schools near my house.",["are", "be", "am"],0,["الإجابة الصحيحة: are."],8,
     qc("السؤال الثاني: There ____ two schools near my house.","الجواب الصحيح هو: are.")));
 
-  S.push(quiz(3,"There ____ a hospital and a park.",["is", "am", "be"],0,["الإجابة الصحيحة: is."],8,
+  S.push(quiz(3,"There ____ a hospital and a park.",["am", "be", "is"],2,["الإجابة الصحيحة: is."],8,
     qc("السؤال الثالث: There ____ a hospital and a park.","الجواب الصحيح هو: is.")));
 
-  S.push(quiz(4,"Choose the correct sentence:",["There are many tree in the park.", "There is many trees in the park.", "There are many trees in the park."],2,["الإجابة الصحيحة: There are many trees in the park.."],8,
+  S.push(quiz(4,"Choose the correct sentence:",["There are many trees in the park.", "There are many tree in the park.", "There is many trees in the park."],0,["الإجابة الصحيحة: There are many trees in the park.."],8,
     qc("السؤال الرابع: Choose the correct sentence:","الجواب الصحيح هو: There are many trees in the park..")));
 
   /* ---------- credits ---------- */

@@ -402,13 +402,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A doctor ____ sick people.",["helpes", "helps", "help"],1,["الإجابة الصحيحة: helps."],8,
+  S.push(quiz(1,"A doctor ____ sick people.",["helpes", "help", "helps"],2,["الإجابة الصحيحة: helps."],8,
     qc("السؤال الأول: A doctor ____ sick people.","الجواب الصحيح هو: helps.")));
 
-  S.push(quiz(2,"A teacher ____ students.",["teachs", "teach", "teaches"],2,["الإجابة الصحيحة: teaches."],8,
+  S.push(quiz(2,"A teacher ____ students.",["teaches", "teachs", "teach"],0,["الإجابة الصحيحة: teaches."],8,
     qc("السؤال الثاني: A teacher ____ students.","الجواب الصحيح هو: teaches.")));
 
-  S.push(quiz(3,"Choose the correct sentence:",["A driver carrys people to work.", "A driver carrying people to work.", "A driver carries people to work."],2,["الإجابة الصحيحة: A driver carries people to work.."],8,
+  S.push(quiz(3,"Choose the correct sentence:",["A driver carrys people to work.", "A driver carries people to work.", "A driver carrying people to work."],1,["الإجابة الصحيحة: A driver carries people to work.."],8,
     qc("السؤال الثالث: Choose the correct sentence:","الجواب الصحيح هو: A driver carries people to work..")));
 
   S.push(quiz(4,"A fisherman ____ fish.",["catching", "catch", "catches"],2,["الإجابة الصحيحة: catches."],8,

@@ -402,13 +402,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A sentence starts with a:",["number", "full stop", "capital letter"],2,["الإجابة الصحيحة: capital letter."],8,
+  S.push(quiz(1,"A sentence starts with a:",["number or digit", "capital letter", "full stop mark"],1,["الإجابة الصحيحة: capital letter."],8,
     qc("السؤال الأول: A sentence starts with a:","الجواب الصحيح هو: capital letter.")));
 
-  S.push(quiz(2,"A sentence ends with a:",["capital letter", "full stop", "dash"],1,["الإجابة الصحيحة: full stop."],8,
+  S.push(quiz(2,"A sentence ends with a:",["capital letter", "long dash", "full stop"],2,["الإجابة الصحيحة: full stop."],8,
     qc("السؤال الثاني: A sentence ends with a:","الجواب الصحيح هو: full stop.")));
 
-  S.push(quiz(3,"Complete with the right sound: We sit on a ___air.",["ph", "ch", "th"],1,["الإجابة الصحيحة: ch."],8,
+  S.push(quiz(3,"Complete with the right sound: We sit on a ___air.",["ch", "ph", "th"],0,["الإجابة الصحيحة: ch."],8,
     qc("السؤال الثالث: Complete with the right sound: We sit on a ___air.","الجواب الصحيح هو: ch.")));
 
   S.push(quiz(4,"Which word has the \"sh\" sound?",["chair", "dog", "shelf"],2,["الإجابة الصحيحة: shelf."],8,
