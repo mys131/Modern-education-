@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A cow gives us:",["milk", "bread", "eggs"],0,["الإجابة الصحيحة: milk."],8,
+  S.push(quiz(1,"A cow gives us:",["bread", "eggs", "milk"],2,["الإجابة الصحيحة: milk."],8,
     qc("السؤال الأول: A cow gives us:","الجواب الصحيح هو: milk.")));
 
-  S.push(quiz(2,"Hens give us:",["juice", "eggs", "cheese"],1,["الإجابة الصحيحة: eggs."],8,
+  S.push(quiz(2,"Hens give us:",["eggs", "juice", "cheese"],0,["الإجابة الصحيحة: eggs."],8,
     qc("السؤال الثاني: Hens give us:","الجواب الصحيح هو: eggs.")));
 
   S.push(quiz(3,"At the supermarket, we pay the:",["driver", "cashier", "teacher"],1,["الإجابة الصحيحة: cashier."],8,
     qc("السؤال الثالث: At the supermarket, we pay the:","الجواب الصحيح هو: cashier.")));
 
-  S.push(quiz(4,"\"Price\" means:",["the colour of food", "the name of a shop", "how much something costs"],2,["الإجابة الصحيحة: how much something costs."],8,
+  S.push(quiz(4,"\"Price\" means:",["the colour of the food", "how much something costs", "the name of a big shop"],1,["الإجابة الصحيحة: how much something costs."],8,
     qc("السؤال الرابع: \"Price\" means:","الجواب الصحيح هو: how much something costs.")));
 
   /* ---------- credits ---------- */

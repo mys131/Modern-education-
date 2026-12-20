@@ -402,13 +402,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Muttrah Souq is in:",["Sur", "Muscat", "Sohar"],1,["الإجابة الصحيحة: Muscat."],8,
+  S.push(quiz(1,"Muttrah Souq is in:",["Muscat", "Sur", "Sohar"],0,["الإجابة الصحيحة: Muscat."],8,
     qc("السؤال الأول: Muttrah Souq is in:","الجواب الصحيح هو: Muscat.")));
 
-  S.push(quiz(2,"Nizwa Souq is famous for its market on:",["Monday", "Friday", "Sunday"],1,["الإجابة الصحيحة: Friday."],8,
+  S.push(quiz(2,"Nizwa Souq is famous for its market on:",["Monday", "Sunday", "Friday"],2,["الإجابة الصحيحة: Friday."],8,
     qc("السؤال الثاني: Nizwa Souq is famous for its market on:","الجواب الصحيح هو: Friday.")));
 
-  S.push(quiz(3,"A sweet Omani food sold in souqs is:",["halwa", "chips", "pizza"],0,["الإجابة الصحيحة: halwa."],8,
+  S.push(quiz(3,"A sweet Omani food sold in souqs is:",["chips", "halwa", "pizza"],1,["الإجابة الصحيحة: halwa."],8,
     qc("السؤال الثالث: A sweet Omani food sold in souqs is:","الجواب الصحيح هو: halwa.")));
 
   S.push(quiz(4,"In a souq, people buy and ____ things.",["sell", "sleep", "swim"],0,["الإجابة الصحيحة: sell."],8,
