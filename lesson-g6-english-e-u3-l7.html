@@ -398,16 +398,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"I prefer the sea ...... I love swimming.\"",["because", "but", "or"],0,["الإجابة الصحيحة: because."],8,
+  S.push(quiz(1,"\"I prefer the sea ...... I love swimming.\"",["because", "unless", "or else"],0,["الإجابة الصحيحة: because."],8,
     qc("السؤال الأول: \"I prefer the sea ...... I love swimming.\"","الجواب الصحيح هو: because.")));
 
-  S.push(quiz(2,"\"Dolphins are friendly, ...... sharks can be dangerous.\"",["but", "so", "because"],0,["الإجابة الصحيحة: but."],8,
+  S.push(quiz(2,"\"Dolphins are friendly, ...... sharks can be dangerous.\"",["so", "but", "because"],1,["الإجابة الصحيحة: but."],8,
     qc("السؤال الثاني: \"Dolphins are friendly, ...... sharks can be dangerous.\"","الجواب الصحيح هو: but.")));
 
-  S.push(quiz(3,"A Venn diagram shows:",["similarities and differences", "only pictures", "only numbers"],0,["الإجابة الصحيحة: similarities and differences."],8,
+  S.push(quiz(3,"A Venn diagram shows:",["only pictures of the animals", "only numbers and their totals", "similarities and differences"],2,["الإجابة الصحيحة: similarities and differences."],8,
     qc("السؤال الثالث: A Venn diagram shows:","الجواب الصحيح هو: similarities and differences.")));
 
-  S.push(quiz(4,"Desert: hot, dry, sandy. Mountains: cool, rocky, green in places. Which comparison is correct?",["The mountains are sandier.", "The desert is cooler.", "The mountains are cooler than the desert."],2,["الإجابة الصحيحة: The mountains are cooler than the desert.."],8,
+  S.push(quiz(4,"Desert: hot, dry, sandy. Mountains: cool, rocky, green in places. Which comparison is correct?",["The mountains are sandier than the desert.", "The mountains are cooler than the desert.", "The desert is cooler than the mountains."],1,["الإجابة الصحيحة: The mountains are cooler than the desert.."],8,
     qc("السؤال الرابع: Desert: hot, dry, sandy. Mountains: cool, rocky, green in places. Which comparison is correct?","الجواب الصحيح هو: The mountains are cooler than the desert..")));
 
   /* ---------- credits ---------- */

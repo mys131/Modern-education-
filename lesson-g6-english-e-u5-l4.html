@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"In a recipe, the list of food you need is the:",["method", "price", "ingredients"],2,["الإجابة الصحيحة: ingredients."],8,
+  S.push(quiz(1,"In a recipe, the list of food you need is the:",["ingredients", "method steps", "price list"],0,["الإجابة الصحيحة: ingredients."],8,
     qc("السؤال الأول: In a recipe, the list of food you need is the:","الجواب الصحيح هو: ingredients.")));
 
-  S.push(quiz(2,"Recipe step: \"1. Wash the vegetables. 2. Cut them. 3. Mix them.\" What do you do first?",["cut them", "wash the vegetables", "mix them"],1,["الإجابة الصحيحة: wash the vegetables."],8,
+  S.push(quiz(2,"Recipe step: \"1. Wash the vegetables. 2. Cut them. 3. Mix them.\" What do you do first?",["cut the vegetables", "mix the vegetables", "wash the vegetables"],2,["الإجابة الصحيحة: wash the vegetables."],8,
     qc("السؤال الثاني: Recipe step: \"1. Wash the vegetables. 2. Cut them. 3. Mix them.\" What do you do first?","الجواب الصحيح هو: wash the vegetables.")));
 
-  S.push(quiz(3,"\"A pinch of salt\" means:",["no salt", "a cup of salt", "a very small amount of salt"],2,["الإجابة الصحيحة: a very small amount of salt."],8,
+  S.push(quiz(3,"\"A pinch of salt\" means:",["no salt in the food at all", "a very small amount of salt", "one full cup of salt"],1,["الإجابة الصحيحة: a very small amount of salt."],8,
     qc("السؤال الثالث: \"A pinch of salt\" means:","الجواب الصحيح هو: a very small amount of salt.")));
 
-  S.push(quiz(4,"Which dish on the menu is the healthiest?",["fried chicken with chips", "grilled fish with salad", "fizzy drink"],1,["الإجابة الصحيحة: grilled fish with salad."],8,
+  S.push(quiz(4,"Which dish on the menu is the healthiest?",["fried chicken with chips", "grilled fish with salad", "fizzy drink with sweets"],1,["الإجابة الصحيحة: grilled fish with salad."],8,
     qc("السؤال الرابع: Which dish on the menu is the healthiest?","الجواب الصحيح هو: grilled fish with salad.")));
 
   /* ---------- credits ---------- */

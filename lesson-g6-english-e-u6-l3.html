@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"The weather ...... very hot yesterday.\"",["were", "was", "is"],1,["الإجابة الصحيحة: was."],8,
+  S.push(quiz(1,"\"The weather ...... very hot yesterday.\"",["was", "were", "is"],0,["الإجابة الصحيحة: was."],8,
     qc("السؤال الأول: \"The weather ...... very hot yesterday.\"","الجواب الصحيح هو: was.")));
 
-  S.push(quiz(2,"\"We ...... at the beach last Friday.\"",["are", "is", "were"],2,["الإجابة الصحيحة: were."],8,
+  S.push(quiz(2,"\"We ...... at the beach last Friday.\"",["are", "were", "is"],1,["الإجابة الصحيحة: were."],8,
     qc("السؤال الثاني: \"We ...... at the beach last Friday.\"","الجواب الصحيح هو: were.")));
 
-  S.push(quiz(3,"\"Were they at home?\" — \"No, they .......\"",["wasn't", "weren't", "didn't"],1,["الإجابة الصحيحة: weren't."],8,
+  S.push(quiz(3,"\"Were they at home?\" — \"No, they .......\"",["wasn't", "didn't", "weren't"],2,["الإجابة الصحيحة: weren't."],8,
     qc("السؤال الثالث: \"Were they at home?\" — \"No, they .......\"","الجواب الصحيح هو: weren't.")));
 
-  S.push(quiz(4,"\"It ...... my birthday last Monday.\"",["was", "be", "were"],0,["الإجابة الصحيحة: was."],8,
+  S.push(quiz(4,"\"It ...... my birthday last Monday.\"",["be", "was", "were"],1,["الإجابة الصحيحة: was."],8,
     qc("السؤال الرابع: \"It ...... my birthday last Monday.\"","الجواب الصحيح هو: was.")));
 
   /* ---------- credits ---------- */

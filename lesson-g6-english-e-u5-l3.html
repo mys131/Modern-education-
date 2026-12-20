@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which noun is uncountable?",["rice", "banana", "egg"],0,["الإجابة الصحيحة: rice."],8,
+  S.push(quiz(1,"Which noun is uncountable?",["banana", "egg", "rice"],2,["الإجابة الصحيحة: rice."],8,
     qc("السؤال الأول: Which noun is uncountable?","الجواب الصحيح هو: rice.")));
 
   S.push(quiz(2,"Which noun is countable?",["sugar", "orange", "milk"],1,["الإجابة الصحيحة: orange."],8,
     qc("السؤال الثاني: Which noun is countable?","الجواب الصحيح هو: orange.")));
 
-  S.push(quiz(3,"\"There aren't ...... bananas.\"",["some", "a", "any"],2,["الإجابة الصحيحة: any."],8,
+  S.push(quiz(3,"\"There aren't ...... bananas.\"",["any", "some", "a"],0,["الإجابة الصحيحة: any."],8,
     qc("السؤال الثالث: \"There aren't ...... bananas.\"","الجواب الصحيح هو: any.")));
 
-  S.push(quiz(4,"\"Are there ...... eggs?\"",["an", "any", "a"],1,["الإجابة الصحيحة: any."],8,
+  S.push(quiz(4,"\"Are there ...... eggs?\"",["an", "a", "any"],2,["الإجابة الصحيحة: any."],8,
     qc("السؤال الرابع: \"Are there ...... eggs?\"","الجواب الصحيح هو: any.")));
 
   /* ---------- credits ---------- */

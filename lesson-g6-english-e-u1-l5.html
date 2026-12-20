@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"I enjoy ...... books.\"",["to reads", "read", "reading"],2,["الإجابة الصحيحة: reading."],8,
+  S.push(quiz(1,"\"I enjoy ...... books.\"",["to reads", "reading", "read"],1,["الإجابة الصحيحة: reading."],8,
     qc("السؤال الأول: \"I enjoy ...... books.\"","الجواب الصحيح هو: reading.")));
 
-  S.push(quiz(2,"The -ing form of \"swim\" is:",["swiming", "swimmming", "swimming"],2,["الإجابة الصحيحة: swimming."],8,
+  S.push(quiz(2,"The -ing form of \"swim\" is:",["swimming", "swiming", "swimmming"],0,["الإجابة الصحيحة: swimming."],8,
     qc("السؤال الثاني: The -ing form of \"swim\" is:","الجواب الصحيح هو: swimming.")));
 
   S.push(quiz(3,"\"She ...... painting.\"",["loving", "love", "loves"],2,["الإجابة الصحيحة: loves."],8,
     qc("السؤال الثالث: \"She ...... painting.\"","الجواب الصحيح هو: loves.")));
 
-  S.push(quiz(4,"Which sentence is correct?",["Huda enjoys writing stories.", "Huda enjoys write stories.", "Huda enjoy write stories."],0,["الإجابة الصحيحة: Huda enjoys writing stories.."],8,
+  S.push(quiz(4,"Which sentence is correct?",["Huda enjoys write stories.", "Huda enjoys writing stories.", "Huda enjoy write stories."],1,["الإجابة الصحيحة: Huda enjoys writing stories.."],8,
     qc("السؤال الرابع: Which sentence is correct?","الجواب الصحيح هو: Huda enjoys writing stories..")));
 
   /* ---------- credits ---------- */
