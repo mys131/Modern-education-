@@ -401,13 +401,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"It ____ raining now.",["are", "am", "is"],2,[],8,
+  S.push(quiz(1,"It ____ raining now.",["are", "is", "am"],1,[],8,
     qc("السؤال الأول: It ____ raining now.","الجواب الصحيح: is.")));
-  S.push(quiz(2,"I ____ reading a book.",["are", "is", "am"],2,[],8,
+  S.push(quiz(2,"I ____ reading a book.",["am", "are", "is"],0,[],8,
     qc("السؤال الثاني: I ____ reading a book.","الجواب الصحيح: am.")));
   S.push(quiz(3,"They ____ playing football.",["am", "be", "are"],2,[],8,
     qc("السؤال الثالث: They ____ playing football.","الجواب الصحيح: are.")));
-  S.push(quiz(4,"She is ____ a picture.",["draws", "drawing", "draw"],1,[],8,
+  S.push(quiz(4,"She is ____ a picture.",["drawing", "draws", "draw"],0,[],8,
     qc("السؤال الرابع: She is ____ a picture.","الجواب الصحيح: drawing.")));
 
   /* ---------- credits ---------- */

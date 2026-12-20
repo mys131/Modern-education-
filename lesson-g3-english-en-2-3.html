@@ -397,13 +397,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"I ____ to school every day.",["go", "goes", "gone"],0,[],8,
+  S.push(quiz(1,"I ____ to school every day.",["goes", "gone", "go"],2,[],8,
     qc("السؤال الأول: I ____ to school every day.","الجواب الصحيح: go.")));
-  S.push(quiz(2,"We ____ football on Friday.",["played yesterday", "play", "playing"],1,[],8,
+  S.push(quiz(2,"We ____ football on Friday.",["play", "played yesterday", "playing"],0,[],8,
     qc("السؤال الثاني: We ____ football on Friday.","الجواب الصحيح: play.")));
   S.push(quiz(3,"They ____ like cold milk.",["doesn't", "don't", "aren't"],1,[],8,
     qc("السؤال الثالث: They ____ like cold milk.","الجواب الصحيح: don't.")));
-  S.push(quiz(4,"Do you like Science? — Yes, I ____.",["is", "do", "am"],1,[],8,
+  S.push(quiz(4,"Do you like Science? — Yes, I ____.",["do", "is", "am"],0,[],8,
     qc("السؤال الرابع: Do you like Science? — Yes, I ____.","الجواب الصحيح: do.")));
 
   /* ---------- credits ---------- */

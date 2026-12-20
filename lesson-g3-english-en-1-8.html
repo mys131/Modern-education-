@@ -401,13 +401,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"We cut paper with:",["scissors", "glue", "a rubber"],0,[],8,
+  S.push(quiz(1,"We cut paper with:",["glue", "scissors", "a rubber"],1,[],8,
     qc("السؤال الأول: We cut paper with:","الجواب الصحيح: scissors.")));
-  S.push(quiz(2,"He ____ got a blue bag.",["am", "has", "is"],1,[],8,
+  S.push(quiz(2,"He ____ got a blue bag.",["has", "am", "is"],0,[],8,
     qc("السؤال الثاني: He ____ got a blue bag.","الجواب الصحيح: has.")));
   S.push(quiz(3,"I have Art ____ Wednesday.",["at", "in", "on"],2,[],8,
     qc("السؤال الثالث: I have Art ____ Wednesday.","الجواب الصحيح: on.")));
-  S.push(quiz(4,"Which word has magic e?",["cat", "kite", "sit"],1,[],8,
+  S.push(quiz(4,"Which word has magic e?",["kite", "cat", "sit"],0,[],8,
     qc("السؤال الرابع: Which word has magic e?","الجواب الصحيح: kite.")));
 
   /* ---------- credits ---------- */

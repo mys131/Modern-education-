@@ -405,13 +405,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Which word ends with -ng?",["think", "king", "bank"],1,[],8,
+  S.push(quiz(1,"Which word ends with -ng?",["king", "think", "bank"],0,[],8,
     qc("السؤال الأول: Which word ends with -ng?","الجواب الصحيح: king.")));
-  S.push(quiz(2,"Which word ends with -nk?",["ring", "drink", "song"],1,[],8,
+  S.push(quiz(2,"Which word ends with -nk?",["ring", "song", "drink"],2,[],8,
     qc("السؤال الثاني: Which word ends with -nk?","الجواب الصحيح: drink.")));
   S.push(quiz(3,"Complete: We s _ _ g a song.",["ink", "in", "ong"],1,[],8,
     qc("السؤال الثالث: Complete: We s _ _ g a song.","الجواب الصحيح: in.")));
-  S.push(quiz(4,"Complete: The colour p _ _ k.",["an", "un", "in"],2,[],8,
+  S.push(quiz(4,"Complete: The colour p _ _ k.",["an", "in", "un"],1,[],8,
     qc("السؤال الرابع: Complete: The colour p _ _ k.","الجواب الصحيح: in.")));
 
   /* ---------- credits ---------- */
