@@ -418,13 +418,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Smartphones ___ in many countries.",["make", "is made", "are made"],2,["الإجابة الصحيحة: are made."],8,
+  S.push(quiz(1,"Smartphones ___ in many countries.",["are made", "make", "is made"],0,["الإجابة الصحيحة: are made."],8,
     qc("السؤال الأول: Smartphones ___ in many countries.","الجواب الصحيح هو: are made.")));
 
-  S.push(quiz(2,"The first computer ___ in the 1940s.",["is built", "built", "was built"],2,["الإجابة الصحيحة: was built."],8,
+  S.push(quiz(2,"The first computer ___ in the 1940s.",["is built", "was built", "built"],1,["الإجابة الصحيحة: was built."],8,
     qc("السؤال الثاني: The first computer ___ in the 1940s.","الجواب الصحيح هو: was built.")));
 
-  S.push(quiz(3,"Which question is correct?",["When the telephone was invented?", "When was the telephone invented?", "When did the telephone invented?"],1,["الإجابة الصحيحة: When was the telephone invented?."],8,
+  S.push(quiz(3,"Which question is correct?",["When the telephone was invented?", "When did the telephone invented?", "When was the telephone invented?"],2,["الإجابة الصحيحة: When was the telephone invented?."],8,
     qc("السؤال الثالث: Which question is correct?","الجواب الصحيح هو: When was the telephone invented?.")));
 
   S.push(quiz(4,"Change to passive: ‘People speak English all over the world.’",["English is spoken all over the world.", "English is speaking all over the world.", "English was speak all over the world."],0,["الإجابة الصحيحة: English is spoken all over the world.."],8,

@@ -418,16 +418,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Yesterday I ___ my grandmother.",["visited", "visit", "am visiting"],0,["الإجابة الصحيحة: visited."],8,
+  S.push(quiz(1,"Yesterday I ___ my grandmother.",["visit", "am visiting", "visited"],2,["الإجابة الصحيحة: visited."],8,
     qc("السؤال الأول: Yesterday I ___ my grandmother.","الجواب الصحيح هو: visited.")));
 
-  S.push(quiz(2,"Look! The boys ___ football.",["are playing", "plays", "play"],0,["الإجابة الصحيحة: are playing."],8,
+  S.push(quiz(2,"Look! The boys ___ football.",["are playing", "is playing", "has played"],0,["الإجابة الصحيحة: are playing."],8,
     qc("السؤال الثاني: Look! The boys ___ football.","الجواب الصحيح هو: are playing.")));
 
-  S.push(quiz(3,"Which sentence uses the correct tense?",["I usually getting up at six.", "I usually got up at six tomorrow.", "I usually get up at six."],2,["الإجابة الصحيحة: I usually get up at six.."],8,
+  S.push(quiz(3,"Which sentence uses the correct tense?",["I usually getting up at six.", "I usually get up at six.", "I usually got up at six tomorrow."],1,["الإجابة الصحيحة: I usually get up at six.."],8,
     qc("السؤال الثالث: Which sentence uses the correct tense?","الجواب الصحيح هو: I usually get up at six..")));
 
-  S.push(quiz(4,"She is good ___ painting.",["on", "at", "for"],1,["الإجابة الصحيحة: at."],8,
+  S.push(quiz(4,"She is good ___ painting.",["on", "for", "at"],2,["الإجابة الصحيحة: at."],8,
     qc("السؤال الرابع: She is good ___ painting.","الجواب الصحيح هو: at.")));
 
   /* ---------- credits ---------- */

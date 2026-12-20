@@ -418,16 +418,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A person who flies planes is a ___.",["pilot", "nurse", "farmer"],0,["الإجابة الصحيحة: pilot."],8,
+  S.push(quiz(1,"A person who flies planes is a ___.",["nurse", "farmer", "pilot"],2,["الإجابة الصحيحة: pilot."],8,
     qc("السؤال الأول: A person who flies planes is a ___.","الجواب الصحيح هو: pilot.")));
 
-  S.push(quiz(2,"A chef works in a ___.",["school", "bank", "restaurant"],2,["الإجابة الصحيحة: restaurant."],8,
+  S.push(quiz(2,"A chef works in a ___.",["restaurant", "school", "library"],0,["الإجابة الصحيحة: restaurant."],8,
     qc("السؤال الثاني: A chef works in a ___.","الجواب الصحيح هو: restaurant.")));
 
-  S.push(quiz(3,"Which sentence is correct?",["He works like electrician.", "He working as electrician.", "He works as an electrician."],2,["الإجابة الصحيحة: He works as an electrician.."],8,
+  S.push(quiz(3,"Which sentence is correct?",["He works like electrician.", "He works as an electrician.", "He working as electrician."],1,["الإجابة الصحيحة: He works as an electrician.."],8,
     qc("السؤال الثالث: Which sentence is correct?","الجواب الصحيح هو: He works as an electrician..")));
 
-  S.push(quiz(4,"An engineer working in the oil and gas industry most likely works at ___.",["a primary school", "an oil field or refinery", "a bakery"],1,["الإجابة الصحيحة: an oil field or refinery."],8,
+  S.push(quiz(4,"An engineer working in the oil and gas industry most likely works at ___.",["a primary school in town", "a bakery or a sweet shop", "an oil field or refinery"],2,["الإجابة الصحيحة: an oil field or refinery."],8,
     qc("السؤال الرابع: An engineer working in the oil and gas industry most likely works at ___.","الجواب الصحيح هو: an oil field or refinery.")));
 
   /* ---------- credits ---------- */

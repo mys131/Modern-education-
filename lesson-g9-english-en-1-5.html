@@ -418,16 +418,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"I prefer tea ___ coffee.",["from", "to", "than"],1,["الإجابة الصحيحة: to."],8,
+  S.push(quiz(1,"I prefer tea ___ coffee.",["from", "than", "to"],2,["الإجابة الصحيحة: to."],8,
     qc("السؤال الأول: I prefer tea ___ coffee.","الجواب الصحيح هو: to.")));
 
-  S.push(quiz(2,"I'd rather ___ at home tonight.",["stayed", "stay", "to stay"],1,["الإجابة الصحيحة: stay."],8,
+  S.push(quiz(2,"I'd rather ___ at home tonight.",["stay", "stayed", "to stay"],0,["الإجابة الصحيحة: stay."],8,
     qc("السؤال الثاني: I'd rather ___ at home tonight.","الجواب الصحيح هو: stay.")));
 
-  S.push(quiz(3,"‘Shall we eat out tonight?’ – ‘I'd rather ___ at home. I'm tired.’",["eat", "ate", "to eat"],0,["الإجابة الصحيحة: eat."],8,
+  S.push(quiz(3,"‘Shall we eat out tonight?’ – ‘I'd rather ___ at home. I'm tired.’",["ate", "eat", "to eat"],1,["الإجابة الصحيحة: eat."],8,
     qc("السؤال الثالث: ‘Shall we eat out tonight?’ – ‘I'd rather ___ at home. I'm tired.’","الجواب الصحيح هو: eat.")));
 
-  S.push(quiz(4,"I'd prefer ___ by bus.",["go", "to go", "going"],1,["الإجابة الصحيحة: to go."],8,
+  S.push(quiz(4,"I'd prefer ___ by bus.",["go", "going", "to go"],2,["الإجابة الصحيحة: to go."],8,
     qc("السؤال الرابع: I'd prefer ___ by bus.","الجواب الصحيح هو: to go.")));
 
   /* ---------- credits ---------- */
