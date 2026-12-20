@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"7:00 is:",["seven o'clock", "half past seven", "quarter past seven"],0,["الإجابة الصحيحة: seven o'clock."],8,
+  S.push(quiz(1,"7:00 is:",["half past seven", "quarter past seven", "seven o'clock"],2,["الإجابة الصحيحة: seven o'clock."],8,
     qc("السؤال الأول: 7:00 is:","الجواب الصحيح هو: seven o'clock.")));
 
-  S.push(quiz(2,"3:30 is:",["quarter past three", "half past four", "half past three"],2,["الإجابة الصحيحة: half past three."],8,
+  S.push(quiz(2,"3:30 is:",["half past three", "quarter past three", "half past four"],0,["الإجابة الصحيحة: half past three."],8,
     qc("السؤال الثاني: 3:30 is:","الجواب الصحيح هو: half past three.")));
 
   S.push(quiz(3,"Lunch is at half past one. Ahmed arrives at quarter past one. He is:",["30 minutes late", "15 minutes early", "15 minutes late"],1,["الإجابة الصحيحة: 15 minutes early."],8,
     qc("السؤال الثالث: Lunch is at half past one. Ahmed arrives at quarter past one. He is:","الجواب الصحيح هو: 15 minutes early.")));
 
-  S.push(quiz(4,"Which time is earliest?",["six o'clock", "half past six", "seven o'clock"],0,["الإجابة الصحيحة: six o'clock."],8,
+  S.push(quiz(4,"Which time is earliest?",["half past six", "six o'clock", "seven o'clock"],1,["الإجابة الصحيحة: six o'clock."],8,
     qc("السؤال الرابع: Which time is earliest?","الجواب الصحيح هو: six o'clock.")));
 
   /* ---------- credits ---------- */

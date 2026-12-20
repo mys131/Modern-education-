@@ -402,13 +402,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"When the sun shines, it's:",["sunny", "rainy", "foggy"],0,["الإجابة الصحيحة: sunny."],8,
+  S.push(quiz(1,"When the sun shines, it's:",["rainy", "sunny", "foggy"],1,["الإجابة الصحيحة: sunny."],8,
     qc("السؤال الأول: When the sun shines, it's:","الجواب الصحيح هو: sunny.")));
 
-  S.push(quiz(2,"When there is a lot of wind, it's:",["sunny", "windy", "hot"],1,["الإجابة الصحيحة: windy."],8,
+  S.push(quiz(2,"When there is a lot of wind, it's:",["sunny", "hot", "windy"],2,["الإجابة الصحيحة: windy."],8,
     qc("السؤال الثاني: When there is a lot of wind, it's:","الجواب الصحيح هو: windy.")));
 
-  S.push(quiz(3,"Which is NOT a weather word?",["windy", "desert", "rainy"],1,["الإجابة الصحيحة: desert."],8,
+  S.push(quiz(3,"Which is NOT a weather word?",["desert", "windy", "rainy"],0,["الإجابة الصحيحة: desert."],8,
     qc("السؤال الثالث: Which is NOT a weather word?","الجواب الصحيح هو: desert.")));
 
   S.push(quiz(4,"The opposite of \"hot\" is:",["sunny", "cold", "windy"],1,["الإجابة الصحيحة: cold."],8,

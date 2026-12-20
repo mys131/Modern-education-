@@ -398,13 +398,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"\"Can it fly?\" \"Yes, it can.\" The animal is probably a:",["camel", "falcon", "crab"],1,["الإجابة الصحيحة: falcon."],8,
+  S.push(quiz(1,"\"Can it fly?\" \"Yes, it can.\" The animal is probably a:",["camel", "crab", "falcon"],2,["الإجابة الصحيحة: falcon."],8,
     qc("السؤال الأول: \"Can it fly?\" \"Yes, it can.\" The animal is probably a:","الجواب الصحيح هو: falcon.")));
 
-  S.push(quiz(2,"\"Does it live in the sea?\" \"Yes, it does.\" It could be a:",["goat", "dolphin", "gazelle"],1,["الإجابة الصحيحة: dolphin."],8,
+  S.push(quiz(2,"\"Does it live in the sea?\" \"Yes, it does.\" It could be a:",["dolphin", "goat", "gazelle"],0,["الإجابة الصحيحة: dolphin."],8,
     qc("السؤال الثاني: \"Does it live in the sea?\" \"Yes, it does.\" It could be a:","الجواب الصحيح هو: dolphin.")));
 
-  S.push(quiz(3,"Correct short answer to \"Is it small?\" (yes):",["Yes, it is.", "Yes, it can.", "Yes, it does."],0,["الإجابة الصحيحة: Yes, it is.."],8,
+  S.push(quiz(3,"Correct short answer to \"Is it small?\" (yes):",["Yes, it can.", "Yes, it is.", "Yes, it does."],1,["الإجابة الصحيحة: Yes, it is.."],8,
     qc("السؤال الثالث: Correct short answer to \"Is it small?\" (yes):","الجواب الصحيح هو: Yes, it is..")));
 
   S.push(quiz(4,"Correct short answer to \"Has it got horns?\" (no):",["No, it can't.", "No, it hasn't.", "No, it doesn't."],1,["الإجابة الصحيحة: No, it hasn't.."],8,

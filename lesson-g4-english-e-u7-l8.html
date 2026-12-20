@@ -398,16 +398,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A postcard starts with:",["The end.", "Hurry!", "Dear ____,"],2,["الإجابة الصحيحة: Dear ____,."],8,
+  S.push(quiz(1,"A postcard starts with:",["Dear ____,", "The end.", "Hurry!"],0,["الإجابة الصحيحة: Dear ____,."],8,
     qc("السؤال الأول: A postcard starts with:","الجواب الصحيح هو: Dear ____,.")));
 
-  S.push(quiz(2,"A postcard ends with:",["Love, ____ / Best wishes, ____", "Dear ____,", "Chapter 1"],0,["الإجابة الصحيحة: Love, ____ / Best wishes, ____."],8,
+  S.push(quiz(2,"A postcard ends with:",["Dear ____, / To my friend ____,", "Love, ____ / Best wishes, ____", "Chapter 1 / Page 1 of the story"],1,["الإجابة الصحيحة: Love, ____ / Best wishes, ____."],8,
     qc("السؤال الثاني: A postcard ends with:","الجواب الصحيح هو: Love, ____ / Best wishes, ____.")));
 
-  S.push(quiz(3,"Which word does NOT have the \"igh/y\" sound?",["snow", "fly", "light"],0,["الإجابة الصحيحة: snow."],8,
+  S.push(quiz(3,"Which word does NOT have the \"igh/y\" sound?",["fly", "light", "snow"],2,["الإجابة الصحيحة: snow."],8,
     qc("السؤال الثالث: Which word does NOT have the \"igh/y\" sound?","الجواب الصحيح هو: snow.")));
 
-  S.push(quiz(4,"Which word has the \"igh\" sound?",["not", "net", "night"],2,["الإجابة الصحيحة: night."],8,
+  S.push(quiz(4,"Which word has the \"igh\" sound?",["night", "not", "net"],0,["الإجابة الصحيحة: night."],8,
     qc("السؤال الرابع: Which word has the \"igh\" sound?","الجواب الصحيح هو: night.")));
 
   /* ---------- credits ---------- */
