@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A pilot ____ planes.",["flies", "flys", "flying"],0,["الإجابة الصحيحة: flies."],8,
+  S.push(quiz(1,"A pilot ____ planes.",["flys", "flies", "flying"],1,["الإجابة الصحيحة: flies."],8,
     qc("السؤال الأول: A pilot ____ planes.","الجواب الصحيح هو: flies.")));
 
-  S.push(quiz(2,"A teacher ____ students.",["teach", "teachs", "teaches"],2,["الإجابة الصحيحة: teaches."],8,
+  S.push(quiz(2,"A teacher ____ students.",["teaches", "teach", "teachs"],0,["الإجابة الصحيحة: teaches."],8,
     qc("السؤال الثاني: A teacher ____ students.","الجواب الصحيح هو: teaches.")));
 
-  S.push(quiz(3,"A mechanic ____ cars.",["fixes", "fixs", "fix"],0,["الإجابة الصحيحة: fixes."],8,
+  S.push(quiz(3,"A mechanic ____ cars.",["fixs", "fix", "fixes"],2,["الإجابة الصحيحة: fixes."],8,
     qc("السؤال الثالث: A mechanic ____ cars.","الجواب الصحيح هو: fixes.")));
 
-  S.push(quiz(4,"\"What does a farmer do?\"",["He fix cars.", "He flies fish.", "He grows plants and looks after animals."],2,["الإجابة الصحيحة: He grows plants and looks after animals.."],8,
+  S.push(quiz(4,"\"What does a farmer do?\"",["He fixes cars and looks after the buses.", "He grows plants and looks after animals.", "He catches fish and drives the boats at sea."],1,["الإجابة الصحيحة: He grows plants and looks after animals.."],8,
     qc("السؤال الرابع: \"What does a farmer do?\"","الجواب الصحيح هو: He grows plants and looks after animals..")));
 
   /* ---------- credits ---------- */

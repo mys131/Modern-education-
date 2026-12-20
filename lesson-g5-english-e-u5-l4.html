@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Guide: \"Fill half your plate with fruit and vegetables.\" How much of the plate is fruit and vegetables?",["half", "all", "a quarter"],0,["الإجابة الصحيحة: half."],8,
+  S.push(quiz(1,"Guide: \"Fill half your plate with fruit and vegetables.\" How much of the plate is fruit and vegetables?",["all", "half", "a quarter"],1,["الإجابة الصحيحة: half."],8,
     qc("السؤال الأول: Guide: \"Fill half your plate with fruit and vegetables.\" How much of the plate is fruit and vegetables?","الجواب الصحيح هو: half.")));
 
-  S.push(quiz(2,"Guide: \"Drink 6–8 glasses of water every day.\" How many glasses?",["1–2", "0", "6–8"],2,["الإجابة الصحيحة: 6–8."],8,
+  S.push(quiz(2,"Guide: \"Drink 6–8 glasses of water every day.\" How many glasses?",["6–8", "1–2", "0"],0,["الإجابة الصحيحة: 6–8."],8,
     qc("السؤال الثاني: Guide: \"Drink 6–8 glasses of water every day.\" How many glasses?","الجواب الصحيح هو: 6–8.")));
 
-  S.push(quiz(3,"Mona's plate: half rice, a quarter chicken, a quarter salad. What should she change?",["nothing at all", "more sweets", "more vegetables and less rice"],2,["الإجابة الصحيحة: more vegetables and less rice."],8,
+  S.push(quiz(3,"Mona's plate: half rice, a quarter chicken, a quarter salad. What should she change?",["nothing at all, it is perfect", "more sweets and less chicken", "more vegetables and less rice"],2,["الإجابة الصحيحة: more vegetables and less rice."],8,
     qc("السؤال الثالث: Mona's plate: half rice, a quarter chicken, a quarter salad. What should she change?","الجواب الصحيح هو: more vegetables and less rice.")));
 
-  S.push(quiz(4,"Guides often use:",["headings and lists", "jokes only", "long poems"],0,["الإجابة الصحيحة: headings and lists."],8,
+  S.push(quiz(4,"Guides often use:",["jokes only, no facts", "long poems and songs", "headings and lists"],2,["الإجابة الصحيحة: headings and lists."],8,
     qc("السؤال الرابع: Guides often use:","الجواب الصحيح هو: headings and lists.")));
 
   /* ---------- credits ---------- */

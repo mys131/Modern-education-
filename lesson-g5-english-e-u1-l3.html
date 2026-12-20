@@ -398,13 +398,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"She ____ up at six o'clock.",["waking", "woke up now", "wakes"],2,["الإجابة الصحيحة: wakes."],8,
+  S.push(quiz(1,"She ____ up at six o'clock.",["waking", "wakes", "woke up now"],1,["الإجابة الصحيحة: wakes."],8,
     qc("السؤال الأول: She ____ up at six o'clock.","الجواب الصحيح هو: wakes.")));
 
-  S.push(quiz(2,"I ____ breakfast at seven.",["has", "have", "having"],1,["الإجابة الصحيحة: have."],8,
+  S.push(quiz(2,"I ____ breakfast at seven.",["have", "has", "having"],0,["الإجابة الصحيحة: have."],8,
     qc("السؤال الثاني: I ____ breakfast at seven.","الجواب الصحيح هو: have.")));
 
-  S.push(quiz(3,"Which sentence is correct?",["My brother plays football on Monday.", "My brother play football on Monday.", "My brother plays football yesterday on Monday."],0,["الإجابة الصحيحة: My brother plays football on Monday.."],8,
+  S.push(quiz(3,"Which sentence is correct?",["My brother play football on Monday.", "My brother plays football yesterday on Monday.", "My brother plays football on Monday."],2,["الإجابة الصحيحة: My brother plays football on Monday.."],8,
     qc("السؤال الثالث: Which sentence is correct?","الجواب الصحيح هو: My brother plays football on Monday..")));
 
   S.push(quiz(4,"Choose the negative:",["Mona not eat fish.", "Mona doesn't eats fish.", "Mona doesn't eat fish."],2,["الإجابة الصحيحة: Mona doesn't eat fish.."],8,

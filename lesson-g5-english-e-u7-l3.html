@@ -402,16 +402,16 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"I ____ at the museum yesterday.",["was", "were", "am"],0,["الإجابة الصحيحة: was."],8,
+  S.push(quiz(1,"I ____ at the museum yesterday.",["were", "am", "was"],2,["الإجابة الصحيحة: was."],8,
     qc("السؤال الأول: I ____ at the museum yesterday.","الجواب الصحيح هو: was.")));
 
-  S.push(quiz(2,"They ____ very happy on the trip.",["am", "were", "is"],1,["الإجابة الصحيحة: were."],8,
+  S.push(quiz(2,"They ____ very happy on the trip.",["were", "am", "is"],0,["الإجابة الصحيحة: were."],8,
     qc("السؤال الثاني: They ____ very happy on the trip.","الجواب الصحيح هو: were.")));
 
-  S.push(quiz(3,"Fill: My sister and I ____ in Muscat last week.",["are", "was", "were"],2,["الإجابة الصحيحة: were."],8,
+  S.push(quiz(3,"Fill: My sister and I ____ in Muscat last week.",["are", "were", "was"],1,["الإجابة الصحيحة: were."],8,
     qc("السؤال الثالث: Fill: My sister and I ____ in Muscat last week.","الجواب الصحيح هو: were.")));
 
-  S.push(quiz(4,"\"Was Ali at the fort?\" No answer:",["No, he isn't.", "No, he wasn't.", "No, he didn't."],1,["الإجابة الصحيحة: No, he wasn't.."],8,
+  S.push(quiz(4,"\"Was Ali at the fort?\" No answer:",["No, he wasn't.", "No, he isn't.", "No, he didn't."],0,["الإجابة الصحيحة: No, he wasn't.."],8,
     qc("السؤال الرابع: \"Was Ali at the fort?\" No answer:","الجواب الصحيح هو: No, he wasn't..")));
 
   /* ---------- credits ---------- */
