@@ -6,7 +6,8 @@ Many lesson pages start with a short <head> that closes right away, so the
 <title>, description and link-preview tags that follow end up inside <body>,
 where search engines may ignore them. This moves the run of <title>/<meta>
 lines that comes straight after "</head><body>" to just before "</head>",
-and adds lang="ar" to <html> when it has no lang. Nothing visible changes.
+and marks <html> as Arabic, right to left (lang="ar" dir="rtl") when it has
+no lang or no dir. Nothing visible changes.
 
 Usage (from the repository root):
   python3 -I tools/content-rewrite/fixhead.py
@@ -34,7 +35,9 @@ def fix(s):
         sep = '' if s[i - 1:i] == '\n' else '\n'
         s = s[:i] + sep + moved + s[i:j] + s[k:]
     if s.lower().startswith('<!doctype html><html>'):
-        s = s[:15] + '<html lang="ar">' + s[21:]
+        s = s[:15] + '<html lang="ar" dir="rtl">' + s[21:]
+    elif s.startswith('<!doctype html><html lang="ar">'):
+        s = s[:15] + '<html lang="ar" dir="rtl">' + s[31:]
     return s
 
 
