@@ -17,6 +17,12 @@
   var idx = null, el = null, broken = false, unlocked = false, reloads = 0;
   var cur = null;   // {start, end, at} of the clip now playing or waiting to play
   var WAIT_MS = 10000; // longest the video waits for the recording to load
+  // When a recording is longer than its caption's time on screen, it plays a little
+  // faster (pitch kept), at most MAX_RATE, and the page lengthens the scene for the rest.
+  var MAX_RATE = 1.15, LEAD = 0.15;
+  var waiting = [];
+  // Quran verses and hadith are never sped up.
+  var KEEP = /[\uFD3E\uFD3F]|\u0635\u0644\u0649 \u0627\u0644\u0644\u0647 \u0639\u0644\u064A\u0647|\u0631\u0633\u0648\u0644 \u0627\u0644\u0644\u0647/;
 
   function hash(s) {
     var x = 0x811c9dc5;
@@ -55,6 +61,8 @@
       if (!j || !j.c) { show('no recording for this page'); return; }
       idx = j.c; N.has = true; note(); show('loading');
       makeEl();
+      var w = waiting; waiting = [];
+      w.forEach(function (f) { try { f(); } catch (e) {} });
     })['catch'](function () { show('no recording for this page'); });
   }
 
@@ -77,17 +85,41 @@
       if (p && p.then) p.then(undo, function () { el.muted = false; }); else undo();
     } catch (e) { el.muted = false; }
   };
+  function clip(si, ci, text) {
+    var c = idx && idx[si] && idx[si][ci];
+    return (c && c[2] === hash(text)) ? c : null;
+  }
+  // Playback speed for a clip of `len` seconds in a caption on screen for `slot` seconds.
+  function rateFor(len, slot, text) {
+    var room = slot - LEAD;
+    if (!(slot > 0) || len <= room || KEEP.test(text)) return 1;
+    return room > 0 ? Math.min(MAX_RATE, len / room) : MAX_RATE;
+  }
+  // Runs f once the recording's index has loaded (right away if it already has).
+  N.onready = function (f) { if (idx && !broken) f(); else waiting.push(f); };
+  // Seconds the page should add to a caption's time so its recording ends before the next caption.
+  N.extra = function (si, ci, text, slot) {
+    if (broken) return 0;
+    var c = clip(si, ci, text);
+    if (!c || !(c[1] > 0)) return 0;
+    var need = c[1] / rateFor(c[1], slot, text) + LEAD;
+    return need > slot ? Math.ceil((need - slot) * 10) / 10 : 0;
+  };
   // Plays caption ci of scene si from `off` seconds in. Returns false if the device voice should read it.
-  N.play = function (si, ci, off, text) {
+  // slot: seconds the caption stays on screen, used to pick the speed.
+  N.play = function (si, ci, off, text, slot) {
     N.stop();
     if (broken || !idx || !el) return false;
-    var c = idx[si] && idx[si][ci];
-    if (!c || c[2] !== hash(text)) return false;
-    off = Math.max(0, off || 0);
+    var c = clip(si, ci, text);
+    if (!c) return false;
+    var r = rateFor(c[1], slot, text);
+    off = Math.max(0, off || 0) * r;   // seconds on screen -> seconds into the recording
     if (off >= c[1] - 0.05) return true;
-    cur = { start: c[0] + off, end: c[0] + c[1], at: performance.now() };
+    cur = { start: c[0] + off, end: c[0] + c[1], at: performance.now(), rate: r };
     try {
       el.muted = false;
+      el.preservesPitch = el.mozPreservesPitch = el.webkitPreservesPitch = true;
+      el.defaultPlaybackRate = r; el.playbackRate = r;
       el.currentTime = cur.start;
       var p = el.play();
       if (p && p['catch']) p['catch'](function () { cur = null; });
@@ -106,7 +138,7 @@
     // Still loading or seeking: wait a little, but never more than WAIT_MS.
     if (el.seeking || el.readyState < 3 || t < cur.start - 0.3) return (performance.now() - cur.at < WAIT_MS) ? 1 : 0;
     if (el.paused) { cur = null; return 0; }
-    return Math.max(0, cur.end - t);
+    return Math.max(0, cur.end - t) / (cur.rate || 1);
   };
   N.stop = function () {
     cur = null;

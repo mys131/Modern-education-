@@ -496,8 +496,8 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     }catch(e){}
   }
   try{ if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.addEventListener('voiceschanged',loadVoices); } }catch(e){}
-  function speak(text,si,ci,off){
-    if(sound&&si!==undefined&&window.NARR&&NARR.play(si,ci,off||0,text)){ try{ window.speechSynthesis.cancel(); }catch(e){} return; }
+  function speak(text,si,ci,off,slot){
+    if(sound&&si!==undefined&&window.NARR&&NARR.play(si,ci,off||0,text,slot)){ try{ window.speechSynthesis.cancel(); }catch(e){} return; }
     if(!sound||vOK===false||!('speechSynthesis' in window)) return;
     try{
       window.speechSynthesis.cancel();
@@ -539,7 +539,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     var ci=0; for(var c=0;c<sc.caps.length;c++){ if(sc.caps[c][0]<=t) ci=c; }
     if(ci!==capIdx){
       capIdx=ci; capEl.textContent=sc.caps[ci][1];
-      if(api.playing) speak(sc.caps[ci][1],i,ci,t-sc.caps[ci][0]);
+      if(api.playing) speak(sc.caps[ci][1],i,ci,t-sc.caps[ci][0],(ci+1<sc.caps.length?sc.caps[ci+1][0]:sc.dur)-sc.caps[ci][0]);
     }
     fills.forEach(function(f,k){ f.style.transform='scaleX('+(k<i?1:k>i?0:Math.min(1,t/sc.dur))+')'; });
     chapEl.textContent='المشهد '+ar(i+1)+' من '+ar(S.length)+' · '+sc.title;
@@ -592,6 +592,32 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     }
     requestAnimationFrame(loop);
   }
+  // Once the recorded voice has loaded, give each caption the time its recording needs
+  // (quiz scenes keep their timer), so the video keeps moving instead of waiting for the voice.
+  function fit(){
+    var w=where(T), wi=w[0], nt=w[1];
+    total=0;
+    S.forEach(function(sc,i){
+      if(sc.kind!=='quiz'&&!sc.fit){
+        sc.fit=true;
+        var b=sc.caps.map(function(c){ return c[0]; }), add=[], E=0;
+        for(var c=0;c<b.length;c++){ add.push(E); E+=NARR.extra(i,c,sc.caps[c][1],(c+1<b.length?b[c+1]:sc.dur)-b[c]); }
+        if(E>0){
+          var map=function(v){ if(v<b[0]) return v; if(v>=sc.dur) return v+E; var k=0; while(k+1<b.length&&b[k+1]<=v) k++; return v+add[k]; };
+          if(i===wi) nt=map(nt);
+          roots[i].querySelectorAll('[data-t],[data-u]').forEach(function(el){
+            ['data-t','data-u'].forEach(function(a){ var v=el.getAttribute(a); if(v!==null&&v!==''&&isFinite(v)) el.setAttribute(a,String(map(parseFloat(v)))); });
+          });
+          sc.caps.forEach(function(c,k){ c[0]+=add[k]; });
+          sc.dur+=E;
+          fills[i].parentNode.style.setProperty('--d',sc.dur);
+        }
+      }
+      sc.off=total; total+=sc.dur;
+    });
+    T=Math.min(total,S[wi].off+nt); playUI(); render();
+  }
+  if(window.NARR&&NARR.onready&&NARR.extra) NARR.onready(fit);
   playUI(); render(); requestAnimationFrame(loop);
 })();
 </script>
