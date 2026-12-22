@@ -1,0 +1,6 @@
+summary-g5-sci-1-u1.html {"clips": 91, "squeezed": 5, "over": 0, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1145, "length_s": 391}
+summary-g3-english-1-u1.html {"clips": 70, "squeezed": 0, "over": 0, "en_parts": 105, "verses_skipped": 0, "mp3_kb": 971, "length_s": 331}
+summary-g4-math-1-u1.html {"clips": 80, "squeezed": 28, "over": 21, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1535, "length_s": 524}
+summary-g1-arabic-1-u1.html {"clips": 83, "squeezed": 0, "over": 0, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 993, "length_s": 339}
+summary-g2-islamic-1-u1.html {"clips": 74, "squeezed": 3, "over": 1, "en_parts": 0, "verses_skipped": 17, "mp3_kb": 961, "length_s": 328}
+summary-g5-sci-1.html {"clips": 151, "squeezed": 16, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 2052, "length_s": 700}

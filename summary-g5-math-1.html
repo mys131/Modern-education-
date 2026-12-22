@@ -1,0 +1,746 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>ملخص مادة الرياضيات — الفصل الأول — الصف الخامس | المنصة الحديثة</title>
+<meta name="description" content="ملخص مادة الرياضيات — الفصل الأول (الصف الخامس · الرياضيات · الفصل الأول): النقاط الأساسية وأسئلة في فيديو واحد، مجانًا على المنصة الحديثة للمنهج العماني.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="المنصة الحديثة">
+<meta property="og:title" content="ملخص مادة الرياضيات — الفصل الأول">
+<meta property="og:description" content="ملخص مادة الرياضيات — الفصل الأول (الصف الخامس · الرياضيات · الفصل الأول): النقاط الأساسية وأسئلة في فيديو واحد، مجانًا على المنصة الحديثة للمنهج العماني.">
+<meta property="og:url" content="https://mys131.github.io/Modern-education-/summary-g5-math-1.html">
+<meta property="og:image" content="https://mys131.github.io/Modern-education-/og-image.png"><meta property="og:image:secure_url" content="https://mys131.github.io/Modern-education-/og-image.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="المنصة الحديثة: دروس المنهج العماني مجانًا">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:viewport-fit-sides" content="cover">
+</head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+/* Layout: header band, 16:10 stage with subtitle strip below, segmented progress bar, controls. Quiz scenes add a timer ring and three answer buttons. */
+:root{
+  --bg:#f4f7ff; --surface:#ffffff; --stage:#f8faff; --ink:#14213d; --muted:#4a5878;
+  --edge:#d5def5; --line:#a9b9e3; --dot:#e1e8fb; --chip:#e8eefc;
+  --band:#2457d6; --band-ink:#ffffff; --plum:#2457d6; --plum-ink:#ffffff;
+  --green:#7be0a8; --green-edge:#1e7a4f; --on-green:#0b3a22;
+  --red:#d8404c; --gold:#ffb02e; --gold-edge:#c47f00; --on-gold:#3b2600;
+  --ok:#1e7a4f; --bad:#c02f3a;
+  --f-display:'Cairo','Tajawal',system-ui,sans-serif;
+  --f-body:'Tajawal',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1430; --surface:#18204a; --stage:#131a3c; --ink:#eef1ff; --muted:#aab4de;
+    --edge:#2b3668; --line:#4a5497; --dot:#1d2756; --chip:#222c5e;
+    --band:#1b2f7a; --band-ink:#ffffff; --plum:#9db6ff; --plum-ink:#0e1430;
+    --green:#7be0a8; --green-edge:#7be0a8; --on-green:#0b3a22;
+    --red:#ff7d8a; --gold:#ffb02e; --gold-edge:#ffd079; --on-gold:#3b2600;
+    --ok:#7be0a8; --bad:#ff9aa5; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1430; --surface:#18204a; --stage:#131a3c; --ink:#eef1ff; --muted:#aab4de;
+    --edge:#2b3668; --line:#4a5497; --dot:#1d2756; --chip:#222c5e;
+    --band:#1b2f7a; --band-ink:#ffffff; --plum:#9db6ff; --plum-ink:#0e1430;
+    --green:#7be0a8; --green-edge:#7be0a8; --on-green:#0b3a22;
+    --red:#ff7d8a; --gold:#ffb02e; --gold-edge:#ffd079; --on-gold:#3b2600;
+    --ok:#7be0a8; --bad:#ff9aa5; color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:16px; line-height:1.6; direction:rtl;
+  padding-block:0;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+}
+button{font-family:inherit}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.wrap{max-width:980px; margin:0 auto; padding-block:16px 28px; display:grid; gap:14px}
+.start[hidden],.scene[hidden]{display:none}
+sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.06em}
+
+.top{background:var(--band); color:var(--band-ink); border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; gap:10px 16px; flex-wrap:wrap}
+.top .eyebrow{font-size:.85rem; opacity:.85}
+.top h1{margin:0; font-family:var(--f-display); font-weight:900; font-size:2rem; line-height:1.2}
+.top .meta{font-size:.9rem; opacity:.9}
+
+.stage{
+  position:relative; overflow:hidden; border:1px solid var(--edge); border-radius:14px;
+  background-color:var(--stage);
+  background-image:radial-gradient(var(--dot) 1px, transparent 1.3px); background-size:1.6em 1.6em;
+  aspect-ratio:16/10; font-size:clamp(14px, 1.2vw + 10px, 22px);
+}
+@media (max-width:640px){ .stage{aspect-ratio:auto; height:max(580px, 84vh)} }
+
+.scene{position:absolute; inset:0; display:grid; grid-template-rows:auto 1fr; padding:.8em 1.1em; text-align:center}
+.body{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7em; min-height:0}
+.sh{display:flex; align-items:center; gap:.6em; justify-self:start}
+.sh .n{display:grid; place-items:center; width:1.9em; height:1.9em; border-radius:50%; background:var(--plum); color:var(--plum-ink); font-family:var(--f-display)}
+.sh h2{margin:0; font-family:var(--f-display); font-weight:900; font-size:1.35em}
+
+[data-t]{opacity:0; transform:translateY(.4em); transition:opacity .45s ease, transform .45s ease; pointer-events:none}
+[data-t].on{opacity:1; transform:none; pointer-events:auto}
+
+.sent{max-width:30em; color:var(--muted)}
+.eq{font-family:var(--f-display); font-size:1.4em; direction:rtl; unicode-bidi:isolate; white-space:nowrap}
+.line{display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.2em .8em}
+.line .eq{font-size:1.5em}
+.line.final .eq{background:var(--green); color:var(--on-green); border:2px solid var(--green-edge); border-radius:.6em; padding:.02em .7em}
+.solve{display:grid; gap:.3em; justify-items:center}
+.note{font-size:.85em; color:var(--muted)}
+.op{color:var(--red)}
+.callout{background:var(--chip); border:1px solid var(--edge); border-radius:12px; padding:.5em 1em; max-width:31em}
+.callout.rule{background:var(--gold); color:var(--on-gold); border-color:var(--gold-edge); font-weight:700}
+.callout .eq{font-size:1.15em}
+.frac{display:inline-grid; text-align:center; vertical-align:middle; line-height:1.15; margin-inline:.2em}
+.frac>span:first-child{border-bottom:2px solid currentColor; padding-inline:.3em}
+.tick{width:1.5em; height:1.5em; color:var(--ok); vertical-align:middle}
+.chipx{display:inline-block; font-weight:700; background:var(--plum); color:var(--plum-ink); border-radius:999px; padding:0 .8em; margin-inline:.2em}
+.ask{font-family:var(--f-display); font-size:1.6em; color:var(--red)}
+
+.ch{font-size:1.3em;min-width:4.6em}
+.chs{max-width:15em}
+.reveal{min-height:6em}
+.qt{font-size:1.15em;line-height:1.6;padding:.1em .8em}
+.gwrap{display:grid;place-items:center}
+.gr{direction:ltr;width:13em;height:13em;display:block;background:var(--surface);border:1px solid var(--edge);border-radius:10px}
+.qrow .gr{width:11em;height:11em}
+.gr [data-t]{transform:none}
+.gl{stroke:var(--dot);stroke-width:1}.gl.ax{stroke:var(--line);stroke-width:1.6}
+.gt{font-size:8px;fill:var(--muted);font-family:var(--f-body)}.gt.ab{font-size:11px;font-weight:700;fill:var(--plum)}
+.mir{stroke:var(--red);stroke-width:2.4;stroke-dasharray:6 4}
+.dist{stroke:var(--gold-edge);stroke-width:2;stroke-dasharray:3 3}
+.dl{font-size:13px;font-weight:700;fill:var(--gold-edge);font-family:var(--f-body)}
+.gp circle{fill:var(--plum)}.gp text{fill:var(--plum);font-size:13px;font-weight:700;font-family:var(--f-body)}
+.gi circle{fill:var(--green-edge)}.gi text{fill:var(--ok);font-size:13px;font-weight:700;font-family:var(--f-body)}
+.shp{fill:rgba(106,70,150,.25);stroke:var(--plum);stroke-width:2}.shp.img{fill:rgba(165,207,69,.4);stroke:var(--green-edge)}
+/* power tables */
+.tabs{display:flex; gap:1.2em; justify-content:center; flex-wrap:wrap}
+.col{display:grid; gap:.3em; align-content:start; justify-items:stretch; min-width:9em}
+.col .hd{font-weight:700; color:var(--plum)}
+.pw{background:var(--surface); border:1px solid var(--edge); border-radius:10px; padding:.1em .8em}
+.pw .eq{font-size:1.15em}
+
+/* quiz */
+.qeq{font-family:var(--f-display); font-size:2em; direction:rtl; background:var(--surface); border:1px solid var(--edge); padding:0 .7em; border-radius:.5em; line-height:1.4}
+.qrow{display:flex; align-items:center; justify-content:center; gap:1.4em; flex-wrap:wrap}
+.rcol{display:grid; gap:.4em; justify-items:center}
+.timer{position:relative; width:5.4em; aspect-ratio:1; transition:opacity .3s}
+.timer.idle{opacity:.45}
+.timer svg{width:100%; height:100%; display:block}
+.trk{fill:none; stroke:var(--chip); stroke-width:9}
+.arc{fill:none; stroke:var(--green-edge); stroke-width:9; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset .2s linear}
+.timer.hot .arc{stroke:var(--red)}
+.timer.hot .num{color:var(--red)}
+.num{position:absolute; inset:0; display:grid; place-items:center; font-family:var(--f-display); font-weight:900; font-size:2.4em}
+.btn{font-weight:700; font-size:.85em; padding:.3em 1em; border-radius:999px; border:2px solid var(--plum); background:transparent; color:var(--plum); cursor:pointer}
+.btn:hover{background:var(--plum); color:var(--plum-ink)}
+.chs{display:flex; gap:.7em; justify-content:center; flex-wrap:wrap}
+.ch{min-width:3.4em; padding:.15em 1em; font-family:var(--f-display); font-size:1.7em; line-height:1.4; border-radius:.55em; border:2px solid var(--plum); background:var(--surface); color:var(--ink); cursor:pointer}
+.ch:hover:not([disabled]){background:var(--chip)}
+.ch.sel{background:var(--plum); color:var(--plum-ink)}
+.ch[disabled]{cursor:default}
+.ch.right{background:var(--green); border-color:var(--green-edge); color:var(--on-green)}
+.ch.wrong{background:var(--red); border-color:var(--red); color:#fff}
+.reveal{display:grid; gap:.2em; justify-items:center; min-height:7em; align-content:start}
+.rrow{display:flex; align-items:center; gap:.8em; flex-wrap:wrap; justify-content:center}
+.ans{font-family:var(--f-display); font-size:1.5em; background:var(--gold); color:var(--on-gold); border:2px solid var(--gold-edge); border-radius:.7em; padding:0 .8em; direction:rtl}
+.fb{font-weight:700}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.none{color:var(--muted)}
+.reveal .line .eq{font-size:1.2em}
+
+
+/* level chooser */
+.lvls{display:flex; gap:.8em; justify-content:center; flex-wrap:wrap}
+.lvl{display:grid; gap:0; justify-items:center; min-width:7em; padding:.35em 1.2em .45em; border-radius:.8em; border:2px solid var(--plum); background:var(--surface); color:var(--ink); text-decoration:none; font-family:var(--f-display); font-size:1.5em; line-height:1.3}
+.lvl .st{color:var(--gold-edge); font-size:.65em; letter-spacing:.1em}
+.lvl:hover,.lvl:focus-visible{background:var(--chip)}
+
+/* credits */
+.score{font-family:var(--f-display); font-size:2em; color:var(--plum)}
+.credit{display:grid; gap:.5em; width:min(100%, 26em); padding:.8em 1.2em; border-radius:16px; background:var(--band); color:var(--band-ink)}
+.who{display:grid; gap:0; line-height:1.3}
+.who .lab{font-size:.85em; opacity:.85}
+.who b{font-family:var(--f-display); font-weight:900; font-size:1.7em}
+.who+.who{border-top:1px solid rgba(255,255,255,.28); padding-top:.5em}
+
+/* start overlay */
+.start{position:absolute; inset:0; z-index:5; display:grid; place-content:center; justify-items:center; gap:.9em; padding:1em; text-align:center; background:var(--stage)}
+.start h2{margin:0; font-family:var(--f-display); font-weight:900; font-size:1.7em}
+.start p{margin:0; color:var(--muted); max-width:26em}
+.start .eq{font-size:2.4em; color:var(--plum)}
+.bigplay{display:flex; align-items:center; gap:.6em; font-size:1.05em; font-weight:700; padding:.5em 1.4em .5em 1.1em; border-radius:999px; border:0; background:var(--plum); color:var(--plum-ink); cursor:pointer}
+.bigplay svg{width:1.4em; height:1.4em; fill:currentColor}
+
+.caption{min-height:4.6em; display:grid; place-items:center; text-align:center; padding:.6em 1em; background:var(--surface); border:1px solid var(--edge); border-radius:12px; font-size:clamp(17px, 1.2vw + 12px, 24px); font-weight:500; text-wrap:balance}
+.meta2{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; font-size:.9rem; color:var(--muted)}
+.meta2 .t{font-variant-numeric:tabular-nums}
+.bar{display:flex; gap:3px}
+.seg{flex:var(--d) 1 0; height:14px; padding:0; border:0; border-radius:5px; background:var(--chip); position:relative; overflow:hidden; cursor:pointer}
+.seg .fill{position:absolute; inset:0; background:var(--plum); transform-origin:right center; transform:scaleX(0)}
+.seg.q .fill{background:var(--gold)}
+.ctl{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.ib{display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:1px solid var(--edge); background:var(--surface); color:var(--ink); cursor:pointer}
+.ib svg{width:22px; height:22px; fill:currentColor}
+.ib.flip svg{transform:scaleX(-1)}
+.ib.main{width:54px; height:54px; background:var(--plum); color:var(--plum-ink); border-color:var(--plum)}
+.sp{flex:1}
+.snd{display:flex; align-items:center; gap:8px; height:44px; padding:0 16px; border-radius:999px; border:1px solid var(--edge); background:var(--surface); color:var(--ink); cursor:pointer; font-weight:700}
+.snd[aria-pressed="false"]{color:var(--muted)}
+.note2{font-size:.85rem; color:var(--muted); margin:0}
+
+@media (prefers-reduced-motion: reduce){
+  [data-t]{transition:none; transform:none}
+  .arc{transition:none}
+}
+.l1{stroke:var(--plum);stroke-width:2.6}.l2{stroke:var(--red);stroke-width:2.6}
+.eq,.ask,.qeq,.num,.ch,.ans,.lvl,.score,.top h1,.sh .n{font-weight:900}
+
+/* Responsive fix for mobile, tablet, and desktop */
+.scene{grid-template-columns:minmax(0,1fr)}
+.body{width:100%;min-width:0;max-width:100%}
+.line,.callout,.sent,.tabs,.col,.pw,.reveal,.rrow,.lvls,.qrow,.chs{max-width:100%;min-width:0}
+.eq{white-space:normal;text-wrap:balance;max-width:100%;overflow-wrap:break-word}
+.qeq.qt{font-size:1.15em;line-height:1.55;padding:.25em .7em;max-width:100%;overflow-wrap:break-word}
+.qrow{width:100%;gap:.9em 1.2em}
+.chs{max-width:100%;width:100%;gap:.5em}
+.ch{font-size:1.1em;min-width:0;max-width:100%;padding:.25em .9em;white-space:normal;line-height:1.4}
+@media (max-width:640px){
+  .top h1{font-size:1.5rem}
+  .stage{font-size:clamp(13px, 1.1vw + 9.5px, 17px);height:auto;min-height:max(540px, 78vh)}
+  .scene{position:relative;min-height:max(540px, 78vh);padding:.8em .85em}
+  .scene[hidden]{display:none}
+  .qrow{flex-direction:column;gap:.7em}
+  .chs{flex-direction:column;align-items:stretch}
+  .ch{width:100%;font-size:1.05em}
+  .timer{width:4.4em}
+  .num{font-size:1.9em}
+  .tabs{flex-direction:column;width:100%;gap:.6em}
+  .col{min-width:0;width:100%}
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">الصف الخامس · الرياضيات · الفصل الأول</div>
+      <h1>ملخص مادة الرياضيات — الفصل الأول</h1>
+    </div>
+    <div class="meta">النقاط الأساسية في فيديو واحد، ثم أسئلة تختبر فهمك</div>
+  </header>
+
+  <section aria-label="مشغّل الدرس">
+    <div class="stage" id="stage">
+      <div class="start" id="start">
+        <div class="eq" aria-hidden="true">ملخص</div>
+        <h2>ملخص مادة الرياضيات — الفصل الأول</h2>
+        <p>المدة: حوالي ٣٠ دقيقة، وعدد الأسئلة: ١٥.</p>
+        <button class="bigplay" id="bigplay" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          ابدأ الدرس
+        </button>
+      </div>
+    </div>
+
+    <div class="caption" id="caption" aria-live="polite" style="margin-top:12px"></div>
+
+    <div style="display:grid; gap:10px; margin-top:12px">
+      <div class="meta2">
+        <span id="chap"></span>
+        <span class="t" id="time" dir="ltr"></span>
+      </div>
+      <div class="bar" id="bar"></div>
+      <div class="ctl">
+        <button class="ib flip" id="prev" type="button" aria-label="المشهد السابق"><svg viewBox="0 0 24 24"><path d="M18 5l-9 7 9 7z"/><path d="M5 5h2v14H5z"/></svg></button>
+        <button class="ib main" id="play" type="button" aria-label="تشغيل"></button>
+        <button class="ib flip" id="next" type="button" aria-label="المشهد التالي"><svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7z"/><path d="M17 5h2v14h-2z"/></svg></button>
+        <span class="sp"></span>
+        <button class="snd" id="snd" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+          <span id="sndlab">الصوت: يعمل</span>
+        </button>
+      </div>
+      <p class="note2" id="sndnote" hidden>لا يتوفر صوت عربي للقراءة على هذا الجهاز، لذلك اقرأ الشرح المكتوب. صوت المؤقّت يعمل.</p>
+    </div>
+  </section>
+</main>
+
+<script src="narration.js" data-audio="https://github.com/mys131/Modern-education-/releases/download/narration-audio-summary-v1/"></script>
+<script>
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩';
+  function ar(n){ return String(n).replace(/\d/g,function(d){return AR[+d];}); }
+  function p(b,e){ return b+'<sup>'+e+'</sup>'; }
+  function neg(x){ return '<bdi dir="rtl">−'+x+'</bdi>'; }
+  function frac(a,b){ return '<span class="frac"><span>'+a+'</span><span>'+b+'</span></span>'; }
+  function eq(x){ return '<span class="eq">'+x+'</span>'; }
+  function kf(t,k){ return k[0][1]; }
+
+  var answers=[];
+  var S=[];
+
+  /* ---------- helpers ---------- */
+  function n(v){ return v<0?'\u2067−'+ar(Math.abs(v))+'\u2069':ar(Math.abs(v)); }
+  function L(s){ return '<bdi dir="ltr">'+s+'</bdi>'; }
+  var U=20,O=130;
+  function X(x){ return O+U*x; } function Y(y){ return O-U*y; }
+  function grid(inner){
+    var s='<svg class="gr" viewBox="0 0 260 260" aria-hidden="true">';
+    for(var i=-6;i<=6;i++){
+      s+='<line class="gl'+(i===0?' ax':'')+'" x1="'+X(i)+'" y1="'+Y(-6)+'" x2="'+X(i)+'" y2="'+Y(6)+'"/>';
+      s+='<line class="gl'+(i===0?' ax':'')+'" x1="'+X(-6)+'" y1="'+Y(i)+'" x2="'+X(6)+'" y2="'+Y(i)+'"/>';
+      if(i!==0){ s+='<text class="gt" x="'+X(i)+'" y="'+(O+10)+'" text-anchor="middle">'+n(i)+'</text><text class="gt" x="'+(O-4)+'" y="'+(Y(i)+3)+'" text-anchor="end">'+n(i)+'</text>'; }
+    }
+    s+='<text class="gt ab" x="254" y="'+(O-5)+'" text-anchor="end">س</text><text class="gt ab" x="'+(O+6)+'" y="12">ص</text>';
+    return s+inner+'</svg>';
+  }
+  function gw(inner){ return '<div class="gwrap">'+grid(inner)+'</div>'; }
+  function pt(x,y,lab,cls,t){ return '<g class="'+cls+'" data-t="'+t+'"><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="5"/><text x="'+(X(x)+7)+'" y="'+(Y(y)-7)+'">'+lab+'</text></g>'; }
+  function vm(v,t){ return '<line class="mir" data-t="'+t+'" x1="'+X(v)+'" y1="'+Y(-6)+'" x2="'+X(v)+'" y2="'+Y(6)+'"/>'; }
+  function hm(v,t){ return '<line class="mir" data-t="'+t+'" x1="'+X(-6)+'" y1="'+Y(v)+'" x2="'+X(6)+'" y2="'+Y(v)+'"/>'; }
+  function sg(a,b,c,d,t){ return '<line class="dist" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
+  function tx(x,y,s,t){ return '<text class="dl" data-t="'+t+'" x="'+X(x)+'" y="'+Y(y)+'" text-anchor="middle">'+s+'</text>'; }
+  function tri(P,cls,t){ return '<polygon class="shp '+cls+'" data-t="'+t+'" points="'+P.map(function(q){return X(q[0])+','+Y(q[1]);}).join(' ')+'"/>'; }
+  function head(k,t){ return '<div class="sh"><span class="n">'+k+'</span><h2>'+t+'</h2></div>'; }
+  var curGrid='';
+
+  function m(x){ return '\u2067−'+x+'\u2069'; }
+  function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
+  var SYS='<div class="line" data-t="6">'+eq('س + ص = ٥')+eq('س − ص = ١')+'</div>';
+
+  /* ---------- explanation ---------- */
+
+  S.push({title:"ستتعلم في هذا الفيديو", n:"١", kind:'lesson', dur:28.0,
+    caps:[[0.0, "ستتعلم في هذا الفيديو ملخص مادة الرياضيات، الفصل الأول:"], [7.0, "الأعداد والقيمة المكانية."], [11.0, "الجمع والطرح."], [14.5, "الضرب والقسمة."], [18.0, "الطول والكتلة والسعة والوقت."], [22.5, "الهندسة والزوايا والمضلعات."]],
+    html:head("١","ستتعلم في هذا الفيديو")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">ستتعلم في هذا الفيديو</div><div class=\"sent\" data-t=\"7.0\">١. <bdi>الأعداد والقيمة المكانية</bdi></div><div class=\"sent\" data-t=\"11.0\">٢. <bdi>الجمع والطرح</bdi></div><div class=\"sent\" data-t=\"14.5\">٣. <bdi>الضرب والقسمة</bdi></div><div class=\"sent\" data-t=\"18.0\">٤. <bdi>الطول والكتلة والسعة والوقت</bdi></div><div class=\"sent\" data-t=\"22.5\">٥. <bdi>الهندسة والزوايا والمضلعات</bdi></div></div>"});
+
+  S.push({title:"نظام الأعداد والقيمة المكانية حتى مئات الألوف", n:"٢", kind:'lesson', dur:43.0,
+    caps:[[0.0, "الوحدة الأولى: الأعداد والقيمة المكانية."], [5.0, "درس: نظام الأعداد والقيمة المكانية حتى مئات الألوف."], [11.5, "المنازل من اليمين: آحاد، عشرات، مئات، ألوف، عشرات الألوف، مئات الألوف."], [19.5, "كل منزلة قيمتها عشرة أضعاف المنزلة التي على يمينها."], [26.5, "الصورة الموسعة: ٣٥٦٬٢٠٨ = ٣٠٠٬٠٠٠ + ٥٠٬٠٠٠ + ٦٬٠٠٠ + ٢٠٠ + ٨."], [35.5, "نقرأ العدد على مجموعتين: ٣٥٦ ألفًا و٢٠٨."]],
+    html:head("٢","نظام الأعداد والقيمة المكانية حتى مئات الألوف")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"11.5\">المنازل من اليمين: آحاد، عشرات، مئات، ألوف، عشرات الألوف، مئات الألوف.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.5\">كل منزلة قيمتها عشرة أضعاف المنزلة التي على يمينها.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.5\">الصورة الموسعة: ٣٥٦٬٢٠٨ = ٣٠٠٬٠٠٠ + ٥٠٬٠٠٠ + ٦٬٠٠٠ + ٢٠٠ + ٨.</div><div class=\"callout\" dir=\"auto\" data-t=\"35.5\">نقرأ العدد على مجموعتين: ٣٥٦ ألفًا و٢٠٨.</div></div>"});
+
+  S.push({title:"الضرب والقسمة على ١٠ و ١٠٠ و ١٠٠٠", n:"٣", kind:'lesson', dur:40.0,
+    caps:[[0.0, "درس: الضرب والقسمة على ١٠ و ١٠٠ و ١٠٠٠."], [7.0, "الضرب في ١٠ يضيف صفرًا إلى العدد الصحيح: ٤٥ × ١٠ = ٤٥٠."], [16.0, "الضرب في ١٠٠ يضيف صفرين، وفي ١٠٠٠ ثلاثة أصفار."], [23.0, "القسمة على ١٠ تحذف صفرًا واحدًا: ٧٠٠ ÷ ١٠ = ٧٠."], [31.0, "الأرقام هي التي تتحرك بين المنازل، والصفر يملأ المنزلة الفارغة."]],
+    html:head("٣","الضرب والقسمة على ١٠ و ١٠٠ و ١٠٠٠")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"7.0\">الضرب في ١٠ يضيف صفرًا إلى العدد الصحيح: ٤٥ × ١٠ = ٤٥٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"16.0\">الضرب في ١٠٠ يضيف صفرين، وفي ١٠٠٠ ثلاثة أصفار.</div><div class=\"callout\" dir=\"auto\" data-t=\"23.0\">القسمة على ١٠ تحذف صفرًا واحدًا: ٧٠٠ ÷ ١٠ = ٧٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"31.0\">الأرقام هي التي تتحرك بين المنازل، والصفر يملأ المنزلة الفارغة.</div></div>"});
+
+  S.push({title:"مقارنة وترتيب الأعداد الكبيرة", n:"٤", kind:'lesson', dur:35.5,
+    caps:[[0.0, "درس: مقارنة وترتيب الأعداد الكبيرة."], [5.0, "العدد الذي أرقامه أكثر هو الأكبر: ١٠٠٬٠٠٠ > ٩٩٬٩٩٩."], [12.0, "إذا تساوى عدد الأرقام نقارن من اليسار منزلة منزلة."], [19.0, "الرموز: > أكبر من، < أصغر من، = يساوي."], [26.0, "الترتيب التصاعدي من الأصغر إلى الأكبر، والتنازلي من الأكبر إلى الأصغر."]],
+    html:head("٤","مقارنة وترتيب الأعداد الكبيرة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">العدد الذي أرقامه أكثر هو الأكبر: ١٠٠٬٠٠٠ &gt; ٩٩٬٩٩٩.</div><div class=\"callout\" dir=\"auto\" data-t=\"12.0\">إذا تساوى عدد الأرقام نقارن من اليسار منزلة منزلة.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.0\">الرموز: &gt; أكبر من، &lt; أصغر من، = يساوي.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.0\">الترتيب التصاعدي من الأصغر إلى الأكبر، والتنازلي من الأكبر إلى الأصغر.</div></div>"});
+
+  S.push({title:"التقريب لأقرب ١٠ و ١٠٠ و ١٠٠٠", n:"٥", kind:'lesson', dur:37.0,
+    caps:[[0.0, "درس: التقريب لأقرب ١٠ و ١٠٠ و ١٠٠٠."], [6.5, "لأقرب ١٠ ننظر إلى الآحاد، ولأقرب ١٠٠ ننظر إلى العشرات، ولأقرب ١٠٠٠ ننظر إلى المئات."], [16.5, "الرقم ٥ يقرّب إلى الأعلى: ٤٥ تقرّب إلى ٥٠."], [23.5, "نستعمل التقريب لتقدير النواتج بسرعة والتحقق منها."], [29.5, "خط الأعداد يساعد على معرفة أقرب عدد."]],
+    html:head("٥","التقريب لأقرب ١٠ و ١٠٠ و ١٠٠٠")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"6.5\">لأقرب ١٠ ننظر إلى الآحاد، ولأقرب ١٠٠ ننظر إلى العشرات، ولأقرب ١٠٠٠ ننظر إلى المئات.</div><div class=\"callout\" dir=\"auto\" data-t=\"16.5\">الرقم ٥ يقرّب إلى الأعلى: ٤٥ تقرّب إلى ٥٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"23.5\">نستعمل التقريب لتقدير النواتج بسرعة والتحقق منها.</div><div class=\"callout\" dir=\"auto\" data-t=\"29.5\">خط الأعداد يساعد على معرفة أقرب عدد.</div></div>"});
+
+  S.push({title:"الأعداد السالبة والمتتاليات", n:"٦", kind:'lesson', dur:37.0,
+    caps:[[0.0, "درس: الأعداد السالبة والمتتاليات."], [4.5, "على خط الأعداد: السالبة على يسار الصفر والموجبة على يمينه."], [12.0, "كلما ابتعد العدد السالب عن الصفر كان أصغر: −٧ < −٢."], [20.0, "المتتالية قد تزيد أو تنقص بمقدار ثابت، مثل ١٥، ١١، ٧، ٣، −١."], [29.0, "للانتقال من −٣ إلى ٥ نقطع ٨ خطوات."]],
+    html:head("٦","الأعداد السالبة والمتتاليات")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">على خط الأعداد: السالبة على يسار الصفر والموجبة على يمينه.</div><div class=\"callout\" dir=\"auto\" data-t=\"12.0\">كلما ابتعد العدد السالب عن الصفر كان أصغر: −٧ &lt; −٢.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.0\">المتتالية قد تزيد أو تنقص بمقدار ثابت، مثل ١٥، ١١، ٧، ٣، −١.</div><div class=\"callout\" dir=\"auto\" data-t=\"29.0\">للانتقال من −٣ إلى ٥ نقطع ٨ خطوات.</div></div>"});
+
+  S.push({title:"الأعداد الزوجية والفردية والأنماط", n:"٧", kind:'lesson', dur:36.5,
+    caps:[[0.0, "درس: الأعداد الزوجية والفردية والأنماط."], [5.0, "نحكم على العدد من رقم آحاده فقط."], [11.0, "زوجي + زوجي = زوجي، فردي + فردي = زوجي، زوجي + فردي = فردي."], [21.0, "زوجي × أي عدد = زوجي، فردي × فردي = فردي."], [29.0, "الأعداد الزوجية والفردية تتناوب على خط الأعداد."]],
+    html:head("٧","الأعداد الزوجية والفردية والأنماط")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">نحكم على العدد من رقم آحاده فقط.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">زوجي + زوجي = زوجي، فردي + فردي = زوجي، زوجي + فردي = فردي.</div><div class=\"callout\" dir=\"auto\" data-t=\"21.0\">زوجي × أي عدد = زوجي، فردي × فردي = فردي.</div><div class=\"callout\" dir=\"auto\" data-t=\"29.0\">الأعداد الزوجية والفردية تتناوب على خط الأعداد.</div></div>"});
+
+  S.push({title:"المضاعفات والعوامل وقابلية القسمة", n:"٨", kind:'lesson', dur:12.5,
+    caps:[[0.0, "درس: المضاعفات والعوامل وقابلية القسمة."], [5.0, "مضاعفات ٤: ٤، ٨، ١٢، ١٦، ..."]],
+    html:head("٨","المضاعفات والعوامل وقابلية القسمة")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"420.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"480.25\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">٤</text></g><g data-t=\"1.3\"><rect x=\"287.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"346.75\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">٨</text></g><g data-t=\"2.1\"><rect x=\"153.5\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"213.25\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">١٢</text></g><g data-t=\"2.9000000000000004\"><rect x=\"20.0\" y=\"30\" width=\"119.5\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"79.75\" y=\"101.1\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"46\" font-weight=\"900\">١٦</text></g></svg><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">مضاعفات ٤: ٤، ٨، ١٢، ١٦، ...</div></div>"});
+
+  S.push({title:"المضاعفات والعوامل وقابلية القسمة", n:"٩", kind:'lesson', dur:34.0,
+    caps:[[0.0, "عوامل ١٢: ١، ٢، ٣، ٤، ٦، ١٢، وتأتي أزواجًا: ٢ × ٦ و ٣ × ٤."], [11.0, "يقبل القسمة على ٢ إذا كان زوجيًا، وعلى ٥ إذا كانت آحاده ٠ أو ٥، وعلى ١٠ إذا كانت آحاده ٠."], [24.0, "يقبل القسمة على ٣ إذا كان مجموع أرقامه يقبل القسمة على ٣."]],
+    html:head("٩","المضاعفات والعوامل وقابلية القسمة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">عوامل ١٢: ١، ٢، ٣، ٤، ٦، ١٢، وتأتي أزواجًا: ٢ × ٦ و ٣ × ٤.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">يقبل القسمة على ٢ إذا كان زوجيًا، وعلى ٥ إذا كانت آحاده ٠ أو ٥، وعلى ١٠ إذا كانت آحاده ٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.0\">يقبل القسمة على ٣ إذا كان مجموع أرقامه يقبل القسمة على ٣.</div></div>"});
+
+  S.push({title:"أزواج الأعداد المكونة لـ ١٠٠ و ١٠٠٠", n:"١٠", kind:'lesson', dur:45.0,
+    caps:[[0.0, "الوحدة الثانية: الجمع والطرح."], [4.5, "درس: أزواج الأعداد المكونة لـ ١٠٠ و ١٠٠٠."], [11.0, "لإكمال ١٠٠: الآحاد مجموعها ١٠ والعشرات مجموعها ٩، مثل ٤٧ + ٥٣."], [19.5, "لإكمال ١٠٠٠ من مضاعفات ١٠: مثل ٢٨٠ + ٧٢٠."], [26.5, "أزواج مضاعفات ١٠٠ لـ ١٠٠٠: ١٠٠ + ٩٠٠، ٢٠٠ + ٨٠٠، ..."], [35.0, "نستعمل الأزواج لحساب الباقي من الريال: ١٠٠٠ بيسة − ٤٥٠ = ٥٥٠."]],
+    html:head("١٠","أزواج الأعداد المكونة لـ ١٠٠ و ١٠٠٠")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">لإكمال ١٠٠: الآحاد مجموعها ١٠ والعشرات مجموعها ٩، مثل ٤٧ + ٥٣.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.5\">لإكمال ١٠٠٠ من مضاعفات ١٠: مثل ٢٨٠ + ٧٢٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.5\">أزواج مضاعفات ١٠٠ لـ ١٠٠٠: ١٠٠ + ٩٠٠، ٢٠٠ + ٨٠٠، ...</div><div class=\"callout\" dir=\"auto\" data-t=\"35.0\">نستعمل الأزواج لحساب الباقي من الريال: ١٠٠٠ بيسة − ٤٥٠ = ٥٥٠.</div></div>"});
+
+  S.push({title:"استراتيجيات الجمع الذهني", n:"١١", kind:'lesson', dur:43.0,
+    caps:[[0.0, "درس: استراتيجيات الجمع الذهني."], [4.5, "التجزئة: ٤٦ + ٣٨ = ٤٠ + ٣٠ + ٦ + ٨ = ٨٤."], [14.0, "التقريب والتعديل: ٥٧ + ٢٩ = ٥٧ + ٣٠ − ١ = ٨٦."], [23.0, "تغيير الترتيب: ٧ + ٢٥ + ٣ = ٧ + ٣ + ٢٥ = ٣٥."], [33.0, "الجمع على مراحل: ٢٤٥ + ١٣٠ = ٣٤٥ + ٣٠ = ٣٧٥."]],
+    html:head("١١","استراتيجيات الجمع الذهني")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">التجزئة: ٤٦ + ٣٨ = ٤٠ + ٣٠ + ٦ + ٨ = ٨٤.</div><div class=\"callout\" dir=\"auto\" data-t=\"14.0\">التقريب والتعديل: ٥٧ + ٢٩ = ٥٧ + ٣٠ − ١ = ٨٦.</div><div class=\"callout\" dir=\"auto\" data-t=\"23.0\">تغيير الترتيب: ٧ + ٢٥ + ٣ = ٧ + ٣ + ٢٥ = ٣٥.</div><div class=\"callout\" dir=\"auto\" data-t=\"33.0\">الجمع على مراحل: ٢٤٥ + ١٣٠ = ٣٤٥ + ٣٠ = ٣٧٥.</div></div>"});
+
+  S.push({title:"استراتيجيات الطرح الذهني", n:"١٢", kind:'lesson', dur:41.5,
+    caps:[[0.0, "درس: استراتيجيات الطرح الذهني."], [4.5, "العد التصاعدي: ٨٢ − ٥٧: من ٥٧ إلى ٦٠ ثلاثة، ومن ٦٠ إلى ٨٢ اثنان وعشرون، المجموع ٢٥."], [16.0, "التقريب: ٧٤ − ٢٩ = ٧٤ − ٣٠ + ١ = ٤٥."], [24.5, "الطرح على مراحل: ٦٥٨ − ٢٣٠ = ٤٥٨ − ٣٠ = ٤٢٨."], [33.0, "نتحقق من الطرح بالجمع: ٤٥ + ٢٩ = ٧٤."]],
+    html:head("١٢","استراتيجيات الطرح الذهني")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">العد التصاعدي: ٨٢ − ٥٧: من ٥٧ إلى ٦٠ ثلاثة، ومن ٦٠ إلى ٨٢ اثنان وعشرون، المجموع ٢٥.</div><div class=\"callout\" dir=\"auto\" data-t=\"16.0\">التقريب: ٧٤ − ٢٩ = ٧٤ − ٣٠ + ١ = ٤٥.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.5\">الطرح على مراحل: ٦٥٨ − ٢٣٠ = ٤٥٨ − ٣٠ = ٤٢٨.</div><div class=\"callout\" dir=\"auto\" data-t=\"33.0\">نتحقق من الطرح بالجمع: ٤٥ + ٢٩ = ٧٤.</div></div>"});
+
+  S.push({title:"الجمع العمودي مع إعادة التجميع", n:"١٣", kind:'lesson', dur:31.0,
+    caps:[[0.0, "درس: الجمع العمودي مع إعادة التجميع."], [5.5, "نرتب المنازل بدقة: الآحاد تحت الآحاد والعشرات تحت العشرات."], [12.5, "نبدأ دائمًا من منزلة الآحاد."], [17.5, "إذا كان المجموع ١٣ نكتب ٣ ونحمل ١."], [24.0, "نقدّر الناتج بالتقريب قبل الحساب لنتحقق."]],
+    html:head("١٣","الجمع العمودي مع إعادة التجميع")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.5\">نرتب المنازل بدقة: الآحاد تحت الآحاد والعشرات تحت العشرات.</div><div class=\"callout\" dir=\"auto\" data-t=\"12.5\">نبدأ دائمًا من منزلة الآحاد.</div><div class=\"callout\" dir=\"auto\" data-t=\"17.5\">إذا كان المجموع ١٣ نكتب ٣ ونحمل ١.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.0\">نقدّر الناتج بالتقريب قبل الحساب لنتحقق.</div></div>"});
+
+  S.push({title:"الطرح العمودي مع الاستلاف", n:"١٤", kind:'lesson', dur:35.0,
+    caps:[[0.0, "درس: الطرح العمودي مع الاستلاف."], [5.0, "عند الاستلاف ينقص رقم المنزلة اليسرى واحدًا وتزيد المنزلة الحالية ١٠."], [13.0, "عند وجود صفر نستلف من المنزلة التي بعده: ٤٠٣ − ١٢٧."], [21.0, "نتحقق بجمع الناتج مع المطروح."], [26.0, "لا نطرح الرقم الأصغر من الأكبر عشوائيًا في كل منزلة."]],
+    html:head("١٤","الطرح العمودي مع الاستلاف")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">عند الاستلاف ينقص رقم المنزلة اليسرى واحدًا وتزيد المنزلة الحالية ١٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"13.0\">عند وجود صفر نستلف من المنزلة التي بعده: ٤٠٣ − ١٢٧.</div><div class=\"callout\" dir=\"auto\" data-t=\"21.0\">نتحقق بجمع الناتج مع المطروح.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.0\">لا نطرح الرقم الأصغر من الأكبر عشوائيًا في كل منزلة.</div></div>"});
+
+  S.push({title:"جمع وطرح الأعداد العشرية", n:"١٥", kind:'lesson', dur:33.0,
+    caps:[[0.0, "درس: جمع وطرح الأعداد العشرية."], [5.0, "نرتب الفواصل العشرية في عمود واحد."], [10.5, "يمكن إضافة صفر لتساوي عدد المنازل العشرية: ٤٫٥ = ٤٫٥٠."], [18.0, "نحمل ونستلف بين منزلة الأعشار والآحاد كالمعتاد."], [24.0, "في النقود: ٢٫٥٠٠ ريال = ٢ ريال و ٥٠٠ بيسة."]],
+    html:head("١٥","جمع وطرح الأعداد العشرية")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">نرتب الفواصل العشرية في عمود واحد.</div><div class=\"callout\" dir=\"auto\" data-t=\"10.5\">يمكن إضافة صفر لتساوي عدد المنازل العشرية: ٤٫٥ = ٤٫٥٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"18.0\">نحمل ونستلف بين منزلة الأعشار والآحاد كالمعتاد.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.0\">في النقود: ٢٫٥٠٠ ريال = ٢ ريال و ٥٠٠ بيسة.</div></div>"});
+
+  S.push({title:"حل مسائل لفظية بالريال العُماني", n:"١٦", kind:'lesson', dur:16.0,
+    caps:[[0.0, "درس: حل مسائل لفظية بالريال العُماني."], [5.5, "الريال العماني = ١٠٠٠ بيسة، ونكتب ٢ ريال و٣٥٠ بيسة = ٢٫٣٥٠ ريال."]],
+    html:head("١٦","حل مسائل لفظية بالريال العُماني")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.5\">الريال العماني = ١٠٠٠ بيسة، ونكتب ٢ ريال و٣٥٠ بيسة = ٢٫٣٥٠ ريال.</div></div>"});
+
+  S.push({title:"حل مسائل لفظية بالريال العُماني", n:"١٧", kind:'lesson', dur:10.5,
+    caps:[[0.0, "كلمات تدل على الجمع: المجموع، معًا، الكلي. وعلى الطرح: الباقي، الفرق، كم يزيد."]],
+    html:head("١٧","حل مسائل لفظية بالريال العُماني")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">الباقي</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">الفرق</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"94.45\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"27\" font-weight=\"900\">كم يزيد</text></g></svg><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">كلمات تدل على الجمع: المجموع، معًا، الكلي. وعلى الطرح: الباقي، الفرق، كم يزيد.</div></div>"});
+
+  S.push({title:"حل مسائل لفظية بالريال العُماني", n:"١٨", kind:'lesson', dur:15.0,
+    caps:[[0.0, "في المسائل متعددة الخطوات نحل خطوة خطوة."], [6.0, "نحوّل الوحدات قبل الحساب: كل الأثمان بالبيسة أو كلها بالريال."]],
+    html:head("١٨","حل مسائل لفظية بالريال العُماني")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">في المسائل متعددة الخطوات نحل خطوة خطوة.</div><div class=\"callout\" dir=\"auto\" data-t=\"6.0\">نحوّل الوحدات قبل الحساب: كل الأثمان بالبيسة أو كلها بالريال.</div></div>"});
+
+  S.push({title:"مراجعة جداول الضرب حتى ١٠ × ١٠", n:"١٩", kind:'lesson', dur:47.0,
+    caps:[[0.0, "الوحدة الثالثة: الضرب والقسمة."], [4.5, "درس: مراجعة جداول الضرب حتى ١٠ × ١٠."], [11.0, "الإبدال: ٦ × ٨ = ٨ × ٦ = ٤٨."], [18.5, "أي عدد × ١ = العدد نفسه، وأي عدد × ٠ = ٠."], [27.5, "جدول ٩: مجموع رقمي الناتج ٩، مثل ٩ × ٧ = ٦٣."], [36.0, "القسمة عكس الضرب: ٧ × ٨ = ٥٦ إذن ٥٦ ÷ ٨ = ٧."]],
+    html:head("١٩","مراجعة جداول الضرب حتى ١٠ × ١٠")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">الإبدال: ٦ × ٨ = ٨ × ٦ = ٤٨.</div><div class=\"callout\" dir=\"auto\" data-t=\"18.5\">أي عدد × ١ = العدد نفسه، وأي عدد × ٠ = ٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"27.5\">جدول ٩: مجموع رقمي الناتج ٩، مثل ٩ × ٧ = ٦٣.</div><div class=\"callout\" dir=\"auto\" data-t=\"36.0\">القسمة عكس الضرب: ٧ × ٨ = ٥٦ إذن ٥٦ ÷ ٨ = ٧.</div></div>"});
+
+  S.push({title:"المضاعفة والتنصيف الذهني", n:"٢٠", kind:'lesson', dur:44.0,
+    caps:[[0.0, "درس: المضاعفة والتنصيف الذهني."], [4.5, "الضرب في ٤ = مضاعفة ثم مضاعفة: ١٧ × ٤ = ٣٤ × ٢ = ٦٨."], [15.0, "الضرب في ٥ = الضرب في ١٠ ثم التنصيف: ٤٦ × ٥ = ٤٦٠ ÷ ٢ = ٢٣٠."], [26.5, "نضاعف عددًا وننصّف الآخر فيبقى الناتج: ١٤ × ٥ = ٧ × ١٠."], [35.5, "تنصيف العدد الفردي يعطي نصفًا: نصف ١٥ = ٧٫٥."]],
+    html:head("٢٠","المضاعفة والتنصيف الذهني")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">الضرب في ٤ = مضاعفة ثم مضاعفة: ١٧ × ٤ = ٣٤ × ٢ = ٦٨.</div><div class=\"callout\" dir=\"auto\" data-t=\"15.0\">الضرب في ٥ = الضرب في ١٠ ثم التنصيف: ٤٦ × ٥ = ٤٦٠ ÷ ٢ = ٢٣٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.5\">نضاعف عددًا وننصّف الآخر فيبقى الناتج: ١٤ × ٥ = ٧ × ١٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"35.5\">تنصيف العدد الفردي يعطي نصفًا: نصف ١٥ = ٧٫٥.</div></div>"});
+
+  S.push({title:"الضرب في مضاعفات ١٠", n:"٢١", kind:'lesson', dur:39.5,
+    caps:[[0.0, "درس: الضرب في مضاعفات ١٠."], [5.0, "٣ × ٤٠ = ٣ × ٤ × ١٠ = ١٢٠."], [13.0, "٦ × ٧٠٠ = ٤٢ × ١٠٠ = ٤٬٢٠٠."], [20.0, "٢٠ × ٣٠ = ٢ × ٣ × ١٠٠ = ٦٠٠."], [28.0, "انتبه عند وجود صفر في الناتج الأساسي: ٥ × ٤٠ = ٢٠٠ (ثلاثة أصفار ظاهرة)."]],
+    html:head("٢١","الضرب في مضاعفات ١٠")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">٣ × ٤٠ = ٣ × ٤ × ١٠ = ١٢٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"13.0\">٦ × ٧٠٠ = ٤٢ × ١٠٠ = ٤٬٢٠٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.0\">٢٠ × ٣٠ = ٢ × ٣ × ١٠٠ = ٦٠٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"28.0\">انتبه عند وجود صفر في الناتج الأساسي: ٥ × ٤٠ = ٢٠٠ (ثلاثة أصفار ظاهرة).</div></div>"});
+
+  S.push({title:"ضرب عدد من ٣ أرقام في رقم واحد", n:"٢٢", kind:'lesson', dur:23.5,
+    caps:[[0.0, "درس: ضرب عدد من ٣ أرقام في رقم واحد."], [7.0, "طريقة الشبكة: ٣٤٦ × ٥ = (٣٠٠ × ٥) + (٤٠ × ٥) + (٦ × ٥) = ١٥٠٠ + ٢٠٠ + ٣٠ = ١٧٣٠."]],
+    html:head("٢٢","ضرب عدد من ٣ أرقام في رقم واحد")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"287.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"362.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">٤٠ × ٥</text></g><g data-t=\"1.3\"><rect x=\"123.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"198.0\" y=\"98.3\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"38\" font-weight=\"900\">٦ × ٥</text></g></svg><div class=\"callout\" dir=\"auto\" data-t=\"7.0\">طريقة الشبكة: ٣٤٦ × ٥ = (٣٠٠ × ٥) + (٤٠ × ٥) + (٦ × ٥) = ١٥٠٠ + ٢٠٠ + ٣٠ = ١٧٣٠.</div></div>"});
+
+  S.push({title:"ضرب عدد من ٣ أرقام في رقم واحد", n:"٢٣", kind:'lesson', dur:22.0,
+    caps:[[0.0, "في الطريقة العمودية نضرب ثم نضيف الحمل."], [6.0, "نقدّر أولًا: ٣٤٦ × ٥ ≈ ٣٥٠ × ٥ = ١٧٥٠."], [14.0, "لا ننسى إضافة الحمل بعد الضرب لا قبله."]],
+    html:head("٢٣","ضرب عدد من ٣ أرقام في رقم واحد")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">في الطريقة العمودية نضرب ثم نضيف الحمل.</div><div class=\"callout\" dir=\"auto\" data-t=\"6.0\">نقدّر أولًا: ٣٤٦ × ٥ ≈ ٣٥٠ × ٥ = ١٧٥٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"14.0\">لا ننسى إضافة الحمل بعد الضرب لا قبله.</div></div>"});
+
+  S.push({title:"ضرب عدد من رقمين في رقمين", n:"٢٤", kind:'lesson', dur:44.0,
+    caps:[[0.0, "درس: ضرب عدد من رقمين في رقمين."], [6.0, "٢٣ × ١٤ = ٢٣ × ١٠ + ٢٣ × ٤ = ٢٣٠ + ٩٢ = ٣٢٢."], [17.0, "الشبكة: نجزّئ العددين معًا فنحصل على أربعة نواتج ثم نجمعها."], [24.5, "في الطريقة العمودية نضع صفرًا في سطر الضرب بالعشرات."], [31.5, "نقدّر أولًا: ٢٣ × ١٤ ≈ ٢٠ × ١٠ = ٢٠٠ أو ٢٥ × ١٤ = ٣٥٠."]],
+    html:head("٢٤","ضرب عدد من رقمين في رقمين")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"6.0\">٢٣ × ١٤ = ٢٣ × ١٠ + ٢٣ × ٤ = ٢٣٠ + ٩٢ = ٣٢٢.</div><div class=\"callout\" dir=\"auto\" data-t=\"17.0\">الشبكة: نجزّئ العددين معًا فنحصل على أربعة نواتج ثم نجمعها.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.5\">في الطريقة العمودية نضع صفرًا في سطر الضرب بالعشرات.</div><div class=\"callout\" dir=\"auto\" data-t=\"31.5\">نقدّر أولًا: ٢٣ × ١٤ ≈ ٢٠ × ١٠ = ٢٠٠ أو ٢٥ × ١٤ = ٣٥٠.</div></div>"});
+
+  S.push({title:"القسمة مع باقٍ وتفسير الباقي", n:"٢٥", kind:'lesson', dur:36.5,
+    caps:[[0.0, "درس: القسمة مع باقٍ وتفسير الباقي."], [5.5, "٢٧ ÷ ٤ = ٦ والباقي ٣، لأن ٤ × ٦ = ٢٤."], [14.5, "التحقق: (الناتج × المقسوم عليه) + الباقي = المقسوم."], [21.5, "نقرّب للأعلى عندما نحتاج إلى مكان للجميع، كعدد الحافلات."], [28.5, "نهمل الباقي عندما نسأل عن عدد المجموعات الكاملة."]],
+    html:head("٢٥","القسمة مع باقٍ وتفسير الباقي")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.5\">٢٧ ÷ ٤ = ٦ والباقي ٣، لأن ٤ × ٦ = ٢٤.</div><div class=\"callout\" dir=\"auto\" data-t=\"14.5\">التحقق: (الناتج × المقسوم عليه) + الباقي = المقسوم.</div><div class=\"callout\" dir=\"auto\" data-t=\"21.5\">نقرّب للأعلى عندما نحتاج إلى مكان للجميع، كعدد الحافلات.</div><div class=\"callout\" dir=\"auto\" data-t=\"28.5\">نهمل الباقي عندما نسأل عن عدد المجموعات الكاملة.</div></div>"});
+
+  S.push({title:"الأعداد المربعة والأقواس وترتيب العمليات", n:"٢٦", kind:'lesson', dur:40.5,
+    caps:[[0.0, "درس: الأعداد المربعة والأقواس وترتيب العمليات."], [5.5, "الأعداد المربعة: ١، ٤، ٩، ١٦، ٢٥، ٣٦، ٤٩، ٦٤، ٨١، ١٠٠."], [14.0, "٥² تعني ٥ × ٥ = ٢٥."], [20.0, "ترتيب العمليات: الأقواس، ثم الضرب والقسمة، ثم الجمع والطرح."], [27.0, "٣ + ٤ × ٥ = ٣ + ٢٠ = ٢٣، بينما (٣ + ٤) × ٥ = ٣٥."]],
+    html:head("٢٦","الأعداد المربعة والأقواس وترتيب العمليات")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.5\">الأعداد المربعة: ١، ٤، ٩، ١٦، ٢٥، ٣٦، ٤٩، ٦٤، ٨١، ١٠٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"14.0\">٥² تعني ٥ × ٥ = ٢٥.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.0\">ترتيب العمليات: الأقواس، ثم الضرب والقسمة، ثم الجمع والطرح.</div><div class=\"callout\" dir=\"auto\" data-t=\"27.0\">٣ + ٤ × ٥ = ٣ + ٢٠ = ٢٣، بينما (٣ + ٤) × ٥ = ٣٥.</div></div>"});
+
+  S.push({title:"وحدات الطول (مم، سم، م، كم)", n:"٢٧", kind:'lesson', dur:41.5,
+    caps:[[0.0, "الوحدة الرابعة: الطول والكتلة والسعة والوقت."], [5.5, "درس: وحدات الطول (مم، سم، م، كم)."], [11.5, "من الوحدة الكبيرة إلى الصغيرة نضرب، ومن الصغيرة إلى الكبيرة نقسم."], [19.5, "المليمتر لقياس الأشياء الصغيرة جدًا كسمك العملة."], [25.5, "المتر لقياس طول الغرفة، والكيلومتر للمسافات بين المدن."], [32.0, "٢٫٥ م = ٢٥٠ سم، و ٣٤٠٠ م = ٣٫٤ كم."]],
+    html:head("٢٧","وحدات الطول (مم، سم، م، كم)")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"11.5\">من الوحدة الكبيرة إلى الصغيرة نضرب، ومن الصغيرة إلى الكبيرة نقسم.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.5\">المليمتر لقياس الأشياء الصغيرة جدًا كسمك العملة.</div><div class=\"callout\" dir=\"auto\" data-t=\"25.5\">المتر لقياس طول الغرفة، والكيلومتر للمسافات بين المدن.</div><div class=\"callout\" dir=\"auto\" data-t=\"32.0\">٢٫٥ م = ٢٥٠ سم، و ٣٤٠٠ م = ٣٫٤ كم.</div></div>"});
+
+  S.push({title:"قياس ورسم الخطوط بالمليمتر والسنتيمتر", n:"٢٨", kind:'lesson', dur:37.0,
+    caps:[[0.0, "درس: قياس ورسم الخطوط بالمليمتر والسنتيمتر."], [5.5, "بين كل رقمين على المسطرة ١٠ مليمترات."], [11.5, "نبدأ القياس من الصفر لا من طرف المسطرة."], [18.0, "نكتب الطول بطريقتين: ٦ سم و ٤ مم = ٦٤ مم = ٦٫٤ سم."], [27.5, "لرسم خط بطول معين نحدد نقطة البداية عند الصفر ونعلّم النهاية."]],
+    html:head("٢٨","قياس ورسم الخطوط بالمليمتر والسنتيمتر")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.5\">بين كل رقمين على المسطرة ١٠ مليمترات.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.5\">نبدأ القياس من الصفر لا من طرف المسطرة.</div><div class=\"callout\" dir=\"auto\" data-t=\"18.0\">نكتب الطول بطريقتين: ٦ سم و ٤ مم = ٦٤ مم = ٦٫٤ سم.</div><div class=\"callout\" dir=\"auto\" data-t=\"27.5\">لرسم خط بطول معين نحدد نقطة البداية عند الصفر ونعلّم النهاية.</div></div>"});
+
+  S.push({title:"وحدات الكتلة (جم، كجم)", n:"٢٩", kind:'lesson', dur:35.5,
+    caps:[[0.0, "درس: وحدات الكتلة (جم، كجم)."], [5.0, "١ كجم = ١٠٠٠ جم، ونصف كيلو = ٥٠٠ جم، وربع كيلو = ٢٥٠ جم."], [15.0, "٢٫٣ كجم = ٢٣٠٠ جم."], [20.0, "الجرام لوزن قلم أو تفاحة، والكيلوجرام لوزن كيس أرز أو إنسان."], [28.0, "عند قراءة الميزان نعرف قيمة كل تدريجة."]],
+    html:head("٢٩","وحدات الكتلة (جم، كجم)")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">١ كجم = ١٠٠٠ جم، ونصف كيلو = ٥٠٠ جم، وربع كيلو = ٢٥٠ جم.</div><div class=\"callout\" dir=\"auto\" data-t=\"15.0\">٢٫٣ كجم = ٢٣٠٠ جم.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.0\">الجرام لوزن قلم أو تفاحة، والكيلوجرام لوزن كيس أرز أو إنسان.</div><div class=\"callout\" dir=\"auto\" data-t=\"28.0\">عند قراءة الميزان نعرف قيمة كل تدريجة.</div></div>"});
+
+  S.push({title:"وحدات السعة (مل، لتر)", n:"٣٠", kind:'lesson', dur:34.5,
+    caps:[[0.0, "درس: وحدات السعة (مل، لتر)."], [5.0, "١ لتر = ١٠٠٠ مل، ونصف لتر = ٥٠٠ مل."], [12.5, "ملعقة الدواء نحو ٥ مل، وقارورة الماء الصغيرة نحو ٥٠٠ مل."], [20.5, "٢٫٥ لتر = ٢٥٠٠ مل."], [25.5, "نقرأ مستوى السائل في الإبريق المدرج من أمامه بشكل مستوٍ."]],
+    html:head("٣٠","وحدات السعة (مل، لتر)")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">١ لتر = ١٠٠٠ مل، ونصف لتر = ٥٠٠ مل.</div><div class=\"callout\" dir=\"auto\" data-t=\"12.5\">ملعقة الدواء نحو ٥ مل، وقارورة الماء الصغيرة نحو ٥٠٠ مل.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.5\">٢٫٥ لتر = ٢٥٠٠ مل.</div><div class=\"callout\" dir=\"auto\" data-t=\"25.5\">نقرأ مستوى السائل في الإبريق المدرج من أمامه بشكل مستوٍ.</div></div>"});
+
+  S.push({title:"قراءة الساعة بنظامي ١٢ و ٢٤ ساعة", n:"٣١", kind:'lesson', dur:36.5,
+    caps:[[0.0, "درس: قراءة الساعة بنظامي ١٢ و ٢٤ ساعة."], [6.5, "لتحويل وقت مسائي إلى نظام ٢٤ نضيف ١٢ إلى الساعة: ٧:٣٠ مساءً = ١٩:٣٠."], [16.0, "منتصف الليل ٠٠:٠٠ والظهر ١٢:٠٠."], [21.0, "الأوقات قبل الظهر تبقى كما هي: ٩:١٥ صباحًا = ٠٩:١٥."], [28.5, "نظام ٢٤ ساعة يستعمل في جداول الطيران والحافلات."]],
+    html:head("٣١","قراءة الساعة بنظامي ١٢ و ٢٤ ساعة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"6.5\">لتحويل وقت مسائي إلى نظام ٢٤ نضيف ١٢ إلى الساعة: ٧:٣٠ مساءً = ١٩:٣٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"16.0\">منتصف الليل ٠٠:٠٠ والظهر ١٢:٠٠.</div><div class=\"callout\" dir=\"auto\" data-t=\"21.0\">الأوقات قبل الظهر تبقى كما هي: ٩:١٥ صباحًا = ٠٩:١٥.</div><div class=\"callout\" dir=\"auto\" data-t=\"28.5\">نظام ٢٤ ساعة يستعمل في جداول الطيران والحافلات.</div></div>"});
+
+  S.push({title:"حساب الفترات الزمنية", n:"٣٢", kind:'lesson', dur:37.0,
+    caps:[[0.0, "درس: حساب الفترات الزمنية."], [4.5, "الساعة = ٦٠ دقيقة، والدقيقة = ٦٠ ثانية."], [11.0, "من ٨:٤٠ إلى ١٠:١٥: إلى ٩:٠٠ عشرون دقيقة، إلى ١٠:٠٠ ساعة، إلى ١٠:١٥ ربع ساعة، المجموع ساعة و ٣٥ دقيقة."], [23.5, "خط الزمن يساعد على حساب الفترات."], [29.0, "لإيجاد وقت النهاية نضيف المدة إلى وقت البداية."]],
+    html:head("٣٢","حساب الفترات الزمنية")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">الساعة = ٦٠ دقيقة، والدقيقة = ٦٠ ثانية.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">من ٨:٤٠ إلى ١٠:١٥: إلى ٩:٠٠ عشرون دقيقة، إلى ١٠:٠٠ ساعة، إلى ١٠:١٥ ربع ساعة، المجموع ساعة و ٣٥ دقيقة.</div><div class=\"callout\" dir=\"auto\" data-t=\"23.5\">خط الزمن يساعد على حساب الفترات.</div><div class=\"callout\" dir=\"auto\" data-t=\"29.0\">لإيجاد وقت النهاية نضيف المدة إلى وقت البداية.</div></div>"});
+
+  S.push({title:"الجداول الزمنية والتقويم", n:"٣٣", kind:'lesson', dur:33.0,
+    caps:[[0.0, "درس: الجداول الزمنية والتقويم."], [4.5, "السنة ١٢ شهرًا، والسنة العادية ٣٦٥ يومًا والكبيسة ٣٦٦."], [11.5, "الشهور ٣٠ أو ٣١ يومًا، وفبراير ٢٨ أو ٢٩ يومًا."], [19.0, "الأسبوع ٧ أيام، وعطلة نهاية الأسبوع في عمان الجمعة والسبت."], [26.5, "نقرأ الجدول الزمني بالصفوف والأعمدة."]],
+    html:head("٣٣","الجداول الزمنية والتقويم")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">السنة ١٢ شهرًا، والسنة العادية ٣٦٥ يومًا والكبيسة ٣٦٦.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.5\">الشهور ٣٠ أو ٣١ يومًا، وفبراير ٢٨ أو ٢٩ يومًا.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.0\">الأسبوع ٧ أيام، وعطلة نهاية الأسبوع في عمان الجمعة والسبت.</div><div class=\"callout\" dir=\"auto\" data-t=\"26.5\">نقرأ الجدول الزمني بالصفوف والأعمدة.</div></div>"});
+
+  S.push({title:"المضلعات المنتظمة وغير المنتظمة", n:"٣٤", kind:'lesson', dur:40.0,
+    caps:[[0.0, "الوحدة الخامسة: الهندسة والزوايا والمضلعات."], [5.0, "درس: المضلعات المنتظمة وغير المنتظمة."], [10.0, "المثلث ٣ أضلاع، والرباعي ٤، والخماسي ٥، والسداسي ٦، والثماني ٨."], [18.0, "المربع رباعي منتظم، والمثلث المتساوي الأضلاع مثلث منتظم."], [24.5, "المستطيل غير المربع ليس منتظمًا لأن أضلاعه غير متساوية."], [31.5, "الدائرة ليست مضلعًا لأنها لا تتكون من قطع مستقيمة."]],
+    html:head("٣٤","المضلعات المنتظمة وغير المنتظمة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"10.0\">المثلث ٣ أضلاع، والرباعي ٤، والخماسي ٥، والسداسي ٦، والثماني ٨.</div><div class=\"callout\" dir=\"auto\" data-t=\"18.0\">المربع رباعي منتظم، والمثلث المتساوي الأضلاع مثلث منتظم.</div><div class=\"callout\" dir=\"auto\" data-t=\"24.5\">المستطيل غير المربع ليس منتظمًا لأن أضلاعه غير متساوية.</div><div class=\"callout\" dir=\"auto\" data-t=\"31.5\">الدائرة ليست مضلعًا لأنها لا تتكون من قطع مستقيمة.</div></div>"});
+
+  S.push({title:"تصنيف المثلثات", n:"٣٥", kind:'lesson', dur:31.0,
+    caps:[[0.0, "درس: تصنيف المثلثات."], [4.0, "متساوي الأضلاع: ٣ أضلاع متساوية وكل زاوية ٦٠°."], [10.5, "متساوي الساقين: ضلعان متساويان وزاويتا القاعدة متساويتان."], [16.5, "مختلف الأضلاع: لا أضلاع متساوية."], [21.5, "قائم الزاوية فيه زاوية ٩٠°، والمنفرج فيه زاوية أكبر من ٩٠°."]],
+    html:head("٣٥","تصنيف المثلثات")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.0\">متساوي الأضلاع: ٣ أضلاع متساوية وكل زاوية ٦٠°.</div><div class=\"callout\" dir=\"auto\" data-t=\"10.5\">متساوي الساقين: ضلعان متساويان وزاويتا القاعدة متساويتان.</div><div class=\"callout\" dir=\"auto\" data-t=\"16.5\">مختلف الأضلاع: لا أضلاع متساوية.</div><div class=\"callout\" dir=\"auto\" data-t=\"21.5\">قائم الزاوية فيه زاوية ٩٠°، والمنفرج فيه زاوية أكبر من ٩٠°.</div></div>"});
+
+  S.push({title:"الزوايا ومقارنتها بالزاوية القائمة", n:"٣٦", kind:'lesson', dur:31.0,
+    caps:[[0.0, "درس: الزوايا ومقارنتها بالزاوية القائمة."], [5.0, "الزاوية القائمة تشبه ركن الورقة أو الكتاب."], [11.0, "الحادة أقل من ٩٠°، والمنفرجة بين ٩٠° و ١٨٠°."], [18.0, "المستقيمة ١٨٠° وتشكل خطًا مستقيمًا."], [23.0, "حجم الزاوية يتعلق بمقدار الدوران لا بطول الضلعين."]],
+    html:head("٣٦","الزوايا ومقارنتها بالزاوية القائمة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"5.0\">الزاوية القائمة تشبه ركن الورقة أو الكتاب.</div><div class=\"callout\" dir=\"auto\" data-t=\"11.0\">الحادة أقل من ٩٠°، والمنفرجة بين ٩٠° و ١٨٠°.</div><div class=\"callout\" dir=\"auto\" data-t=\"18.0\">المستقيمة ١٨٠° وتشكل خطًا مستقيمًا.</div><div class=\"callout\" dir=\"auto\" data-t=\"23.0\">حجم الزاوية يتعلق بمقدار الدوران لا بطول الضلعين.</div></div>"});
+
+  S.push({title:"قياس الزوايا والزوايا على خط مستقيم", n:"٣٧", kind:'lesson', dur:33.5,
+    caps:[[0.0, "درس: قياس الزوايا والزوايا على خط مستقيم."], [6.0, "نختار التدريج الذي يبدأ من الصفر على الضلع."], [12.5, "نقدّر أولًا: حادة أم منفرجة، لنتجنب قراءة التدريج الخطأ."], [19.5, "زاويتان على خط مستقيم: إذا كانت إحداهما ٧٠° فالأخرى ١١٠°."], [27.0, "الزوايا حول نقطة مجموعها ٣٦٠°."]],
+    html:head("٣٧","قياس الزوايا والزوايا على خط مستقيم")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"6.0\">نختار التدريج الذي يبدأ من الصفر على الضلع.</div><div class=\"callout\" dir=\"auto\" data-t=\"12.5\">نقدّر أولًا: حادة أم منفرجة، لنتجنب قراءة التدريج الخطأ.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.5\">زاويتان على خط مستقيم: إذا كانت إحداهما ٧٠° فالأخرى ١١٠°.</div><div class=\"callout\" dir=\"auto\" data-t=\"27.0\">الزوايا حول نقطة مجموعها ٣٦٠°.</div></div>"});
+
+  S.push({title:"المستقيمات المتوازية والمتعامدة", n:"٣٨", kind:'lesson', dur:29.0,
+    caps:[[0.0, "درس: المستقيمات المتوازية والمتعامدة."], [4.5, "رمز التوازي ∥ ورمز التعامد ⊥."], [10.0, "قضبان السكة الحديدية مثال على التوازي."], [15.5, "حافتا الورقة المتجاورتان متعامدتان."], [20.0, "المستقيمان المتقاطعان يلتقيان في نقطة، وقد يكونان متعامدين أو لا."]],
+    html:head("٣٨","المستقيمات المتوازية والمتعامدة")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">رمز التوازي ∥ ورمز التعامد ⊥.</div><div class=\"callout\" dir=\"auto\" data-t=\"10.0\">قضبان السكة الحديدية مثال على التوازي.</div><div class=\"callout\" dir=\"auto\" data-t=\"15.5\">حافتا الورقة المتجاورتان متعامدتان.</div><div class=\"callout\" dir=\"auto\" data-t=\"20.0\">المستقيمان المتقاطعان يلتقيان في نقطة، وقد يكونان متعامدين أو لا.</div></div>"});
+
+  S.push({title:"الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)", n:"٣٩", kind:'lesson', dur:14.5,
+    caps:[[0.0, "درس: الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)."], [6.0, "الوجه سطح مستوٍ، والحرف التقاء وجهين، والرأس التقاء الأحرف."]],
+    html:head("٣٩","الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"6.0\">الوجه سطح مستوٍ، والحرف التقاء وجهين، والرأس التقاء الأحرف.</div></div>"});
+
+  S.push({title:"الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)", n:"٤٠", kind:'lesson', dur:8,
+    caps:[[0.0, "المكعب: ٦ أوجه مربعة، ١٢ حرفًا، ٨ رؤوس."]],
+    html:head("٤٠","الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"287.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"362.0\" y=\"93.4\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"24\" font-weight=\"900\">١٢ حرفًا</text></g><g data-t=\"1.3\"><rect x=\"123.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"198.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">٨ رؤوس</text></g></svg><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">المكعب: ٦ أوجه مربعة، ١٢ حرفًا، ٨ رؤوس.</div></div>"});
+
+  S.push({title:"الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)", n:"٤١", kind:'lesson', dur:8,
+    caps:[[0.0, "الهرم الرباعي: ٥ أوجه، ٨ أحرف، ٥ رؤوس."]],
+    html:head("٤١","الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)")+"<div class=\"body\"><svg data-t=\"0.5\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><g data-t=\"0.5\"><rect x=\"369.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"444.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">٥ أوجه</text></g><g data-t=\"1.3\"><rect x=\"205.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"280.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">٨ أحرف</text></g><g data-t=\"2.1\"><rect x=\"41.0\" y=\"30\" width=\"150\" height=\"110\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--line)\" stroke-width=\"2\"/><text x=\"116.0\" y=\"96.2\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"32\" font-weight=\"900\">٥ رؤوس</text></g></svg><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">الهرم الرباعي: ٥ أوجه، ٨ أحرف، ٥ رؤوس.</div></div>"});
+
+  S.push({title:"الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)", n:"٤٢", kind:'lesson', dur:8,
+    caps:[[0.0, "الكرة ليس لها أحرف ولا رؤوس."]],
+    html:head("٤٢","الأشكال ثلاثية الأبعاد (الأوجه والأحرف والرؤوس)")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"0.0\">الكرة ليس لها أحرف ولا رؤوس.</div></div>"});
+
+  S.push({title:"شبكات المكعب والمجسمات", n:"٤٣", kind:'lesson', dur:25.5,
+    caps:[[0.0, "درس: شبكات المكعب والمجسمات."], [4.5, "شبكة المكعب ٦ مربعات متصلة."], [9.5, "للمكعب ١١ شبكة مختلفة."], [14.0, "شبكة الهرم الرباعي: مربع و٤ مثلثات."], [19.5, "شبكة الأسطوانة: دائرتان ومستطيل."]],
+    html:head("٤٣","شبكات المكعب والمجسمات")+"<div class=\"body\"><div class=\"callout\" dir=\"auto\" data-t=\"4.5\">شبكة المكعب ٦ مربعات متصلة.</div><div class=\"callout\" dir=\"auto\" data-t=\"9.5\">للمكعب ١١ شبكة مختلفة.</div><div class=\"callout\" dir=\"auto\" data-t=\"14.0\">شبكة الهرم الرباعي: مربع و٤ مثلثات.</div><div class=\"callout\" dir=\"auto\" data-t=\"19.5\">شبكة الأسطوانة: دائرتان ومستطيل.</div></div>"});
+
+  /* ---------- quiz ---------- */
+  var N=10;
+  function quiz(k,qhtml,choices,ci,lines,read,caps){
+    var qi=k-1;
+    return {title:'سؤال '+ar(k), n:'؟', kind:'quiz', dur:read+N+9, read:read, N:N, q:qi, correct:ci, caps:caps,
+      html:'<div class="sh"><span class="n">؟</span><h2>سؤال '+ar(k)+' من '+ar(15)+'</h2></div>'+
+      '<div class="body">'+
+        '<div class="qeq qt">'+qhtml+'</div>'+
+        '<div class="qrow">'+curGrid+
+          '<div class="rcol">'+
+            '<div class="timer idle"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="45"/><circle class="arc" cx="50" cy="50" r="45"/></svg><b class="num">'+ar(N)+'</b></div>'+
+            '<button class="btn" type="button" data-skip="'+(read+N)+'" data-t="'+read+'" data-u="'+(read+N)+'">اكشف الإجابة الآن</button>'+
+          '</div>'+
+          '<div class="chs" role="group" aria-label="اختر الإجابة" data-t="'+read+'">'+
+            choices.map(function(c,i){ return '<button class="ch" type="button" data-i="'+i+'">'+c+'</button>'; }).join('')+
+          '</div>'+
+        '</div>'+
+        '<div class="reveal">'+
+          '<div class="rrow" data-t="'+(read+N)+'"><span class="ans">الجواب: '+choices[ci]+'</span><span class="fb"></span></div>'+
+          lines.map(function(l,i){ return '<div class="line" data-t="'+(read+N+2+i*2)+'">'+eq(l)+'</div>'; }).join('')+
+        '</div></div>',
+      tick:function(t,root,st,sc){
+        if(!st.num){ st.num=root.querySelector('.num'); st.arc=root.querySelector('.arc'); st.timer=root.querySelector('.timer'); st.C=2*Math.PI*45; st.arc.style.strokeDasharray=st.C; st.chs=root.querySelectorAll('.ch'); st.fb=root.querySelector('.fb'); }
+        var rem=t<sc.read?sc.N:Math.max(0,sc.N-(t-sc.read));
+        var shown=t<sc.read?sc.N:Math.ceil(rem-1e-6);
+        st.num.textContent=ar(shown);
+        st.arc.style.strokeDashoffset=st.C*(1-rem/sc.N);
+        st.timer.classList.toggle('idle',t<sc.read);
+        st.timer.classList.toggle('hot',t>=sc.read&&rem>0&&rem<=3);
+        if(t>=sc.read&&shown!==st.last&&shown<=3&&st.last!==undefined&&api.playing){ api.beep(shown===0?880:600, shown===0?0.35:0.12); }
+        st.last=shown;
+        var over=t>=sc.read+sc.N, a=answers[sc.q];
+        for(var i=0;i<st.chs.length;i++){
+          var b=st.chs[i];
+          b.disabled=over;
+          b.className='ch'+(a===i&&!over?' sel':'')+(over&&i===sc.correct?' right':'')+(over&&a===i&&i!==sc.correct?' wrong':'');
+        }
+        var msg=a===undefined?'لم تختر إجابة هذه المرة':(a===sc.correct?'إجابتك صحيحة، أحسنت!':'إجابتك غير صحيحة، راجع الحل');
+        var cls=a===undefined?'none':(a===sc.correct?'ok':'bad');
+        if(st.fb.textContent!==msg){ st.fb.textContent=msg; }
+        st.fb.className='fb '+cls;
+        if(over&&!st.done){ st.done=true; if(api.playing){ api.beep(a===sc.correct?880:300,0.25); } }
+      }};
+  }
+  function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
+  curGrid='';
+
+  S.push(quiz(1,"ما قيمة الرقم ٨ في العدد ٨٢٤٬١٥٣؟",["٨٬٠٠٠", "٨٠٠٬٠٠٠", "٨٠٬٠٠٠", "٨٠٠"],1,[],8,
+    qc("السؤال الأول: ما قيمة الرقم ٨ في العدد ٨٢٤٬١٥٣؟","الجواب الصحيح هو: ٨٠٠٬٠٠٠.")));
+
+  S.push(quiz(2,"أي الأعداد أكبر؟",["٥٠٢٬٢٩٩", "٥٠٢٬٣٠٩", "٥٠٢٬٣١٠", "٤٩٩٬٩٩٩"],2,[],8,
+    qc("السؤال الثاني: أي الأعداد أكبر؟","الجواب الصحيح هو: ٥٠٢٬٣١٠.")));
+
+  S.push(quiz(3,"أي عدد أصغر؟",["٣", "٠", "−٦", "−٢"],2,[],8,
+    qc("السؤال الثالث: أي عدد أصغر؟","الجواب الصحيح هو: −٦.")));
+
+  S.push(quiz(4,"٦٣ + ؟ = ١٠٠",["٤٣", "٣٧", "٣٣", "٤٧"],1,[],8,
+    qc("السؤال الرابع: ٦٣ + ؟ = ١٠٠","الجواب الصحيح هو: ٣٧.")));
+
+  S.push(quiz(5,"٩٠ − ٣٨ =",["٦٢", "٤٨", "٥٢", "٥٨"],2,[],8,
+    qc("السؤال الخامس: ٩٠ − ٣٨ =","الجواب الصحيح هو: ٥٢.")));
+
+  S.push(quiz(6,"٥٢٣ − ٢٧٨ =",["٣٤٥", "٢٤٥", "٣٥٥", "٢٥٥"],1,[],8,
+    qc("السؤال السادس: ٥٢٣ − ٢٧٨ =","الجواب الصحيح هو: ٢٤٥.")));
+
+  S.push(quiz(7,"٧ × ٨ =",["٦٤", "٥٦", "٤٨", "٥٤"],1,[],8,
+    qc("السؤال السابع: ٧ × ٨ =","الجواب الصحيح هو: ٥٦.")));
+
+  S.push(quiz(8,"٤ × ٣٠ =",["٧٠", "١٢", "١٢٠", "١٢٠٠"],2,[],8,
+    qc("السؤال الثامن: ٤ × ٣٠ =","الجواب الصحيح هو: ١٢٠.")));
+
+  S.push(quiz(9,"١٢ × ١٣ =",["١٣٦", "١٥٦", "١٦٦", "١٤٦"],1,[],8,
+    qc("السؤال التاسع: ١٢ × ١٣ =","الجواب الصحيح هو: ١٥٦.")));
+
+  S.push(quiz(10,"١ م =",["١٠ سم", "١٠٠ سم", "١ سم", "١٠٠٠ سم"],1,[],8,
+    qc("السؤال العاشر: ١ م =","الجواب الصحيح هو: ١٠٠ سم.")));
+
+  S.push(quiz(11,"١ كجم =",["١٠٠ جم", "١٠٬٠٠٠ جم", "١٠ جم", "١٠٠٠ جم"],3,[],8,
+    qc("السؤال الحادي عشر: ١ كجم =","الجواب الصحيح هو: ١٠٠٠ جم.")));
+
+  S.push(quiz(12,"٤:٠٠ مساءً بنظام ٢٤ ساعة:",["٤٠:٠٠", "١٦:٠٠", "٠٤:٠٠", "١٤:٠٠"],1,[],8,
+    qc("السؤال الثاني عشر: ٤:٠٠ مساءً بنظام ٢٤ ساعة:","الجواب الصحيح هو: ١٦:٠٠.")));
+
+  S.push(quiz(13,"كم ضلعًا للشكل الخماسي؟",["٦", "٨", "٥", "٤"],2,[],8,
+    qc("السؤال الثالث عشر: كم ضلعًا للشكل الخماسي؟","الجواب الصحيح هو: ٥.")));
+
+  S.push(quiz(14,"زاوية قياسها ٤٥° هي زاوية:",["قائمة", "منفرجة", "حادة", "مستقيمة"],2,[],8,
+    qc("السؤال الرابع عشر: زاوية قياسها ٤٥° هي زاوية:","الجواب الصحيح هو: حادة.")));
+
+  S.push(quiz(15,"المستقيمان اللذان لا يلتقيان أبدًا:",["متوازيان", "منحنيان", "متقاطعان", "متعامدان"],0,[],8,
+    qc("السؤال الخامس عشر: المستقيمان اللذان لا يلتقيان أبدًا:","الجواب الصحيح هو: متوازيان.")));
+
+  /* ---------- credits ---------- */
+  S.push({title:'اختبر نفسك', n:'★', kind:'end', dur:14,
+    caps:[[0,"انتهى الملخص! جرّب الاختبار لتتأكد من فهمك."],[7,"أحسنت! وراجع أي درس تحتاجه من صفحته."]],
+    html:head('★','اختبر نفسك')+'<div class="body"><div class="lvls" data-t="0">'+
+      '<a class="lvl" href="index.html#/exams/g5/1/math"><span class="st">★</span><span>اختبارات المادة</span></a>'+
+      '<a class="lvl" href="index.html#/summaries/g5/1/math"><span class="st">☰</span><span>الملخصات</span></a></div>'+
+      '<button class="btn" type="button" data-replay data-t="9">أعد الملخص من البداية</button></div>'});
+
+  /* ---------- engine ---------- */
+  var $=function(s){ return document.querySelector(s); };
+  var stage=$('#stage'), startEl=$('#start'), capEl=$('#caption'), barEl=$('#bar'), chapEl=$('#chap'), timeEl=$('#time');
+  var playBtn=$('#play'), prevBtn=$('#prev'), nextBtn=$('#next'), sndBtn=$('#snd'), sndLab=$('#sndlab'), sndNote=$('#sndnote');
+  var api={playing:false, beep:function(){}};
+  var total=0, roots=[], states=[], fills=[];
+  S.forEach(function(sc,i){
+    sc.off=total; total+=sc.dur;
+    var el=document.createElement('section'); el.className='scene '+sc.kind; el.innerHTML=sc.html; el.hidden=true;
+    stage.insertBefore(el,startEl); roots.push(el); states.push({});
+    var b=document.createElement('button'); b.type='button'; b.className='seg'+(sc.kind==='quiz'?' q':''); b.style.setProperty('--d',sc.dur);
+    b.title=sc.title; b.setAttribute('aria-label','انتقل إلى: '+sc.title);
+    var f=document.createElement('span'); f.className='fill'; b.appendChild(f);
+    b.addEventListener('click',function(){ if(!started){ begin(); } seek(sc.off+0.01); });
+    barEl.appendChild(b); fills.push(f);
+  });
+
+  var T=0, cur=-1, capIdx=-1, last=0, sound=true, started=false;
+  var actx=null, voice=null, vOK=null;
+
+  function ensureAudio(){ try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==='suspended') actx.resume(); if(window.NARR) NARR.ctx(actx); }catch(e){} }
+  api.beep=function(f,d){
+    if(!sound||!actx) return;
+    try{
+      var o=actx.createOscillator(), g=actx.createGain(), n=actx.currentTime;
+      o.type='sine'; o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,n); g.gain.exponentialRampToValueAtTime(0.18,n+0.01); g.gain.exponentialRampToValueAtTime(0.0001,n+d);
+      o.connect(g); g.connect(actx.destination); o.start(n); o.stop(n+d+0.02);
+    }catch(e){}
+  };
+  function loadVoices(){
+    try{
+      var v=window.speechSynthesis.getVoices(); if(!v||!v.length) return;
+      var a=v.filter(function(x){ return /^ar/i.test(x.lang); });
+      vOK=a.length>0; voice=a[0]||null; sndNote.hidden=vOK!==false||!!(window.NARR&&NARR.has);
+    }catch(e){}
+  }
+  try{ if('speechSynthesis' in window){ loadVoices(); window.speechSynthesis.addEventListener('voiceschanged',loadVoices); } }catch(e){}
+  function speak(text,si,ci,off,slot){
+    if(sound&&si!==undefined&&window.NARR&&NARR.play(si,ci,off||0,text,slot)){ try{ window.speechSynthesis.cancel(); }catch(e){} return; }
+    if(!sound||vOK===false||!('speechSynthesis' in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u=new SpeechSynthesisUtterance(text); u.lang=voice?voice.lang:'ar-SA'; if(voice) u.voice=voice; u.rate=0.95;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  function hush(){ try{ if(window.NARR) NARR.stop(); window.speechSynthesis.cancel(); }catch(e){} }
+
+  function where(x){
+    for(var k=0;k<S.length;k++){ if(x<S[k].off+S[k].dur) return [k, x-S[k].off]; }
+    return [S.length-1, S[S.length-1].dur];
+  }
+  function fmt(s){ s=Math.floor(s); var r=s%60; return ar(Math.floor(s/60))+':'+ar(r<10?'0'+r:r); }
+
+  var ICON={
+    play:'<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+    pause:'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+    replay:'<svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>'
+  };
+  function playUI(){
+    var ended=T>=total-0.05;
+    playBtn.innerHTML=ended?ICON.replay:(api.playing?ICON.pause:ICON.play);
+    playBtn.setAttribute('aria-label',ended?'إعادة الدرس':(api.playing?'إيقاف مؤقت':'تشغيل'));
+  }
+
+  function render(){
+    var w=where(T), i=w[0], t=w[1], sc=S[i];
+    if(i!==cur){
+      roots.forEach(function(r,k){ r.hidden=(k!==i); });
+      cur=i; states[i]={}; capIdx=-1;
+    }
+    var root=roots[i];
+    root.querySelectorAll('[data-t]').forEach(function(el){
+      var a=parseFloat(el.getAttribute('data-t')), u=el.getAttribute('data-u');
+      el.classList.toggle('on',t>=a&&(u===null||t<parseFloat(u)));
+    });
+    if(sc.tick) sc.tick(t,root,states[i],sc);
+    var ci=0; for(var c=0;c<sc.caps.length;c++){ if(sc.caps[c][0]<=t) ci=c; }
+    if(ci!==capIdx){
+      capIdx=ci; capEl.textContent=sc.caps[ci][1];
+      if(api.playing) speak(sc.caps[ci][1],i,ci,t-sc.caps[ci][0],(ci+1<sc.caps.length?sc.caps[ci+1][0]:sc.dur)-sc.caps[ci][0]);
+    }
+    fills.forEach(function(f,k){ f.style.transform='scaleX('+(k<i?1:k>i?0:Math.min(1,t/sc.dur))+')'; });
+    chapEl.textContent='المشهد '+ar(i+1)+' من '+ar(S.length)+' · '+sc.title;
+    timeEl.textContent=fmt(T)+' / '+fmt(total);
+  }
+
+  function setPlaying(p){
+    api.playing=p;
+    if(p){ ensureAudio(); last=performance.now(); capIdx=-1; } else { hush(); }
+    playUI(); render();
+  }
+  function seek(x){ T=Math.max(0,Math.min(total,x)); capIdx=-1; cur=-1; states=S.map(function(){return {};}); playUI(); render(); }
+  function begin(){ if(!started){ started=true; startEl.hidden=true; } if(T>=total-0.05) T=0; setPlaying(true); }
+
+  $('#bigplay').addEventListener('click',begin);
+  playBtn.addEventListener('click',function(){
+    if(!started||T>=total-0.05){ begin(); return; }
+    setPlaying(!api.playing);
+  });
+  nextBtn.addEventListener('click',function(){ if(!started){ begin(); } var i=where(T)[0]; seek(i+1<S.length?S[i+1].off+0.01:total); });
+  prevBtn.addEventListener('click',function(){ var w=where(T); seek(w[1]>2?S[w[0]].off+0.01:S[Math.max(0,w[0]-1)].off+0.01); });
+  sndBtn.addEventListener('click',function(){
+    sound=!sound; sndBtn.setAttribute('aria-pressed',String(sound)); sndLab.textContent=sound?'الصوت: يعمل':'الصوت: متوقف';
+    if(!sound) hush(); else if(api.playing){ ensureAudio(); capIdx=-1; render(); }
+  });
+  stage.addEventListener('click',function(e){
+    var c=e.target.closest('.ch');
+    if(c){
+      var w=where(T), sc=S[w[0]];
+      if(sc.kind==='quiz'&&api.playing&&w[1]>=sc.read&&w[1]<sc.read+sc.N){ answers[sc.q]=+c.getAttribute('data-i'); api.beep(660,0.1); render(); }
+      return;
+    }
+    var s=e.target.closest('[data-skip]'); if(s){ seek(S[cur].off+parseFloat(s.getAttribute('data-skip'))+0.01); return; }
+    if(e.target.closest('[data-replay]')){ answers.length=0; T=0; started=true; startEl.hidden=true; cur=-1; states=S.map(function(){return {};}); setPlaying(true); }
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.target.closest&&e.target.closest('button')) return;
+    if(e.key===' '){ e.preventDefault(); playBtn.click(); }
+    else if(e.key==='ArrowLeft'){ nextBtn.click(); } else if(e.key==='ArrowRight'){ prevBtn.click(); }
+  });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden&&api.playing) setPlaying(false); });
+
+  function loop(now){
+    if(api.playing){
+      var dt=Math.min(0.1,(now-last)/1000); last=now;
+      if(sound&&window.NARR&&NARR.left()>0.05){ var w0=where(T), s0=S[w0[0]], t0=Math.max(0,w0[1]), nb=s0.dur; for(var c0=0;c0<s0.caps.length;c0++){ if(s0.caps[c0][0]>t0+1e-6){ nb=s0.caps[c0][0]; break; } } if(t0+dt>nb-0.02) dt=Math.max(0,nb-0.02-t0); }
+      T+=dt;
+      if(T>=total){ T=total; api.playing=false; hush(); playUI(); }
+      render();
+    }
+    requestAnimationFrame(loop);
+  }
+  // Once the recorded voice has loaded, give each caption the time its recording needs
+  // (quiz scenes keep their timer), so the video keeps moving instead of waiting for the voice.
+  function fit(){
+    var w=where(T), wi=w[0], nt=w[1];
+    total=0;
+    S.forEach(function(sc,i){
+      if(sc.kind!=='quiz'&&!sc.fit){
+        sc.fit=true;
+        var b=sc.caps.map(function(c){ return c[0]; }), add=[], E=0;
+        for(var c=0;c<b.length;c++){ add.push(E); E+=NARR.extra(i,c,sc.caps[c][1],(c+1<b.length?b[c+1]:sc.dur)-b[c]); }
+        if(E>0){
+          var map=function(v){ if(v<b[0]) return v; if(v>=sc.dur) return v+E; var k=0; while(k+1<b.length&&b[k+1]<=v) k++; return v+add[k]; };
+          if(i===wi) nt=map(nt);
+          roots[i].querySelectorAll('[data-t],[data-u]').forEach(function(el){
+            ['data-t','data-u'].forEach(function(a){ var v=el.getAttribute(a); if(v!==null&&v!==''&&isFinite(v)) el.setAttribute(a,String(map(parseFloat(v)))); });
+          });
+          sc.caps.forEach(function(c,k){ c[0]+=add[k]; });
+          sc.dur+=E;
+          fills[i].parentNode.style.setProperty('--d',sc.dur);
+        }
+      }
+      sc.off=total; total+=sc.dur;
+    });
+    T=Math.min(total,S[wi].off+nt); playUI(); render();
+  }
+  if(window.NARR&&NARR.onready&&NARR.extra) NARR.onready(fit);
+  playUI(); render(); requestAnimationFrame(loop);
+})();
+</script>
+
+</body></html>
