@@ -599,7 +599,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       if (uu && hasLv(uu) && !SETTINGS.hideDiff) extra.push(`<a class="u-li" href="#/diff/unit/${esc(uu.id)}"><span class="sq" style="background:#ffd3de;color:#5a1030">${sv("bars")}</span><span class="tx"><b>أنشطة نهاية الوحدة</b><small>${esc(lvNames(uu))}</small></span><span class="chev">‹</span></a>`);
       extra.push(`<a class="u-li" href="#/summary/${esc(g)}/${t}/${esc(s)}/${u.n}"><span class="sq" style="background:#d7f5e4;color:#0b3a22">${sv("openbook")}</span><span class="tx"><b>ملخص الوحدة والخريطة الذهنية</b></span><span class="chev">‹</span></a>`);
       return `<details class="u-unit"${isCur || (!cur && k === 0) ? " open" : ""}><summary>
-        <span class="no${all ? " ok" : isCur ? " on" : ""}">${all ? sv("check") : ar(u.n || k + 1)}</span>
+        <span class="no${all ? " ok" : isCur ? " on" : ""}">${all ? sv("check") : u.n >= 100 ? "+" : ar(u.n || k + 1)}</span>
         <span class="tx"><b>${esc(u.title)}</b>${opened ? `<span class="u-meter" style="height:5px"><i style="width:${Math.round(100 * opened / u.lessons.length)}%"></i></span>` : ""}<small>${lessonsWord(u.lessons.length)}${done ? " · خلصت " + ar(done) : opened ? " · فتحت " + ar(opened) : ""}</small></span>
         <span class="ar" aria-hidden="true">⌄</span></summary><div class="in">${rows}${extra.join("")}</div></details>`;
     }).join("");
