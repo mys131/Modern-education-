@@ -64,6 +64,7 @@ def sitemap():
                 pages.add(p)
     pages = sorted(p for p in pages if glob.glob(p))
     extra = ['lessons.html'] if glob.glob('lessons.html') else []
+    pages += sorted(glob.glob('summary-g*.html'))  # summary videos
     urls = [SITE] + [SITE + p for p in extra + pages]
     body = ''.join(f'  <url><loc>{html.escape(u)}</loc></url>\n' for u in urls)
     open('sitemap.xml', 'w', encoding='utf-8').write(
