@@ -27,6 +27,7 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-arabic-t2-u8-grammar-review.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-arabic-word-joining.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-archaeology-space.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-arrays-and-loops.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-atmospheric-gases.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-atomic-structure.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-atoms-and-molecules.html</loc></url>
@@ -54,6 +55,9 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-chemical-pollution-burning-waste.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-circle-circumference-area.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-clever-doctor.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-cloud-computing-services.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-cloud-security.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-cloud-storage.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-combined-transformations.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-conduction.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-congruence.html</loc></url>
@@ -82,6 +86,7 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-electrical-resistance.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-electricity-and-energy.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-electron-arrangement.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-electronic-forms.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-energy-calculations.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-energy-change-applications.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-energy-changes-in-reactions.html</loc></url>
@@ -97,6 +102,7 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-exponential-applications.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-exponential-graphs.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-exponential-growth-decay.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-expressions-and-conditions.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-factorising-expressions.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-factors-affecting-rate.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-fats.html</loc></url>
@@ -1397,6 +1403,19 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-develop-my-talent.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eco-friendly-decisions.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-elect-my-representative.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-all-about-jobs.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-along-the-wadi.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-describing-holidays.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-describing-places.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-history-of-oman.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-hobbies.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-lets-celebrate.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-new-neighbours.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-new-school.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-our-town.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-picnic-time.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-science-health.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-eng-sizes-shapes.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-english-e-u1-l1.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-english-e-u1-l2.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g4-english-e-u1-l3.html</loc></url>
@@ -3040,6 +3059,28 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g8-social-water-resources-oman.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g8-social-water-sources.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g8-social-water-uses.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u0-articles-past.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u0-comparatives.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u0-reading.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u0-vocab-writing.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-frequency.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-listening-speaking.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-present-tenses.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-reading.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-vocabulary.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u1-writing.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-ing-form.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-listening-speaking.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-past-tenses.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-reading.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-vocabulary.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u2-writing.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-advice-suggestions.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-future-forms.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-listening-speaking.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-reading.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-vocabulary.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-eng-u3-writing.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-english-en-1-1.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-english-en-1-2.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-g9-english-en-1-3.html</loc></url>
@@ -3171,6 +3212,8 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-integrity-and-honesty.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-intellectual-security.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-intensive-participles.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-intro-to-cloud-computing.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-intro-to-programming.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-investigating-photosynthesis.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-ism-al-fail.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-ism-al-mafool.html</loc></url>
@@ -3209,8 +3252,13 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-national-day-speech-16.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-oaths-in-islam.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-obesity-and-malnutrition.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-oman-global-world.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-oman-islamic-world.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-oman-jewel.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-omani-civilization-east-africa.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-omani-etiquette-and-character.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-omani-relations-east-africa.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-omanis-in-east-africa.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-omanis-islam-in-india.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-one-hand-cannot-clap.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-operations-on-fractions.html</loc></url>
@@ -3227,10 +3275,15 @@
   <url><loc>https://mys131.github.io/Modern-education-/lesson-place-time-tool-nouns.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-plant-hormones.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-plant-transport-system.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-population-data-sources.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-population-growth-and-density.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-population-pyramid.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-population-structure.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-power.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-powers-and-roots.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-prime-numbers.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-products-of-photosynthesis.html</loc></url>
+  <url><loc>https://mys131.github.io/Modern-education-/lesson-programming-modules.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-prophetic-gathering.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-prophetic-household.html</loc></url>
   <url><loc>https://mys131.github.io/Modern-education-/lesson-proportion.html</loc></url>
