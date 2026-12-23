@@ -27,6 +27,7 @@ STEMS = {
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stems.txt'), encoding='utf8') as _f:
     for _w in _f.read().split():
         STEMS.setdefault(re.sub('[%s]' % M, '', _w), _w)
+ORDERS = {bare_: w for w in 'أَكْمِلْ رَتِّبْ مَثِّلْ اِسْتَخْدِمْ اِخْتَرْ صَنِّفْ قَارِنْ لَوِّنْ حَدِّدْ'.split() for bare_ in [re.sub('[%s]' % M, '', w)]}
 PREFIX = ('وال', 'فال', 'بال', 'كال', 'ولل', 'ال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك')
 SHORT = 'ًٌٍَُِْ'
 _model = _old = _known = None
@@ -133,8 +134,8 @@ LETTERS = re.compile('المد|حرف|حروف|الواو|الهمزة|تنوي�
 WRITING = re.compile('جملة|كلم|كتاب|نكتب|نرتب|النص|اسمية|فعلية|قراءة|فقرة')
 CORN = re.compile('محصول|محاصيل|زراع|قمح|حبوب|أرز|بذور')
 LATIN_NEXT = {'', 'يساوي', 'زائد', 'ناقص', 'على', 'في', 'أس', 'تربيع', 'تكعيب', 'أكبر', 'أصغر', 'واحد', 'اثنين', 'ثلاثة'}
-FORMULA = re.compile('يساوي|زائد|ناقص|سالب|تربيع|تكعيب|(?<![%s])أس(?![%s])' % (AR, AR))
-LETTER_WORDS = {re.sub('[%s]' % M, '', x): x for x in 'بَاءْ جِيمْ دَالْ هَاءْ سِينْ صَادْ عَيْنْ لَامْ مِيمْ نُونْ كَافْ قَافْ رَاءْ'.split()}
+FORMULA = re.compile('[%s] - [%s]|يساوي|زائد|ناقص|سالب|تربيع|تكعيب|(?<![%s])أس(?![%s])' % (AR, AR, AR, AR))
+LETTER_WORDS = {re.sub('[%s]' % M, '', x): x for x in 'بَاءْ تَاءْ ثَاءْ جِيمْ حَاءْ خَاءْ دَالْ ذَالْ رَاءْ زَايْ سِينْ شِينْ صَادْ ضَادْ طَاءْ ظَاءْ عَيْنْ غَيْنْ فَاءْ قَافْ كَافْ لَامْ مِيمْ نُونْ هَاءْ وَاوْ يَاءْ'.split()}
 CRAFTS = re.compile('يدوي|حرفة|تقليدي|صناعة|حرفي')
 
 
@@ -215,11 +216,14 @@ def _sentence(s):
         out[0] = out[0][:-1] + 'ُ'  # the sentence starts with its subject
     if out[0].endswith('ٍ') and out[0][0] not in 'بلك' and not _by_hand(words[0]):
         out[0] = out[0][:-1] + 'ٌ'
-    if bare(words[0]) == 'أكمل':
-        out[0] = 'أَكْمِلْ'
+    if bare(words[0]) in ORDERS and (words[0] != 'مثل') and len(words) > 1:
+        out[0] = ORDERS[bare(words[0])]
     if bare(words[0]) == 'أي' and '؟' in s and len(out) > 1:
         out[0] = 'أَيُّ'
-        out[1] = re.sub('[ًٌٍَُِْ]*$', 'ٍ', out[1])
+        if bare(out[1]).startswith('ال'):
+            out[1] = re.sub('[ًٌٍَُِْ]+$', '', out[1]) + ('' if bare(out[1])[-1] in 'اىين' else 'ِ')
+        elif bare(out[1]) not in ('مما', 'من', 'منها', 'منهما', 'هذه', 'هذا', 'هذين', 'هاتين') and bare(out[1])[-1] not in 'اى':
+            out[1] = re.sub('[ًٌٍَُِْ]+$', '', out[1]) + 'ٍ'
     for i in range(len(out) - 1):
         if bare(out[i + 1]).startswith('ال'):
             if bare(out[i]) == 'من' and out[i].startswith('مِ'):
@@ -278,6 +282,8 @@ def letters(t):
     def one(m):
         if m.group(1) == 'ى' and not re.search('مقصور|ياء', bare(t[:m.start()])):
             return 'أَلِفْ مَقْصُورَة'
+        if m.group(1) == 'ة' and '- ' in t[:m.start()][-3:]:
+            return 'تَاءْ مَرْبُوطَة'
         if m.group(1) in 'ةى':
             return ''
         if m.group(1) in _PREP and re.match(r'\s+(?!أو |و |زائد |ثم )[^\s،.:؛؟!]', t[m.end():]) or m.group(1) == 'و' and m.end() < len(t):
