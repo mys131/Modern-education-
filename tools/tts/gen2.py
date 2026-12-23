@@ -203,6 +203,7 @@ def main():
         global DIAC
         DIAC = True
         voices['ar'].use_tashkeel = False
+        gen.MIN_SCALE = 1.0  # natural speed: the player waits for long clips
     with open(a.log, 'w', encoding='utf8') as log:
         for p in a.pages:
             print(p, json.dumps(make_page(voices, p, a.out, log)))

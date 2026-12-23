@@ -6,6 +6,7 @@ Piper's own diacritizer makes many mistakes (it reads عُمان as عَمّان
 - STEMS corrects words CATT gets wrong, keeping the case ending it chose;
 - the last word of a sentence loses its short ending, the way people read aloud.
 """
+import os
 import re
 
 M = '\u064b-\u0652\u0670'
@@ -17,7 +18,7 @@ STEMS = {
     'عمان': 'عُمَان', 'قطاع': 'قِطَاع', 'بنية': 'بُنْيَة', 'عينة': 'عَيِّنَة', 'هرم': 'هَرَم', 'مساحة': 'مِسَاحَة',
     'عمالة': 'عَمَالَة', 'مناخ': 'مُنَاخ', 'تعداد': 'تَعْدَاد', 'سجلات': 'سِجِلَّات', 'ضيق': 'ضَيِّق', 'خدمات': 'خِدْمَات',
     'عمرية': 'عُمْرِيَّة', 'طوال': 'طَوَال', 'ممثل': 'مُمَثِّل', 'إلكترونيا': 'إِلِكْتُرُونِيًّا', 'أولي': 'أَوَّلِيّ', 'ثانوي': 'ثَانَوِيّ',
-    'يساوي': 'يُسَاوِي', 'زائد': 'زَائِدْ', 'ناقص': 'نَاقِصْ', 'سن': 'سِنّ', 'عد': 'عَدّ', 'نزول': 'نُزُول', 'صفر': 'صِفْر', 'عشرية': 'عَشْرِيَّة', 'عشري': 'عَشْرِيّ', 'دقات': 'دَقَّات', 'أذين': 'أُذَيْن', 'بطين': 'بُطَيْن',
+    'يساوي': 'يُسَاوِي', 'زائد': 'زَائِدْ', 'ناقص': 'نَاقِصْ', 'سن': 'سِنّ', 'نزول': 'نُزُول', 'صفر': 'صِفْر', 'عشرية': 'عَشْرِيَّة', 'عشري': 'عَشْرِيّ', 'دقات': 'دَقَّات', 'أذين': 'أُذَيْن', 'بطين': 'بُطَيْن',
     'كليتين': 'كُلْيَتَيْنِ', 'كليتان': 'كُلْيَتَانِ', 'رئتان': 'رِئَتَانِ', 'رئتين': 'رِئَتَيْنِ', 'يضخ': 'يَضُخّ', 'تعين': 'تُعِين',
     'يدرس': 'يَدْرُس', 'تدرس': 'تَدْرُس', 'ندرس': 'نَدْرُس', 'يحصل': 'يَحْصُل', 'تحصل': 'تَحْصُل', 'نحصل': 'نَحْصُل', 'مسن': 'مُسِنّ', 'مئة': 'مِئَة', 'مئتين': 'مِئَتَيْنِ', 'نسمة': 'نَسَمَة',
 }
@@ -37,7 +38,7 @@ def _split(w):
 
 def _fix(w):
     b = bare(w)
-    cut = 0 if b in STEMS else next((len(p) for p in PREFIX if b.startswith(p) and b[len(p):] in STEMS), None)
+    cut = 0 if b in STEMS else next((len(p) for p in PREFIX if b.startswith(p) and b[len(p):] in STEMS and (len(p) > 1 or len(b) > 4)), None)
     if cut is None:
         return w
     old, new = _split(w), _split(STEMS[b[cut:]])
@@ -150,6 +151,46 @@ def agree(t):
     return re.sub(r'مئتين(?= (?:%s)(?![%s]))' % (_UNITS, AR), 'مِئَتَيْ', t)
 
 
+def _hand():
+    """tashkeel.tsv: text as gen2.segments gives it <tab> the same text marked by hand."""
+    out = {}
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tashkeel.tsv')
+    if os.path.exists(p):
+        for line in open(p, encoding='utf8'):
+            if '\t' in line:
+                a, b = line.rstrip('\n').split('\t')
+                out[a] = b
+    return out
+
+
+HAND = _hand()
+DAGGER = [('هَذ', 'هَاذ'), ('ذَلِك', 'ذَالِك'), ('لَكِن', 'لَاكِن'), ('هَؤُلَ', 'هَاؤُلَ'), ('أُولَئ', 'أُلَائ'), ('إِلَه', 'إِلَاه'),
+          ('الرَّحْمَن', 'الرَّحْمَان'), ('اللَّه', 'اللَّاه'), ('لِلَّه', 'لِلَّاه')]
+SUN = 'تثدذرزسشصضطظلن'
+
+
+def say(t):
+    """Spelling that makes espeak (inside Piper) produce the right sounds; checked on its phonemes."""
+    t = re.sub('([ًٌٍَُِْ])ّ', 'ّ\\1', t)          # shadda first, or the vowel after it is lost
+    for a, b in DAGGER:                                   # written without their long aa
+        a, b = (re.sub('([ًٌٍَُِْ])ّ', 'ّ\\1', x) for x in (a, b))
+        t = t.replace(a, b)
+    t = re.sub('ة[َُِْ]?(?=\\s*(?:[.،:؛!؟]|$))', 'هْ', t)     # صحيحة at a stop ends in h, not t
+    t = re.sub('الِا(?=[%s])' % AR, 'الِ', t)              # الاقتصاد
+    t = re.sub('لِلِا(?=[%s])' % AR, 'لِلِ', t)
+    t = re.sub('(?<![%s%s])((?:[وف]َ)?)بِال(?:ْ)?(?=[%s]ّ)' % (AR, M, SUN), '\\1بِ', t)
+    t = re.sub('(?<![%s%s])((?:[وف]َ)?)بِالْ?' % (AR, M), '\\1بِلْ', t)
+    # after a word that ends in a vowel the alif of ال is silent
+    t = re.sub('(?<=[َُِاىيو]) الْ?(?=[%s]ّ)' % SUN, ' ', t)
+    t = re.sub('(?<=[َُِاىيو]) الْ?(?=[%s])' % AR, ' لْ', t)
+    t = re.sub(' لْ(?=[%s]ّ)' % SUN, ' ', t)
+    t = re.sub('(?<=[َُِاىيو]) ال(?=[ِّ])', ' ل', t)           # الذي، الاقتصاد
+    t = re.sub('(?<=[َُِاىيو]) ا(?=[%s]ْ)' % AR, ' ', t)     # عمان اعتمد
+    return t
+
+
 def diacritize(text):
+    if text in HAND:
+        return say(HAND[text])
     text = agree(text)
-    return ''.join(_sentence(p) for p in re.split('(?<=[.؟!:])', text))
+    return say(''.join(_sentence(p) for p in re.split('(?<=[.؟!:])', text)))
