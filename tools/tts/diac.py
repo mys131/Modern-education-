@@ -27,9 +27,9 @@ STEMS = {
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stems.txt'), encoding='utf8') as _f:
     for _w in _f.read().split():
         STEMS.setdefault(re.sub('[%s]' % M, '', _w), _w)
-ORDERS = {bare_: w for w in 'أَكْمِلْ رَتِّبْ مَثِّلْ اِسْتَخْدِمْ اِخْتَرْ صَنِّفْ قَارِنْ حَدِّدْ'.split() for bare_ in [re.sub('[%s]' % M, '', w)]}
+ORDERS = {bare_: w for w in 'أَكْمِلْ رَتِّبْ مَثِّلْ اِسْتَخْدِمْ اِخْتَرْ صَنِّفْ قَارِنْ حَدِّدْ صَمِّمْ كَرِّرْ اِسْتَخْرِجْ جَرِّبْ اُحْسُبْ اِخْتَبِرْ عَلِّلْ فَسِّرْ اِحْذِفْ رَاجِعْ بَرْمِجْ أَعْرِبْ لَخِّصْ'.split() for bare_ in [re.sub('[%s]' % M, '', w)]}
 # after these a sentence such as استخدم الناس tells what happened, it is not an order
-SUBJECT = re.compile('(الناس|الإنسان|العمانيون|العرب|القدماء|الأجداد|المسلمون|المزارعون|العلماء|الكاتب|الشاعر|الطلاب|الطالب|المعلم|سالم|أحمد|علي|خالد|فلج|اللبان|الملاحون|المؤمنين|ال[%s]+ون)(?![%s])' % (AR, AR))
+SUBJECT = re.compile('(الناس|الإنسان|العمانيون|العرب|القدماء|الأجداد|المسلمون|المزارعون|العلماء|الكاتب|الشاعر|الطلاب|الطالب|المعلم|سالم|أحمد|علي|خالد|فلج|المهندس|المهندسون|الطبيب|المريض|الباحث|الباحثون|العالم|الإمام|النبي|الرسول|المفسرون|اللبان|الملاحون|المؤمنين|ال[%s]+ون)(?![%s])' % (AR, AR))
 PREFIX = ('وال', 'فال', 'بال', 'كال', 'ولل', 'ال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك')
 SHORT = 'ًٌٍَُِْ'
 _model = _old = _known = None
@@ -138,6 +138,7 @@ CORN = re.compile('محصول|محاصيل|زراع|قمح|حبوب|أرز|بذ�
 LATIN_NEXT = {'', 'يساوي', 'زائد', 'ناقص', 'على', 'في', 'أس', 'تربيع', 'تكعيب', 'أكبر', 'أصغر', 'واحد', 'اثنين', 'ثلاثة'}
 FORMULA = re.compile('[%s] - [%s]|يساوي|زائد|ناقص|سالب|تربيع|تكعيب|(?<![%s])أس(?![%s])' % (AR, AR, AR, AR))
 LETTER_WORDS = {re.sub('[%s]' % M, '', x): x for x in 'بَاءْ تَاءْ ثَاءْ جِيمْ حَاءْ خَاءْ دَالْ ذَالْ رَاءْ زَايْ سِينْ شِينْ صَادْ ضَادْ طَاءْ ظَاءْ عَيْنْ غَيْنْ فَاءْ قَافْ كَافْ لَامْ مِيمْ نُونْ هَاءْ وَاوْ يَاءْ'.split()}
+LETTER_SOUNDS = {re.sub('[%s]' % M, '', w): w for w in 'سِي بِي دِي جِي تِي بِي إِيهْ إِي آيْ إِفْ إِلْ إِمْ إِنْ إِسْ إِتْشْ كِيهْ كِيُو يُو وَايْ زِدْ آرْ'.split()}
 CRAFTS = re.compile('يدوي|حرفة|تقليدي|صناعة|حرفي')
 
 
@@ -150,6 +151,7 @@ def _context(res, s):
         nxt = b[i + 1] if i + 1 < len(b) else ''
         end = ''.join(c for c in r[len(r.rstrip(SHORT + 'ّ')):] if c in SHORT)
         core = re.sub('^(?:[وفبك]?ال|لل)', '', x)
+        core = re.sub('^[وفبل](?=(?:علم|سلطة|ثمن|سنة)$)', '', core)
         cut = len(re.findall('[%s]' % AR, x)) - len(core)
         head = ''.join(a + m for a, m in _split(r)[:cut])
         new = None
@@ -179,6 +181,25 @@ def _context(res, s):
             r = 'نَحُلُّ'
         elif core == 'سنة' and re.search('فصول|تقويم|شهر|شهور|أشهر|يوم|ميلاد|أرض|عمر', t) and not re.search('نبوي|قرآن|رسول', t):
             r = head + ('سَّنَة' if cut and x[cut - 1] == 'ل' and cut > 1 else 'سَنَة') + end
+        elif core == 'علم' and (re.search('نقر|نقف له|ألوان|سارية|يرفرف|رفع|نرفع', t) or nxt.startswith(('العماني', 'عمان', 'الوطن', 'بلاد', 'الأخضر'))) \
+                and not re.search('علماء|طلب|نور|الجهل|البحث', t):  # the flag, not science
+            r = head + (x[cut] + 'َ' if not (cut and x[cut - 1] == 'ل' and cut > 1) else 'عَ') + 'لَم' + end
+        elif core == 'سلطة' and re.search('خضر|خضار|فواكه|ليمون|دجاج|أرز|مخلوط|مخاليط|مركب|طبق|وجبة|زيت|طعام|ملح', t):
+            r = head + ('سَّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'سَ') + 'لَطَة' + end
+        elif core == 'ثمن' and re.search('خمس|سدس|سبع|ربع|ثلث|كسور|أثمان|البسط', t) and not re.search('سعر|ريال|بيسة|شراء|اشتر|سلعة|كيلو', t):
+            r = head + ('ثُّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'ثُ') + 'مُن' + end
+        elif core == 'ثمن' and re.search('سعر|ريال|بيسة|شراء|اشتر|سلعة|كيلو', t):
+            r = head + ('ثَّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'ثَ') + 'مَن' + end
+        elif x in ('نسبح', 'أسبح') and re.search('مسبح|بحر|شاطئ|ماء', t):
+            r = x[0] + 'َسْبَح'
+        elif x in ('للبنات', 'وللبنات') and re.search('برنامج|البرمجة|سكراتش|اللبن', t):
+            r = ('وَ' if x[0] == 'و' else '') + 'لِلَّبِنَات'
+        elif x in ('المناسبة', 'المقابلة') and i and re.match('ال|ول?ل?ال|بال|لل', b[i - 1]) and b[i - 1] not in ('الأعياد',):
+            r = r.replace('نَاسَبَ', 'نَاسِبَ').replace('قَابَلَ', 'قَابِلَ')  # an adjective: الكلمة المناسبة
+        elif x == 'الصديق':
+            r = ('الصِّدِّيق' if i and b[i - 1] == 'بكر' else 'الصَّدِيق') + end
+        elif x == 'جزر' and nxt == 'الديمانيات':
+            r = 'جُزُرِ'
         elif x == 'أو' and nxt in ('قصيرة', 'طويلة'):
             r = 'أُو'  # the sound of the vowel, not the word "or"
         elif x == 'أشر' and nxt == 'إلى':
@@ -196,6 +217,14 @@ def _context(res, s):
             r = head + (new[0] + 'ّ' + new[1:] if cut and x[cut - 1] == 'ل' and cut > 1 else new) + end
         elif core == 'نسب' and cut and re.search('مئوي|نسبة|كسور|تناسب|عشري', t):
             r = head + 'نِّسَب' + end
+        elif x == 'أو' and i and b[i - 1] in ('سي', 'إتش', 'إن', 'إس', 'بي', 'إيه', 'آر', 'إم') + (('اثنين',) if i > 1 and b[i - 2] in LETTER_SOUNDS else ()) and nxt in ('اثنين', 'ثلاثة', 'أربعة', 'ستة', 'زائد', 'خمسة', 'سالب', 'إتش', 'يساوي'):
+            r = 'أُو'  # the letter O of a formula: CO2, SO3
+        elif x in LETTER_SOUNDS and (r[-1] in 'ًٌٍّ' or r[-2:-1] == 'ّ') and x != 'أي':
+            r = LETTER_SOUNDS[x]
+        elif x == 'أحد' and nxt == 'عشر':
+            r = 'أَحَدَ'
+        elif x == 'عشر' and i and b[i - 1] in ('أحد', 'اثنا', 'اثني', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'):
+            r = 'عَشَرَ'
         elif x == 'أحد' and re.search('غزوة|جبل|معركة', t):
             r = 'أُحُد' + end
         elif x == 'وأخبر':
@@ -296,6 +325,10 @@ def letters(t):
     t = re.sub(r'(?<=[%s%s]) بـ(?=\s*:\s*$)' % (AR, M), ' بِ', t)  # نختم الصلاة بـ:
     t = re.sub('(?<![%s%s])[%s]+' % (AR, M, M), '', t.replace('ـ', ''))
     t = re.sub('(?<![%s%s])الْ(?![%s%s])' % (AR, M, AR, M), 'أَلْ', t)
+
+    if bare(t).strip(' .') == 'ة':
+        return 'تَاءْ مَرْبُوطَة.'
+    t = re.sub('(راء|سين|باء|لام|ميم|نون|فاء|قاف|دال|تاء|ياء|حاء|عين|كاف|شين|جيم) ة(?=[ .،؟]|$)', r'\1 تَاءْ مَرْبُوطَة', t)
 
     def one(m):
         if m.group(1) == 'ى' and not re.search('مقصور|ياء', bare(t[:m.start()])):
