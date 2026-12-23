@@ -28,6 +28,7 @@ import normalize  # noqa: E402
 VERSE = re.compile(r'﴿[^﴾]*﴾')
 EN = re.compile(r"[A-Za-z][A-Za-z'’\-]*(?:[ ,.:;!?()/]+[A-Za-z][A-Za-z'’\-]*)*[.!?]?")
 SEG_GAP = 0.06
+SPOKEN = {}  # {page: {'scene.caption': text the voice reads instead of the caption ('' = silent)}}, see spoken.json below
 DIAC = False  # --diac: marks from the CATT model instead of Piper's own diacritizer
 
 
@@ -140,13 +141,14 @@ def make_page(voices, page, outdir, log):
             nxt = caps[ci + 1][0] if ci + 1 < len(caps) else sc['dur']
             slot = max(0.5, nxt - t - gen.MARGIN)
             stats['verses_skipped'] += len(VERSE.findall(text))
-            segs = segments(text)
+            say = SPOKEN.get(os.path.basename(page), {}).get('%d.%d' % (si, ci))
+            segs = segments(text if say is None else say)
             if DIAC:
                 segs = [(l, diac.diacritize(x) if l == 'ar' else x) for l, x in segs]
             if not segs:
                 # A caption that is only a Quran verse stays silent (a zero-length
                 # clip), so the player does not fall back to the device voice.
-                row.append([round(pos, 3), 0, gen.fnv(text)] if VERSE.search(text) else None)
+                row.append([round(pos, 3), 0, gen.fnv(text)] if VERSE.search(text) or say is not None else None)
                 continue
             key = (tuple(segs), round(slot, 2))
             if key in cache:
@@ -198,6 +200,11 @@ def main():
     ap.add_argument('pages', nargs='+')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    # Optional spoken.json next to the marks: captions whose verses, hadith and examples stay on screen only
+    f = os.path.join(os.path.dirname(os.environ.get('TTS_MARKS') or ''), 'spoken.json')
+    if os.environ.get('TTS_MARKS') and os.path.exists(f):
+        with open(f, encoding='utf8') as fh:
+            SPOKEN.update(json.load(fh))
     voices = {'ar': gen.PiperVoice.load(a.voice), 'en': gen.PiperVoice.load(a.en_voice)}
     if a.diac:
         global DIAC
