@@ -21,12 +21,14 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen  # noqa: E402
+import diac  # noqa: E402
 import lexicon  # noqa: E402
 import normalize  # noqa: E402
 
 VERSE = re.compile(r'﴿[^﴾]*﴾')
 EN = re.compile(r"[A-Za-z][A-Za-z'’\-]*(?:[ ,.:;!?()/]+[A-Za-z][A-Za-z'’\-]*)*[.!?]?")
 SEG_GAP = 0.06
+DIAC = False  # --diac: marks from the CATT model instead of Piper's own diacritizer
 
 
 AR = '\u0621-\u064a'
@@ -139,6 +141,8 @@ def make_page(voices, page, outdir, log):
             slot = max(0.5, nxt - t - gen.MARGIN)
             stats['verses_skipped'] += len(VERSE.findall(text))
             segs = segments(text)
+            if DIAC:
+                segs = [(l, diac.diacritize(x) if l == 'ar' else x) for l, x in segs]
             if not segs:
                 # A caption that is only a Quran verse stays silent (a zero-length
                 # clip), so the player does not fall back to the device voice.
@@ -189,11 +193,16 @@ def main():
     ap.add_argument('--voice', required=True)
     ap.add_argument('--en-voice', required=True)
     ap.add_argument('--out', default='audio')
+    ap.add_argument('--diac', action='store_true')
     ap.add_argument('--log', default=os.path.join(HERE, 'last-run.tsv'))
     ap.add_argument('pages', nargs='+')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     voices = {'ar': gen.PiperVoice.load(a.voice), 'en': gen.PiperVoice.load(a.en_voice)}
+    if a.diac:
+        global DIAC
+        DIAC = True
+        voices['ar'].use_tashkeel = False
     with open(a.log, 'w', encoding='utf8') as log:
         for p in a.pages:
             print(p, json.dumps(make_page(voices, p, a.out, log)))
