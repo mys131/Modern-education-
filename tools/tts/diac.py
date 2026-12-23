@@ -129,8 +129,12 @@ def _catt(t):
     return _known[t]
 
 
-LETTERS = re.compile('المد|حرف|حروف|الواو|الهمزة|تنوين|اللام|التاء|الياء|القمرية|الفتحة|المقصورة')
+LETTERS = re.compile('المد|حرف|حروف|الواو|الهمزة|تنوين|اللام|التاء|الياء|القمرية|الفتحة|المقصورة|الثلاثي')
 WRITING = re.compile('جملة|كلم|كتاب|نكتب|نرتب|النص|اسمية|فعلية|قراءة|فقرة')
+CORN = re.compile('محصول|محاصيل|زراع|قمح|حبوب|أرز|بذور')
+LATIN_NEXT = {'', 'يساوي', 'زائد', 'ناقص', 'على', 'في', 'أس', 'تربيع', 'تكعيب', 'أكبر', 'أصغر', 'واحد', 'اثنين', 'ثلاثة'}
+FORMULA = re.compile('يساوي|زائد|ناقص|سالب|تربيع|تكعيب|(?<![%s])أس(?![%s])' % (AR, AR))
+LETTER_WORDS = {re.sub('[%s]' % M, '', x): x for x in 'بَاءْ جِيمْ دَالْ هَاءْ سِينْ صَادْ عَيْنْ لَامْ مِيمْ نُونْ كَافْ قَافْ رَاءْ'.split()}
 CRAFTS = re.compile('يدوي|حرفة|تقليدي|صناعة|حرفي')
 
 
@@ -162,6 +166,21 @@ def _context(res, s):
             r = 'نَعَمْ'
         elif x == 'ولد' and nxt in ('النبي', 'في', 'الرسول', 'صلى', 'محمد', 'سيدنا'):
             r = 'وُلِدَ'
+        elif x in LETTER_WORDS and FORMULA.search(t):
+            r = LETTER_WORDS[x]
+        elif x == 'فاصلة' and i and nxt:
+            r = 'فَاصِلَة'
+        elif x == 'إن' and nxt in LATIN_NEXT:
+            r = 'إِنْ'  # the Latin letter n in a formula
+        elif core == 'خطاب' and cut:
+            r = head + ('خَطَّاب' if b[i - 1:i] == ['بن'] or 'عمر' in b else 'خِطَاب') + end
+        elif core == 'ذرة':  # corn or atom
+            new = 'ذُرَة' if CORN.search(t) else 'ذَرَّة'
+            r = head + (new[0] + 'ّ' + new[1:] if cut and x[cut - 1] == 'ل' and cut > 1 else new) + end
+        elif core == 'نسب' and cut and re.search('مئوي|نسبة|كسور|تناسب|عشري', t):
+            r = head + 'نِّسَب' + end
+        elif x == 'أحد' and re.search('غزوة|جبل|معركة', t):
+            r = 'أُحُد' + end
         elif x == 'وأخبر':
             r = 'وَأَخْبَرَ' if nxt == 'أن' else 'وَأُخْبِرُ'
         elif x in ('إن', 'أن') and nxt.startswith('ال'):
@@ -173,6 +192,8 @@ def _context(res, s):
 def _tidy(r):
     """CATT's odd spellings: لاَ، الأَ، اُلْ، بِاَ"""
     r = re.sub('ا([َُِ])(?=ل)', 'ا', r) if re.match('[وفب]?[َِ]?ا', r) else r
+    r = re.sub('(?<=.)ا[ًٌٍُِْ]+(?!$)|(?<=.)ا[ٌٍُِْ]+$', 'ا', r) if not r.startswith('ا') else r
+    r = re.sub('تَانُ$', 'تَانِ', r)
     r = r.replace('لاَ', 'لَا').replace('اَ', 'ا')
     r = re.sub('^((?:[وفبك][َِ])?)ال(?=[أإ])', '\\1الْ', r)
     return re.sub('^إ(?=[%s])' % AR, 'إِ', r)
@@ -189,7 +210,7 @@ def _sentence(s):
     out = []
     for w, r in zip(words, res):
         out.append(w if _by_hand(w) else _shadda(_merge(w, _fix(r))))
-    if out[0].endswith('ِ') and (bare(out[0]).startswith('ال') or out[0].endswith('ةِ')) and not _by_hand(words[0]) \
+    if out[0].endswith('ِ') and not out[0].endswith('تَانِ') and (bare(out[0]).startswith('ال') or out[0].endswith('ةِ')) and not _by_hand(words[0]) \
             and (bare(out[0]) in STEMS or bare(out[0])[0] not in 'بلكو'):
         out[0] = out[0][:-1] + 'ُ'  # the sentence starts with its subject
     if out[0].endswith('ٍ') and out[0][0] not in 'بلك' and not _by_hand(words[0]):
@@ -255,6 +276,8 @@ def letters(t):
     t = re.sub('(?<![%s%s])الْ(?![%s%s])' % (AR, M, AR, M), 'أَلْ', t)
 
     def one(m):
+        if m.group(1) == 'ى' and not re.search('مقصور|ياء', bare(t[:m.start()])):
+            return 'أَلِفْ مَقْصُورَة'
         if m.group(1) in 'ةى':
             return ''
         if m.group(1) in _PREP and re.match(r'\s+(?!أو |و |زائد |ثم )[^\s،.:؛؟!]', t[m.end():]) or m.group(1) == 'و' and m.end() < len(t):
@@ -288,10 +311,11 @@ def say(t):
         a, b = (re.sub('([ًٌٍَُِْ])ّ', 'ّ\\1', x) for x in (a, b))
         t = t.replace(a, b)
     t = re.sub('ة[َُِْ]?(?=\\s*(?:[.،:؛!؟]|$))', 'هْ', t)     # صحيحة at a stop ends in h, not t
+    t = re.sub('ة(?= )', 'هْ', t)  # numbers read without an ending: خمسهْ وعشرين
     t = re.sub('الِا(?=[%s])' % AR, 'الِ', t)              # الاقتصاد
     t = re.sub('لِلِا(?=[%s])' % AR, 'لِلِ', t)
     t = re.sub('(?<![%s%s])((?:[وف]َ)?)بِال(?:ْ)?(?=[%s]ّ)' % (AR, M, SUN), '\\1بِ', t)
-    t = re.sub('(?<![%s%s])((?:[وف]َ)?)بِالْ?' % (AR, M), '\\1بِلْ', t)
+    t = re.sub('(?<![%s%s])((?:[وف]َ)?)بِالْ?' % (AR, M), '\\1بِلْ', t).replace('بِلِْ', 'بِلِ').replace('بِلْ' + 'ِ', 'بِلِ')
     # after a word that ends in a vowel the alif of ال is silent
     t = re.sub('(?<=[َُِاىيو]) الْ?(?=[%s]ّ)' % SUN, ' ', t)
     t = re.sub('(?<=[َُِاىيو]) الْ?(?=[%s])' % AR, ' لْ', t)
