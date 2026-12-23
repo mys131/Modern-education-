@@ -86,7 +86,36 @@ def _merge(author, w):
         elif 'ّ' in m and 'ّ' not in n:
             n = 'ّ' + (n if n and n != 'ْ' else 'َ')
         out.append(a + n)
-    return ''.join(out)
+    return _doubled(author, w, ''.join(out))
+
+
+def _doubled(author, model, w):
+    """The writer doubled the middle letter of a verb (يكوّن، تعرّف، سجّل) and the model read another verb (يَكُون، تُعْرَف): fix the vowels around it."""
+    A, N, L = _split(author), _split(model), _split(w)
+    if any(c in SHORT for a, m in A for c in m) or len(A) != len(N):
+        return w
+    for i in range(1, len(A)):
+        if 'ّ' not in A[i][1] or 'ّ' in N[i][1] or i + 1 >= len(A):
+            continue
+        prev, now = L[i - 1][1], L[i][1]
+        pre = i >= 2 and L[i - 2][0] in 'تينأ'
+        if not pre and not (i == 1 or L[i - 2][0] in 'وف') or L[i - 1][0] in 'اوي' and prev in ('', 'ْ') or i == 1 and L[0][0] == 'ا':
+            continue
+        long_ = L[i][0] in 'وي' and N[i][1] in ('', 'ْ')
+        if pre and ('ْ' in prev or long_):
+            fifth = i >= 3 and L[i - 2][0] == 'ت' and L[i - 3][0] in 'ينتأ'   # يتلوّن
+            v = 'َ' if fifth else 'ِ' if long_ or L[i - 2][0] != 'ت' and ('ُ' in now or 'َ' in L[i - 2][1]) else next((c for c in now if c in 'َُِ'), 'َ')
+            if fifth:
+                L[i - 2] = ('ت', 'َ')
+            L[i - 1] = (L[i - 1][0], 'َ')
+            L[i] = (L[i][0], 'ّ' + v)
+            if v == 'ِ':
+                L[i - 2] = (L[i - 2][0], 'ُ')
+        elif not pre and 'ِ' in prev and 'ِ' in now:
+            L[i - 1] = (L[i - 1][0], 'َ')
+            if 'ّ' in L[-1][1]:   # سِجِلّ
+                L[-1] = (L[-1][0], L[-1][1].replace('ّ', ''))
+    return ''.join(a + m for a, m in L)
 
 
 def _shadda(w):
@@ -303,8 +332,8 @@ _UNIT = {'سم': 'سَنْتِيمِتْر', 'مم': 'مِلِّيمِتْر', '
 
 
 def agree(t):
-    if re.search('(?<![%s])(?:سم|جم|مل|كجم|مم)(?![%s])' % (AR, AR), t) and 'الله' not in t:  # units, and كم only beside them
-        t = re.sub('(?<![%s])(%s)(?![%s])' % (AR, '|'.join(_UNIT), AR), lambda m: _UNIT[m.group(1)], t)
+    if re.search('(?<![%s])(?:سم|جم|مل|كجم|مم)(?![%s])' % (AR + M, AR + M), t) and 'الله' not in t:  # units, and كم only beside them
+        t = re.sub('(?<![%s])(%s)(?![%s])' % (AR + M, '|'.join(_UNIT), AR + M), lambda m: _UNIT[m.group(1)], t)
     t = t.replace('عدّ شامل', 'عَدٌّ شَامِلٌ')
     t = re.sub(r'(?<![%s])(%s) عشر (?=(?:نسمة|سنة|درجة|ساعة|دقيقة|ثانية|مرة|كلمة|صفحة|نقطة|خطوة)(?![%s]))' % (AR, _ONE, AR), lambda m: _FEM[m.group(1)] + ' عشرة ', t)
     t = re.sub(r'(?<![%s])(%s)(?= و(?:عشرين|ثلاثين|أربعين|خمسين|ستين|سبعين|ثمانين|تسعين) (?:نسمة|سنة|درجة|ساعة|دقيقة|ثانية|مرة|كلمة|صفحة|نقطة)(?![%s]))' % (AR, _ONE, AR), lambda m: _FEM[m.group(1)], t)

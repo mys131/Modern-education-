@@ -217,7 +217,7 @@ details.u-unit .in{border-top:1px solid var(--line);padding:2px 14px 8px}
 .u-sec [hidden]{display:none!important}
 .u-sbar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1.5px solid var(--line);padding:10px 12px;display:flex;flex-direction:column;gap:10px}
 .u-sbar .r1{display:flex;align-items:center;gap:6px}
-.u-sbar label{flex:1;height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--btn);display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--surface)}
+.u-sbar label{flex:1;min-width:0;height:48px;border-radius:14px;box-shadow:inset 0 0 0 2px var(--btn);display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--surface)}
 .u-sbar label svg.g{color:var(--accent)}
 .u-sbar input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:var(--ink);font-size:1rem}
 .u-chk{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--muted);min-height:32px}
