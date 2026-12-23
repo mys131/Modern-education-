@@ -171,6 +171,47 @@ LETTER_SOUNDS = {re.sub('[%s]' % M, '', w): w for w in 'سِي بِي دِي ج�
 CRAFTS = re.compile('يدوي|حرفة|تقليدي|صناعة|حرفي')
 
 
+class _Sure(str):
+    """A word taken from phrases.txt: nothing changes it afterwards."""
+
+
+def _phrases():
+    """Reads phrases.txt: {bare word: [(left words, right words, marked word)]}, the longest context first."""
+    d = {}
+    f = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phrases.txt')
+    for line in open(f, encoding='utf-8'):
+        m = re.match(r'([^\[#]*)\[([^\]]+)\]([^\[]*)$', line.strip())
+        if m:
+            left, word, right = m[1].split(), m[2], m[3].split()
+            d.setdefault(bare(word), []).append(([set(x.split('/')) for x in left], [set(x.split('/')) for x in right], word))
+    for v in d.values():
+        v.sort(key=lambda x: (x[0][:1] != [{'^'}], -len(x[0]) - len(x[1])))
+    return d
+
+
+PHRASES = _phrases()
+MADD = {'يمد': 'يُمَدّ', 'ويمد': 'وَيُمَدّ', 'تمد': 'تُمَدّ', 'وتمد': 'وَتُمَدّ', 'فتمد': 'فَتُمَدّ', 'فيمد': 'فَيُمَدّ'}
+
+
+def _phrase(res, s):
+    b = ['^'] + [bare(x) for x in res] + ['$']
+    madd = re.search('حركة|حركات|حركتين|حرف|المد ', bare(s))
+    out = []
+    for i, r in enumerate(res, 1):
+        end = r[len(r.rstrip(SHORT)):]
+        for left, right, word in PHRASES.get(b[i], ()):
+            # the first word of a piece: its left words may stand in the piece before (السؤال الأول: ...)
+            if i + len(right) < len(b) and all(b[i + 1 + k] in x for k, x in enumerate(right)) \
+                    and (i == 1 and right or i >= len(left) and all(b[i - len(left) + k] in x for k, x in enumerate(left))):
+                r = _Sure(word if word[-1] in SHORT or bare(word)[-1] in 'اى' else word + end)
+                break
+        else:
+            if madd and b[i] in MADD:
+                r = _Sure(MADD[b[i]] + 'ُ')
+        out.append(r)
+    return out
+
+
 def _context(res, s):
     """Words whose reading depends on the sentence: الألف (letter or thousand), الجمل (camel or sentences)..."""
     b = [bare(x) for x in res]
@@ -281,10 +322,10 @@ def _sentence(s):
     res = [_tidy(x) for x in _catt(' '.join(map(bare, words))).split()]
     if [bare(x) for x in res] != [bare(x) for x in words]:
         return _piper(s)  # letters changed: use Piper's own marks for this sentence
-    res = _context(res, s)
+    res = _phrase(_context(res, s), s)
     out = []
     for w, r in zip(words, res):
-        out.append(w if _by_hand(w) else _shadda(_merge(w, _fix(r))))
+        out.append(w if _by_hand(w) else _shadda(r) if isinstance(r, _Sure) else _shadda(_merge(w, _fix(r))))
     if out[0].endswith('ِ') and not out[0].endswith('تَانِ') and (bare(out[0]).startswith('ال') or out[0].endswith('ةِ')) and not _by_hand(words[0]) \
             and (bare(out[0]) in STEMS or bare(out[0])[0] not in 'بلكو'):
         out[0] = out[0][:-1] + 'ُ'  # the sentence starts with its subject
