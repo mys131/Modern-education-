@@ -27,7 +27,9 @@ STEMS = {
 with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stems.txt'), encoding='utf8') as _f:
     for _w in _f.read().split():
         STEMS.setdefault(re.sub('[%s]' % M, '', _w), _w)
-ORDERS = {bare_: w for w in 'أَكْمِلْ رَتِّبْ مَثِّلْ اِسْتَخْدِمْ اِخْتَرْ صَنِّفْ قَارِنْ لَوِّنْ حَدِّدْ'.split() for bare_ in [re.sub('[%s]' % M, '', w)]}
+ORDERS = {bare_: w for w in 'أَكْمِلْ رَتِّبْ مَثِّلْ اِسْتَخْدِمْ اِخْتَرْ صَنِّفْ قَارِنْ حَدِّدْ'.split() for bare_ in [re.sub('[%s]' % M, '', w)]}
+# after these a sentence such as استخدم الناس tells what happened, it is not an order
+SUBJECT = re.compile('(الناس|الإنسان|العمانيون|العرب|القدماء|الأجداد|المسلمون|المزارعون|العلماء|الكاتب|الشاعر|الطلاب|الطالب|المعلم|سالم|أحمد|علي|خالد|فلج|اللبان|الملاحون|المؤمنين|ال[%s]+ون)(?![%s])' % (AR, AR))
 PREFIX = ('وال', 'فال', 'بال', 'كال', 'ولل', 'ال', 'لل', 'و', 'ف', 'ب', 'ل', 'ك')
 SHORT = 'ًٌٍَُِْ'
 _model = _old = _known = None
@@ -169,6 +171,20 @@ def _context(res, s):
             r = 'وُلِدَ'
         elif x in LETTER_WORDS and FORMULA.search(t):
             r = LETTER_WORDS[x]
+        elif re.match('(وَ|فَ)?(بِ|لِ|ال)?حِلّ', r):
+            r = r.replace('حِلّ', 'حَلّ', 1)
+        elif 'سْبُوعَانُ' in r:
+            r = r[:-1] + 'ِ'
+        elif x == 'نحل' and nxt and re.search('مسأل|واجب|مضاعفة|معادل|مشكل', t):
+            r = 'نَحُلُّ'
+        elif core == 'سنة' and re.search('فصول|تقويم|شهر|شهور|أشهر|يوم|ميلاد|أرض|عمر', t) and not re.search('نبوي|قرآن|رسول', t):
+            r = head + ('سَّنَة' if cut and x[cut - 1] == 'ل' and cut > 1 else 'سَنَة') + end
+        elif x == 'أو' and nxt in ('قصيرة', 'طويلة'):
+            r = 'أُو'  # the sound of the vowel, not the word "or"
+        elif x == 'أشر' and nxt == 'إلى':
+            r = 'أَشِرْ'
+        elif x == 'شرب' and re.search('مل|لتر|كأس|كم ', t) and nxt and not i == 0:
+            r = 'شَرِبَ'
         elif x == 'فاصلة' and i and nxt:
             r = 'فَاصِلَة'
         elif x == 'إن' and nxt in LATIN_NEXT:
@@ -216,8 +232,10 @@ def _sentence(s):
         out[0] = out[0][:-1] + 'ُ'  # the sentence starts with its subject
     if out[0].endswith('ٍ') and out[0][0] not in 'بلك' and not _by_hand(words[0]):
         out[0] = out[0][:-1] + 'ٌ'
-    if bare(words[0]) in ORDERS and (words[0] != 'مثل') and len(words) > 1:
-        out[0] = ORDERS[bare(words[0])]
+    first = bare(words[0]).rstrip(':،')
+    if first in ORDERS and (words[0] != 'مثل') and (len(words) > 1 or s.rstrip().endswith(':')) \
+            and not (len(words) > 1 and SUBJECT.match(bare(words[1]))):
+        out[0] = ORDERS[first] + bare(words[0])[len(first):]
     if bare(words[0]) == 'أي' and '؟' in s and len(out) > 1:
         out[0] = 'أَيُّ'
         if bare(out[1]).startswith('ال'):
