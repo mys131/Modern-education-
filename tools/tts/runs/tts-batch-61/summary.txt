@@ -1,0 +1,17 @@
+summary-g4-english-x1-u1.html {"clips": 48, "squeezed": 1, "over": 1, "en_parts": 51, "verses_skipped": 0, "mp3_kb": 611, "length_s": 208}
+summary-g4-english-x1-u2.html {"clips": 49, "squeezed": 1, "over": 0, "en_parts": 57, "verses_skipped": 0, "mp3_kb": 599, "length_s": 204}
+summary-g4-english-x1-u3.html {"clips": 34, "squeezed": 1, "over": 1, "en_parts": 34, "verses_skipped": 0, "mp3_kb": 431, "length_s": 147}
+summary-g4-english-x1-u4.html {"clips": 48, "squeezed": 1, "over": 1, "en_parts": 43, "verses_skipped": 0, "mp3_kb": 600, "length_s": 205}
+summary-g4-english-x2-u5.html {"clips": 34, "squeezed": 0, "over": 0, "en_parts": 32, "verses_skipped": 0, "mp3_kb": 413, "length_s": 141}
+summary-g4-english-x2-u6.html {"clips": 48, "squeezed": 0, "over": 0, "en_parts": 50, "verses_skipped": 0, "mp3_kb": 641, "length_s": 219}
+summary-g4-english-x2-u7.html {"clips": 34, "squeezed": 1, "over": 1, "en_parts": 34, "verses_skipped": 0, "mp3_kb": 445, "length_s": 152}
+summary-g4-english-x2-u8.html {"clips": 47, "squeezed": 1, "over": 0, "en_parts": 50, "verses_skipped": 0, "mp3_kb": 614, "length_s": 210}
+summary-g9-english-x1-u0.html {"clips": 68, "squeezed": 4, "over": 4, "en_parts": 77, "verses_skipped": 0, "mp3_kb": 1109, "length_s": 378}
+summary-g9-english-x1-u1.html {"clips": 59, "squeezed": 5, "over": 4, "en_parts": 85, "verses_skipped": 0, "mp3_kb": 1215, "length_s": 415}
+summary-g9-english-x1-u2.html {"clips": 59, "squeezed": 6, "over": 6, "en_parts": 95, "verses_skipped": 0, "mp3_kb": 1187, "length_s": 405}
+summary-g9-english-x1-u3.html {"clips": 59, "squeezed": 5, "over": 4, "en_parts": 86, "verses_skipped": 0, "mp3_kb": 1179, "length_s": 402}
+summary-g9-ict-x1-u1.html {"clips": 71, "squeezed": 14, "over": 10, "en_parts": 59, "verses_skipped": 0, "mp3_kb": 1517, "length_s": 518}
+summary-g9-ict-x1-u2.html {"clips": 65, "squeezed": 22, "over": 16, "en_parts": 10, "verses_skipped": 0, "mp3_kb": 1620, "length_s": 553}
+summary-g9-social-x1-u1.html {"clips": 71, "squeezed": 23, "over": 16, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1563, "length_s": 533}
+summary-g9-social-x1-u2.html {"clips": 67, "squeezed": 22, "over": 16, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1409, "length_s": 481}
+summary-g9-social-x1-u3.html {"clips": 49, "squeezed": 15, "over": 11, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1060, "length_s": 362}
