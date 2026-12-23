@@ -150,6 +150,7 @@ def _context(res, s):
         nxt = b[i + 1] if i + 1 < len(b) else ''
         end = ''.join(c for c in r[len(r.rstrip(SHORT + 'ّ')):] if c in SHORT)
         core = re.sub('^(?:[وفبك]?ال|لل)', '', x)
+        core = re.sub('^[وفبل](?=(?:علم|سلطة|ثمن|سنة)$)', '', core)
         cut = len(re.findall('[%s]' % AR, x)) - len(core)
         head = ''.join(a + m for a, m in _split(r)[:cut])
         new = None
@@ -179,6 +180,21 @@ def _context(res, s):
             r = 'نَحُلُّ'
         elif core == 'سنة' and re.search('فصول|تقويم|شهر|شهور|أشهر|يوم|ميلاد|أرض|عمر', t) and not re.search('نبوي|قرآن|رسول', t):
             r = head + ('سَّنَة' if cut and x[cut - 1] == 'ل' and cut > 1 else 'سَنَة') + end
+        elif core == 'علم' and (re.search('نقر|نقف له|ألوان|سارية|يرفرف|رفع|نرفع', t) or nxt.startswith(('العماني', 'عمان', 'الوطن', 'بلاد', 'الأخضر'))) \
+                and not re.search('علماء|طلب|نور|الجهل|البحث', t):  # the flag, not science
+            r = head + (x[cut] + 'َ' if not (cut and x[cut - 1] == 'ل' and cut > 1) else 'عَ') + 'لَم' + end
+        elif core == 'سلطة' and re.search('خضر|خضار|فواكه|ليمون|دجاج|أرز|مخلوط|مخاليط|مركب|طبق|وجبة|زيت|طعام|ملح', t):
+            r = head + ('سَّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'سَ') + 'لَطَة' + end
+        elif core == 'ثمن' and re.search('خمس|سدس|سبع|ربع|ثلث|كسور|أثمان|البسط', t) and not re.search('سعر|ريال|بيسة|شراء|اشتر|سلعة|كيلو', t):
+            r = head + ('ثُّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'ثُ') + 'مُن' + end
+        elif core == 'ثمن' and re.search('سعر|ريال|بيسة|شراء|اشتر|سلعة|كيلو', t):
+            r = head + ('ثَّ' if cut and x[cut - 1] == 'ل' and cut > 1 else 'ثَ') + 'مَن' + end
+        elif x in ('نسبح', 'أسبح') and re.search('مسبح|بحر|شاطئ|ماء', t):
+            r = x[0] + 'َسْبَح'
+        elif x in ('للبنات', 'وللبنات') and re.search('برنامج|البرمجة|سكراتش|اللبن', t):
+            r = ('وَ' if x[0] == 'و' else '') + 'لِلَّبِنَات'
+        elif x == 'جزر' and nxt == 'الديمانيات':
+            r = 'جُزُرِ'
         elif x == 'أو' and nxt in ('قصيرة', 'طويلة'):
             r = 'أُو'  # the sound of the vowel, not the word "or"
         elif x == 'أشر' and nxt == 'إلى':
@@ -296,6 +312,10 @@ def letters(t):
     t = re.sub(r'(?<=[%s%s]) بـ(?=\s*:\s*$)' % (AR, M), ' بِ', t)  # نختم الصلاة بـ:
     t = re.sub('(?<![%s%s])[%s]+' % (AR, M, M), '', t.replace('ـ', ''))
     t = re.sub('(?<![%s%s])الْ(?![%s%s])' % (AR, M, AR, M), 'أَلْ', t)
+
+    if bare(t).strip(' .') == 'ة':
+        return 'تَاءْ مَرْبُوطَة.'
+    t = re.sub('(راء|سين|باء|لام|ميم|نون|فاء|قاف|دال|تاء|ياء|حاء|عين|كاف|شين|جيم) ة(?=[ .،؟]|$)', r'\1 تَاءْ مَرْبُوطَة', t)
 
     def one(m):
         if m.group(1) == 'ى' and not re.search('مقصور|ياء', bare(t[:m.start()])):
