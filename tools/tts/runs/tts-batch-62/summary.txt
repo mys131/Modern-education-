@@ -1,5 +1,1 @@
-📥 Downloading ed_model models...
-📦 Extracting ed_model models...
-✅ ed_model models downloaded and extracted successfully!
-✅ Loaded model successfully!
-summary-g9-social-x1-u1.html {"clips": 71, "squeezed": 22, "over": 17, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1557, "length_s": 531}
+summary-g9-social-x1-u1.html {"clips": 71, "squeezed": 0, "over": 17, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1592, "length_s": 543}
