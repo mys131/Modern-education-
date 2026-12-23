@@ -1,0 +1,27 @@
+lesson-g1-ict-ict-3-1.html {"clips": 54, "squeezed": 0, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 707, "length_s": 241}
+📥 Downloading ed_model models...
+📦 Extracting ed_model models...
+✅ ed_model models downloaded and extracted successfully!
+✅ Loaded model successfully!
+summary-g10-chem-1-u1.html {"clips": 82, "squeezed": 0, "over": 5, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1201, "length_s": 410}
+summary-g10-chem-2-u5.html {"clips": 46, "squeezed": 0, "over": 5, "en_parts": 1, "verses_skipped": 0, "mp3_kb": 683, "length_s": 233}
+summary-g10-chem-2.html {"clips": 142, "squeezed": 0, "over": 18, "en_parts": 6, "verses_skipped": 0, "mp3_kb": 2090, "length_s": 713}
+summary-g2-ict-2-u3.html {"clips": 79, "squeezed": 0, "over": 2, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1128, "length_s": 385}
+summary-g2-ict-2.html {"clips": 138, "squeezed": 0, "over": 5, "en_parts": 3, "verses_skipped": 0, "mp3_kb": 1941, "length_s": 662}
+summary-g2-science-2-u4.html {"clips": 84, "squeezed": 0, "over": 7, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1245, "length_s": 425}
+summary-g2-science-2.html {"clips": 131, "squeezed": 0, "over": 16, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 2128, "length_s": 726}
+summary-g3-arabic-2-u5.html {"clips": 82, "squeezed": 0, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1291, "length_s": 441}
+summary-g5-sci-2-u5.html {"clips": 85, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1176, "length_s": 401}
+summary-g5-sci-2.html {"clips": 151, "squeezed": 0, "over": 8, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 2089, "length_s": 713}
+summary-g5-social-1-u2.html {"clips": 61, "squeezed": 0, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 851, "length_s": 290}
+summary-g5-social-1.html {"clips": 143, "squeezed": 0, "over": 12, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1961, "length_s": 669}
+summary-g7-islamic-2-u8.html {"clips": 88, "squeezed": 0, "over": 5, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1093, "length_s": 373}
+summary-g7-sci-2-u8.html {"clips": 81, "squeezed": 0, "over": 2, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1004, "length_s": 342}
+summary-g7-social-1-u2.html {"clips": 61, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 829, "length_s": 283}
+summary-g7-social-1.html {"clips": 147, "squeezed": 0, "over": 9, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1981, "length_s": 676}
+summary-g8-sci-1-u1.html {"clips": 95, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1127, "length_s": 385}
+summary-g8-sci-1.html {"clips": 294, "squeezed": 0, "over": 7, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 3434, "length_s": 1172}
+summary-g9-chem-2-u9.html {"clips": 71, "squeezed": 0, "over": 31, "en_parts": 7, "verses_skipped": 0, "mp3_kb": 1817, "length_s": 620}
+summary-g9-chem-2.html {"clips": 134, "squeezed": 0, "over": 53, "en_parts": 8, "verses_skipped": 0, "mp3_kb": 3497, "length_s": 1194}
+summary-g9-social-2-u5.html {"clips": 67, "squeezed": 0, "over": 26, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1536, "length_s": 524}
+summary-g9-social-2.html {"clips": 108, "squeezed": 0, "over": 49, "en_parts": 1, "verses_skipped": 0, "mp3_kb": 2826, "length_s": 964}
