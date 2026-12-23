@@ -24,22 +24,26 @@ jobs:
       - name: Install Piper and ffmpeg
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install piper-tts==1.9.2 numpy
+          pip install piper-tts==1.9.2 numpy catt-tashkeel==1.0.2
       - name: Get the Arabic voice
         run: |
           mkdir -p voices
           python -m piper.download_voices ar_JO-kareem-medium --download-dir voices
           RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
-          if [ "$(cat "$RUN/engine.txt" 2>/dev/null)" = gen2 ]; then
+          ENGINE=$(cat "$RUN/engine.txt" 2>/dev/null || true)
+          if [ "$ENGINE" = gen2 ] || [ "$ENGINE" = gen3 ]; then
             python -m piper.download_voices en_GB-alan-medium --download-dir voices
           fi
       - name: Make audio
         run: |
           RUN="tools/tts/runs/${GITHUB_REF_NAME#claude/}"
-          if [ "$(cat "$RUN/engine.txt" 2>/dev/null)" = gen2 ]; then
+          ENGINE=$(cat "$RUN/engine.txt" 2>/dev/null || true)
+          if [ "$ENGINE" = gen2 ] || [ "$ENGINE" = gen3 ]; then
             # Arabic voice for Arabic, English voice for English words and sentences
+            export TTS_MARKS="$RUN/marks.json"
+            DIAC=""; if [ "$ENGINE" = gen3 ]; then DIAC=--diac; fi  # gen3 = gen2 with better Arabic diacritics
             python tools/tts/gen2.py --voice voices/ar_JO-kareem-medium.onnx --en-voice voices/en_GB-alan-medium.onnx \
-              --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
+              $DIAC --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
           else
             python tools/tts/gen.py --voice voices/ar_JO-kareem-medium.onnx --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
           fi
