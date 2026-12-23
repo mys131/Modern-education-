@@ -226,7 +226,7 @@ def pre(text):
     t = re.sub(r'(?<=\d)-(?=\d+(?:[.٫]\d+)?(?:\s*[°%٪]|\s+[\u0621-\u064aA-Za-z]))', ' إلى ', t)
     t = re.sub(r'((?:الأعداد|الأرقام|نحو|حوالي|بين)\s+\d+)-(?=\d)', r'\1 إلى ', t)
     if re.search('[\u0621-\u064a]', t):  # in an English-only caption "sin" may be the English word
-        t = re.sub(r'(?<![A-Za-z])(sin|cos|tan|log|ln)(?![A-Za-z])', lambda m: ' ' + FUNCS[m.group(1)] + ' ', t)
+        t = re.sub(r'(?<![A-Za-z])(sin|cos|tan|log|ln)(?![A-Za-z]| (?:on|in|out|off)\b)', lambda m: ' ' + FUNCS[m.group(1)] + ' ', t)
     t = re.sub(r'(?<![\u0621-\u064a\u064b-\u0652])(كم|سم|مم|م|km|cm|mm|m)([²³])(?![\u0621-\u064a])',
                lambda m: ' ' + {'كم': 'كيلومتر', 'سم': 'سنتيمتر', 'مم': 'مليمتر', 'م': 'متر', 'km': 'كيلومتر',
                                 'cm': 'سنتيمتر', 'mm': 'مليمتر', 'm': 'متر'}[m.group(1)] +
