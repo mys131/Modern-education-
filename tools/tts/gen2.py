@@ -29,7 +29,66 @@ EN = re.compile(r"[A-Za-z][A-Za-z'’\-]*(?:[ ,.:;!?()/]+[A-Za-z][A-Za-z'’\-]*
 SEG_GAP = 0.06
 
 
+AR = '\u0621-\u064a'
+EN_SHORT = {'an', 'as', 'if', 'or', 'is', 'am', 'at', 'on', 'in', 'of', 'to', 'by', 'he', 'we', 'it', 'no', 'up', 'be', 'do', 'go'}
+EN_ONES = ('zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen '
+           'seventeen eighteen nineteen').split()
+EN_TENS = 'x x twenty thirty forty fifty sixty seventy eighty ninety'.split()
+
+
+SUFFIX = {'er': 'E R', 'ly': 'L Y', 'ed': 'E D'}  # word endings are spelled out
+
+
+def en_num(n):
+    if n < 20:
+        return EN_ONES[n]
+    if n < 100:
+        return EN_TENS[n // 10] + ('-' + EN_ONES[n % 10] if n % 10 else '')
+    if n < 1000:
+        return EN_ONES[n // 100] + ' hundred' + (' and ' + en_num(n % 100) if n % 100 else '')
+    return en_num(n // 1000) + ' thousand' + (' ' + en_num(n % 1000) if n % 1000 else '')
+
+
+def english(t):
+    """Numbers, signs and quotation marks of an English sentence, so one English voice reads all of it."""
+    t = re.sub(r"(?<![A-Za-z])['‘]|['’](?![A-Za-z])", '', t)
+    t = re.sub(r'(?<=\d),(?=\d{3})', '', t)
+    t = re.sub(r'(?<![\w-])-(?=[a-z]{1,3}\b)', '', t)  # endings: -s, -ing
+    t = re.sub(r'\b(\d{1,2}):(\d\d)\b', lambda m: en_num(int(m.group(1))) + ' ' +
+               ("o'clock" if m.group(2) == '00' else ('oh ' if m.group(2)[0] == '0' else '') + en_num(int(m.group(2)))), t)
+    t = re.sub(r'\b(1[1-9]|20)(\d\d)\b', lambda m: en_num(int(m.group(1) + m.group(2))) if m.group(1) == '20' and m.group(2) < '10'
+               else en_num(int(m.group(1))) + ' ' + ('hundred' if m.group(2) == '00' else ('oh ' if m.group(2)[0] == '0' else '') + en_num(int(m.group(2)))), t)
+    t = re.sub(r'\d{1,6}', lambda m: ' ' + en_num(int(m.group(0))) + ' ', t)
+    t = re.sub(r'\b(\w+(?:[ -]\w+)?) +(?=\1\b)', '', t)  # "50 fifty" is said once
+    for x, y in (('°C', ' degrees Celsius '), ('%', ' percent '), ('&', ' and '), ('→', ', '), ('✓', ''), ('=', ' means '), ('+', ' plus ')):
+        t = t.replace(x, y)
+    t = re.sub(r'\s+[–—-]\s+', ', ', t)
+    t = re.sub(r'(?<=[A-Za-z])[–—](?=[A-Za-z])', ', ', t)
+    t = re.sub(r'\s+([,.!?;:])', r'\1', t)
+    return re.sub(r' {2,}', ' ', t)
+
+
+def signs(t):
+    """Program code and Arabic word formulas inside an Arabic caption."""
+    t = re.sub(r'(?<=\d)\s+%\s+(?=\d)', ' باقي القسمة على ', t)
+    t = re.sub(r'(?<=\d)\s*\*\*\s*(?=\d)', ' أس ', t)
+    t = re.sub(r'(?<=\d)\s*\*\s*(?=\d)', ' ضرب ', t)
+    for x, y in ((r'\*\*', 'علامة الأس'), (r'\*', 'علامة الضرب'), ('/', 'علامة القسمة'), ('-', 'علامة الطرح'), ('%', 'علامة الباقي')):
+        t = re.sub(r'(?<=\sو)' + x + r'(?=\s)', y, t)
+    for x, y in (('!=', 'لا يساوي'), ('==', 'يساوي مرتين'), ('>=', 'أكبر من أو يساوي'), ('<=', 'أصغر من أو يساوي')):
+        t = t.replace(x, ' ' + y + ' ')
+    t = re.sub('(?<=[%s])\\s+[−–-]\\s+(?=[%s])' % (AR, AR), lambda m: ' ناقص ' if '−' in m.group(0) else m.group(0), t)
+    return t.replace('نسمة/كم²', 'نسمة في الكيلومتر المربع')
+
+
 def segments(text):
+    # everything after the last Arabic letter is one English sentence when it has three words or more
+    k = max([m.end() for m in re.finditer('[%s][؟:.،!]*' % AR, text)] or [0])
+    tail = text[k:]
+    if len(re.findall(r"[A-Za-z']{2,}", tail)) >= 3 and not re.search(r'[()\[\]]\s*$|[<>*_]{2}|["\[]', tail.replace('___', '')):
+        text = signs(text[:k]) + ' ' + english(tail)
+    else:
+        text = signs(text)
     text = re.sub(r'(?:(?:و?قال|و?يقول)\s+(?:الله\s+)?تعالى|في\s+قوله\s+تعالى|قوله\s+تعالى)\s*:?\s*(?=﴿)', '', text)
     text = VERSE.sub(' ', text)
     text = re.sub(r'«\s*[\d٠-٩]+\s*[-–]\s*[\d٠-٩]+\s*', '«', text)  # lesson number like 1-4 in a title
@@ -37,11 +96,12 @@ def segments(text):
     out, i = [], 0
     for m in EN.finditer(text):
         s = m.group(0)
-        if len(re.sub('[^A-Za-z]', '', s)) < 3 or not re.search('[a-z]{2}', s):
+        w = s.strip('.!? ')
+        if w not in EN_SHORT and w not in SUFFIX and not (w == 'He' and 'She' in text) and (len(re.sub('[^A-Za-z]', '', s)) < 3 or not re.search('[a-z]{2}', s)):
             continue  # formulas and single letters: the Arabic normalizer reads them
         if m.start() > i:
             out.append(('ar', text[i:m.start()]))
-        out.append(('en', s))
+        out.append(('en', SUFFIX.get(w, s)))
         i = m.end()
     if i < len(text):
         out.append(('ar', text[i:]))
