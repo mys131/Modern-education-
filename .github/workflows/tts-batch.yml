@@ -40,6 +40,7 @@ jobs:
           ENGINE=$(cat "$RUN/engine.txt" 2>/dev/null || true)
           if [ "$ENGINE" = gen2 ] || [ "$ENGINE" = gen3 ]; then
             # Arabic voice for Arabic, English voice for English words and sentences
+            export TTS_MARKS="$RUN/marks.json"
             DIAC=""; if [ "$ENGINE" = gen3 ]; then DIAC=--diac; fi  # gen3 = gen2 with better Arabic diacritics
             python tools/tts/gen2.py --voice voices/ar_JO-kareem-medium.onnx --en-voice voices/en_GB-alan-medium.onnx \
               $DIAC --out audio --log "$RUN/run.tsv" $(cat "$RUN/pages.txt") | tee "$RUN/summary.txt"
