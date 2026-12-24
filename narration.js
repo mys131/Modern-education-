@@ -12,6 +12,33 @@
   var base = (me && me.getAttribute('data-base')) || 'audio/';          // where the .json files are
   var audioBase = (me && me.getAttribute('data-audio')) || AUDIO;       // where the .mp3 files are
   var stem = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  // English lessons: a question or choice that starts in English reads left to right,
+  // so its ? or . sits at the end of the sentence (the page itself is right to left).
+  if (/english|-eng-/.test(stem)) {
+    var css = document.createElement('style');
+    css.textContent = '.qt,.ch{unicode-bidi:plaintext}';
+    document.head.appendChild(css);
+    // Arabic words, a colon, then an English sentence: only the English part is turned.
+    var MIX = /^([^A-Za-z]*[\u0621-\u064A][^:]*:\s*)(["(\u00AB_]*[A-Za-z][^\u0600-\u06FF]*)$/;
+    var turn = function (e) {
+      if (!e || e.children.length) return;
+      var t = e.textContent, m = t.match(MIX), en = /^[^\u0600-\u06FF]*[A-Za-z][^\u0600-\u06FF]*$/.test(t);
+      if (!m && !en) return;
+      var w = document.createElement('span'), b = document.createElement('bdi');
+      b.dir = 'ltr'; b.textContent = m ? m[2] : t;
+      if (m) w.appendChild(document.createTextNode(m[1]));
+      w.appendChild(b); e.textContent = ''; e.appendChild(w);
+    };
+    var start = function () {
+      var cap = document.getElementById('caption'), stage = document.getElementById('stage');
+      var run = function () { turn(cap); if (stage) [].forEach.call(stage.querySelectorAll('.qt'), turn); };
+      var o = new MutationObserver(run);
+      if (cap) o.observe(cap, { childList: true });
+      if (stage) o.observe(stage, { childList: true, subtree: true });
+      run();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  }
   var debug = /[?&]narrdebug\b/.test(location.search);
   var N = { has: false };
   var idx = null, el = null, broken = false, unlocked = false, reloads = 0;

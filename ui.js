@@ -725,7 +725,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         <div class="r"><a class="a" href="#/lesson/${esc(x.l.id)}">${sv("openbook")}راجع الدرس</a>${x.w ? `<a class="b" href="#/review/lesson/${esc(x.l.id)}">حلّ غلطاته (${ar(x.w)})</a>` : ""}</div></div>`; };
     const wqCard = (x, i) => { const l = x.lesson && byId(x.lesson);
       return `<div class="u-box u-wq" data-s="${esc(sk(x.subject))}"><div class="m"><span>${esc(x.title || (l && l.title) || "")}${x.level ? " · " + esc((LEVELS.find(v => v.id === x.level) || {}).name || "") : ""}</span></div>
-        <b>${esc(x.q.q)}</b><div class="r"><a class="a" href="#/review/q/${i}">حلّه تاني</a>${l && l.grade ? `<a class="b" href="#/lesson/${esc(l.id)}">افتح الدرس</a>` : ""}</div></div>`; };
+        <b>${qtx(x.q.q)}</b><div class="r"><a class="a" href="#/review/q/${i}">حلّه تاني</a>${l && l.grade ? `<a class="b" href="#/lesson/${esc(l.id)}">افتح الدرس</a>` : ""}</div></div>`; };
     const utRow = l => { const d = Math.floor((Date.now() - (PG.d.opened[l.id] || Date.now())) / 864e5);
       return `<div class="u-ut" data-s="${esc(l.subject)}"><span class="dot"></span><span class="t"><b>${esc(l.title)}</b><small>${esc(subjName(l.subject))} · ${d < 1 ? "فتحته النهارده" : d === 1 ? "فتحته أمس" : "فتحته من " + ar(d) + " أيام"}</small></span><a href="#/lesson/${esc(l.id)}">حلّ نشاط</a></div>`; };
     const empty = !weak.length && !w.length;
