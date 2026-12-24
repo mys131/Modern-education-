@@ -206,6 +206,7 @@
   .qcard{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);border-radius:24px;padding:18px}
   .qhead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px}
   .qn{color:var(--muted);font-size:.9rem}
+  .qp{background:var(--chip,rgba(36,87,214,.08));border:1px solid var(--edge,rgba(36,87,214,.2));border-radius:14px;padding:10px 14px;margin:8px 0 12px;line-height:1.9;font-weight:400;font-size:1.05rem}.qp b{display:block;font-size:.85rem;opacity:.8}
   .qt{font-family:var(--f-display);font-weight:700;font-size:1.2rem;line-height:1.7;margin:4px 0 16px}
   .timer{position:relative;width:52px;height:52px;flex:none}
   .timer svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -577,22 +578,22 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="bus-ui.js?v=4" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
-<script src="d/arabic.js?v=96bde44ea7"></script>
+<script src="d/arabic.js?v=f2bc31f886"></script>
 <script src="d/math.js?v=14e5f695a5"></script>
 <script src="d/biology.js?v=8e194921d9"></script>
 <script src="d/physics.js?v=cf89cc3b24"></script>
 <script src="d/chemistry.js?v=14d1822d5f"></script>
 <script src="d/ict.js?v=46e34f5790"></script>
 <script src="d/social.js?v=22908a161f"></script>
-<script src="d/islamic.js?v=c956bc2825"></script>
+<script src="d/islamic.js?v=241450fece"></script>
 <script src="d/science.js?v=abfe85f465"></script>
-<script src="d/english.js?v=3ad032ba70"></script>
+<script src="d/english.js?v=73fea36c68"></script>
 <script src="d/lifeskills.js?v=16648487e1"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
-<script src="exams.js?v=6" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=10" onerror="window.UI=null"></script>
-<script src="guardian.js?v=5"></script>
+<script src="exams.js?v=7" onerror="window.EXAMS=null"></script>
+<script src="ui.js?v=11" onerror="window.UI=null"></script>
+<script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
 const $ = s => document.querySelector(s);
@@ -870,7 +871,7 @@ function home(){
     <div class="qt2">${tiles}</div>
     <div class="home2-rows"><div class="bento">${rows.join("")}</div>
     <p class="foot">${esc(SITE.footerText)}</p>
-    <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a></p></div>
+    <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a> · <a href="#/terms">شروط الاستخدام</a></p></div>
   </main>`;
   $("#shareBtn").onclick = share;
   setTimeout(bgEvents, 1500);
@@ -1059,12 +1060,12 @@ function runSession(cfg){
     stopTimer();
     prog();
     if (i >= qs.length) return result();
-    const q = qs[i], secs = cfg.seconds || 0;
+    const q = qs[i], secs = cfg.seconds ? cfg.seconds + (q.p ? 60 : 0) : 0;   // دقيقة زيادة لقراءة النص
     let done = false, onTimeout = () => {};
     $("#qbox").innerHTML = `<div class="qcard">
       <div class="qhead"><span class="qn">السؤال ${ar(i + 1)} من ${ar(qs.length)}</span>${secs
         ? `<div class="timer" id="timer"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="trk" cx="26" cy="26" r="22"/><circle class="arc" id="tarc" cx="26" cy="26" r="22"/></svg><b id="tnum">${fmtTime(secs)}</b></div>` : ""}</div>
-      <div class="qt">${esc(q.q)}</div>
+      ${qpass(q)}<div class="qt">${esc(q.q)}</div>
       <div id="qbody"></div><div id="qfb"></div></div>`;
     const body = $("#qbody");
 
@@ -1270,9 +1271,10 @@ function printView(id, lv, ans){
   const base0 = location.href.split("#")[0].replace(/index\.html$/, "").replace(/\?.*$/, "");
   const qrUrl = base0 + (LESSONS.some(x => x.id === id) ? "#/lesson/" + l.id : (l0.test && l0.test.length ? "#/test/" + l.id : "#/diff/unit/" + l.id));
   const chip = (v, t) => `<button class="${lv === v ? "on" : ""}" aria-pressed="${lv === v}" onclick="location.replace('${base}${v}${sfx}')">${t}</button>`;
-  let n = 0; const key = [];
+  let n = 0, lastP = ""; const key = [];
   const body = lvls.map(L => `<h2 class="pl">${esc(L.id === "test" ? L.name : "المستوى " + L.name)}</h2>` + l.levels[L.id].map(q => {
-    n++; let h = `<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div>`, a = "";
+    const pt = !keyOnly && q.p && q.p !== lastP ? qpass(q) : ""; if (q.p) lastP = q.p;
+    n++; let h = `${pt}<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div>`, a = "";
     if (q.type === "mcq") {
       h += `<ul class="po">${q.options.map((o, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(o)}</li>`).join("")}</ul>`;
       a = (LETTERS[q.answer] || ar(q.answer + 1)) + ") " + q.options[q.answer];
@@ -1439,6 +1441,7 @@ function settingsView(){
       ${(() => { const a = accGet(); return `<a class="setrow" href="#/school">${sv("user")}<b>${a ? esc(a.name || "حسابي") : "تسجيل الدخول"}<small>${a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "للمشتركين من المدارس"}</small></b></a>`; })()}
       <a class="setrow" href="#/faq">${sv("help")}<b>الأسئلة الشائعة</b></a>
       <a class="setrow" href="#/privacy">${sv("shield")}<b>سياسة الخصوصية</b></a>
+      <a class="setrow" href="#/terms">${sv("book")}<b>شروط الاستخدام</b></a>
       ${row("setreset", "trash", "مسح تقدّمي", "يحذف النقاط والشارات والمذكرات من هذا الجهاز")}</button>
     </div></div>`;
   $("#setreset").classList.add("danger");
@@ -1484,6 +1487,52 @@ function faq(){
 }
 
 /* ---------- سياسة الخصوصية ---------- */
+function terms(){
+  document.title = "شروط الاستخدام — " + SITE.name;
+  view.innerHTML = barHtml("شروط الاستخدام") + `<div class="page legal">
+    <p class="lead">هذه قواعد بسيطة لاستخدام المنصة. استخدامك لها يعني أنك موافق عليها. وإذا كان عمرك أقل من ١٨ سنة فاقرأها مع وليّ أمرك.</p>
+    <h2>ما هذه المنصة؟</h2>
+    <p>${esc(SITE.name)} موقع تعليمي مجاني يساعد الطلاب على مراجعة دروس المنهج العُماني بالشرح المتحرك والملخصات والأسئلة. وهي مشروع مستقل، ليست موقعًا رسميًا لوزارة التعليم ولا تمثلها.</p>
+    <h2>المحتوى للمساعدة فقط</h2>
+    <ul>
+      <li>الكتاب المدرسي ومعلّمك هما المرجع الأول. المنصة تساعدك ولا تغني عنهما.</li>
+      <li>نراجع الدروس والأسئلة، لكن قد يبقى فيها خطأ. إذا وجدت خطأ فاضغط «بلّغ عن خطأ في هذا السؤال» أو راسلنا لنصححه.</li>
+      <li>النقاط والدرجات والشارات في المنصة للتدريب والتشجيع، وليست درجات رسمية.</li>
+    </ul>
+    <h2>الاستخدام المسموح</h2>
+    <ul>
+      <li>تصفّح الدروس وحلّ الأسئلة وطباعة أوراق العمل للدراسة أو للتدريس في الصف مجانًا.</li>
+      <li>مشاركة روابط الدروس مع زملائك وطلابك.</li>
+    </ul>
+    <h2>ما لا يُسمح به</h2>
+    <ul>
+      <li>بيع محتوى المنصة أو نشره على أنه من عمل شخص آخر.</li>
+      <li>محاولة تعطيل المنصة، أو الدخول إلى حساب غيرك، أو الوصول إلى بيانات لا تخصك.</li>
+      <li>إرسال كلام مسيء أو بيانات شخصية لأي أحد في البلاغات أو الاقتراحات أو الدردشة.</li>
+    </ul>
+    <p>إذا خالف أحد هذه القواعد فقد نوقف استخدامه للمنصة.</p>
+    <h2>الحسابات</h2>
+    <ul>
+      <li>الحساب اختياري، وكل الدروس تعمل من دونه.</li>
+      <li>كل حساب يعمل على جهاز واحد، ويمكنك نقله إلى جهاز آخر مرة كل ٣٠ يومًا.</li>
+      <li>حافظ على حساب جوجل الخاص بك، ولا تعطِ كلمة سره لأحد.</li>
+      <li>كود ربط وليّ الأمر يعمل ٧ أيام. أرسله إلى وليّ أمرك فقط، ولا توافق على طلب من شخص لا تعرفه.</li>
+      <li>حسابات المدارس تديرها المدرسة، وهي المسؤولة عمّن تضيفهم.</li>
+    </ul>
+    <h2>خصوصيتك</h2>
+    <p>ما نسجّله وما لا نسجّله مشروح في <a href="#/privacy">سياسة الخصوصية</a>.</p>
+    <h2>توفّر المنصة</h2>
+    <p>نحاول أن تعمل المنصة دائمًا، لكنها قد تتوقف أحيانًا للصيانة أو بسبب عطل. وتقدّمك محفوظ على جهازك، فمسح بيانات المتصفح يمسحه إن لم يكن لديك حساب.</p>
+    <h2>تعديل الشروط</h2>
+    <p>قد نعدّل هذه الشروط عند إضافة شيء جديد، ونكتب هنا تاريخ آخر تعديل. آخر تعديل: ٢٤ ديسمبر ٢٠٢٦.</p>
+    <h2>تواصل معنا</h2>
+    <p>لأي سؤال أو بلاغ أو اعتراض على محتوى، تواصل معنا من زر «تحدث مع المسؤول».</p>
+  </div>`;
+}
+
+/* نص القراءة (الحقل p) يظهر فوق السؤال الذي يعتمد عليه */
+function qpass(q){ return q && q.p ? `<div class="qp"><b>اقرأ ثم أجب</b><span dir="auto" style="display:block;white-space:pre-line">${esc(q.p)}</span></div>` : ""; }
+
 function privacy(){
   document.title = "سياسة الخصوصية — " + SITE.name;
   view.innerHTML = barHtml("سياسة الخصوصية") + `<div class="page legal">
@@ -1510,7 +1559,7 @@ function privacy(){
     <h2>الحساب بجوجل (اختياري)</h2>
     <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ اسمك ولا صورتك. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يقدر يدخل، لكن لا نحفظ له أي شيء على النت (لا تقدّم ولا ربط جهاز) قبل أن يوافق وليّ أمره من حسابه بكود الربط، ويؤكّد الطالب من حسابه أن هذا وليّ أمره. تستطيع في أي وقت تسجيل الخروج، أو مسح حسابك وكل بياناتك من النت من «حسابي ← امسح بياناتي»، وهذا يمسح نسخة تقدّمك وربط الجهاز وربط وليّ الأمر والحساب نفسه من Firebase.</p>
     <h2>متابعة وليّ الأمر (اختياري)</h2>
-    <p>إذا ربط الطالب حسابه بوليّ أمره بكود الربط ووافق على طلبه، يرى وليّ الأمر ملخص التقدّم فقط: الدروس والنتائج والمواد التي تحتاج مراجعة، من غير المذكرات ولا الاسم. ونحفظ مع الطلب جزءًا من بريد وليّ الأمر (باقي حروفه مخفية) حتى يعرف الطالب صاحب الطلب. ويستطيع الطالب إلغاء المتابعة في أي وقت.</p>
+    <p>إذا ربط الطالب حسابه بوليّ أمره بكود الربط ووافق على طلبه، يرى وليّ الأمر ملخص التقدّم فقط: الدروس والنتائج والمواد التي تحتاج مراجعة، من غير المذكرات ولا الاسم. ويعمل كود الربط ٧ أيام ثم يتغيّر. ونحفظ مع الطلب جزءًا من بريد وليّ الأمر (باقي حروفه مخفية) حتى يعرف الطالب صاحب الطلب. ويستطيع الطالب إلغاء المتابعة في أي وقت.</p>
     <h2>ربط الحساب بجهاز واحد</h2>
     <p>علشان الحساب ما يتشاركش، بنربط كل حساب بجهاز واحد: نحفظ مع الحساب بصمة لرقم عشوائي خاص بالجهاز (مش رقم الموبايل ولا أي بيانات منه) ونوعه بشكل عام (مثلًا «أندرويد · كروم»). تقدر تنقل حسابك لجهاز جديد مرة كل ٣٠ يوم.</p>
     <h2>ما الذي يُحفظ على جهازك؟</h2>
@@ -2019,17 +2068,18 @@ function route(){
   else if (p === "test" && a) runTest(a);
   else if (p === "faq") faq();
   else if (p === "privacy") privacy();
+  else if (p === "terms") terms();
   else if (p === "quiz" && a) location.replace("#/diff/lesson/" + a);
   else if (p === "subject" && a) subjectView(a);
   else home();
   if (window.UI) {
-    const hide = ["lesson", "run", "test", "faq", "privacy", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
+    const hide = ["lesson", "run", "test", "faq", "privacy", "terms", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
       || (p === "review" && a) || (p === "exams" && c) || (p === "summaries" && c);
     if (!hide && !view.querySelector(".tabnav")) UI.navMount(UI.navKey(p) || "home");
     return;
   }
   const navKey = { me: "me", card: "me", notes: "notes", grades: "grades", subject: "grades", settings: "settings" }[p];
-  const noNav = ["lesson", "run", "test", "faq", "privacy", "list", "grade", "quiz", "review", "print", "notices", "school", "exams", "summaries", "summary"].indexOf(p) >= 0;
+  const noNav = ["lesson", "run", "test", "faq", "privacy", "terms", "list", "grade", "quiz", "review", "print", "notices", "school", "exams", "summaries", "summary"].indexOf(p) >= 0;
   if (!noNav) navMount(navKey || "home");
 }
 function splash(){

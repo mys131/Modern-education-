@@ -688,6 +688,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${window.mpCanTrack ? r("#/suggest", "help", "اقترح فكرة", "رأيك بيوصل لإدارة المنصة") : ""}
         ${SITE.faqLabel ? r("#/faq", "help", esc(SITE.faqLabel), "") : ""}
         ${r("#/privacy", "shield", "سياسة الخصوصية", "")}
+        ${r("#/terms", "book", "شروط الاستخدام", "")}
       </div><div style="height:16px"></div></div>`;
     accBind();
   }

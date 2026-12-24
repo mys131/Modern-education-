@@ -412,7 +412,7 @@
       const nav = qs.map((_, k) => `<button class="${answered(k) ? "a" : ""}${flag[k] ? " f" : ""}${k === i ? " c" : ""}" data-n="${k}" aria-label="السؤال ${ar(k + 1)}">${ar(k + 1)}</button>`).join("");
       document.getElementById("exBody").innerHTML = `
         <div class="ex-qmeta"><span>${esc(x.ut || "")}</span><span>${esc(TYPE_LABEL[q.type] || "")}</span></div>
-        <div class="qcard"><p class="ex-qt">${esc(q.q)}</p></div>
+        <div class="qcard">${qpass(q)}<p class="ex-qt">${esc(q.q)}</p></div>
         <div>${body}</div>
         <p class="note" style="margin:0;text-align:center;color:var(--muted);font-size:.85rem">التصحيح بيظهر في الآخر، زي الامتحان الحقيقي</p>
         <div class="ex-row2">${i > 0 ? `<button class="ex-go line" id="exPrev">السابق</button>` : ""}<button class="ex-flag${flag[i] ? " on" : ""}" id="exFlag" aria-pressed="${flag[i]}">${flag[i] ? "متعلّم للمراجعة" : "علّم للمراجعة"}</button>${i < N - 1 ? `<button class="ex-go" id="exNext">التالي</button>` : `<button class="ex-go" id="exEnd2">سلّم الاختبار</button>`}</div>
