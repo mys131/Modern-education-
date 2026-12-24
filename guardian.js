@@ -7,7 +7,7 @@
    ما فيش أي إيميلات من Firebase. ولي الأمر مش مربوط بقفل الجهاز الواحد، ومالوش نسخة تقدّم.
 
    في قاعدة البيانات (القواعد في firestore.rules):
-     links/{code}                 = {kid, n, g, at}   الكود ← حساب الطالب، n = عدد المرتبطين (١٠ بالكتير)
+     links/{code}                 = {kid, n, g, at}   الكود ← حساب الطالب، n = عدد المرتبطين (١٠ بالكتير)، والكود بينتهي بعد ٧ أيام من at
      users/{kid}/meta/link        = {c}               الكود الحالي (الطالب بس)
      users/{kid}/guardians/{gid}  = {c, at, em, ok, ak} طلب ولي الأمر + وقت موافقته (em = إيميله مخفي)،
                                                      ok:true + ak = الطالب وافق (قبلها الطلب مستني)
@@ -18,7 +18,7 @@
   if (!window.UI) return;
 
   const AL = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";   // من غير الحروف اللي بتتلخبط: O/0 و I/1/L
-  const MAX = 10, TRIES = 5, LOCK_MS = 36e5, DAY = 864e5;
+  const MAX = 10, TRIES = 5, LOCK_MS = 36e5, DAY = 864e5, CODE_DAYS = 7;
 
   /* ---------- CSS ---------- */
   const css = document.createElement("style");
@@ -120,6 +120,9 @@
   }
   const weekStart = t => { const x = new Date(t); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - x.getDay()); return x.getTime(); };   // الأسبوع يبدأ الأحد، زي باقي المنصة
   const ago = ms => { if (!ms) return ""; const m = Math.round((Date.now() - ms) / 6e4); if (m < 2) return "دلوقتي"; if (m < 60) return "من " + ar(m) + " دقيقة"; const h = Math.round(m / 60); if (h < 24) return "من " + ar(h) + " ساعة"; const d = Math.round(h / 24); return d === 1 ? "أمس" : "من " + ar(d) + " يوم"; };
+  /* الكود بيشتغل ٧ أيام من وقت عمله (at من ساعة السيرفر). القواعد في firestore.rules بتمنع الكود القديم كمان. */
+  const linkEnd = v => v && v.at && v.at.toMillis ? v.at.toMillis() + CODE_DAYS * DAY : 0;
+  const linkOld = v => { const e = linkEnd(v); return !!e && Date.now() > e; };
   const approved = v => !!(v && v.ok === true && v.ak);   // ولي الأمر وافق، والطالب أكّد إنه هو
   const ERR = e => e && e.code === "permission-denied" ? "متابعة ولي الأمر لسه مش متفعّلة على المنصة. جرّب بعدين." : e && /unavailable|network/.test(e.code || e.message || "") ? "مفيش اتصال بالنت. جرّب تاني." : "حصلت مشكلة. جرّب تاني.";
 
@@ -215,7 +218,7 @@
       return;
     }
     view.innerHTML = `<div class="g-wrap">${top("ربط ولي الأمر", "#/account")}<p class="g-p">جاري التحميل…</p></div>`;
-    let uid = "", code = "", list = [];
+    let uid = "", code = "", codeEnd = 0, list = [];
     const ref = () => db().collection("users").doc(uid);
     function paint() {
       if (location.hash.indexOf("#/link") !== 0) return;
@@ -228,7 +231,7 @@
         <div class="g-list">${pend.map(x => `<div class="g-li"><span class="g-av">؟</span><span class="t"><b dir="ltr" style="text-align:right">${esc(x.em || "ولي أمر")}</b><small>${x.at ? "طلب " + esc(ago(x.at)) : ""}</small></span><button type="button" class="g-gold" data-ok="${esc(x.id)}" style="flex:none;padding:8px 14px">وافق</button><button type="button" class="g-del" data-g="${esc(x.id)}">ارفض</button></div>`).join("")}</div>
         <small class="g-p" style="font-size:.88rem;margin-top:-8px">وافق بس لو ده إيميل بابا أو ماما فعلًا. لو مش عارفه، ارفضه وغيّر الكود.</small>` : ""}
         <div class="g-code"><small>كود الربط بتاعك</small><div class="c">${esc(fmt(code))}</div>
-          <div class="r"><button type="button" class="g-gold" id="lkWa">${I_WA}ابعته بالواتساب</button><button type="button" class="g-white" id="lkCp">نسخ</button></div></div>
+          <div class="r"><button type="button" class="g-gold" id="lkWa">${I_WA}ابعته بالواتساب</button><button type="button" class="g-white" id="lkCp">نسخ</button></div>${codeEnd ? `<small>الكود شغال لحد ${esc(new Date(codeEnd).toLocaleDateString("ar-EG", { weekday: "long", day: "numeric", month: "long" }))}، وبعدها بيتغيّر لوحده. اللي مربوطين بيفضلوا مربوطين.</small>` : ""}</div>
         <div class="g-sh"><b>الحسابات المرتبطة</b><span>${ar(n)} من ${ar(MAX)}</span></div>
         <div class="g-meter" style="margin-top:-8px"><i style="width:${n / MAX * 100}%"></i></div>
         ${done.length ? `<div class="g-list">${done.map((x, i) => `<div class="g-li"><span class="g-av">${ar(i + 1)}</span><span class="t"><b dir="ltr" style="text-align:right">${esc(x.em || "ولي أمر")}</b><small>${x.at ? "اترّبط " + esc(ago(x.at)) : ""}</small></span><button type="button" class="g-del" data-g="${esc(x.id)}">شيل</button></div>`).join("")}</div>`
@@ -268,7 +271,7 @@
       if (old) B.delete(db().collection("links").doc(old));
       B.set(db().collection("links").doc(c), { kid: uid, n: list.length, g: PREF.load().grade || "", at: TS() });
       B.set(ref().collection("meta").doc("link"), { c });
-      return B.commit().then(() => { code = c; lsSet("mp_link", { u: uid, c }); pushSum(true); },
+      return B.commit().then(() => { code = c; codeEnd = Date.now() + CODE_DAYS * DAY; lsSet("mp_link", { u: uid, c }); pushSum(true); },
         e => { if (e && e.code === "permission-denied" && tries < 3) return makeCode(old, tries + 1); throw e; });
     }
     /* عدد المرتبطين في الكود لازم يساوي القائمة (ولي أمر ممكن يكون فكّ الربط من عنده) */
@@ -283,6 +286,8 @@
         code = c; lsSet("mp_link", { u: uid, c });
         return db().collection("links").doc(c).get().then(x => {
           if (!x.exists || (x.data() || {}).kid !== uid) return makeCode("");   // الكود اتمسح: نعمل واحد جديد
+          if (linkOld(x.data())) return makeCode(c);   // عدّى ٧ أيام: كود جديد، والمربوطين زي ما هم
+          codeEnd = linkEnd(x.data());
           if ((x.data() || {}).n !== list.length) return fixCount();
         }).then(() => { pushSum(true); });
       }).then(paint);
@@ -326,6 +331,7 @@
       db().collection("links").doc(c).get().then(x => {
         if (!x.exists) { bad("الكود ده مش صح. اتأكد منه من حساب ولدك."); return; }
         const v = x.data() || {};
+        if (linkOld(v)) { go.disabled = false; err.textContent = "الكود ده انتهى. خلّي ولدك يفتح صفحة «ربط ولي الأمر» من حسابه ويبعتلك الكود الجديد."; return; }
         if (v.kid === G.uid) { go.disabled = false; err.textContent = "ده كود حسابك إنت. اكتب الكود اللي في حساب ولدك."; return; }
         if (G.kids.some(k => k.id === v.kid)) { go.disabled = false; err.textContent = "الحساب ده مربوط بيك من قبل."; return; }
         if ((v.n || 0) >= MAX) { go.disabled = false; err.textContent = "الكود ده وصل " + ar(MAX) + " حسابات. خلّي ولدك يشيل حساب من عنده."; return; }
@@ -365,7 +371,7 @@
         const nm = prompt("تحب تسمّيه إيه؟ (الاسم بيتحفظ على جهازك بس)", "");
         if (nm && nm.trim()) { const L = labels(); L[P.kid] = nm.trim().slice(0, 20); lsSet("mp_kid_names", L); }
         location.hash = "#/guardian";
-      }, e => { y.disabled = false; toast(e && e.code === "permission-denied" ? "تعذّر الربط. ممكن الكود اتغيّر أو وصل ١٠ حسابات." : ERR(e)); });
+      }, e => { y.disabled = false; toast(e && e.code === "permission-denied" ? "تعذّر الربط. ممكن الكود انتهى أو اتغيّر أو وصل ١٠ حسابات." : ERR(e)); });
     };
   }
 

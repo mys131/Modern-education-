@@ -307,7 +307,7 @@ function stats(){
   return { vToday: uniq(tEv), vY: uniq(yEv), active: uniq(active), answers: tot, pct: tot ? Math.round(sc/tot*100) : 0, days, countries: by("c", e => e.country||"?"), devs: by("d", e => e.dev||"?"), lv: ["easy","medium","hard"].map(k => ({k, n: lvMap[k]||0, p: Math.round((lvMap[k]||0)/lvSum*100)})), hardN: lvMap.hard||0, quizN: Object.values(lvMap).reduce((a,b)=>a+b,0) };
 }
 function describe(e){
-  const pl = {"":"الرئيسية","#/grades":"الصفوف","#/faq":"الأسئلة الشائعة","#/diff":"أنشطة التمايز","#/tests":"الاختبارات","#/privacy":"سياسة الخصوصية"};
+  const pl = {"":"الرئيسية","#/grades":"الصفوف","#/faq":"الأسئلة الشائعة","#/diff":"أنشطة التمايز","#/tests":"الاختبارات","#/privacy":"سياسة الخصوصية","#/terms":"شروط الاستخدام"};
   if (e.type === "view" && /^#\/run\/(lesson|unit)\//.test(e.path||"")) { const [, , , id, lv] = (e.path||"").split("/"); return "بدأ نشاطًا: " + lessonTitle(id) + (LV[lv] ? " · " + LV[lv] : ""); }
   if (e.type === "view" && /^#\/(diff|test|list|grade|lesson)/.test(e.path||"")) return "زيارة صفحة: " + (e.path||"");
   if (e.type === "view") return "زيارة: " + (pl[e.path||""] || e.path || "الرئيسية");
