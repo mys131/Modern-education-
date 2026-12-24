@@ -401,18 +401,18 @@
       document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%";
       const a = ans[i];
       let body = "";
-      if (q.type === "mcq") body = q.options.map((op, k) => `<button class="opt${a === k ? " pick" : ""}" data-k="${k}"><span class="l">${LETTERS[k] || ar(k + 1)}</span><span>${esc(op)}</span></button>`).join("");
+      if (q.type === "mcq") body = q.options.map((op, k) => `<button class="opt${a === k ? " pick" : ""}" data-k="${k}"><span class="l">${LETTERS[k] || ar(k + 1)}</span><span>${qtx(op)}</span></button>`).join("");
       else if (q.type === "tf") body = `<div class="grid2"><button class="opt tfb${a === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${a === false ? " pick" : ""}" data-v="0">خطأ</button></div>`;
       else if (q.type === "tfr") {
         const v = a && a.v, r = a && a.r;
         body = `<div class="grid2"><button class="opt tfb${v === true ? " pick" : ""}" data-v="1">صح</button><button class="opt tfb${v === false ? " pick" : ""}" data-v="0">خطأ</button></div>
-          <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${esc(rsn(q, k))}</span></button>`).join("")}`;
+          <p class="step">اختر السبب</p>${q.reasons.map((rs, k) => `<button class="opt${r === k ? " pick" : ""}" data-r="${k}"><span>${qtx(rsn(q, k))}</span></button>`).join("")}`;
       }
       else if (q.type === "essay") body = `<textarea class="ex-essay" id="exTxt" rows="5" aria-label="اكتب إجابتك" placeholder="اكتب إجابتك هنا…">${esc(a || "")}</textarea><p class="note" style="margin:6px 0 0;font-size:.85rem;color:var(--muted)">بعد ما تسلّم هتشوف الإجابة النموذجية وتقيّم نفسك.</p>`;
       const nav = qs.map((_, k) => `<button class="${answered(k) ? "a" : ""}${flag[k] ? " f" : ""}${k === i ? " c" : ""}" data-n="${k}" aria-label="السؤال ${ar(k + 1)}">${ar(k + 1)}</button>`).join("");
       document.getElementById("exBody").innerHTML = `
         <div class="ex-qmeta"><span>${esc(x.ut || "")}</span><span>${esc(TYPE_LABEL[q.type] || "")}</span></div>
-        <div class="qcard">${qpass(q)}<p class="ex-qt">${esc(q.q)}</p></div>
+        <div class="qcard">${qpass(q)}<p class="ex-qt">${qtx(q.q)}</p></div>
         <div>${body}</div>
         <p class="note" style="margin:0;text-align:center;color:var(--muted);font-size:.85rem">التصحيح بيظهر في الآخر، زي الامتحان الحقيقي</p>
         <div class="ex-row2">${i > 0 ? `<button class="ex-go line" id="exPrev">السابق</button>` : ""}<button class="ex-flag${flag[i] ? " on" : ""}" id="exFlag" aria-pressed="${flag[i]}">${flag[i] ? "متعلّم للمراجعة" : "علّم للمراجعة"}</button>${i < N - 1 ? `<button class="ex-go" id="exNext">التالي</button>` : `<button class="ex-go" id="exEnd2">سلّم الاختبار</button>`}</div>
@@ -466,15 +466,15 @@
   const isRight = (q, a) => a !== null && (q.type === "mcq" ? a === q.answer : q.type === "tf" ? a === q.answer : !!a && a.v === q.answer && a.r === q.reason);
   function ansText(q, a) {
     if (a === null || a === undefined) return "ماجاوبتش";
-    if (q.type === "mcq") return q.options[a];
+    if (q.type === "mcq") return qtx(q.options[a]);
     if (q.type === "tf") return a ? "صح" : "خطأ";
     const v = a.v === undefined ? "—" : a.v ? "صح" : "خطأ";
-    return v + (a.r !== undefined ? "، لأن " + rsn(q, a.r).replace(/^لأن\s*/, "") : "");
+    return v + (a.r !== undefined ? "، لأن " + qtx(rsn(q, a.r).replace(/^لأن\s*/, "")) : "");
   }
   function rightText(q) {
-    if (q.type === "mcq") return q.options[q.answer];
+    if (q.type === "mcq") return qtx(q.options[q.answer]);
     if (q.type === "tf") return q.answer ? "صح" : "خطأ";
-    return (q.answer ? "صح" : "خطأ") + "، لأن " + rsn(q, q.reason).replace(/^لأن\s*/, "");
+    return (q.answer ? "صح" : "خطأ") + "، لأن " + qtx(rsn(q, q.reason).replace(/^لأن\s*/, ""));
   }
 
   /* ---------- ٤) النتيجة ---------- */
@@ -539,15 +539,15 @@
     }
     const esHtml = k => {
       const q = qs[k].q, mine = String(ans[k] || "").trim(), m = self[k];
-      return `<div class="ex-es${m === true ? " ok" : m === false ? " no" : ""}" data-es="${k}"><b>السؤال ${ar(k + 1)}: ${esc(q.q)}</b>
+      return `<div class="ex-es${m === true ? " ok" : m === false ? " no" : ""}" data-es="${k}"><b>السؤال ${ar(k + 1)}: ${qtx(q.q)}</b>
         <small style="color:var(--muted)">إجابتك</small><div class="mine">${mine ? esc(mine) : "ماكتبتش إجابة"}</div>
-        <small style="color:var(--muted)">الإجابة النموذجية</small><div class="model">${esc(q.model)}</div>
+        <small style="color:var(--muted)">الإجابة النموذجية</small><div class="model">${qtx(q.model)}</div>
         ${mine ? `<div class="ex-row2"><button class="ex-chip${m === true ? " on" : ""}" data-self="1">إجابتي صح</button><button class="ex-chip${m === false ? " on" : ""}" data-self="0">إجابتي غلط</button></div>` : ""}</div>`;
     };
     essays.forEach(k => { if (!String(ans[k] || "").trim()) self[k] = false; });
     const reward = save();
     const objWrong = qs.map((x, k) => ({ x, k })).filter(o => !isE(o.k) && !ok(o.k));
-    const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${esc(o.x.q.q)}</b><span class="y">إجابتك: ${esc(ansText(o.x.q, ans[o.k]))}</span><span class="k">الصح: ${esc(rightText(o.x.q))}</span>${o.x.q.why ? `<span class="w">${esc(o.x.q.why)}</span>` : ""}</div>`;
+    const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${qtx(o.x.q.q)}</b><span class="y">إجابتك: ${ansText(o.x.q, ans[o.k])}</span><span class="k">الصح: ${rightText(o.x.q)}</span>${o.x.q.why ? `<span class="w">${qtx(o.x.q.why)}</span>` : ""}</div>`;
     const G0 = groupsNow();
     view.innerHTML = `<div class="ex-res" id="exHead">${head()}</div>
       <div class="page" style="display:flex;flex-direction:column;gap:14px">

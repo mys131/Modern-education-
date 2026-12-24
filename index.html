@@ -591,8 +591,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=16648487e1"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
-<script src="exams.js?v=7" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=11" onerror="window.UI=null"></script>
+<script src="exams.js?v=8" onerror="window.EXAMS=null"></script>
+<script src="ui.js?v=12" onerror="window.UI=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -600,6 +600,12 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const view = $("#view");
 const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* نص سؤال إنجليزي يتكتب من الشمال لليمين، عشان علامة ? والنقطة ييجوا في آخر الجملة.
+   أي نص فيه عربي أو أرقام عربية يفضل زي ما هو، إلا جملة إنجليزي طويلة جواها كلمة عربي */
+const isEn = s => { const a = (s.match(/[\u0621-\u064A]/g) || []).length;
+  if (!/[A-Za-z]/.test(s) || /[\u0660-\u0669]/.test(s) || /(^|\s)(ثم|و|أو)[\sA-Za-z]/.test(s)) return false;
+  return !a || (/^[^A-Za-z\u0621-\u064A]*[A-Za-z]/.test(s) && (s.match(/\b[a-z]{2,}\b/gi) || []).length >= 3 && s.match(/[A-Za-z]/g).length >= 2 * a); };
+const qtx = t => { const s = String(t == null ? "" : t); return isEn(s) ? `<bdi dir="ltr">${esc(s)}</bdi>` : esc(s); };
 /* سبب صح/خطأ يُعرض بلا كلمة «صحيح،/خطأ،» في أوله حتى لا يكشف الإجابة؛ والسبب الذي كان الكلمة وحدها يُعرض بصيغة محايدة */
 const RSN_PRE = /^\s*(?:صحيح|صح|خطأ|خاطئ|خاطئة|true|false)(?:\s*[.،,:؛!]+\s*|\s+(?=لأن|لأنه|لأنها|لأنهم|because)|\s*$)/i;
 function rsn(q, k) {
@@ -1065,7 +1071,7 @@ function runSession(cfg){
     $("#qbox").innerHTML = `<div class="qcard">
       <div class="qhead"><span class="qn">السؤال ${ar(i + 1)} من ${ar(qs.length)}</span>${secs
         ? `<div class="timer" id="timer"><svg viewBox="0 0 52 52" aria-hidden="true"><circle class="trk" cx="26" cy="26" r="22"/><circle class="arc" id="tarc" cx="26" cy="26" r="22"/></svg><b id="tnum">${fmtTime(secs)}</b></div>` : ""}</div>
-      ${qpass(q)}<div class="qt">${esc(q.q)}</div>
+      ${qpass(q)}<div class="qt">${qtx(q.q)}</div>
       <div id="qbody"></div><div id="qfb"></div></div>`;
     const body = $("#qbody");
 
@@ -1076,7 +1082,7 @@ function runSession(cfg){
       if (ok) {}
       else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject, lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "" }); } catch (e) {} }
       const last = i === qs.length - 1;
-      $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why"><b class="whyh">ليه؟</b> ${esc(q.why)}</p>` : ""}</div>
+      $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why"><b class="whyh">ليه؟</b> ${qtx(q.why)}</p>` : ""}</div>
         <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>
         <button type="button" id="rep" style="display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer">بلّغ عن خطأ في هذا السؤال</button>`;
       $("#nxt").onclick = () => { i++; show(); window.scrollTo(0, 0); };
@@ -1098,7 +1104,7 @@ function runSession(cfg){
     const OK = "إجابة صحيحة، أحسنت!", BAD = "إجابة غير صحيحة", TIME = "انتهى الوقت";
 
     if (q.type === "mcq") {
-      body.innerHTML = q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="l">${LETTERS[k] || ar(k + 1)}</span><span>${esc(o)}</span></button>`).join("");
+      body.innerHTML = q.options.map((o, k) => `<button class="opt" data-k="${k}"><span class="l">${LETTERS[k] || ar(k + 1)}</span><span>${qtx(o)}</span></button>`).join("");
       const btns = [...body.querySelectorAll(".opt")];
       const lock = () => btns.forEach(b => b.disabled = true);
       btns.forEach(b => b.onclick = () => {
@@ -1126,7 +1132,7 @@ function runSession(cfg){
 
     } else if (q.type === "tfr") {
       body.innerHTML = `<div class="grid2"><button class="opt tfb" data-v="true">صح</button><button class="opt tfb" data-v="false">خطأ</button></div>
-        <div id="rsn" hidden><p class="step">اختر السبب</p>${q.reasons.map((r, k) => `<button class="opt" data-r="${k}"><span>${esc(rsn(q, k))}</span></button>`).join("")}</div>`;
+        <div id="rsn" hidden><p class="step">اختر السبب</p>${q.reasons.map((r, k) => `<button class="opt" data-r="${k}"><span>${qtx(rsn(q, k))}</span></button>`).join("")}</div>`;
       const tfb = [...body.querySelectorAll(".tfb")], rb = [...body.querySelectorAll("[data-r]")];
       let choice = null, chosenBtn = null;
       const lockAll = () => { tfb.forEach(b => b.disabled = true); rb.forEach(b => b.disabled = true); };
@@ -1161,7 +1167,7 @@ function runSession(cfg){
         submitted = true; stopTimer();
         ta.disabled = true; $("#sub").hidden = true;
         const typed = ta.value.trim();
-        const model = `<div class="model"><b>الإجابة النموذجية</b><p>${esc(q.model)}</p></div>`;
+        const model = `<div class="model"><b>الإجابة النموذجية</b><p>${qtx(q.model)}</p></div>`;
         if (!typed) { $("#selfc").innerHTML = model; finish(false, timedOut ? TIME : "لم تكتب إجابة"); return; }
         $("#selfc").innerHTML = model + `<p class="step">قارن إجابتك بالنموذجية. هل إجابتك صحيحة؟</p>
           <div class="grid2"><button class="opt tfb" id="yes">نعم</button><button class="opt tfb" id="no">لا</button></div>`;
@@ -1274,18 +1280,18 @@ function printView(id, lv, ans){
   let n = 0, lastP = ""; const key = [];
   const body = lvls.map(L => `<h2 class="pl">${esc(L.id === "test" ? L.name : "المستوى " + L.name)}</h2>` + l.levels[L.id].map(q => {
     const pt = !keyOnly && q.p && q.p !== lastP ? qpass(q) : ""; if (q.p) lastP = q.p;
-    n++; let h = `${pt}<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div>`, a = "";
+    n++; let h = `${pt}<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${qtx(q.q)}</div>`, a = "";
     if (q.type === "mcq") {
-      h += `<ul class="po">${q.options.map((o, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(o)}</li>`).join("")}</ul>`;
-      a = (LETTERS[q.answer] || ar(q.answer + 1)) + ") " + q.options[q.answer];
+      h += `<ul class="po">${q.options.map((o, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${qtx(o)}</li>`).join("")}</ul>`;
+      a = (LETTERS[q.answer] || ar(q.answer + 1)) + ") " + qtx(q.options[q.answer]);
     } else if (q.type === "tf") {
       h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div>`; a = q.answer ? "صح" : "خطأ";
     } else if (q.type === "tfr") {
-      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div><ul class="po">${q.reasons.map((r, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${esc(rsn(q, k))}</li>`).join("")}</ul>`;
-      a = (q.answer ? "صح" : "خطأ") + " — السبب: " + (LETTERS[q.reason] || ar(q.reason + 1)) + ") " + rsn(q, q.reason);
-    } else { h += `<div class="pln"></div><div class="pln"></div>`; a = q.model || ""; }
-    key.push(`<li><b>${ar(n)}.</b> ${esc(a)}</li>`);
-    if (keyOnly) return `<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${esc(q.q)}</div><div class="pka"><b>الحل:</b> ${esc(a)}</div>${q.why ? `<div class="pkw">${esc(q.why)}</div>` : ""}</div>`;
+      h += `<div class="po2">☐ صح &nbsp;&nbsp;&nbsp; ☐ خطأ</div><ul class="po">${q.reasons.map((r, k) => `<li>${LETTERS[k] || ar(k + 1)}) ${qtx(rsn(q, k))}</li>`).join("")}</ul>`;
+      a = (q.answer ? "صح" : "خطأ") + " — السبب: " + (LETTERS[q.reason] || ar(q.reason + 1)) + ") " + qtx(rsn(q, q.reason));
+    } else { h += `<div class="pln"></div><div class="pln"></div>`; a = qtx(q.model); }
+    key.push(`<li><b>${ar(n)}.</b> ${a}</li>`);
+    if (keyOnly) return `<div class="pq"><div class="pqt"><b>${ar(n)}.</b> ${qtx(q.q)}</div><div class="pka"><b>الحل:</b> ${a}</div>${q.why ? `<div class="pkw">${qtx(q.why)}</div>` : ""}</div>`;
     return h + "</div>";
   }).join("")).join("");
   view.innerHTML = `<div class="noprint">${barHtml("ورقة عمل")}<div class="page" style="padding-bottom:0">
