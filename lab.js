@@ -34,17 +34,20 @@
 .lb-op:disabled{color:inherit;cursor:default;opacity:1}
 .lb-say{background:var(--gold-soft);color:var(--on-gold);border-radius:14px;padding:10px 14px;font-weight:700;line-height:1.7;min-height:4.4em;display:flex;align-items:center}
 .lb-row{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;min-height:44px}
-.lb-sw{width:68px;height:44px;border:0;background:none;padding:5px 0;flex:none}
-.lb-sw span{display:flex;height:34px;border-radius:20px;background:#8a94ad;padding:4px}
-.lb-sw span::after{content:"";width:26px;height:26px;border-radius:50%;background:#fff}
-.lb-sw[aria-checked="true"] span{background:#1b7f4b;justify-content:flex-end}
-.lb-nm{display:flex;gap:14px;align-items:center}.lb-nm b{font-size:1.25rem;min-width:1.2em;text-align:center}
-.lb-nm button{width:44px;height:44px;border:0;border-radius:13px;background:var(--btn);color:#fff;font-size:1.5rem;line-height:1}
-.lb-nm button:disabled{opacity:.35}
 .lb-mt{width:150px;height:15px;border-radius:9px;background:var(--line);overflow:hidden}.lb-mt i{display:block;height:100%;background:#ffb02e;transition:width .3s}
-.lb-mat{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.lb-mat button{min-height:46px;background:var(--surface);border:2px solid var(--line);border-radius:13px;padding:4px 2px}
-.lb-mat [aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.lb-tray{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.lb-pc{min-height:76px;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:6px 2px 4px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:.92rem;line-height:1.3;cursor:grab}
+.lb-pc svg{width:100%;max-width:62px;height:40px}
+.lb-pc[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.lb-two{user-select:none;-webkit-user-select:none}
+.lb-pc,.lb-bx [data-pull],#lbSwHit{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.lb-bx [data-pull]{cursor:grab}#lbSwHit{cursor:pointer}.lb-bx [data-k]:focus:not(:focus-visible){outline:none}
+.lb-gh{position:fixed;left:0;top:0;z-index:60;width:92px;height:60px;margin:-46px 0 0 -46px;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(20,33,61,.35))}
+.lb-gh svg{width:100%;height:100%}
+.lb-slot{fill:#eef3ff;stroke:#2457d6;stroke-width:2.5;stroke-dasharray:6 5}
+.lb-zone{fill:none;stroke:none}.lb-bx.drag-bat .lb-zone[data-z="bat"],.lb-bx.drag-mat .lb-zone[data-z="mat"]{stroke:#2457d6;stroke-width:2.5;stroke-dasharray:6 5}
+.lb-bx.drag-bat.near .lb-zone[data-z="bat"],.lb-bx.drag-mat.near .lb-zone[data-z="mat"]{fill:rgba(27,127,75,.18);stroke:#1b7f4b}
+@media (prefers-reduced-motion:no-preference){.lb-slot{animation:lbp 1.4s ease-in-out infinite}@keyframes lbp{50%{stroke-opacity:.35}}}
 .lb-ms{margin:0;padding:12px 14px;list-style:none;background:var(--surface);border:2px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:6px}
 .lb-ms li{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
 .lb-ms li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;border:2px solid var(--muted)}
@@ -127,32 +130,40 @@
   ];
   const mix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   let S = null;
-  const fresh = from => ({ step: 0, from: from || "", pred: -1, on: false, n: 1, mat: "cu", rows: [], done: false, reward: "",
+  const fresh = from => ({ step: 0, from: from || "", pred: -1, on: false, n: 0, mat: "", rows: [], done: false, reward: "",
     qs: BANK.map(p => { const q = p[Math.floor(Math.random() * p.length)]; return { q: q.q, w: q.w, a: q.o[0], o: mix(q.o), pick: -1 }; }) });
   const matOf = id => MATS.find(m => m.id === id);
-  const lit = r => r.on && !!matOf(r.mat).ok;
+  const whole = r => r.n > 0 && !!r.mat;
+  const lit = r => r.on && whole(r) && !!matOf(r.mat).ok;
   const power = r => lit(r) ? r.n / MAX : 0;
   const lightTxt = r => !lit(r) ? "مطفأ" : r.n === 1 ? "يضيء" : r.n === 2 ? "يضيء أكثر" : "يضيء بقوة";
   const goals = () => { const R = S.rows, L = R.filter(lit); return [
-    ["أغلق المفتاح حتى يضيء المصباح، ثم سجّل.", L.length > 0],
-    ["غيّر عدد البطاريات والمصباح مضيء، ثم سجّل.", new Set(L.map(r => r.n)).size > 1],
+    ["ركّب الدائرة وأغلق المفتاح حتى يضيء المصباح، ثم سجّل.", L.length > 0],
+    ["أضف بطارية أخرى والمصباح مضيء، ثم سجّل.", new Set(L.map(r => r.n)).size > 1],
     ["ضع مادة لا توصّل الكهرباء والمفتاح مغلق، ثم سجّل.", R.some(r => r.on && !matOf(r.mat).ok)]]; };
 
+  const block = c => `<rect x="-11" y="-30" width="22" height="60" rx="5" fill="${c}" stroke="#14213d" stroke-width="3"/>`;
   function draw(r) {
-    const on = lit(r), m = matOf(r.mat), xs = { 1: [160], 2: [125, 195], 3: [92, 160, 228] }[r.n];
+    const on = lit(r), m = matOf(r.mat), xs = { 0: [], 1: [160], 2: [125, 195], 3: [92, 160, 228] }[r.n];
     const still = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches;
     // اتجاه التيار الاصطلاحي: من القطب الموجب إلى السالب عبر الدائرة
     const path = "M252 205H285V62H35V205H65", N = 10, dur = { 1: 9, 2: 6, 3: 4 }[r.n];
-    const pts = still ? [[285, 85], [285, 185], [235, 62], [75, 62], [35, 85], [35, 185]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join("")
+    const pts = !on ? "" : still ? [[285, 85], [285, 185], [235, 62], [75, 62], [35, 85], [35, 185]].map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="6"/>`).join("")
       : Array.from({ length: N }, (_, i) => `<circle r="6"><animateMotion dur="${dur}s" begin="${(-i * dur / N).toFixed(2)}s" repeatCount="indefinite" path="${path}"/></circle>`).join("");
-    return `<svg viewBox="0 -40 320 272" role="img" aria-label="دائرة كهربائية: ${r.n === 1 ? "بطارية واحدة" : r.n === 2 ? "بطاريتان" : "ثلاث بطاريات"}، المفتاح ${r.on ? "مغلق" : "مفتوح"}، المادة ${m.t}، المصباح ${lightTxt(r)}">
-      <path d="M35 108V62H285V112M285 158V205H35V160" fill="none" stroke="#c4384a" stroke-width="6" stroke-linejoin="round"/>
-      ${on ? `<g fill="#ffb02e" stroke="#8a5a00" stroke-width="1.5">${pts}</g>` : ""}
-      <g><rect x="24" y="104" width="22" height="60" rx="5" fill="${m.c}" stroke="#14213d" stroke-width="3"/><text x="56" y="140" font-size="17" font-weight="700" fill="#14213d" text-anchor="end" font-family="Tajawal,sans-serif">${m.t}</text></g>
-      ${bulb(160, 56, power(r), 1.05)}${xs.map(x => cell(x, 205)).join("")}
-      <g id="lbSwHit" style="cursor:pointer"><rect x="244" y="92" width="76" height="86" fill="transparent"/><path d="M285 112L${r.on ? "285 158" : "312 150"}" stroke="#14213d" stroke-width="8" stroke-linecap="round"/><circle cx="285" cy="112" r="8" fill="#fff" stroke="#14213d" stroke-width="4"/><circle cx="285" cy="158" r="8" fill="#fff" stroke="#14213d" stroke-width="4"/><text x="268" y="140" font-size="17" font-weight="700" fill="#14213d" text-anchor="start" font-family="Tajawal,sans-serif">المفتاح</text></g></svg>`;
+    const txt = (x, y, a, t, c) => `<text x="${x}" y="${y}" font-size="17" font-weight="700" fill="${c || "#14213d"}" text-anchor="${a}" font-family="Tajawal,sans-serif">${t}</text>`;
+    return `<svg viewBox="0 -40 320 280" role="group" aria-label="دائرة كهربائية: ${["لا توجد بطارية", "بطارية واحدة", "بطاريتان", "ثلاث بطاريات"][r.n]}، المفتاح ${r.on ? "مغلق" : "مفتوح"}، ${m ? "المادة " + m.t : "مكان المادة فارغ"}، المصباح ${lightTxt(r)}">
+      <path d="M35 108V62H285V112M285 158V205H${r.n ? 160 : 216}M${r.n ? 160 : 104} 205H35V160" fill="none" stroke="#c4384a" stroke-width="6" stroke-linejoin="round"/>
+      <g fill="#ffb02e" stroke="#8a5a00" stroke-width="1.5">${pts}</g>
+      ${bulb(160, 56, power(r), 1.05)}
+      <rect class="lb-zone" data-z="mat" x="8" y="94" width="54" height="80" rx="12"/><rect class="lb-zone" data-z="bat" x="52" y="180" width="216" height="50" rx="12"/>
+      ${m ? `<g data-pull="mat" data-k="mat" role="button" tabindex="0" aria-label="أزل ${m.t}"><rect x="0" y="92" width="64" height="84" fill="transparent"/><g transform="translate(35 134)">${block(m.c)}</g></g>${txt(56, 140, "end", m.t)}` : `<rect class="lb-slot" x="20" y="104" width="30" height="60" rx="6"/>${txt(58, 140, "end", "ضع مادة", "#2457d6")}`}
+      ${r.n ? xs.map((x, i) => `<g data-pull="bat" data-k="bat${i}" role="button" tabindex="0" aria-label="أزل بطارية"><rect x="${x - 34}" y="182" width="68" height="46" fill="transparent"/>${cell(x, 205)}</g>`).join("") : `<rect class="lb-slot" x="104" y="187" width="112" height="36" rx="6"/>${txt(160, 211, "middle", "ضع بطارية", "#2457d6")}`}
+      <g id="lbSwHit" data-k="sw" role="switch" tabindex="0" aria-checked="${r.on}" aria-label="المفتاح"><rect x="214" y="92" width="106" height="86" fill="transparent"/><path d="M285 112L${r.on ? "285 158" : "312 150"}" stroke="#14213d" stroke-width="8" stroke-linecap="round"/><circle cx="285" cy="112" r="8" fill="#fff" stroke="#14213d" stroke-width="4"/><circle cx="285" cy="158" r="8" fill="#fff" stroke="#14213d" stroke-width="4"/>${txt(268, 140, "start", "المفتاح")}</g></svg>`;
   }
-  const say = r => !r.on ? "المفتاح مفتوح، ففي المسار فراغ، والتيار لا يمر، والمصباح مطفأ."
+  const say = r => !r.n && !r.mat ? "الدائرة ناقصة. اسحب بطارية وقطعة نحاس من الصندوق، وضعهما في مكانيهما."
+    : !r.n ? "لا توجد بطارية، فلا يمر تيار. اسحب بطارية إلى مكانها."
+    : !r.mat ? "في المسار فراغ، فلا يمر التيار. اسحب مادة وضعها في الفراغ."
+    : !r.on ? "المفتاح مفتوح، ففي المسار فراغ، والتيار لا يمر. اضغط على المفتاح لتغلقه."
     : !matOf(r.mat).ok ? `المفتاح مغلق، لكن ${r.mat === "wood" ? "الخشب" : "البلاستيك"} مادة عازلة لا يمر فيها التيار، فبقي المصباح مطفأً.`
     : r.n === 1 ? "أضاء المصباح، لأن الدائرة مغلقة والتيار يمر فيها." : `زادت الإضاءة، لأن ${r.n === 2 ? "بطاريتين تدفعان" : "ثلاث بطاريات تدفع"} تيارًا أكبر في الدائرة.`;
   const steps = k => `<ol class="lb-stp" aria-label="خطوات التجربة">${["توقّع", "جرّب", "سجّل", "أجب"].map((t, i) => `<li class="${i === k ? "on" : i < k ? "dn" : ""}"${i === k ? ' aria-current="step"' : ""}>${t}</li>`).join("")}</ol>`;
@@ -166,38 +177,84 @@
     [predict, tryIt, record, answer][S.step]();
   }
   function predict() {
-    shell(`<div class="lb-two"><div><div class="lb-bx">${draw(S)}</div></div><div><h3>ماذا يحدث للمصباح إذا أغلقنا المفتاح؟</h3>
+    shell(`<div class="lb-two"><div><div class="lb-bx" style="pointer-events:none" inert>${draw({ on: false, n: 1, mat: "cu" })}</div></div><div><h3>ماذا يحدث للمصباح إذا أغلقنا المفتاح؟</h3>
       <div class="lb-ops">${PRED.map((t, i) => `<button type="button" class="lb-op${S.pred === i ? " sel" : ""}" aria-pressed="${S.pred === i}" data-p="${i}">${t}</button>`).join("")}</div>
       <button type="button" class="lb-btn" id="lbGo"${S.pred < 0 ? " disabled" : ""}>جرّب بنفسك</button></div></div>`);
     view.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.pred = +b.dataset.p; view.querySelectorAll("[data-p]").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); $id("lbGo").disabled = false; });
     $id("lbGo").onclick = () => go(1);
   }
+  const PIECE = k => k === "bat" ? `<svg viewBox="-38 -20 76 40" aria-hidden="true">${cell(0, 0)}</svg>` : `<svg viewBox="-38 -20 76 40" aria-hidden="true"><g transform="rotate(90)">${block(matOf(k).c)}</g></svg>`;
+  let drag = null;                               // القطعة التي يسحبها الطالب الآن
   function tryIt() {
-    shell(`<div class="lb-two"><div><div class="lb-bx" id="lbBx"></div><div class="lb-say" id="lbSay" aria-live="polite"></div></div><div>
-      <div class="lb-row"><span id="lbSwT">المفتاح</span><button type="button" class="lb-sw" id="lbSw" role="switch" aria-labelledby="lbSwT"><span></span></button></div>
-      <div class="lb-row"><span>عدد البطاريات</span><div class="lb-nm"><button type="button" id="lbM" aria-label="أنقص بطارية">−</button><b id="lbN"></b><button type="button" id="lbP" aria-label="أضف بطارية">+</button></div></div>
+    shell(`<div class="lb-two"><div><div class="lb-bx" id="lbBx"></div>
+      <div class="lb-tray" role="group" aria-label="صندوق الأدوات: اسحب القطعة إلى الدائرة أو اضغط عليها">${[{ id: "bat", t: "بطارية" }].concat(MATS).map(m => `<button type="button" class="lb-pc" data-pc="${m.id}">${PIECE(m.id)}<span>${m.t}</span></button>`).join("")}</div>
+      <div class="lb-say" id="lbSay" aria-live="polite"></div>
+      <button type="button" class="lb-btn ln" id="lbRec">سجّل هذه النتيجة</button></div><div>
       <div class="lb-row"><span>شدة الإضاءة</span><div class="lb-mt" aria-hidden="true"><i id="lbMt"></i></div></div>
-      <div style="font-weight:700">اختبر مادة في الدائرة</div>
-      <div class="lb-mat" role="group" aria-label="المادة">${MATS.map(m => `<button type="button" data-m="${m.id}">${m.t}</button>`).join("")}</div>
       <h3>المطلوب منك</h3><ul class="lb-ms" id="lbMs"></ul>
-      <button type="button" class="lb-btn ln" id="lbRec">سجّل هذه النتيجة</button><button type="button" class="lb-btn" id="lbNx">اعرض جدول نتائجي</button></div></div>`);
+      <button type="button" class="lb-btn" id="lbNx">اعرض جدول نتائجي</button></div></div>`);
+    const box = $id("lbBx");
     const paint = () => {
-      $id("lbBx").innerHTML = draw(S); $id("lbBx").classList.toggle("lit", lit(S));
-      $id("lbSay").textContent = say(S); $id("lbSw").setAttribute("aria-checked", S.on);
-      $id("lbN").textContent = ar(S.n); $id("lbM").disabled = S.n <= 1; $id("lbP").disabled = S.n >= MAX;
+      const f = document.activeElement, k = f && box.contains(f) && f.matches(":focus-visible") ? f.dataset.k : "";
+      box.innerHTML = draw(S); box.classList.toggle("lit", lit(S));
+      if (k) { const e = box.querySelector(`[data-k="${k}"]`) || $id("lbSwHit"); e.focus({ preventScroll: true }); }
+      $id("lbSay").textContent = say(S);
       $id("lbMt").style.width = Math.round(power(S) * 100) + "%";
-      view.querySelectorAll("[data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.mat));
-      $id("lbSwHit").addEventListener("click", flip);
+      view.querySelectorAll("[data-pc]").forEach(b => { if (b.dataset.pc !== "bat") b.setAttribute("aria-pressed", b.dataset.pc === S.mat); });
       const G = goals(); $id("lbMs").innerHTML = G.map(g => `<li class="${g[1] ? "dn" : ""}">${g[0]}</li>`).join("");
       $id("lbNx").disabled = !G.every(g => g[1]);
     };
-    const act = f => () => { const was = lit(S); f(); if (!was && lit(S)) { SFX.ok(); vib(20); } paint(); };
-    const flip = act(() => { S.on = !S.on; });
-    $id("lbSw").onclick = flip;
-    $id("lbM").onclick = act(() => { S.n = Math.max(1, S.n - 1); });
-    $id("lbP").onclick = act(() => { S.n = Math.min(MAX, S.n + 1); });
-    view.querySelectorAll("[data-m]").forEach(b => b.onclick = act(() => { S.mat = b.dataset.m; }));
+    const act = f => { const was = lit(S); f(); if (!was && lit(S)) { SFX.ok(); vib(20); } paint(); };
+    const flip = () => act(() => { S.on = !S.on; });
+    const put = k => { if (k === "bat" && S.n >= MAX) { toast("يكفي " + ar(MAX) + " بطاريات لهذا المصباح"); return; } vib(10); act(() => { if (k === "bat") S.n++; else S.mat = k; }); };
+    const pull = k => act(() => { if (k === "bat") S.n = Math.max(0, S.n - 1); else S.mat = ""; });
+    /* السحب بالإصبع أو الفأرة: k القطعة، src عنصر داخل الدائرة إن كانت القطعة مركّبة */
+    const near = e => { const z = box.querySelector(`.lb-zone[data-z="${drag.k === "bat" ? "bat" : "mat"}"]`).getBoundingClientRect(), m = 34;
+      return e.clientX > z.left - m && e.clientX < z.right + m && e.clientY > z.top - m && e.clientY < z.bottom + m; };
+    const move = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag.gh) {
+        if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 8) return;
+        const g = document.createElement("div"); g.className = "lb-gh"; g.innerHTML = PIECE(drag.k); document.body.appendChild(g); drag.gh = g;
+        if (drag.src) drag.src.style.opacity = ".25";
+        box.classList.add(drag.k === "bat" ? "drag-bat" : "drag-mat");
+      }
+      // القطعة أعلى الإصبع قليلًا حتى لا يخفيها
+      drag.gh.style.transform = `translate(${e.clientX}px,${e.clientY - (e.pointerType === "touch" ? 22 : 0)}px)`;
+      box.classList.toggle("near", near(e));
+    };
+    const stop = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      window.removeEventListener("pointermove", move); window.removeEventListener("pointerup", stop); window.removeEventListener("pointercancel", stop);
+      const d = drag, moved = !!d.gh, on = moved && box.isConnected && near(e); drag = null;
+      if (moved) d.gh.remove();
+      if (!box.isConnected) return;
+      box.classList.remove("drag-bat", "drag-mat", "near"); if (d.src) d.src.style.opacity = "";
+      last = Date.now();
+      if (e.type === "pointercancel") return;
+      if (!d.src) { if (on || !moved) put(d.k); }
+      else if (!on) pull(d.k);
+    };
+    let last = 0;
+    const start = (e, k, src) => {
+      if (drag || !e.isPrimary || e.button > 0) return;
+      drag = { k, src, id: e.pointerId, x: e.clientX, y: e.clientY, gh: null };
+      window.addEventListener("pointermove", move); window.addEventListener("pointerup", stop); window.addEventListener("pointercancel", stop);
+    };
+    view.querySelectorAll("[data-pc]").forEach(b => {
+      b.onpointerdown = e => start(e, b.dataset.pc, null);
+      b.onclick = () => { if (Date.now() - last > 500) put(b.dataset.pc); };      // لوحة المفاتيح وقارئ الشاشة
+    });
+    // المفتاح يستجيب للمسة نفسها: بعض المتصفحات تهمل «click» إذا جاءت مباشرة بعد سحب
+    // يمنع تمرير الصفحة وتكبيرها عند لمس قطعة داخل الرسم (touch-action لا يكفي داخل SVG في كل المتصفحات)
+    box.addEventListener("touchstart", e => { if (e.target.closest("[data-k]") && e.cancelable) e.preventDefault(); }, { passive: false });
+    let sw = null;
+    box.onpointerup = e => { const d = sw; sw = null; if (d && d.id === e.pointerId && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 14) { last = Date.now(); flip(); } };
+    box.onpointerdown = e => { sw = e.isPrimary && !(e.button > 0) && e.target.closest("#lbSwHit") ? { id: e.pointerId, x: e.clientX, y: e.clientY } : null; const p = e.target.closest("[data-pull]"); if (p) start(e, p.dataset.pull === "bat" ? "bat" : S.mat, p); };
+    box.onclick = e => { if (Date.now() - last <= 500) return; if (e.target.closest("#lbSwHit")) flip(); else { const p = e.target.closest("[data-pull]"); if (p) pull(p.dataset.pull); } };
+    box.onkeydown = e => { if (e.key !== "Enter" && e.key !== " ") return; const p = e.target.closest("[data-k]"); if (!p) return; e.preventDefault(); if (p.id === "lbSwHit") flip(); else pull(p.dataset.pull); };
     $id("lbRec").onclick = () => {
+      if (!whole(S)) { toast("أكمل تركيب الدائرة أولًا"); return; }
       if (S.rows.some(r => r.on === S.on && r.n === S.n && r.mat === S.mat)) { toast("سجّلت هذه النتيجة من قبل. غيّر شيئًا في الدائرة."); return; }
       S.rows.push({ on: S.on, n: S.n, mat: S.mat }); paint();
       toast(goals().every(g => g[1]) ? "أحسنت، أكملت المطلوب" : "سُجّلت النتيجة في جدولك");
