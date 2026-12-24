@@ -1,0 +1,48 @@
+summary-g1-english-2-u6.html {"clips": 83, "squeezed": 0, "over": 0, "en_parts": 89, "verses_skipped": 0, "mp3_kb": 892, "length_s": 304}
+summary-g1-lifeskills-2.html {"clips": 102, "squeezed": 0, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1310, "length_s": 447}
+summary-g1-science-1.html {"clips": 138, "squeezed": 0, "over": 8, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1999, "length_s": 682}
+summary-g10-arabic-1-u4.html {"clips": 80, "squeezed": 0, "over": 13, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1299, "length_s": 443}
+summary-g10-arabic-2.html {"clips": 282, "squeezed": 0, "over": 44, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 4903, "length_s": 1673}
+summary-g10-chem-1.html {"clips": 134, "squeezed": 0, "over": 15, "en_parts": 10, "verses_skipped": 0, "mp3_kb": 2160, "length_s": 737}
+summary-g10-lifeskills-2-u7.html {"clips": 49, "squeezed": 0, "over": 5, "en_parts": 1, "verses_skipped": 0, "mp3_kb": 824, "length_s": 281}
+summary-g10-math-2-u12.html {"clips": 82, "squeezed": 0, "over": 8, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1193, "length_s": 407}
+summary-g10-phy-1-u9.html {"clips": 61, "squeezed": 0, "over": 1, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 789, "length_s": 269}
+summary-g10-social-2-u4.html {"clips": 64, "squeezed": 0, "over": 23, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1583, "length_s": 540}
+summary-g2-english-2-u5.html {"clips": 74, "squeezed": 0, "over": 0, "en_parts": 96, "verses_skipped": 0, "mp3_kb": 864, "length_s": 295}
+summary-g2-math-1-u2.html {"clips": 80, "squeezed": 0, "over": 16, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1406, "length_s": 480}
+summary-g2-science-2-u5.html {"clips": 90, "squeezed": 0, "over": 12, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1308, "length_s": 446}
+summary-g3-arabic-1.html {"clips": 167, "squeezed": 0, "over": 15, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 2824, "length_s": 964}
+summary-g3-ict-2-u4.html {"clips": 79, "squeezed": 0, "over": 9, "en_parts": 6, "verses_skipped": 0, "mp3_kb": 1217, "length_s": 415}
+summary-g3-math-2-u7.html {"clips": 84, "squeezed": 0, "over": 11, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1319, "length_s": 450}
+summary-g3-social-2-u3.html {"clips": 77, "squeezed": 0, "over": 8, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1136, "length_s": 387}
+summary-g4-english-x1-u1.html {"clips": 48, "squeezed": 0, "over": 1, "en_parts": 51, "verses_skipped": 0, "mp3_kb": 613, "length_s": 209}
+summary-g4-math-1-u1.html {"clips": 80, "squeezed": 0, "over": 24, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1562, "length_s": 533}
+summary-g4-science-1-u3.html {"clips": 74, "squeezed": 0, "over": 19, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1558, "length_s": 532}
+summary-g5-arabic-1.html {"clips": 141, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1783, "length_s": 609}
+summary-g5-lifeskills-1-u1.html {"clips": 45, "squeezed": 0, "over": 2, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 637, "length_s": 217}
+summary-g5-math-2-u7.html {"clips": 86, "squeezed": 0, "over": 21, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1439, "length_s": 491}
+summary-g5-social-1-u2.html {"clips": 61, "squeezed": 0, "over": 4, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 849, "length_s": 290}
+summary-g6-ict-1-u1.html {"clips": 84, "squeezed": 0, "over": 9, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1230, "length_s": 420}
+summary-g6-math-1.html {"clips": 253, "squeezed": 0, "over": 74, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 4972, "length_s": 1697}
+summary-g6-social-1-u1.html {"clips": 60, "squeezed": 0, "over": 6, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 984, "length_s": 336}
+summary-g7-arabic-1-u7.html {"clips": 87, "squeezed": 0, "over": 2, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1195, "length_s": 408}
+summary-g7-ict-1-u3.html {"clips": 81, "squeezed": 0, "over": 6, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1179, "length_s": 402}
+summary-g7-math-1-u3.html {"clips": 92, "squeezed": 0, "over": 20, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1381, "length_s": 471}
+summary-g7-sci-1-u2.html {"clips": 95, "squeezed": 0, "over": 2, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1126, "length_s": 384}
+summary-g7-social-1-u2.html {"clips": 61, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 829, "length_s": 283}
+summary-g8-arabic-2-u11.html {"clips": 89, "squeezed": 0, "over": 1, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1072, "length_s": 366}
+summary-g8-lifeskills-1-u1.html {"clips": 61, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 882, "length_s": 301}
+summary-g8-math-2-u12.html {"clips": 84, "squeezed": 0, "over": 19, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1348, "length_s": 460}
+summary-g8-sci-2-u10.html {"clips": 89, "squeezed": 0, "over": 3, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1212, "length_s": 414}
+summary-g9-arabic-1-u2.html {"clips": 72, "squeezed": 0, "over": 20, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1615, "length_s": 551}
+summary-g9-arabic-2-u6.html {"clips": 76, "squeezed": 0, "over": 20, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1517, "length_s": 518}
+summary-g9-bio-2-u8.html {"clips": 47, "squeezed": 0, "over": 11, "en_parts": 2, "verses_skipped": 0, "mp3_kb": 910, "length_s": 311}
+summary-g9-chem-2.html {"clips": 134, "squeezed": 0, "over": 53, "en_parts": 8, "verses_skipped": 0, "mp3_kb": 3468, "length_s": 1184}
+📥 Downloading ed_model models...
+📦 Extracting ed_model models...
+✅ ed_model models downloaded and extracted successfully!
+✅ Loaded model successfully!
+summary-g9-lifeskills-1-u1.html {"clips": 66, "squeezed": 0, "over": 11, "en_parts": 5, "verses_skipped": 0, "mp3_kb": 1262, "length_s": 431}
+summary-g9-math-1-u8.html {"clips": 79, "squeezed": 0, "over": 14, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 1387, "length_s": 473}
+summary-g9-phy-1-u10.html {"clips": 33, "squeezed": 0, "over": 11, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 782, "length_s": 267}
+summary-g9-phy-2-u16.html {"clips": 47, "squeezed": 0, "over": 10, "en_parts": 0, "verses_skipped": 0, "mp3_kb": 953, "length_s": 325}
