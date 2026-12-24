@@ -14,8 +14,8 @@
 .lb-hero i{flex:none;width:118px;background:#fff;border-radius:16px;padding:8px}
 .lb-hero small{display:block;color:#ffd58a;line-height:1.6}.lb-hero b{display:block;font-family:var(--f-display);font-size:1.2rem;line-height:1.5}
 .lb-hero .go{display:inline-block;margin-top:8px;background:#ffb02e;color:#3b2600;font-weight:700;border-radius:12px;padding:6px 16px}
-.lb-chips{display:flex;gap:8px;flex-wrap:wrap}
-.lb-chips button{min-height:44px;border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 16px;font-weight:700}
+.lb-chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:560px}
+.lb-chips button{min-height:44px;border:2px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 2px;font-weight:700}
 .lb-chips .on{background:var(--btn);border-color:var(--btn);color:#fff}
 .lb-gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .lb-cd{background:var(--surface);border:2px dashed var(--line);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -72,7 +72,7 @@
   const bulb = (x, y, p, s) => `<g transform="translate(${x} ${y}) scale(${s || 1})">${p ? `<circle cy="-26" r="${36 + 18 * p}" fill="#ffd76a" opacity="${.18 + .2 * p}"/><circle cy="-26" r="${30 + 10 * p}" fill="#ffd76a" opacity="${.25 + .35 * p}"/>${[-90, -45, 0, -135, 180].map(a => `<path d="M43 0h${5 + 12 * p}" transform="translate(0 -26) rotate(${a})" stroke="#ffb02e" stroke-width="${2.5 + 3 * p}" stroke-linecap="round"/>`).join("")}` : ""}<path d="M-12 -2c0-9-13-13-13-28a25 25 0 0 1 50 0c0 15-13 19-13 28z" fill="${p ? "#ffe08a" : "#fff"}" stroke="#14213d" stroke-width="3.5"/><path d="M-8 -4v-17l5-7 3 7 3-7 5 7v17" fill="none" stroke="${p ? "#e07b00" : "#7d8bad"}" stroke-width="2.6" stroke-linejoin="round"/><rect x="-12" y="-2" width="24" height="14" rx="3" fill="#9aa6c2" stroke="#14213d" stroke-width="3"/></g>`;
   const cell = (x, y) => `<g transform="translate(${x} ${y})"><rect x="-32" y="-14" width="58" height="28" rx="5" fill="#14213d"/><rect x="4" y="-14" width="22" height="28" rx="5" fill="#ffb02e"/><rect x="26" y="-6" width="6" height="12" rx="2" fill="#9aa6c2"/><path d="M9 0h12M15 -6v12" stroke="#14213d" stroke-width="3"/><path d="M-24 0h12" stroke="#fff" stroke-width="3"/></g>`;
   const PIC = {
-    c: `<svg viewBox="0 -14 90 84" aria-hidden="true"><path d="M12 30H78V60H12z" fill="none" stroke="#c4384a" stroke-width="4"/>${bulb(45, 28, 1, .55)}<rect x="30" y="53" width="30" height="14" rx="3" fill="#14213d"/><rect x="49" y="53" width="11" height="14" rx="3" fill="#ffb02e"/></svg>`,
+    c: `<svg viewBox="0 -20 90 90" aria-hidden="true"><path d="M12 30H78V60H12z" fill="none" stroke="#c4384a" stroke-width="4"/>${bulb(45, 28, 1, .55)}<rect x="30" y="53" width="30" height="14" rx="3" fill="#14213d"/><rect x="49" y="53" width="11" height="14" rx="3" fill="#ffb02e"/></svg>`,
     s: `<svg viewBox="0 0 90 70" aria-hidden="true"><path d="M20 35L82 6V64z" fill="#ffe08a" opacity=".7"/><circle cx="14" cy="35" r="10" fill="#ffb02e"/><path d="M49 25L76 14V56L49 45z" fill="#5b6478" opacity=".45"/><rect x="40" y="25" width="9" height="20" rx="2" fill="#2457d6"/><rect x="76" y="6" width="7" height="58" rx="2" fill="#14213d"/></svg>`,
     m: `<svg viewBox="0 0 90 70" aria-hidden="true"><path d="M22 14h16v24a9 9 0 0 0 18 0V14h16v24a25 25 0 0 1-50 0z" fill="#c4384a"/><path d="M22 14h16v12H22zM56 14h16v12H56z" fill="#9aa6c2"/></svg>`,
     a: `<svg viewBox="0 0 90 70" aria-hidden="true"><path d="M20 12h20v44a10 10 0 0 1-20 0z" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M21.5 32h17v24a8.500 8.500 0 0 1-17 0z" fill="#e4572e"/><path d="M52 12h20v44a10 10 0 0 1-20 0z" fill="#fff" stroke="#14213d" stroke-width="3"/><path d="M53.5 32h17v24a8.500 8.500 0 0 1-17 0z" fill="#3b6fe0"/></svg>`,
@@ -82,14 +82,13 @@
 
   /* ---------- قائمة التجارب ---------- */
   const EXPS = [
-    { id: "circuit", ic: "c", t: "الدائرة الكهربائية", g: [2, 4, 6, 8, 9, 10], k: "phy", ready: 1 },
-    { ic: "s", t: "الظل والضوء", g: [1, 2, 5, 8], k: "phy" },
-    { ic: "m", t: "المغناطيس", g: [1, 3, 4, 8, 10], k: "phy" },
-    { ic: "a", t: "الأحماض والقلويات", g: [7, 9], k: "chem" },
-    { ic: "d", t: "يطفو أم يغرق؟", g: [9], k: "phy" },
-    { ic: "h", t: "شدّ الزنبرك", g: [10], k: "phy" }
+    { id: "circuit", ic: "c", t: "الدائرة الكهربائية", k: "sci phy", ready: 1 },
+    { ic: "s", t: "الظل والضوء", k: "sci phy" },
+    { ic: "m", t: "المغناطيس", k: "sci phy" },
+    { ic: "a", t: "الأحماض والقلويات", k: "sci chem" },
+    { ic: "d", t: "يطفو أم يغرق؟", k: "phy" },
+    { ic: "h", t: "شدّ الزنبرك", k: "phy" }
   ];
-  const gradesTxt = g => (g.length === 1 ? "الصف " : "الصفوف ") + g.map(ar).join(" و");
   const myG = () => { const g = PREF.load().grade; return g ? +String(g).replace(/\D/g, "") : 0; };
 
   /* دروس كل تجربة: أول درس لكل صف هو الذي يفتحه الزر في آخر التجربة */
@@ -103,15 +102,13 @@
   function labHome() {
     document.title = "المختبر · " + SITE.name;
     if (S && S.done) S = null; else if (S) S.from = "";
-    const g = myG();
-    if (filter === "mine" && !g) filter = "all";
-    const show = EXPS.filter(e => filter === "all" || (filter === "mine" ? e.g.indexOf(g) >= 0 : e.k === filter));
-    const chips = [["all", "الكل"], g ? ["mine", "صفّي"] : null, ["phy", "فيزياء"], ["chem", "كيمياء"]].filter(Boolean);
+    const show = EXPS.filter(e => filter === "all" || e.k.split(" ").indexOf(filter) >= 0);
+    const chips = [["all", "الكل"], ["sci", "علوم"], ["bio", "أحياء"], ["phy", "فيزياء"], ["chem", "كيمياء"]];
     view.innerHTML = barHtml("المختبر") + `<div class="page lb">
       <div class="lb-chips" role="group" aria-label="اختر نوع التجارب">${chips.map(c => `<button type="button" data-f="${c[0]}" class="${c[0] === filter ? "on" : ""}" aria-pressed="${c[0] === filter}">${c[1]}</button>`).join("")}</div>
-      ${show.filter(e => e.ready).map(e => `<a class="lb-hero" href="#/lab/${e.id}"><i>${PIC[e.ic]}</i><span><small>${gradesTxt(e.g)}</small><b>${e.t}</b><span class="go">${S && S.step ? "أكمل التجربة" : "ابدأ التجربة"}</span></span></a>`).join("")}
-      ${show.some(e => !e.ready) ? `<h3>تجارب قادمة</h3><div class="lb-gr">${show.filter(e => !e.ready).map(e => `<div class="lb-cd"><i>${PIC[e.ic]}</i><b>${e.t}</b><small>${gradesTxt(e.g)}</small><span class="sn">قريبًا</span></div>`).join("")}</div>` : ""}
-      ${show.length ? "" : `<div class="empty">لا توجد تجارب لصفك بعد. اختر «الكل» لترى بقية التجارب.</div>`}</div>`;
+      ${show.filter(e => e.ready).map(e => `<a class="lb-hero" href="#/lab/${e.id}"><i>${PIC[e.ic]}</i><span><b>${e.t}</b><span class="go">${S && S.step ? "أكمل التجربة" : "ابدأ التجربة"}</span></span></a>`).join("")}
+      ${show.some(e => !e.ready) ? `<h3>تجارب قادمة</h3><div class="lb-gr">${show.filter(e => !e.ready).map(e => `<div class="lb-cd"><i>${PIC[e.ic]}</i><b>${e.t}</b><span class="sn">قريبًا</span></div>`).join("")}</div>` : ""}
+      ${show.length ? "" : `<div class="empty">تجارب هذه المادة قريبًا. اختر «الكل» لترى بقية التجارب.</div>`}</div>`;
     view.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; labHome(); UI.navMount("home"); });
   }
 
