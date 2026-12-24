@@ -592,7 +592,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
 <script src="exams.js?v=8" onerror="window.EXAMS=null"></script>
-<script src="ui.js?v=12" onerror="window.UI=null"></script>
+<script src="lab.js?v=1" onerror="window.LAB=null"></script>
+<script src="ui.js?v=13" onerror="window.UI=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -825,6 +826,7 @@ function home(){
   const tiles = [
     window.EXAMS && !SETTINGS.hideExams && ["b", "flag", "اختبارات الترم", "نماذج نهاية الفصل", "#/exams"],
     window.EXAMS && !SETTINGS.hideSummaries && ["m", "openbook", "الملخصات", "راجع في دقايق", "#/summaries"],
+    window.LAB && ["k", "flask", "المختبر", "تجارب تعملها بنفسك", "#/lab"],
     hasDiff && ["o", "bars", esc(modeTitle("diff")), "اختر مستواك", "#/diff"],
     hasTests && ["p", "check", esc(SITE.quizLabel || "اختبارات"), "نهاية الوحدات", "#/tests"],
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
@@ -874,7 +876,7 @@ function home(){
     ${window.UI && UI.role && UI.role() === "teacher" && !SETTINGS.prepOff ? `<div class="sh"><b>للمعلّم</b></div><div class="qt2"><a class="qtile p" href="#/prep">${sv("book")}<span><b>قسم التحضيرات</b><small>تحضير دروسك</small></span></a><a class="qtile b" href="#/welcome/teach">${sv("cap")}<span><b>موادي وصفوفي</b><small>غيّر اختيارك</small></span></a></div>` : ""}
     <div class="sh"><b>موادي</b><a href="#/grades">عرض الكل</a></div>
     <div class="subs" role="list" aria-label="موادي">${subs}</div>
-    <div class="qt2">${tiles}</div>
+    <div class="qt2 hm">${tiles}</div>
     <div class="home2-rows"><div class="bento">${rows.join("")}</div>
     <p class="foot">${esc(SITE.footerText)}</p>
     <p class="foot" style="margin-top:6px;font-size:.85rem"><a href="#/privacy">سياسة الخصوصية</a> · <a href="#/terms">شروط الاستخدام</a></p></div>
@@ -2057,6 +2059,7 @@ function route(){
     if ((p === "prep" && SETTINGS.prepOff) || (p === "login" && SETTINGS.accountsOff)) { offView(p === "prep" ? "قسم التحضيرات متوقف مؤقتًا" : "الدخول بالحساب متوقف مؤقتًا"); return; } }
   if (window.UI && UI.route(p, a, b, c)) {}
   else if (window.EXAMS && EXAMS.route(p, a, b, c, parts[4])) {}
+  else if (window.LAB && LAB.route(p, a, b)) {}
   else if (p === "me") meView(a);
   else if (p === "notes") notesView(a);
   else if (p === "card") cardView();
@@ -2080,7 +2083,7 @@ function route(){
   else home();
   if (window.UI) {
     const hide = ["lesson", "run", "test", "faq", "privacy", "terms", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
-      || (p === "review" && a) || (p === "exams" && c) || (p === "summaries" && c);
+      || (p === "review" && a) || (p === "lab" && a) || (p === "exams" && c) || (p === "summaries" && c);
     if (!hide && !view.querySelector(".tabnav")) UI.navMount(UI.navKey(p) || "home");
     return;
   }

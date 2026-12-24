@@ -643,7 +643,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       <label class="u-chk" style="min-height:36px"><input type="checkbox" id="lrev"> للمراجعة</label><button class="u-btn" id="lsave" type="button">احفظ في مذكراتي</button></div></details>`);
     const lbar = `<div class="u-lbar">${back("#/list/" + l.grade + "/" + l.subject + "/" + l.term)}<span class="ttl"><small>${esc(subjOf(l.subject).name)}${u ? " · " + esc(u.short || u.title) : ""} · الدرس ${ar(inU >= 0 ? inU + 1 : k + 1)} من ${ar(u ? u.lessons.length : ls.length)}</small><b>${esc(l.title)}</b></span></div>`;
     view.innerHTML = lbar + `<div class="page" style="padding-bottom:110px;display:flex;flex-direction:column;gap:16px">${steps}
-      <div class="u-lgrid"><div style="display:flex;flex-direction:column;gap:16px">${media}${notes}${ex}</div>
+      <div class="u-lgrid"><div style="display:flex;flex-direction:column;gap:16px">${media}${window.LAB ? LAB.link(l.id) : ""}${notes}${ex}</div>
       <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div>${rateBox(l)}</div></div></div>
       <div class="u-dock">${prev ? `<a class="p" href="#/lesson/${esc(prev.id)}" aria-label="الدرس السابق: ${esc(prev.title)}">→ السابق</a>` : ""}${next ? `<a class="n" href="#/lesson/${esc(next.id)}"><span>الدرس التالي</span> ←</a>` : `<a class="n" href="#/list/${esc(l.grade)}/${esc(l.subject)}/${l.term}"><span>رجوع لدروس المادة</span></a>`}</div>`;
     rateBind(l);
