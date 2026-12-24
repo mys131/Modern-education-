@@ -490,7 +490,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     go.onclick = () => {
       const a = document.querySelector('input[name="lgA"]:checked');
       if (!a) { toast("اختار عمرك الأول"); const f = document.querySelector('input[name="lgA"]'); if (f) f.focus(); return; }
-      try { localStorage.setItem("mp_age", a.value); localStorage.removeItem("mp_consent"); localStorage.removeItem("mp_guard"); } catch (e) {}
+      try { localStorage.setItem("mp_age", a.value); localStorage.removeItem("mp_gok"); localStorage.removeItem("mp_guard"); } catch (e) {}
       doLogin(go, () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} location.hash = w ? "#/" : "#/welcome"; });
     };
     document.getElementById("lgSkip").onclick = () => { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.hash = "#/welcome"; return false; } };

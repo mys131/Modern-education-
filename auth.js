@@ -47,7 +47,7 @@
   function isG() { return ls.get("mp_role") === "guardian"; }
   /* العمر والموافقة: الطالب الأقل من ١٨ سنة يدخل عادي، بس تقدّمه يفضل على جهازه لحد ما ولي أمره يوافق من حسابه بكود الربط،
      والطالب نفسه يأكّد إن ده فعلًا ولي أمره (guardian.js). قبل كده ما بنحفظش أي حاجة عنه على النت (لا تقدّم ولا ربط جهاز).
-     mp_age = "a" (١٨ أو أكتر) أو "k" (أقل من ١٨). mp_consent = {u, t} آخر مرة اتأكدنا فيها إن فيه ولي أمر موافق. */
+     mp_age = "a" (١٨ أو أكتر) أو "k" (أقل من ١٨). mp_gok = {u, t} آخر مرة اتأكدنا فيها إن فيه ولي أمر موافق. */
   function age() { var a = ls.get("mp_age"); return a === "a" || a === "k" ? a : ""; }
   function approvedG(v) { return !!(v && v.ok === true && v.ak); }
   function rnd() { var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a); return Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }
@@ -215,11 +215,11 @@
   /* فيه ولي أمر وافق والطالب أكّده؟ بنسأل النت مرة كل ٦ ساعات بالكتير */
   function consentOk() {
     if (age() !== "k") return Promise.resolve(true);
-    var C = J(ls.get("mp_consent"), null);
+    var C = J(ls.get("mp_gok"), null);
     if (C && C.u === st.user.uid && Date.now() - (C.t || 0) < 6 * 36e5) return Promise.resolve(true);
     return docRef().collection("guardians").where("ok", "==", true).get().then(function (q) {
       var ok = q.docs.some(function (d) { return approvedG(d.data()); });
-      ls.set("mp_consent", ok ? JSON.stringify({ u: st.user.uid, t: Date.now() }) : null);
+      ls.set("mp_gok", ok ? JSON.stringify({ u: st.user.uid, t: Date.now() }) : null);
       return ok;
     });
   }
@@ -234,7 +234,7 @@
     var box = o.firstChild;
     [["a", "عمري ١٨ سنة أو أكتر", "#2457d6", "#fff"], ["k", "عمري أقل من ١٨ سنة", "#fff", "#2457d6"]].forEach(function (x) {
       var b = document.createElement("button"); b.type = "button"; b.style.cssText = btn + ";background:" + x[2] + ";color:" + x[3]; b.textContent = x[1];
-      b.onclick = function () { ls.set("mp_age", x[0]); ls.set("mp_consent", null); hideAge(); sync(); if (x[0] === "k") location.hash = "#/link"; };
+      b.onclick = function () { ls.set("mp_age", x[0]); ls.set("mp_gok", null); hideAge(); sync(); if (x[0] === "k") location.hash = "#/link"; };
       box.appendChild(b);
     });
     var out = document.createElement("button"); out.type = "button"; out.style.cssText = "margin-top:8px;border:0;background:none;color:#4a5878;font:500 15px Tajawal,sans-serif;text-decoration:underline;cursor:pointer"; out.textContent = "تسجيل الخروج";
@@ -294,7 +294,7 @@
       b.delete(lockRef()); b.delete(docRef().collection("proof").doc("p")); b.delete(docRef());
       return b.commit();
     }).then(function () { return u.delete(); }).then(function () {
-      ["mp_wipe", "mp_consent", "mp_guard", "mp_link", "mp_sum_h", SYNC].forEach(function (k) { ls.set(k, null); });
+      ["mp_wipe", "mp_gok", "mp_guard", "mp_link", "mp_sum_h", SYNC].forEach(function (k) { ls.set(k, null); });
       DEV = null; hideLock(); hideAge();
     });
   }
@@ -323,7 +323,7 @@
       }
       return (AUTH ? go(AUTH) : loadAuth().then(go)).then(function () { return sync(); });
     },
-    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); ls.set("mp_consent", null); DEV = null; hideLock(); hideAge(); }); },
+    signOut: function () { return loadAuth().then(function (a) { return a.signOut(); }).then(function () { ls.set(SYNC, null); ls.set("mp_gok", null); DEV = null; hideLock(); hideAge(); }); },
     /* «امسح بياناتي»: يمسح كل اللي على النت، والحساب نفسه من Firebase. اللي على الجهاز يفضل.
        Firebase ما بيمسحش حساب إلا بعد دخول جديد، فلو الدخول قديم بنروح لجوجل يتأكد إنه هو، وبعدين المسح يكمّل لوحده.
        بيرجع "away" لو الصفحة رايحة لجوجل. */

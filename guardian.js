@@ -248,7 +248,7 @@
         b.disabled = true;
         ref().collection("guardians").doc(x.id).update({ ok: true, ak: TS() }).then(() => {
           x.ok = true; toast("تمام! ولي أمرك يقدر يتابعك دلوقتي");
-          try { localStorage.removeItem("mp_consent"); } catch (e) {}
+          try { localStorage.removeItem("mp_gok"); } catch (e) {}
           if (window.ACC && ACC.sync) ACC.sync(); pushSum(true); paint();
         }, e => { b.disabled = false; toast(ERR(e)); });
       });
@@ -259,7 +259,7 @@
         const gid = b.dataset.g, B = db().batch();
         B.delete(ref().collection("guardians").doc(gid));
         B.delete(db().collection("guardians").doc(gid).collection("kids").doc(uid));
-        B.commit().then(() => { list = list.filter(x => x.id !== gid); try { localStorage.removeItem("mp_consent"); } catch (e) {} return fixCount(); }).then(paint, e => { b.disabled = false; toast(ERR(e)); });
+        B.commit().then(() => { list = list.filter(x => x.id !== gid); try { localStorage.removeItem("mp_gok"); } catch (e) {} return fixCount(); }).then(paint, e => { b.disabled = false; toast(ERR(e)); });
       });
     }
     /* كود جديد: لو الكود موجود عند حد تاني القواعد بترفض، فنجرّب كود تاني */
