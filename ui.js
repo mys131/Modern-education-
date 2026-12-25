@@ -373,7 +373,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       `<a href="${x[1]}"${x[0] === active ? ' class="on" aria-current="page"' : ""}>${sv(x[3])}${x[2]}</a>`).join("") + `</nav>`);
   }
   const NAV_OF = { "": "home", grades: "lessons", grade: "lessons", list: "lessons", subject: "lessons", exams: "exams", summaries: "summaries", summary: "summaries",
-    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", notices: "home", prep: "home", login: "account" };
+    account: "account", me: "account", notes: "account", settings: "account", card: "account", review: "account", search: "home", home: "home", notices: "home", prep: "home", login: "account" };
 
   /* ---------- أول مرة: طالب ولا معلّم، ثم الصف أو المواد، ثم الاسم ---------- */
   const role = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
@@ -458,7 +458,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       PREF.set("name", document.getElementById("wName").value.trim().slice(0, 24));
       try { localStorage.setItem("mp_welcomed", "1"); } catch (e) {}
       track("welcome_done", { level: tea ? "" : PREF.load().grade, kind: tea ? "teacher" : "student" });
-      location.hash = tea ? "#/prep" : "#/";
+      location.hash = tea && !window.PLUS ? "#/prep" : "#/";
     };
   }
 
@@ -615,7 +615,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         <span class="u-ring" style="background:conic-gradient(var(--gold) 0 ${deg}deg,rgba(255,255,255,.22) ${deg}deg 360deg)" role="img" aria-label="فتحت ${pc}٪ من دروس الفصل"><span>${ar(pc)}٪</span></span></div>
       <div class="u-seg" role="group" aria-label="الفصل الدراسي">${[1, 2].map(x => hasT(x) ? `<a class="${x === t ? "on" : ""}" aria-current="${x === t}" href="#/list/${esc(g)}/${esc(s)}/${x}">${termName(x)}</a>` : `<a aria-disabled="true" style="opacity:.5">${termName(x)}</a>`).join("")}</div>
       <div class="u-short">${window.EXAMS ? `<a href="#/exams/${esc(g)}/${t}/${esc(s)}">${sv("flag")}اختبار الترم</a><a href="#/summaries/${esc(g)}/${t}/${esc(s)}">${sv("openbook")}الملخصات</a>` : ""}<a href="#/review">${sv("refresh")}نقاط ضعفي${wr ? " (" + ar(wr) + ")" : ""}</a></div></div>
-      <div class="u-sec">${unitHtml || `<div class="empty">لا يوجد محتوى هنا بعد.</div>`}</div><div style="height:20px"></div>`;
+      <div class="u-sec">${window.PLUS && window.EXAMS ? PLUS.subjectLinks(g, s, t) : ""}${unitHtml || `<div class="empty">لا يوجد محتوى هنا بعد.</div>`}</div><div style="height:20px"></div>`;
   }
 
   /* ---------- صفحة الدرس ---------- */
@@ -649,7 +649,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       <div style="padding:4px 0 12px;display:flex;flex-direction:column;gap:8px"><textarea id="lnote" rows="3" placeholder="دوّن اللي فهمته أو اللي عايز تراجعه" dir="auto" aria-label="ملاحظتك"></textarea>
       <label class="u-chk" style="min-height:36px"><input type="checkbox" id="lrev"> للمراجعة</label><button class="u-btn" id="lsave" type="button">احفظ في مذكراتي</button></div></details>`);
     const lbar = `<div class="u-lbar">${back("#/list/" + l.grade + "/" + l.subject + "/" + l.term)}<span class="ttl"><small>${esc(subjOf(l.subject).name)}${u ? " · " + esc(u.short || u.title) : ""} · الدرس ${ar(inU >= 0 ? inU + 1 : k + 1)} من ${ar(u ? u.lessons.length : ls.length)}</small><b>${esc(l.title)}</b></span></div>`;
-    view.innerHTML = lbar + `<div class="page" style="padding-bottom:110px;display:flex;flex-direction:column;gap:16px">${steps}
+    view.innerHTML = lbar + `<div class="page" style="padding-bottom:110px;display:flex;flex-direction:column;gap:16px">${window.PLUS ? PLUS.reviewed(l.id) : ""}${steps}
       <div class="u-lgrid"><div style="display:flex;flex-direction:column;gap:16px">${media}${window.LAB ? LAB.link(l.id) : ""}${notes}${ex}</div>
       <div style="display:flex;flex-direction:column;gap:16px">${lv}<div><h2 style="margin:0 0 8px;font-family:var(--f-display);font-size:1.12rem">أدوات الدرس</h2><div class="u-box u-list">${tools.join("")}</div></div>${rateBox(l)}</div></div></div>
       <div class="u-dock">${prev ? `<a class="p" href="#/lesson/${esc(prev.id)}" aria-label="الدرس السابق: ${esc(prev.title)}">→ السابق</a>` : ""}${next ? `<a class="n" href="#/lesson/${esc(next.id)}"><span>الدرس التالي</span> ←</a>` : `<a class="n" href="#/list/${esc(l.grade)}/${esc(l.subject)}/${l.term}"><span>رجوع لدروس المادة</span></a>`}</div>`;
@@ -686,6 +686,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/review", "refresh", "نقاط ضعفي", "دروس تحت ٦٠٪ وأسئلة غلطت فيها", cnt(PG.weak().length + PG.d.wrong.length))}
         ${r("#/notes", "book", "مذكراتي وملاحظاتي", "", cnt(PG.d.notes.length))}
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
+        ${window.PLUS ? r("#/cert", "cup", "شهادات إتمام المواد", "شهادة لكل مادة في كل فصل") + r("#/remind", "bell", "تذكير المذاكرة", "موعد يومي في تقويم جهازك") : ""}
       </div>
       <div class="list" style="margin-top:16px">
         ${role() === "teacher" ? (SETTINGS.prepOff ? "" : r("#/prep", "book", "قسم التحضيرات", "")) + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}

@@ -575,7 +575,7 @@ const LESSONS = [];
 const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
-<script src="sb.js?v=2" onerror="window.SB=null"></script>
+<script src="sb.js?v=3" onerror="window.SB=null"></script>
 <script src="bus-ui.js?v=5" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
@@ -592,10 +592,11 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=16648487e1"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
-<script src="exams.js?v=8" onerror="window.EXAMS=null"></script>
+<script src="exams.js?v=9" onerror="window.EXAMS=null"></script>
 <script src="lab-list.js?v=1"></script>
 <script src="lab.js?v=5" onerror="window.LAB=null"></script>
-<script src="ui.js?v=14" onerror="window.UI=null"></script>
+<script src="ui.js?v=15" onerror="window.UI=null"></script>
+<script src="plus.js?v=1" onerror="window.PLUS=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -833,7 +834,9 @@ function home(){
     hasDiff && ["o", "bars", esc(modeTitle("diff")), "اختر مستواك", "#/diff"],
     hasTests && ["p", "check", esc(SITE.quizLabel || "اختبارات"), "نهاية الوحدات", "#/tests"],
     ["b", "card", "بطاقة نتيجتي", "شاركها مع أهلك", "#/card"],
-    ["m", "book", "مذكراتي", "ملاحظاتك ومراجعتك", "#/notes"]
+    ["m", "book", "مذكراتي", "ملاحظاتك ومراجعتك", "#/notes"],
+    window.PLUS && ["o", "spark", "كروت الحفظ", "كلمات ومصطلحات", "#/cards"],
+    window.PLUS && ["p", "share", "تحدَّ صديقك", "عشرة أسئلة برابط", "#/duel"]
   ].filter(Boolean).map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("");
   // عدّاد امتحانات الترم: التاريخ من لوحة التحكم، وإلا ميعاد الترم الأول الافتراضي
   const ed = new Date((SETTINGS.examDate || EXAM_DATE_DEFAULT) + "T08:00:00");
@@ -1054,15 +1057,16 @@ function runSession(cfg){
         ${bonus ? `<div>${sv("star")}<span>أنجزت هدف اليوم: +١٠ نقاط</span></div>` : ""}
         ${nb.map(b => `<div>${sv("star")}<span>شارة جديدة: ${esc(b.t)}</span></div>`).join("")}
         <div>${sv("flag")}<span>${left ? "متبقٍ " + ar(left) + " سؤال للمراجعة" : "لا أخطاء متبقية. أحسنت!"}</span></div></div>`;
-    } else try {
+    } else if (!cfg.noPts) try {
       const tg = findTarget(cfg.kind === "test" ? "unit" : cfg.kind, cfg.targetId) || {};
       const lvn = (LEVELS.find(x => x.id === cfg.levelId) || {}).name || "اختبار الوحدة";
       reward = rewardHtml(PG.award({ key: cfg.kind + ":" + cfg.targetId + ":" + (cfg.levelId || ""), score, total: qs.length,
-        title: tg.title || cfg.sub || cfg.title, grade: gradeOf(tg.grade).name, subject: subjOf(tg.subject).name, level: lvn }));
+        title: tg.title || cfg.sub || cfg.title, grade: gradeOf(tg.grade || cfg.grade).name, subject: subjOf(tg.subject || cfg.subject).name, level: cfg.kind === "duel" ? "تحدٍّ" : lvn }));
+      if (window.PLUS && cfg.kind === "lesson") reward += PLUS.certHint(tg);
     } catch (e) {}
     const nS = pct === 1 ? 3 : pct >= 0.8 ? 2 : pct >= 0.5 ? 1 : 0;
     $("#qbox").innerHTML = `<div class="qcard"><div class="rstars" role="img" aria-label="${nS} من ٣ نجوم">${[1, 2, 3].map(k => STAR(k <= nS ? "" : "dim")).join("")}</div><div class="score"><b>${ar(score)} / ${ar(qs.length)}</b><span>${msg}</span></div>
-      <div class="rsq" aria-label="إجاباتك سؤال بسؤال">${res.map((r, k) => `<span class="${r ? "ok" : "bad"}" title="السؤال ${ar(k + 1)}">${ar(k + 1)}</span>`).join("")}</div>${reward}
+      <div class="rsq" aria-label="إجاباتك سؤال بسؤال">${res.map((r, k) => `<span class="${r ? "ok" : "bad"}" title="السؤال ${ar(k + 1)}">${ar(k + 1)}</span>`).join("")}</div>${cfg.onEnd ? cfg.onEnd(res.slice()) : ""}${reward}
       <div><button class="btn2 solid" id="again">إعادة المحاولة</button>${cfg.extra || ""}</div></div>`;
     $("#again").onclick = () => { i = 0; score = 0; fixed = 0; res = []; show(); };
   }
@@ -1082,10 +1086,10 @@ function runSession(cfg){
 
     function finish(ok, msg){
       if (done) return;
-      done = true; stopTimer(); res[i] = !!ok; prog();
+      done = true; stopTimer(); if (window.PLUS) PLUS.hush(); res[i] = !!ok; prog();
       if (ok) { score++; SFX.ok(); vib(25); if (PG.fix(q)) fixed++; } else { SFX.bad(); vib([40, 50, 40]); }
       if (ok) {}
-      else if (!cfg.noTrack) { try { PG.miss({ q, title: cfg.sub || cfg.title, subject: cfg.subject, lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "" }); } catch (e) {} }
+      else if (!cfg.noTrack) { try { PG.miss({ q, title: q._lt || cfg.sub || cfg.title, subject: cfg.subject, lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "" }); } catch (e) {} }
       const last = i === qs.length - 1;
       $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${esc(msg)}${q.why ? `<p class="why"><b class="whyh">ليه؟</b> ${qtx(q.why)}</p>` : ""}</div>
         <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>
@@ -1189,6 +1193,7 @@ function runSession(cfg){
       finish(false, "تعذّر عرض هذا السؤال");
       return;
     }
+    if (window.PLUS) PLUS.listen(body, q, cfg.grade || (byId(cfg.targetId) || {}).grade);
     if (secs) startTimer(secs, () => onTimeout());
   }
   show();
@@ -1276,7 +1281,7 @@ function printView(id, lv, ans){
   if (l0.test && l0.test.length) l.levels.test = l0.test;
   const ALL = LEVELS.concat(l0.test && l0.test.length ? [{ id: "test", name: "اختبار الوحدة" }] : []);
   lv = lv || "all"; const keyOnly = ans === "key", withAns = ans === "ans" || keyOnly, sfx = keyOnly ? "/key" : ans === "ans" ? "/ans" : "";
-  document.title = "ورقة عمل — " + l.title;
+  document.title = "ورقة عمل — " + l.title; if (window.PLUS) PLUS.lastSet("ورقة عمل: " + l.title, "#/print/" + id + "/" + (lv || "all"));
   const lvls = ALL.filter(x => l.levels[x.id] && l.levels[x.id].length && (lv === "all" || lv === x.id));
   const base = "#/print/" + l.id + "/";
   const base0 = location.href.split("#")[0].replace(/index\.html$/, "").replace(/\?.*$/, "");
@@ -1303,8 +1308,8 @@ function printView(id, lv, ans){
     <div class="chips3" role="group" aria-label="المستوى">${chip("all", "كل المستويات")}${ALL.filter(x => l.levels[x.id] && l.levels[x.id].length).map(x => chip(x.id, esc(x.name))).join("")}</div>
     <div class="chips3" role="group" aria-label="المحتوى">${[["", "الأسئلة"], ["/ans", "الأسئلة مع الحل"], ["/key", "الحل فقط"]].map(m => `<button class="${sfx === m[0] ? "on" : ""}" aria-pressed="${sfx === m[0]}" onclick="location.replace('${base}${lv}${m[0]}')">${m[1]}</button>`).join("")}</div>
     <button class="cta" id="pgo" style="margin-top:8px">طباعة أو حفظ PDF</button><p class="lead" style="font-size:.85rem;margin-top:8px">إن لم تفتح نافذة الطباعة، افتح الموقع في متصفح كروم أو سفاري (وليس من داخل واتساب أو تطبيق آخر)، ثم اختر «حفظ كملف PDF».</p></div></div>
-    <div class="page sheet"><div class="phd2"><span class="plogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>
-      <div class="pbrand"><b>${esc(SITE.name)}</b><span>${esc(gradeOf(l.grade).name)} · ${esc(subjOf(l.subject).name)}</span><small dir="ltr">${esc(base0.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</small></div>
+    <div class="page sheet"><div class="phd2">${window.PLUS && PLUS.logoImg() || `<span class="plogo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v15H5.5A1.5 1.5 0 0 1 4 17.5z"/><path d="M20 5.5c0-.8-.7-1.5-1.5-1.5H13v15h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>`}
+      <div class="pbrand"><b>${esc(window.PLUS && PLUS.school() ? PLUS.school().school : SITE.name)}</b><span>${esc(gradeOf(l.grade).name)} · ${esc(subjOf(l.subject).name)}</span><small dir="ltr">${esc(base0.replace(/^https?:\/\//, "").replace(/\/$/, ""))}</small></div>
       <div class="pqr">${qrSvg(qrUrl, 84)}<small>امسح الرمز لفتح المنصة</small></div></div>
     <h1 class="ltitle" style="margin-top:6px">${esc(l.title)}</h1>
     <div class="pfld"><span>الاسم: ................................</span><span>الصف: ..........</span><span>التاريخ: ..........</span></div>
@@ -1359,8 +1364,14 @@ function noticesView(){
 /* ---------- حسابات المدارس ---------- */
 const ACC_KEY = "mp_acc_v1";
 function accGet(){ try { if (!window.SB || !SB.has()) return null; return JSON.parse(localStorage.getItem(ACC_KEY) || "null"); } catch (e) { return null; } }
-function accSet(me){ try { if (me) localStorage.setItem(ACC_KEY, JSON.stringify({ role: me.role, name: me.display_name || me.username || "", school: me.school_name || "", ok: !!me.allowed })); else localStorage.removeItem(ACC_KEY); } catch (e) {} }
+function accSet(me){ try { if (me) localStorage.setItem(ACC_KEY, JSON.stringify({ role: me.role, name: me.display_name || me.username || "", school: me.school_name || "", ok: !!me.allowed })); else ["mp_school_logo", "mp_school_at", ACC_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 const ROLE_AR = { owner: "المالك", principal: "مديرة المدرسة", teacher: "معلم", driver: "راعي الباص" };
+/* انقطاع النت لا يُخرج صاحب الحساب: نعرض زر إعادة المحاولة */
+function netFail(title, again){
+  const h = location.hash;
+  view.innerHTML = barHtml(title) + `<div class="page"><div class="empty">لا يوجد اتصال بالإنترنت. حسابك ما زال مفتوحًا.<br><button class="btn2 solid" id="nfGo" style="margin-top:12px">أعد المحاولة</button></div></div>`;
+  $("#nfGo").onclick = () => { if (location.hash === h) again(); };
+}
 async function schoolView(){
   document.title = "حساب المدرسة — " + SITE.name;
   if (!window.SB) { view.innerHTML = barHtml("حساب المدرسة") + `<div class="page"><div class="empty">خدمة الحسابات غير متاحة الآن.</div></div>`; return; }
@@ -1368,7 +1379,7 @@ async function schoolView(){
   view.innerHTML = barHtml("حساب المدرسة") + `<div class="page"><div class="empty">جارٍ التحميل…</div></div>`;
   let me, team = [];
   try { me = await SB.me(); if (!me) throw new Error("لا يوجد حساب مرتبط"); if (me.role === "principal" && me.allowed) team = await SB.team(); }
-  catch (e) { SB.logout(); accSet(null); schoolLogin(e.message); return; }
+  catch (e) { if (e.offline && SB.has()) { netFail("حساب المدرسة", schoolView); return; } SB.logout(); accSet(null); schoolLogin(e.message); return; }
   accSet(me);
   const ends = me.school_ends ? new Date(me.school_ends + "T12:00:00").toLocaleDateString("ar-OM", { year: "numeric", month: "long", day: "numeric" }) : "";
   const row = m => `<div class="mem"><div class="who"><b>${esc(m.display_name || m.username)}</b><small dir="ltr" style="text-align:right">${esc(m.username)} · ${ROLE_AR[m.role] || ""}${m.active ? "" : " · موقوف"}</small></div>
@@ -1376,7 +1387,7 @@ async function schoolView(){
   view.innerHTML = barHtml("حساب المدرسة") + `<div class="page">
     <div class="set-card"><span class="set-av" aria-hidden="true">${esc((me.display_name || me.username || "؟").charAt(0))}</span><div class="f" style="gap:2px"><b>${esc(me.display_name || me.username)}</b><span style="color:var(--muted);font-size:.9rem">${ROLE_AR[me.role] || ""}${me.school_name ? " · " + esc(me.school_name) : ""}</span>${ends ? `<span style="color:var(--muted);font-size:.85rem">الاشتراك حتى ${esc(ends)}</span>` : ""}</div></div>
     ${me.allowed ? "" : `<p class="sc-err">اشتراك المدرسة منتهٍ أو موقوف. تواصل مع إدارة المنصة.</p>`}
-    ${me.role === "principal" && me.allowed ? `<div class="nsh">حسابات مدرستك</div><div class="list" style="padding:0 14px">${team.length ? team.map(row).join("") : `<div class="empty">لا توجد حسابات بعد</div>`}</div>${team.filter(m => m.role === "driver").length > 1 ? `<button class="setrow dng" id="delall" type="button" style="margin-top:8px">${sv("trash")}<b>حذف كل حسابات الباصات<small>${ar(team.filter(m => m.role === "driver").length)} حساب</small></b></button>` : ""}
+    ${me.role === "principal" && me.allowed ? `<div id="pboard"></div><div class="nsh">حسابات مدرستك</div><div class="list" style="padding:0 14px">${team.length ? team.map(row).join("") : `<div class="empty">لا توجد حسابات بعد</div>`}</div>${team.filter(m => m.role === "driver").length > 1 ? `<button class="setrow dng" id="delall" type="button" style="margin-top:8px">${sv("trash")}<b>حذف كل حسابات الباصات<small>${ar(team.filter(m => m.role === "driver").length)} حساب</small></b></button>` : ""}
       <div class="nsh">إضافة حساب</div><div class="sc-in" id="addf"><select id="nrole"><option value="teacher">معلم</option><option value="driver">راعي الباص</option></select>
       <input id="nname" placeholder="الاسم (مثال: أ. سالم)" maxlength="40"><input id="nuser" dir="ltr" placeholder="اسم المستخدم (إنجليزي صغير)" autocapitalize="none" autocomplete="off"><input id="npass" dir="ltr" placeholder="كلمة المرور (٨ أحرف على الأقل)" autocomplete="off"><button class="cta" id="nadd" type="button">إضافة</button></div>
       <div class="nsh">إضافة عدة باصات دفعة واحدة</div><div class="sc-in" id="bulkf"><p class="lead" style="font-size:.85rem;margin:0">تُنشأ حسابات باصات بأسماء مرقّمة وكلمات مرور عشوائية تظهر لك مرة واحدة.</p>
@@ -1384,6 +1395,7 @@ async function schoolView(){
       <button class="cta" id="bgo" type="button">إنشاء الباصات</button><div id="bres" class="lead" style="font-size:.9rem"></div></div>` : ""}
     ${(me.role === "principal" || me.role === "driver") && me.allowed ? `<div class="list" style="margin-top:12px"><a class="setrow" href="#/bus">${sv("bus")}<b>الباص المدرسي<small>${me.role === "driver" ? "ابدأ رحلتك وأرسل موقعك" : "تتبّع الباصات ووقت وصولها"}</small></b></a></div>` : ""}
     <div class="nsh">حسابي</div><div class="list"><button class="setrow" id="mypw" type="button">${sv("shield")}<b>تغيير كلمة مروري</b></button><button class="setrow" id="out" type="button">${sv("refresh")}<b>تسجيل الخروج</b></button></div></div>`;
+  if (window.PLUS && me.role === "principal" && me.allowed) PLUS.principal($("#pboard"), me, team).catch(() => {});
   const run = async (fn, ok) => { try { await fn(); toast(ok); schoolView(); } catch (e) { toast(e.message); } };
   $$(".mem button").forEach(b => b.onclick = () => { const id = b.dataset.id, a = b.dataset.act;
     if (a === "pw") { const p = prompt("كلمة المرور الجديدة (٨ أحرف على الأقل):"); if (p) run(() => SB.fn({ action: "set_password", user_id: id, password: p }), "تم تغيير كلمة المرور"); }
@@ -1420,7 +1432,7 @@ async function busView(){
   if (!window.SB || !window.BusUI) { view.innerHTML = barHtml("الباص المدرسي") + `<div class="page"><div class="empty">الخدمة غير متاحة الآن.</div></div>`; return; }
   if (!SB.has()) { location.replace("#/school"); return; }
   view.innerHTML = barHtml("الباص المدرسي") + `<div class="page"><div id="busroot"><div class="empty">جارٍ التحميل…</div></div></div>`;
-  let me; try { me = await SB.me(); if (!me) throw new Error("لا يوجد حساب مرتبط"); } catch (e) { SB.logout(); accSet(null); location.replace("#/school"); return; }
+  let me; try { me = await SB.me(); if (!me) throw new Error("لا يوجد حساب مرتبط"); } catch (e) { if (e.offline && SB.has()) { netFail("الباص المدرسي", busView); return; } SB.logout(); accSet(null); location.replace("#/school"); return; }
   accSet(me); const el = $("#busroot"); if (!el) return; el.innerHTML = ""; BusUI.mount(el, me);
 }
 function schoolLogin(err){
@@ -1428,7 +1440,7 @@ function schoolLogin(err){
     <form class="sc-in" id="lf" autocomplete="on"><input id="lu" dir="ltr" placeholder="اسم المستخدم" aria-label="اسم المستخدم" autocapitalize="none" autocomplete="username" required><input id="lp" type="password" dir="ltr" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="current-password" required>
     ${err ? `<p class="sc-err" role="alert">${esc(err)}</p>` : ""}<button class="cta" type="submit" id="lb">دخول</button></form>
     <p class="lead" style="font-size:.85rem;margin-top:12px">لا تملك حسابًا؟ تواصل معنا للاشتراك. المنصة والدروس تبقى متاحة للجميع بلا حساب.</p></div>`;
-  $("#lf").onsubmit = async e => { e.preventDefault(); $("#lb").disabled = true; try { await SB.login($("#lu").value, $("#lp").value); try { accSet(await SB.me()); } catch (z) {} location.hash = "#/"; } catch (x) { schoolLogin(x.message); } };
+  $("#lf").onsubmit = async e => { e.preventDefault(); $("#lb").disabled = true; try { await SB.login($("#lu").value, $("#lp").value); try { const m = await SB.me(); accSet(m); if (m && m.role === "teacher") { localStorage.setItem("mp_role", "teacher"); localStorage.setItem("mp_welcomed", "1"); if (!PREF.load().name) PREF.set("name", String(m.display_name || "").slice(0, 24)); if (m.allowed) { const l = await SB.logo(); if (l) localStorage.setItem("mp_school_logo", JSON.stringify(l)); } } } catch (z) {} location.hash = "#/"; } catch (x) { schoolLogin(x.message); } };
 }
 
 /* ---------- الإعدادات ---------- */
@@ -1445,6 +1457,7 @@ function settingsView(){
     <div class="list" style="margin-top:16px">
       ${row("setsnd", "vol", "الصوت", "نغمة البداية وأصوات الإجابة")}<span class="sw${P.sound ? " on" : ""}" role="switch" aria-checked="${P.sound}" aria-hidden="true"></span></button>
       ${row("setvib", "vib", "الاهتزاز", "عند الإجابة (على الهواتف التي تدعمه)")}<span class="sw${P.vib ? " on" : ""}" role="switch" aria-checked="${P.vib}" aria-hidden="true"></span></button>
+      ${window.PLUS && PLUS.canRead() ? row("setread", "vol", "اسمع السؤال", "زر يقرأ السؤال والاختيارات بصوت جهازك") + `<span class="sw${PLUS.readOn() ? " on" : ""}" role="switch" aria-checked="${PLUS.readOn()}" aria-hidden="true"></span></button>` : ""}
       ${row("setreload", "refresh", "إعادة تحميل المحتوى", "حدّث الدروس إلى آخر نسخة")}</button>
       ${isInstalled() ? "" : row("setinstall", "home", "ثبّت المنصة على جهازك", "افتحها من الشاشة الرئيسية مثل التطبيق") + "</button>"}
     </div>
@@ -1465,6 +1478,7 @@ function settingsView(){
     const sw = $(id + " .sw"); sw.classList.toggle("on", v); sw.setAttribute("aria-checked", v); if (after) after(v); }; };
   tog("#setsnd", "sound", v => { if (v) SFX.ok(); });
   tog("#setvib", "vib", v => { if (v) vib(30); else toast("تم إيقاف الاهتزاز"); });
+  if ($("#setread")) $("#setread").onclick = () => { const v = !PLUS.readOn(); PREF.set("read", v); const sw = $("#setread .sw"); sw.classList.toggle("on", v); sw.setAttribute("aria-checked", v); };
   $("#setreload").onclick = async () => {
     toast("جارٍ التحديث…");
     try { const src = $$("script[src]").map(x => x.getAttribute("src")).filter(x => /^d\/.*\.js/.test(x));
@@ -1558,6 +1572,7 @@ function privacy(){
       <li>أرقام الأسئلة التي أخطأت فيها داخل النشاط (لمعرفة الأسئلة الصعبة)، وتثبيت المنصة كتطبيق.</li>
       <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
+      <li>مراجعة المعلّم لأسئلة درس إن أرسلها: عدد الأسئلة السليمة، ونص المشكلة التي كتبها. لا يُرسل معها اسمه.</li>
       <li>ما ترسله بنفسك فقط: تقييم الدرس بالنجوم، وإجابتك على استطلاع الرأي، ونص «اقترح فكرة» أو بلاغ السؤال (حتى ١٢٠ حرفًا). لا تكتب فيها اسمك أو بيانات شخصية.</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
       <li>الدولة بشكل تقريبي، مأخوذة من المنطقة الزمنية لجهازك.</li>
@@ -1577,6 +1592,9 @@ function privacy(){
     <p>علشان الحساب ما يتشاركش، بنربط كل حساب بجهاز واحد: نحفظ مع الحساب بصمة لرقم عشوائي خاص بالجهاز (مش رقم الموبايل ولا أي بيانات منه) ونوعه بشكل عام (مثلًا «أندرويد · كروم»). تقدر تنقل حسابك لجهاز جديد مرة كل ٣٠ يوم.</p>
     <h2>ما الذي يُحفظ على جهازك؟</h2>
     <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. من غير حساب، تبقى هذه البيانات على جهازك ولا تُرسل إلينا. وإذا دخلت بحساب جوجل فنحفظ نسخة من تقدّمك ومذكراتك وصفّك على النت كما شرحنا في «الحساب بجوجل»، من غير اسمك. وتستطيع حذف ما على الجهاز من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
+    <p>«اسمع السؤال» يقرأ بصوت جهازك نفسه، والاسم على الشهادة يُكتب على جهازك فقط. ورابط «تحدَّ صديقك» يحمل رقم نتيجتك والمادة فقط، من غير اسم ولا حساب.</p>
+    <h2>حسابات المدارس</h2>
+    <p>يرى مدير المدرسة أسماء حسابات مدرسته وآخر مرة دخل فيها كل حساب، ولا يرى ما يفعله المعلّم في المنصة. ونحفظ شعار المدرسة إن رفعه المدير، ويراه أعضاء مدرسته فقط.</p>
     <h2>ما الذي لا نسجّله؟</h2>
     <ul>
       <li>لا نطلب رقم هاتفك ولا صورتك ولا موقعك. واسمك، إن كتبته، يبقى على جهازك.</li>
@@ -1955,7 +1973,7 @@ async function cardShare(save){
 const PREF = {
   d: null,
   load(){ if (this.d) return this.d; let j = {}; try { j = JSON.parse(localStorage.getItem("mp_prefs_v1") || "{}") || {}; } catch (e) {}
-    this.d = { sound: j.sound !== false, vib: j.vib !== false, name: String(j.name || "").slice(0, 24), grade: j.grade || "" }; return this.d; },
+    this.d = { sound: j.sound !== false, vib: j.vib !== false, name: String(j.name || "").slice(0, 24), grade: j.grade || "" }; if (typeof j.read === "boolean") this.d.read = j.read; return this.d; },
   set(k, v){ this.load()[k] = v; try { localStorage.setItem("mp_prefs_v1", JSON.stringify(this.d)); } catch (e) {} }
 };
 const SFX = {
@@ -2065,7 +2083,8 @@ function route(){
     if ((p === "grade" && OFF.grade(a)) || (p === "list" && (OFF.grade(a) || OFF.subj(b))) || (p === "subject" && OFF.subj(a))) { offView("المحتوى ده متوقف مؤقتًا"); return; }
     if ((p === "exams" && SETTINGS.hideExams) || ((p === "summaries" || p === "summary") && SETTINGS.hideSummaries)) { offView(p === "exams" ? "اختبارات الترم متوقفة مؤقتًا" : "الملخصات متوقفة مؤقتًا"); return; }
     if ((p === "prep" && SETTINGS.prepOff) || (p === "login" && SETTINGS.accountsOff)) { offView(p === "prep" ? "قسم التحضيرات متوقف مؤقتًا" : "الدخول بالحساب متوقف مؤقتًا"); return; } }
-  if (window.UI && UI.route(p, a, b, c)) {}
+  if (window.PLUS && PLUS.route(parts)) {}
+  else if (window.UI && UI.route(p, a, b, c)) {}
   else if (window.EXAMS && EXAMS.route(p, a, b, c, parts[4])) {}
   else if (window.LAB && LAB.route(p, a, b)) {}
   else if (p === "me") meView(a);
@@ -2091,7 +2110,7 @@ function route(){
   else home();
   if (window.UI) {
     const hide = ["lesson", "run", "test", "faq", "privacy", "terms", "quiz", "print", "school", "welcome", "login", "search", "notices", "summary", "bus"].indexOf(p) >= 0
-      || (p === "review" && a) || (p === "lab" && a) || (p === "exams" && c) || (p === "summaries" && c);
+      || (window.PLUS && PLUS.pages.indexOf(p) >= 0) || (p === "review" && a) || (p === "lab" && a) || (p === "exams" && c) || (p === "summaries" && c);
     if (!hide && !view.querySelector(".tabnav")) UI.navMount(UI.navKey(p) || "home");
     return;
   }

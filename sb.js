@@ -11,8 +11,11 @@
     if (/at least|weak|short/i.test(m)) return "كلمة المرور ضعيفة. استخدم ٨ أحرف على الأقل";
     return m || fb || "تعذّر التنفيذ";
   }
+  /* انقطاع النت أو عطل الخادم: خطأ عليه علامة offline حتى لا نُخرج صاحب الحساب */
+  function off() { var e = new Error("لا يوجد اتصال بالإنترنت. حاول مرة أخرى"); e.offline = true; return e; }
+  async function net(u, o) { var r; try { r = await fetch(u, o); } catch (x) { throw off(); } if (r.status >= 500 || r.status === 429) throw off(); return r; }
   async function tok(grant, body) {
-    var r = await fetch(URL_ + "/auth/v1/token?grant_type=" + grant, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    var r = await net(URL_ + "/auth/v1/token?grant_type=" + grant, { method: "POST", headers: { apikey: KEY, "Content-Type": "application/json" }, body: JSON.stringify(body) });
     var j = await r.json().catch(function () { return {}; });
     if (!r.ok) throw new Error(msg(j, "تعذّر تسجيل الدخول"));
     var s = { access: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in - 30) * 1000 };
@@ -20,14 +23,14 @@
   }
   async function session() {
     var s = load(); if (!s) return null;
-    if (Date.now() > s.exp) { try { s = await tok("refresh_token", { refresh_token: s.refresh }); } catch (e) { save(null); return null; } }
+    if (Date.now() > s.exp) { try { s = await tok("refresh_token", { refresh_token: s.refresh }); } catch (e) { if (e.offline) throw e; save(null); return null; } }
     return s;
   }
   async function call(method, path, body) {
     var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
     var h = { apikey: KEY, Authorization: "Bearer " + s.access };
     if (body !== undefined) { h["Content-Type"] = "application/json"; h.Prefer = "return=representation"; }
-    var r = await fetch(URL_ + "/rest/v1/" + path, { method: method, headers: h, body: body !== undefined ? JSON.stringify(body) : undefined });
+    var r = await net(URL_ + "/rest/v1/" + path, { method: method, headers: h, body: body !== undefined ? JSON.stringify(body) : undefined });
     var j = await r.json().catch(function () { return []; });
     if (!r.ok) throw new Error(msg(j, "تعذّر تنفيذ الطلب")); return j;
   }
@@ -43,6 +46,15 @@
     principals: function () { return rest("profiles?select=id,username,display_name,school_id,active&role=eq.principal"); },
     allProfiles: function () { return rest("profiles?select=school_id,role,active"); },
     get: rest,
+    /* آخر دخول لكل حساب في المدرسة (للمدير فقط، والخادم هو من يتحقق) */
+    seen: function () { return call("POST", "rpc/school_seen", {}); },
+    /* شعار المدرسة: "" لو لا يوجد، وundefined لو تعذّرت القراءة */
+    logo: async function () { try { var a = await rest("school_logo?select=img"); return a[0] ? a[0].img : ""; } catch (e) { return undefined; } },
+    setLogo: async function (id, img) {
+      if (!img) return call("DELETE", "school_logo?school_id=eq." + id);
+      var a = await rest("school_logo?select=school_id&school_id=eq." + id);
+      return a[0] ? call("PATCH", "school_logo?school_id=eq." + id, { img: img, updated_at: new Date().toISOString() }) : call("POST", "school_logo", { school_id: id, img: img });
+    },
     insert: function (table, row) { return call("POST", table, row); },
     update: function (pathWithFilter, row) { return call("PATCH", pathWithFilter, row); },
     fn: async function (body) {
