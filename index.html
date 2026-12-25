@@ -2122,10 +2122,39 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 </script>
 
+<!-- آيفون: بعد ما الكيبورد يقفل، الصفحة ساعات بتفضل مرفوعة (visualViewport.offsetTop مش بيرجع صفر)، فالقايمة اللي تحت
+     تتعلّق في نص الشاشة والشريط اللي فوق يختفي. بنحاول نرجّعها، ولو فضلت مرفوعة ننزّل القايمة والشريط بنفس المسافة. -->
+<style>
+html.vvo .tabnav,html.vvo .dock,html.vvo .u-dock,html.vvo #toast{translate:0 var(--vvo)}
+html.vvo .bar,html.vvo .u-lbar,html.vvo .u-sbar,html.vvo .ex-run-top{top:var(--vvo)}html.vvo #lbBx{top:calc(64px + var(--vvo))}
+</style>
+<script>
+(function(){
+  var V=window.visualViewport,H=document.documentElement,tm=0,vm=document.querySelector('meta[name=viewport]'),vc=vm&&vm.content;
+  if(!V)return;
+  function typing(){var a=document.activeElement;return !!a&&(/^(INPUT|TEXTAREA|SELECT|IFRAME)$/.test(a.tagName)||a.isContentEditable)}
+  function off(){return V.scale>1.02||typing()?0:Math.max(0,Math.round(V.offsetTop))}
+  function paint(){var o=off();if(o>1){H.style.setProperty('--vvo',o+'px');H.classList.add('vvo')}else{H.classList.remove('vvo');H.style.removeProperty('--vvo')}}
+  function settle(nudge){clearTimeout(tm);tm=setTimeout(function(){
+    if(nudge&&off()>1){var y=window.scrollY;window.scrollTo(0,y+1);window.scrollTo(0,y)}
+    paint();if(nudge)setTimeout(paint,250);
+  },nudge?300:60)}
+  V.addEventListener('resize',function(){settle(true)});V.addEventListener('scroll',function(){settle(false)});
+  window.addEventListener('scroll',function(){if(H.classList.contains('vvo'))settle(false)},{passive:true});
+  document.addEventListener('focusout',function(){settle(true)});document.addEventListener('focusin',paint);
+  window.addEventListener('pageshow',function(){settle(true)});document.addEventListener('visibilitychange',function(){settle(true)});
+  // الانتقال لصفحة تانية والكيبورد مفتوح: نقفله الأول
+  window.addEventListener('hashchange',function(){var a=document.activeElement;if(typing()&&a.tagName!=='IFRAME'&&!document.getElementById('view').contains(a))a.blur();settle(true)});
+  // بعد قفل الشات: نسيب خانة الكتابة بتاعته ونرجّع مقاس الصفحة لو الشات غيّره
+  window.mpChatClosed=function(){var a=document.activeElement;if(a&&a.tagName==='IFRAME')a.blur();if(vm&&vm.content!==vc)vm.content=vc;settle(true)};
+})();
+</script>
+
 <!-- Tawk.to chat: loaded only when the visitor taps «تحدث مع المسؤول» (openChat), never before. -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=null;
 Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:16,yOffset:96},mobile:{position:'br',xOffset:10,yOffset:92}}};
+Tawk_API.onChatMinimized=Tawk_API.onChatHidden=function(){ if(window.mpChatClosed) mpChatClosed(); };
 function loadTawk(){
   if (Tawk_LoadStart) return;
   Tawk_LoadStart=new Date();
