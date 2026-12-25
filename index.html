@@ -5,7 +5,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://lndadvmvyvzltbafkzwc.supabase.co https://router.project-osrm.org https://*.tawk.to wss://*.tawk.to; frame-src https://modern-platform-4b948.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tawk.to">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2457d6">
-<title>المنصة الحديثة</title>
+<title>المنصة الحديثة | دروس المنهج العماني مجانًا من الصف الأول إلى العاشر</title>
+<link rel="canonical" href="https://mys131.github.io/Modern-education-/">
 <meta name="google-site-verification" content="tVNFHyUcBzQFqTp9QontipjKlTRQJjRrqg9vzn2diL8">
 <meta name="description" content="منصة تعليمية مجانية للمنهج العماني من الصف الأول إلى العاشر: دروس تفاعلية مشروحة، وأنشطة تمايز، واختبارات، وأوراق عمل للطباعة.">
 <meta property="og:type" content="website">
@@ -637,8 +638,9 @@ const OFF = {
 };
 const ROLE_NOW = () => { try { return localStorage.getItem("mp_role") || ""; } catch (e) { return ""; } };
 const ptsX = () => { const u = SETTINGS.x2Until ? new Date(SETTINGS.x2Until + "T23:59:59") : null; return u && !isNaN(u) && u >= new Date() ? 2 : 1; };
+const HOME_TITLE = document.title;
 function offView(msg){
-  document.title = SITE.name;
+  document.title = HOME_TITLE;
   view.innerHTML = `<div class="u-wel" style="min-height:70vh;justify-content:center;text-align:center;align-items:center">
     <div style="font-size:3rem" aria-hidden="true">🛠️</div><h1>${esc(msg || "متوقف مؤقتًا")}</h1>
     <p>${esc(SETTINGS.offMsg || "بنحدّث المحتوى ده دلوقتي، وهيرجع قريب إن شاء الله.")}</p>
@@ -794,7 +796,7 @@ function bgEvents(){
   } catch (e) {}
 }
 function home(){
-  document.title = SITE.name;
+  document.title = HOME_TITLE;
   const PF = PREF.load(), myG = PF.grade && GRADES.some(x => x.id === PF.grade) ? PF.grade : "";
   if (window.UI && !myG) { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (e) {} if (!w) { location.replace("#/welcome"); return; } }
   const hasDiff = entries("diff").length > 0;
