@@ -686,7 +686,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
         ${r("#/review", "refresh", "نقاط ضعفي", "دروس تحت ٦٠٪ وأسئلة غلطت فيها", cnt(PG.weak().length + PG.d.wrong.length))}
         ${r("#/notes", "book", "مذكراتي وملاحظاتي", "", cnt(PG.d.notes.length))}
         ${r("#/card", "card", "بطاقة نتيجتي", "شاركها مع أهلك")}
-        ${window.PLUS ? r("#/cert", "cup", "شهادات إتمام المواد", "شهادة لكل مادة في كل فصل") + r("#/remind", "bell", "تذكير المذاكرة", "موعد يومي في تقويم جهازك") : ""}
+        ${window.PLUS ? r("#/dates", "cal", "جدول الامتحانات", "كم يومًا بقي على كل مادة") + r("#/plan", "flag", "خطة الامتحان", "قسّم المادة على آخر ١٠ أيام") + r("#/cert", "cup", "شهادات إتمام المواد", "شهادة لكل مادة في كل فصل") + r("#/remind", "bell", "تذكير المذاكرة", "موعد يومي في تقويم جهازك") : ""}
       </div>
       <div class="list" style="margin-top:16px">
         ${role() === "teacher" ? (SETTINGS.prepOff ? "" : r("#/prep", "book", "قسم التحضيرات", "")) + r("#/welcome/teach", "cap", "المواد والصفوف اللي بدرّسها", ar(teachGet().subjects.length) + " مادة · " + ar(teachGet().grades.length) + " صف") : r("#/welcome/grade", "cap", "الصف", gname)}

@@ -77,6 +77,22 @@
 .px-vs b{display:block;font-family:var(--f-display);font-size:1.7rem}
 .px-ck{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid var(--line);font-weight:700;cursor:pointer}
 .px-ck:last-child{border-bottom:0}
+.px input[type=date],.px input[type=password]{width:100%;min-width:0;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:400;padding:10px 12px;-webkit-appearance:none;appearance:none;text-align:start}
+.px-box label.f{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}.px-box textarea{width:100%;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:400;padding:10px 12px}
+details.px-box{display:block}details.px-box[open]>summary{margin-bottom:10px}
+.px-3{gap:8px}.px-3>*{flex:1 1 88px;padding-inline:8px;font-size:.88rem}
+.px-day{flex:none;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.88rem;background:var(--paper);color:var(--ink)}
+.px-day.hot{background:var(--gold);color:#3b2600}
+.px-tk{display:flex;align-items:center;gap:12px;min-height:48px}
+.px-tk input{width:26px;height:26px;accent-color:var(--btn);flex:none;margin:0}
+.px-tk a{flex:1;min-width:0;color:var(--ink);text-decoration:none;padding:6px 0;line-height:1.5}
+.px-tk small{display:block;color:var(--muted)}
+.px-tk input:checked+a b{text-decoration:line-through;font-weight:400}
+.px-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0}
+.px-card{display:flex;gap:10px;justify-content:space-between;align-items:center;border:1.5px dashed #777;padding:14px;background:#fff;color:#000;break-inside:avoid;line-height:1.6;font-size:.88rem}
+.px-card b{display:block;font-size:1.05rem}.px-card code{font:700 1.05rem/1.5 monospace;direction:ltr;unicode-bidi:isolate}
+.px-card span{flex:none;display:flex;flex-direction:column;align-items:center}.px-card small{color:#333}
+@media print{.px-cards{grid-template-columns:1fr 1fr}.px .bar,.bar{display:none!important}}
 .px-ck input{width:24px;height:24px;accent-color:var(--btn);flex:none}
 .px-st{display:flex;align-items:center;gap:14px;border-radius:20px;padding:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink);text-decoration:none}
 .px-st .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-display);font-weight:900;font-size:1.2rem;background:var(--btn);color:#fff}
@@ -513,8 +529,9 @@
     const num = (v, t, bad) => `<div class="${bad ? "bad" : ""}"><b>${v}</b><small>${t}</small></div>`;
     box.innerHTML = `<div class="nsh">مدرستك الآن</div><div class="px-nums">${seen ? num(ar(wk) + " / " + ar(T.length), "معلّم دخل هذا الأسبوع") : num(ar(T.length), "حسابات المعلمين")}${seen ? num(ar(never.length), "لم يدخل ولا مرة", never.length > 0) : num(ar(D.length), "حسابات الباصات")}${num(live ? ar(live.length) : "–", "باص في الطريق")}${num(left == null ? "–" : left > 0 ? ar(left) : ar(0), left == null ? "بلا تاريخ انتهاء" : "يوم باقٍ في الاشتراك", left != null && left <= 14)}</div>
       ${live && live.length ? `<div class="list" style="margin-top:10px"><a class="setrow" href="#/bus">${sv("bus")}<b>في الطريق: ${live.slice(0, 4).map(t => nm(team.find(m => m.id === t.driver_id) || { username: "باص" })).join("، ")}<small>افتح الخريطة</small></b></a></div>` : ""}${stale > 0 ? `<p class="lead" style="font-size:.88rem">${ar(stale)} رحلة قديمة لم يُنهها السائق.</p>` : ""}
-      ${never.length ? `<details class="px-box" style="margin-top:10px"><summary><b>لم يدخلوا ولا مرة (${ar(never.length)})</b></summary><p class="mu">${never.map(nm).join("، ")}</p><p class="mu">أعطهم اسم المستخدم، أو غيّر كلمة المرور من القائمة تحت.</p></details>` : ""}${idle.length ? `<details class="px-box" style="margin-top:10px"><summary><b>لم يدخلوا منذ أسبوع (${ar(idle.length)})</b></summary><p class="mu">${idle.map(m => nm(m) + " (" + ago(M.get(m.id)) + ")").join("، ")}</p></details>` : ""}
+      ${never.length ? `<details class="px-box" style="margin-top:10px"><summary><b>لم يدخلوا ولا مرة (${ar(never.length)})</b></summary><p class="mu">${never.map(nm).join("، ")}</p><p class="mu">تستطيع طباعة بطاقات دخول جديدة لهم من أسفل الصفحة.</p></details>` : ""}${idle.length ? `<details class="px-box" style="margin-top:10px"><summary><b>لم يدخلوا منذ أسبوع (${ar(idle.length)})</b></summary><p class="mu">${idle.map(m => nm(m) + " (" + ago(M.get(m.id)) + ")").join("، ")}</p></details>` : ""}
       ${lg !== undefined ? `<div class="nsh">شعار المدرسة</div><div class="px-box"><div style="display:flex;gap:12px;align-items:center"><span id="pxLg"></span><p class="mu" style="margin:0">يظهر على أوراق العمل عند معلمي مدرستك.</p></div><div class="px-row"><label class="px-b">${lg ? "تغيير الشعار" : "ارفع الشعار"}<input type="file" id="pxLf" accept="image/*" style="position:absolute;opacity:0;width:1px;height:1px"></label>${lg ? `<button type="button" class="px-b l" id="pxLx">حذف الشعار</button>` : ""}</div></div>` : ""}`;
+    bulkTeachers(el("pbulk"), me, team, never);
     if (lg === undefined) return;
     lsSet("mp_school_logo", lg || ""); el("pxLg").innerHTML = logo() ? `<img class="px-logo" src="${logo()}" alt="شعار المدرسة">` : "";
     const store = async v => { try { await SB.setLogo(me.school_id, v); lsSet("mp_school_logo", v || ""); toast(v ? "تم حفظ الشعار" : "تم حذف الشعار"); principal(box, me, team); } catch (e) { toast(e.message); } };
@@ -527,24 +544,169 @@
         if (d.length > 6e4) { x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); d = c.toDataURL("image/jpeg", .85); } if (d.length <= 6e4) { URL.revokeObjectURL(u); return res(d); } } rej(); }; im.src = u; });
   }
 
+  /* ---------- جدول الامتحانات: من لوحة التحكم، ومواعيد الطالب نفسه تغلبها ---------- */
+  const iso = /^\d{4}-\d\d-\d\d$/, okD = d => iso.test(d || "") && !isNaN(new Date(d + "T12:00:00"));
+  const noon = d => new Date(d + "T12:00:00"), today = () => dayKey(new Date());
+  const daysTo = d => Math.round((noon(d) - noon(today())) / 864e5);
+  const addDay = (d, n) => { const x = noon(d); x.setDate(x.getDate() + n); return dayKey(x); };
+  const dName = d => noon(d).toLocaleDateString("ar-OM", { weekday: "long", day: "numeric", month: "long" });
+  const inDays = n => n === 0 ? "اليوم" : n === 1 ? "غدًا" : n === 2 ? "بعد يومين" : "بعد " + daysWord(n);
+  const nowTerm = () => { const m = new Date().getMonth(); return m >= 1 && m <= 7 ? 2 : 1; };
+  function dates(g, t) {
+    const k = g + "-" + t, a = (SETTINGS.examTable || {})[k] || {}, m = lsGet("mp_exdates", {})[k] || {}, out = [];
+    subsOf(g).forEach(s => { if (!okSub(g, s.id, t)) return; const d = okD(m[s.id]) ? m[s.id] : m[s.id] !== "-" && okD(a[s.id]) ? a[s.id] : ""; if (d) out.push({ s: s.id, d, mine: okD(m[s.id]) && m[s.id] !== a[s.id] }); });
+    return out.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : 0);
+  }
+  const nW = { t: ["مهمة واحدة", "مهمتان", "مهام", "مهمة"], c: ["بطاقة واحدة", "بطاقتان", "بطاقات", "بطاقة"] };
+  const num = (k, n) => n === 1 ? nW[k][0] : n === 2 ? nW[k][1] : ar(n) + " " + (n > 10 || !n ? nW[k][3] : nW[k][2]);
+  const old = d => { const y = noon(today()); y.setMonth(y.getMonth() - 4); return noon(d) < y; };              // جدول عام سابق لا يُعرض
+  function datesPage(g, t, edit) {
+    const G = liveG(), T = "جدول الامتحانات"; if (!G.some(x => x.id === g)) g = PREF.load().grade; if (!G.some(x => x.id === g)) g = G[0].id; t = t === 1 || t === 2 ? t : nowTerm();
+    const L = dates(g, t).filter(x => !old(x.d)), S = subsOf(g).filter(s => okSub(g, s.id, t)), H = "#/dates/" + g + "/" + t, my = lsGet("mp_exdates", {})[g + "-" + t] || {};
+    const top = `<div class="px-row"><label class="f">الصف<select id="pxG">${G.map(x => `<option value="${x.id}"${x.id === g ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label><label class="f">الفصل<select id="pxT">${[1, 2].map(x => `<option value="${x}"${x === t ? " selected" : ""}>${termName(x)}</option>`).join("")}</select></label></div>`;
+    if (edit) {
+      const cur = {}, pub = (SETTINGS.examTable || {})[g + "-" + t] || {}; L.forEach(x => cur[x.s] = x.d);
+      page(T, `<p>اكتب مواعيد امتحاناتك كما في جدول مدرستك. اترك المادة فارغة إن لم يكن لها امتحان. تُحفظ على جهازك فقط.</p><div class="px-box">${S.map(s => `<label class="f">${esc(s.name)}<input type="date" data-s="${esc(s.id)}" value="${esc(cur[s.id] || "")}"></label>`).join("")}</div><div class="px-row"><button class="px-b" id="pxSv">حفظ</button><a class="px-b l" href="${H}">إلغاء</a></div>${Object.keys(my).length ? `<button class="px-b l" id="pxRs">امسح مواعيدي</button>` : ""}`);
+      const put = v => { const A = lsGet("mp_exdates", {}); if (v && Object.keys(v).length) A[g + "-" + t] = v; else delete A[g + "-" + t]; lsSet("mp_exdates", A); location.hash = H; };
+      el("pxSv").onclick = () => { const v = {}; view.querySelectorAll("input[data-s]").forEach(i => { const s = i.dataset.s, w = pub[s] || ""; if (okD(i.value) ? i.value !== w : w) v[s] = okD(i.value) ? i.value : "-"; }); put(v); };
+      if (el("pxRs")) el("pxRs").onclick = () => { if (confirm("مسح المواعيد التي كتبتها؟")) put(null); };
+      return;
+    }
+    const pl = lsGet("mp_plan", {});
+    page(T, top + (L.length ? L.map(x => { const n = daysTo(x.d), k = [g, x.s, t].join("/"), u = SUBJ_UI[x.s] || SUBJ_UI._;
+      return `<div class="px-box"${n < 0 ? ' style="opacity:.75"' : ""}><div style="display:flex;gap:12px;align-items:center"><span style="flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:${u.bg};color:${u.fg}">${sv(u.ic)}</span><div style="flex:1;min-width:0"><b>${esc(subjOf(x.s).name)}</b><p class="mu">${esc(dName(x.d))}${x.mine ? " · كتبته أنت" : ""}</p></div><span class="px-day${n >= 0 && n <= 2 ? " hot" : ""}">${n < 0 ? "انتهى" : inDays(n)}</span></div>${n < 0 ? "" : `<div class="px-row px-3"><a class="px-b l" href="#/summary/${esc(g)}/${t}/${esc(x.s)}/all">الملخص</a><a class="px-b l" href="#/exams/${esc(g)}/${t}/${esc(x.s)}">نموذج اختبار</a>${n ? `<a class="px-b" href="#/plan/${esc(k)}">${pl[k] ? "خطتي" : "اعمل خطة"}</a>` : ""}</div>`}</div>`; }).join("")
+      + `<p class="mu">راجع جدول مدرستك دائمًا، فقد يتغيّر موعد.</p><a class="px-b l" href="${H}/edit">عدّل المواعيد</a>` : `<div class="px-box"><b>لم يُنشر جدول هذا الفصل هنا بعد</b><p>اكتب مواعيدك من جدول مدرستك، ويظهر لك كم يومًا بقي على كل مادة.</p><a class="px-b" href="${H}/edit">اكتب مواعيدي</a></div>`));
+    el("pxG").onchange = el("pxT").onchange = () => { location.hash = "#/dates/" + el("pxG").value + "/" + el("pxT").value; };
+  }
+
+  /* ---------- خطة آخر ١٠ أيام ---------- */
+  const PLK = "mp_plan";
+  /* المهام بترتيب الوحدات، ثم تُقسم على الأيام حسب الدقائق. آخر يومين (أو يوم) للنماذج والمراجعة */
+  function makePlan(g, s, t, exam, keep) {
+    const N = Math.min(10, daysTo(exam)), first = addDay(exam, -N), end = N >= 4 ? 2 : N >= 2 ? 1 : 0, D = N - end, U = EXAMS.unitsOf(g, s, t), T = [];
+    const vid = n => (window.SUMVID || {})[[g, t, s, n].join("/")];
+    U.forEach(u => {
+      const nm = uTitle(u), v = N > 2 && vid(u.n);
+      T.push({ i: "v" + u.n, x: (v ? "شاهد ملخص: " : "اقرأ ملخص: ") + nm, h: v ? v[0] : "#/summary/" + [g, t, s, u.n].join("/"), m: v ? v[1] : 8 });
+      if (N < 3) return;                                                  // يوم أو يومان: ملخصات ونموذج فقط
+      u.lessons.filter(l => hasLv(l) && !OFF.any(l)).map(l => [l, best(l)]).filter(x => x[1] < .8).sort((a, b) => a[1] - b[1]).slice(0, N >= 6 ? 3 : 2).forEach(x => T.push({ i: "l" + x[0].id, x: "حلّ نشاط: " + x[0].title, h: "#/diff/lesson/" + x[0].id, m: 8 }));
+      const uu = byId(u.lessons[0].id.replace(/-\d+$/, "")); if (uu && uu.id !== u.lessons[0].id && tCount(uu)) T.push({ i: "t" + u.n, x: "اختبار الوحدة: " + nm, h: "#/test/" + uu.id, m: 15 });
+    });
+    const days = Array.from({ length: N }, (_, i) => ({ d: addDay(first, i), T: [] })), todo = T.filter(x => !keep[x.i]), all = todo.reduce((a, x) => a + x.m, 0) || 1; let c = 0;
+    todo.forEach(x => { days[Math.min(Math.max(D, 1) - 1, Math.floor((c + x.m / 2) / all * Math.max(D, 1)))].T.push(x); c += x.m; });
+    const model = (i, a) => ({ i: "x" + i, x: a, h: "#/exams/" + [g, t, s].join("/"), m: 40 }), wrong = i => ({ i: "w" + i, x: "راجع أسئلتك الخاطئة", h: "#/review", m: 10 }), night = { i: "n", x: "مراجعة ليلة الامتحان", h: "#/summary/" + [g, t, s, "night"].join("/"), m: 15 };
+    const add = (d, x) => { if (d && !keep[x.i]) d.T.push(x); };
+    if (end === 2) { add(days[N - 2], model(1, "حلّ نموذج اختبار كامل")); add(days[N - 2], wrong(1)); }
+    if (N) { add(days[N - 1], N >= 3 ? model(2, end === 2 ? "حلّ نموذجًا ثانيًا" : "حلّ نموذج اختبار كامل") : { i: "x2", x: "حلّ نموذج اختبار قصير", h: "#/exams/" + [g, t, s].join("/"), m: 20 }); add(days[N - 1], night); }
+    days.forEach((d, i) => { if (!d.T.length && i < D) d.T.push(wrong("d" + i)); });
+    return { exam, days, done: keep, at: Date.now() };
+  }
+  const planLeft = p => p.days.filter(d => d.d <= today()).reduce((a, d) => a + d.T.filter(x => !p.done[x.i]).length, 0);
+  function plan(g, s, t) {
+    const T = "خطة الامتحان", all = lsGet(PLK, {}), k = [g, s, t].join("/"), p = all[k];
+    if (!g || !s || !okSub(g, s, t) || !p || !okD(p.exam) || daysTo(p.exam) < 0) {
+      const L = Object.entries(all).filter(([k, p]) => p && okD(p.exam) && daysTo(p.exam) >= 0).sort((a, b) => a[1].exam < b[1].exam ? -1 : 1);
+      page(T, (L.length ? `<h2>خططي</h2><div class="px-box px-list">${L.map(([k, p]) => { const [a, b] = k.split("/"), d = Object.keys(p.done).length, n = new Set(p.days.flatMap(x => x.T.map(y => y.i)).concat(Object.keys(p.done))).size; return `<a class="px-li" href="#/plan/${esc(k)}"><span class="t"><b>${esc(subjOf(b).name)} · ${esc(gradeOf(a).name)}</b><small>الامتحان ${inDays(daysTo(p.exam))} · أنجزت ${ar(d)} من ${ar(n)}</small></span><span aria-hidden="true">‹</span></a>`; }).join("")}</div><h2>خطة جديدة</h2>` : "") +
+        `<div class="px-box"><p>اختر المادة ويوم امتحانها، ونقسم لك الوحدات على الأيام الباقية (حتى ١٠ أيام).</p><div id="pxC"></div><label class="f">يوم الامتحان<input type="date" id="pxD" min="${addDay(today(), 1)}"></label><button class="px-b" id="pxGo">اعمل الخطة</button></div><a class="px-b l" href="#/dates">جدول الامتحانات</a>`);
+      const set = (a, b, c) => { const x = dates(a, c).find(y => y.s === b); const D = el("pxD"); if (D) D.value = x && daysTo(x.d) > 0 ? x.d : ""; };
+      const get = chooser({ at: "pxC", g, s, t: t || nowTerm(), on: set });
+      el("pxGo").onclick = () => { const v = el("pxD").value, [a, b, c] = get(); if (!okD(v)) { toast("اختر يوم الامتحان"); return; } if (daysTo(v) < 1) { toast("اختر يومًا بعد اليوم"); return; } if (daysTo(v) > 200) { toast("هذا الموعد بعيد. راجع السنة"); return; }
+        const k = [a, b, c].join("/"), A = lsGet(PLK, {}); if (A[k] && daysTo(A[k].exam) >= 0 && !confirm("لديك خطة لهذه المادة. هل نعمل خطة جديدة مكانها؟ يبقى ما أنجزته محسوبًا.")) return;
+        A[k] = makePlan(a, b, c, v, A[k] && daysTo(A[k].exam) >= 0 ? A[k].done : {}); lsSet(PLK, A); if (location.hash === "#/plan/" + k) plan(a, b, c); else location.hash = "#/plan/" + k; };
+      return;
+    }
+    const n = daysTo(p.exam), td = today(), F = p.days.flatMap(d => d.T), ids = new Set(F.map(x => x.i).concat(Object.keys(p.done))), tot = ids.size, dn = Object.keys(p.done).length, late = p.days.filter(d => d.d < td).flatMap(d => d.T).filter(x => !p.done[x.i]);
+    const item = x => `<div class="px-tk"><input type="checkbox" data-i="${esc(x.i)}" aria-label="${esc("أنجزت: " + x.x)}"${p.done[x.i] ? " checked" : ""}><a href="${esc(x.h)}"><b>${esc(x.x)}</b><small>نحو ${ar(x.m)} ${x.m > 10 ? "دقيقة" : "دقائق"}</small></a></div>`;
+    page(T, `<div class="px-box gold"><b style="font-size:1.15rem">${esc(subjOf(s).name)} · ${esc(gradeOf(g).name)}</b><p>${n === 0 ? "امتحانك اليوم. بالتوفيق!" : "الامتحان " + inDays(n) + " · " + esc(dName(p.exam))}</p><div class="px-m"><i style="width:${tot ? Math.round(100 * dn / tot) : 0}%"></i></div><p class="mu" id="pxN">أنجزت ${ar(dn)} من ${ar(tot)}</p>${p.days[0] && p.days[0].d > td ? `<p>تبدأ خطتك ${inDays(daysTo(p.days[0].d))}، ويمكنك البدء من الآن.</p>` : ""}</div>
+      ${late.length && n > 0 ? `<div class="px-box"><b>فاتتك ${num("t", late.length)} من الأيام السابقة</b><button class="px-b" id="pxRe">وزّع الباقي على الأيام القادمة</button></div>` : ""}
+      ${p.days.map((d, i) => { const ok = d.T.length && d.T.every(x => p.done[x.i]); return `<details class="px-box"${d.d === td || (d.d > td && i === 0) ? " open" : ""}><summary><b>${d.d === td ? "اليوم" : esc(dName(d.d))}</b><span class="mu"> · ${ok ? "اكتمل" : num("t", d.T.length)}</span></summary>${d.T.map(item).join("") || `<p class="mu">يوم راحة أو مراجعة حرة.</p>`}</details>`; }).join("")}
+      <div class="px-row"><button class="px-b l" id="pxNew">غيّر يوم الامتحان</button><button class="px-b l" id="pxDl">احذف الخطة</button></div>`);
+    view.querySelectorAll("[data-i]").forEach(c => c.onchange = () => { const A = lsGet(PLK, {}), q = A[k]; if (!q) return; if (c.checked) q.done[c.dataset.i] = 1; else delete q.done[c.dataset.i]; lsSet(PLK, A); const z = Object.keys(q.done).length; el("pxN").textContent = "أنجزت " + ar(z) + " من " + ar(tot); view.querySelector(".px-m i").style.width = Math.round(100 * z / tot) + "%"; if (c.checked && z === tot) toast("أكملت الخطة كلها، أحسنت!"); });
+    if (el("pxRe")) el("pxRe").onclick = () => { const A = lsGet(PLK, {}); A[k] = makePlan(g, s, t, p.exam, A[k].done); lsSet(PLK, A); plan(g, s, t); toast("وزّعنا الباقي"); };
+    el("pxNew").onclick = () => { const A = lsGet(PLK, {}), D = document.createElement("input"); D.type = "date"; D.min = addDay(td, 1); D.value = p.exam; D.setAttribute("aria-label", "يوم الامتحان الجديد"); const b = el("pxNew"); b.replaceWith(D); D.focus(); D.onchange = () => { if (!okD(D.value) || daysTo(D.value) < 1 || daysTo(D.value) > 200) return; A[k] = makePlan(g, s, t, D.value, p.done); lsSet(PLK, A); plan(g, s, t); }; };
+    el("pxDl").onclick = () => { if (!confirm("حذف خطة " + subjOf(s).name + "؟")) return; const A = lsGet(PLK, {}); delete A[k]; lsSet(PLK, A); location.hash = "#/plan"; };
+  }
+  /* بطاقة الرئيسية: خطة اليوم أولًا، ثم أقرب امتحان */
+  function examCard(g) {
+    const P = Object.entries(lsGet(PLK, {})).filter(([k, p]) => p && okD(p.exam) && daysTo(p.exam) >= 0 && p.days).sort((a, b) => a[1].exam < b[1].exam ? -1 : 1), t = nowTerm();
+    const card = (h, n, a, b) => `<a class="cdn" href="${h}"><span class="cdd">${n ? `<b>${ar(n)}</b><small>${n === 1 || n > 10 ? "يوم" : "أيام"}</small>` : `<b style="font-size:1.05rem">اليوم</b>`}</span><span class="cdt"><b>${n ? "باقي على امتحان " : "امتحان "}${a}</b><small>${b}</small></span><span aria-hidden="true">‹</span></a>`;
+    if (P.length) { const [k, p] = P[0], q = planLeft(p); return card("#/plan/" + esc(k), daysTo(p.exam), esc(subjOf(k.split("/")[1]).name), p.days[0] && p.days[0].d > today() ? "تبدأ خطتك " + inDays(daysTo(p.days[0].d)) : q ? "عليك " + num("t", q) + " في خطتك" : "أنجزت مهام اليوم"); }
+    const x = g ? dates(g, t).find(y => daysTo(y.d) >= 0) : null;
+    return x ? card("#/dates/" + esc(g) + "/" + t, daysTo(x.d), esc(subjOf(x.s).name), "افتح الجدول واعمل خطتك") : "";
+  }
+
+  /* ---------- إضافة المعلمين مرة واحدة وبطاقات الدخول ---------- */
+  const TMP = /^new-[a-z2-9]{8}$/, abc = "abcdefghjkmnpqrstuvwxyz23456789";
+  const tmpPw = () => "new-" + Array.from(crypto.getRandomValues(new Uint8Array(8)), x => abc[x % abc.length]).join("");
+  function bulkTeachers(box, me, team, never) {
+    if (!box) return; const used = new Set(team.map(m => m.username));
+    box.innerHTML = `<div class="nsh">إضافة المعلمين مرة واحدة</div><div class="px-box"><p class="mu">الصق الأسماء، كل اسم في سطر. نعمل لكل معلم اسم مستخدم وكلمة مرور مؤقتة، وتظهر بطاقات جاهزة للطباعة.</p><label class="f">أسماء المعلمين<textarea id="btN" rows="5" placeholder="أ. سالم الحارثي&#10;أ. مريم البلوشية"></textarea></label><label class="f">بداية اسم المستخدم (اسم مدرستك بالإنجليزي)<input type="text" id="btP" dir="ltr" maxlength="16" autocapitalize="none" autocomplete="off" placeholder="alnoor"></label><p class="mu" id="btV" aria-live="polite"></p><button type="button" class="px-b" id="btG">أنشئ الحسابات والبطاقات</button></div>
+      ${never && never.length ? `<div class="px-box" style="margin-top:10px"><b>بطاقات لمن لم يدخلوا بعد (${ar(never.length)})</b><p class="mu">كلمة مرور مؤقتة جديدة لكل حساب لم يدخل ولا مرة، وبطاقاتها جاهزة للطباعة.</p><button type="button" class="px-b l" id="btR">اعمل البطاقات</button></div>` : ""}`;
+    const names = () => [...new Set(el("btN").value.split(/\n/).map(x => x.replace(/^[\s\d٠-٩.)\-–]+/, "").replace(/\s+/g, " ").trim().slice(0, 40)).filter(Boolean))];
+    const list = () => { const pre = el("btP").value.trim().toLowerCase(), N = names(); if (!/^[a-z][a-z0-9_]{1,15}$/.test(pre)) return { N, pre: "" }; let i = 1; return { N, pre, L: N.map(n => { let u; do u = pre + "_t" + String(i++).padStart(2, "0"); while (used.has(u)); return { n, u, p: tmpPw() }; }) }; };
+    const show = () => { const r = list(); el("btV").textContent = r.N.length ? "عدد الأسماء: " + ar(r.N.length) + (r.L ? " · من " + r.L[0].u + " إلى " + r.L[r.L.length - 1].u : "") : ""; };
+    el("btN").oninput = el("btP").oninput = show;
+    el("btG").onclick = () => { const r = list(); if (!r.N.length) { toast("الصق أسماء المعلمين"); return; } if (r.N.length > 60) { toast("٦٠ اسمًا كحد أقصى في المرة"); return; } if (!r.L) { toast("بداية اسم المستخدم: حروف إنجليزية صغيرة وأرقام، وتبدأ بحرف"); return; }
+      const dup = r.N.filter(n => team.some(m => m.display_name === n)); if (!confirm("سننشئ " + ar(r.N.length) + " حساب معلم." + (dup.length ? "\nأسماء موجودة من قبل: " + dup.join("، ") : "") + "\nمتابعة؟")) return;
+      run(r.L, x => SB.fn({ action: "create_user", role: "teacher", display_name: x.n, username: x.u, password: x.p }), me); };
+    if (el("btR")) el("btR").onclick = () => { if (confirm("ستتغيّر كلمة مرور " + ar(never.length) + " حساب لم يدخل ولا مرة. أي بطاقة قديمة لن تعمل. متابعة؟")) run(never.map(m => ({ n: m.display_name || m.username, u: m.username, id: m.id, p: tmpPw() })), x => SB.fn({ action: "set_password", user_id: x.id, password: x.p }), me); };
+  }
+  /* ينفّذ واحدًا واحدًا. لو ضاع الرد (نت ضعيف) يراجع قائمة الحسابات قبل الحكم بالفشل */
+  async function run(L, fn, me) {
+    const h = location.hash; page("بطاقات الدخول", `<div class="px-box"><b id="btS" aria-live="polite"></b><div class="px-m"><i id="btB" style="width:0"></i></div><p class="mu">لا تغلق الصفحة حتى تظهر البطاقات.</p></div>`);
+    const sync = async () => { const W = L.filter(x => !x.ok && !x.id && x.tried); if (!W.length) return true; try { const now = await SB.team(); for (const x of W) { const m = now.find(z => z.username === x.u && z.display_name === x.n); if (m) x.id = m.id; } return true; } catch (e) { return false; } };
+    const one = async x => { if (x.id) await SB.fn({ action: "set_password", user_id: x.id, password: x.p }); else { x.tried = 1; await fn(x); } x.ok = 1; };
+    window.addEventListener("beforeunload", stay);
+    try {
+      const sure = await sync();
+      for (let i = 0; i < L.length; i++) { const x = L[i]; if (x.ok) continue; if (!sure && x.tried) { x.e = "لا يوجد اتصال بالإنترنت"; continue; }
+        if (el("btS")) { el("btS").textContent = "جارٍ العمل " + ar(i + 1) + " من " + ar(L.length); el("btB").style.width = Math.round(100 * i / L.length) + "%"; }
+        for (let k = 0; k < 3 && !x.ok; k++) try { await one(x); } catch (e) { x.e = e.message || "تعذّر"; if (x.id || e.offline || !/مستخدم من قبل|already/i.test(x.e)) break; x.u = x.u.slice(0, 26) + "_" + tmpPw().slice(-3); } }
+      if (await sync()) for (const x of L) if (!x.ok && x.id) try { await one(x); } catch (e) { x.e = e.message; }
+    } finally { window.removeEventListener("beforeunload", stay); }
+    if (location.hash !== h && !L.some(x => x.ok)) return;
+    cardsPage(L, fn, me);
+  }
+  const stay = e => { e.preventDefault(); e.returnValue = ""; };
+  function cardsPage(L, fn, me) {
+    const ok = L.filter(x => x.ok), bad = L.filter(x => !x.ok), url = base() + "#/school";
+    page("بطاقات الدخول", `<div class="noprint px-box"><b>${ok.length ? "جاهزة: " + num("c", ok.length) : "لم يكتمل أي حساب"}</b>${ok.length ? `<p>اطبعها أو انسخها الآن. كلمات المرور لا تظهر مرة أخرى بعد الخروج من هذه الصفحة. ويختار صاحب الحساب كلمة جديدة عند أول دخول.</p><div class="px-row"><button class="px-b" id="btPr">طباعة أو حفظ PDF</button><button class="px-b l" id="btCp">نسخ القائمة</button></div>` : ""}</div>
+      ${bad.length ? `<div class="noprint px-box"><b style="color:var(--bad)">لم يكتمل: ${ar(bad.length)}</b><p class="mu">${bad.map(x => esc(x.n) + " (" + esc(x.e) + ")").join("، ")}</p><button class="px-b" id="btAg">أعد المحاولة</button></div>` : ""}
+      <div class="px-cards sheet">${ok.map(x => `<div class="px-card"><div><small>${esc(me.school_name || "")}</small><b>${esc(x.n)}</b><p>اسم المستخدم<br><code dir="ltr">${esc(x.u)}</code></p><p>كلمة المرور المؤقتة<br><code dir="ltr">${esc(x.p)}</code></p></div><span>${qrSvg(url, 92)}<small>امسح الرمز وادخل</small></span></div>`).join("")}</div><a class="px-b l noprint" href="#/school" id="btDn">تم، رجوع لحساب المدرسة</a>`);
+    if (el("btPr")) el("btPr").onclick = () => window.print();
+    if (el("btCp")) el("btCp").onclick = async () => { if (!await copy(ok.map(x => x.n + "\n" + x.u + "\n" + x.p).join("\n\n") + "\n\n" + url, "تم نسخ القائمة")) toast("تعذّر النسخ. اطبع البطاقات أو صوّرها"); };
+    if (el("btAg")) el("btAg").onclick = () => run(L, fn, me);
+    el("btDn").onclick = e => { e.preventDefault(); if (ok.length && !confirm("هل طبعت البطاقات أو نسختها؟ لن تظهر كلمات المرور مرة أخرى.")) return; if (location.hash === "#/school") schoolView(); else location.hash = "#/school"; };
+  }
+  /* أول دخول بكلمة مؤقتة: يختار صاحب الحساب كلمة جديدة قبل المتابعة */
+  const isTmp = p => TMP.test(String(p || "").trim()), mustPw = () => { try { return !!(window.SB && SB.has() && localStorage.getItem("mp_newpw")); } catch (e) { return false; } };
+  function firstPw() {
+    page("كلمة مرور جديدة", `<form class="px-box" id="fpF"><b>أهلًا بك! اختر كلمة مرور خاصة بك</b><p class="mu">كلمة المرور في البطاقة مؤقتة وقد يراها غيرك. اكتب كلمة من ٨ أحرف أو أكثر.</p><label class="f">كلمة المرور الجديدة<input type="password" id="fp1" dir="ltr" minlength="8" maxlength="72" autocomplete="new-password" required></label><label class="f">اكتبها مرة أخرى<input type="password" id="fp2" dir="ltr" minlength="8" maxlength="72" autocomplete="new-password" required></label><p id="fpE" role="alert" style="color:var(--bad)"></p><button class="px-b" id="fpB">حفظ ومتابعة</button><button type="button" class="px-b l" id="fpO">تسجيل الخروج</button></form>`);
+    el("fpO").onclick = () => { SB.logout(); accSet(null); if (location.hash === "#/school") schoolView(); else location.hash = "#/school"; };
+    el("fpF").onsubmit = async e => { e.preventDefault(); const a = el("fp1").value, E = el("fpE"); if (a.length < 8) { E.textContent = "٨ أحرف على الأقل"; return; } if (isTmp(a)) { E.textContent = "اختر كلمة مختلفة عن المؤقتة"; return; } if (a !== el("fp2").value) { E.textContent = "الكلمتان غير متطابقتين"; return; }
+      el("fpB").disabled = true; try { await SB.myPassword(a); localStorage.removeItem("mp_newpw"); toast("تم حفظ كلمة مرورك"); if (/^#?\/?$/.test(location.hash)) window.route(); else location.hash = "#/"; } catch (x) { E.textContent = x.message; if (el("fpB")) el("fpB").disabled = false; } };
+  }
+
   /* ---------- روابط داخل الصفحات الأخرى ---------- */
   function subjectLinks(g, s, t) {
     const c = certState(g, s, t), p = lsGet("mp_place", {})[[g, s, t].join("-")], l = p && p.l && byId(p.l);
-    return `<div class="px-two">${c.ok ? `<a class="w" href="#/cert/${esc(g)}/${esc(s)}/${t}">${sv("cup")}أكملت دروس ${termName(t)}! شهادتك جاهزة</a>` : ""}<a href="#/place/${esc(g)}/${esc(s)}/${t}">${sv("bars")}<span>حدّد مستواك${p ? `<br><small style="font-weight:400">آخر نتيجة ${ar(p.r)} من ${ar(p.n)}</small>` : ""}</span></a><a href="#/cards/${esc(g)}/${esc(s)}/${t}">${sv("book")}كروت الحفظ</a></div>`;
+    return `<div class="px-two">${c.ok ? `<a class="w" href="#/cert/${esc(g)}/${esc(s)}/${t}">${sv("cup")}أكملت دروس ${termName(t)}! شهادتك جاهزة</a>` : ""}<a href="#/place/${esc(g)}/${esc(s)}/${t}">${sv("bars")}<span>حدّد مستواك${p ? `<br><small style="font-weight:400">آخر نتيجة ${ar(p.r)} من ${ar(p.n)}</small>` : ""}</span></a><a href="#/cards/${esc(g)}/${esc(s)}/${t}">${sv("book")}كروت الحفظ</a><a class="w" href="#/plan/${esc(g)}/${esc(s)}/${t}">${sv("flag")}خطة آخر ١٠ أيام قبل الامتحان</a></div>`;
   }
   const certHint = l => l && l.grade && l.subject && certState(l.grade, l.subject, l.term).ok ? `<a class="btn2 gold" href="#/cert/${esc(l.grade)}/${esc(l.subject)}/${l.term}">أكملت دروس الفصل! افتح شهادتك</a>` : "";
 
   window.PLUS = {
-    listen, hush, canRead, readOn, logoImg, school, subjectLinks, certHint, reviewed, principal, teacherHome, lastSet,
-    pages: ["place", "cards", "cert", "duel", "remind", "t", "board", "pack", "do", "check"],
+    listen, hush, canRead, readOn, logoImg, school, subjectLinks, certHint, reviewed, principal, teacherHome, lastSet, examCard, isTmp,
+    pages: ["place", "cards", "cert", "duel", "remind", "t", "board", "pack", "do", "check", "plan", "dates"],
     route(P) {
       const [p, a, b, c, d, e] = P; keys = null; hush();
+      if ((!p || p === "school" || p === "bus") && mustPw()) { firstPw(); return true; }
       if (!p && role() === "teacher") { let w = false; try { w = localStorage.getItem("mp_welcomed") === "1"; } catch (x) {} if (w) { teacherHome(); return true; } }
       const t = c == 2 ? 2 : 1;
-      if (["place", "cards", "duel"].indexOf(p) >= 0 && (OFF.grade(a) || OFF.subj(b))) { offView("المحتوى ده متوقف مؤقتًا"); return true; }
+      if (["place", "cards", "duel", "plan"].indexOf(p) >= 0 && (OFF.grade(a) || OFF.subj(b))) { offView("المحتوى ده متوقف مؤقتًا"); return true; }
       if (p === "home") { home(); return true; }
       if (p === "place") place(a, b, t); else if (p === "cards") cards(a, b, t, d); else if (p === "cert") cert(a, b, c === "1" || c === "2" ? +c : 0); else if (p === "duel") duel(a, b, t, d, e);
       else if (p === "remind") remind(); else if (p === "t") tools(a, b, c); else if (p === "board") board(a, b); else if (p === "pack") pack(a); else if (p === "do") doPack(a, b); else if (p === "check") check(a);
+      else if (p === "plan") plan(a, b, t); else if (p === "dates") datesPage(a, +b, c === "edit");
       else return false;
       window.scrollTo(0, 0); return true;
     }
