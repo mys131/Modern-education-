@@ -86,5 +86,6 @@ def run_tool(name):
 if __name__ == '__main__':
     add_tags()
     run_tool('fixhead').main()       # keep <title>/<meta> inside <head>
+    run_tool('seohead').main()       # title, description and address of each page from the data files
     run_tool('lessonindex').build()  # plain links to every lesson
     sitemap()

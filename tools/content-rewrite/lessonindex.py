@@ -10,7 +10,7 @@ Usage (from the repository root):
   python3 -I tools/content-rewrite/lessonindex.py
 Run it again whenever lessons are added or renamed.
 """
-import glob, html, json, os
+import glob, html, json, os, re
 
 SITE = 'https://mys131.github.io/Modern-education-/'
 GRADES = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10']
@@ -37,6 +37,17 @@ def lessons():
             if page.startswith('lesson-') and os.path.exists(page):
                 rows.append(o)
     return rows
+
+
+def summaries(g):
+    """Summary video pages of a grade: (page, title)."""
+    res = []
+    for p in sorted(glob.glob(f'summary-{g}-*.html')):
+        t = re.search(r'<title>([^<]*)</title>', open(p, encoding='utf-8').read(20000))
+        if t:
+            subj = SUBJ_NAME.get(p.split('-')[2], '')
+            res.append((p, html.unescape(t[1]).split(' | ')[0].split(' — ')[0].strip() + (f' ({subj})' if subj and subj not in t[1] else '')))
+    return res
 
 
 def num(v):
@@ -67,6 +78,9 @@ def build():
                 items.append(f'<li><a href="{e(o["page"])}">{e(o.get("title", "").strip())}</a></li>')
             total += len(items)
             out.append(f'<h3>{e(SUBJ_NAME.get(s, s))}</h3><ul>' + ''.join(items) + '</ul>')
+        sums = summaries(g)
+        if sums:
+            out.append('<h3>فيديوهات الملخصات</h3><ul>' + ''.join(f'<li><a href="{e(p)}">{e(t)}</a></li>' for p, t in sums) + '</ul>')
         out.append('</section>')
     nav = ' · '.join(f'<a href="#{g}">{e(GRADE_NAME[g])}</a>' for g in GRADES if g in by)
     desc = 'قائمة بكل الدروس التفاعلية المجانية في المنصة الحديثة للمنهج العماني، مرتبة حسب الصف والمادة.'
