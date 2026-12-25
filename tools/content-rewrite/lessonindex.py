@@ -22,7 +22,7 @@ SUBJ = ['arabic', 'islamic', 'math', 'mathadv', 'mathbasic', 'science', 'english
         'physics', 'chemistry', 'biology']
 SUBJ_NAME = {'math': 'الرياضيات', 'mathadv': 'الرياضيات المتقدمة', 'mathbasic': 'الرياضيات الأساسية', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية',
              'islamic': 'التربية الإسلامية', 'science': 'العلوم', 'ict': 'تقنية المعلومات',
-             'social': 'الدراسات الاجتماعية', 'envsci': 'العلوم البيئية', 'history': 'العالم من حولي', 'lifeskills': 'المهارات الحياتية',
+             'social': 'الدراسات الاجتماعية', 'geotech': 'الجغرافيا والتقنيات الحديثة', 'envsci': 'العلوم البيئية', 'history': 'العالم من حولي', 'lifeskills': 'المهارات الحياتية',
              'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء'}
 
 
