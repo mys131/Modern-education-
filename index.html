@@ -1448,12 +1448,14 @@ function settingsView(){
     </div>
     <div class="list" style="margin-top:16px">
       ${(() => { const a = accGet(); return `<a class="setrow" href="#/school">${sv("user")}<b>${a ? esc(a.name || "حسابي") : "تسجيل الدخول"}<small>${a ? esc((ROLE_AR[a.role] || "") + (a.school ? " · " + a.school : "")) : "للمشتركين من المدارس"}</small></b></a>`; })()}
+      ${row("setchat", "chat", "تحدث مع المسؤول", "لأي سؤال أو مشكلة في المنصة")}</button>
       <a class="setrow" href="#/faq">${sv("help")}<b>الأسئلة الشائعة</b></a>
       <a class="setrow" href="#/privacy">${sv("shield")}<b>سياسة الخصوصية</b></a>
       <a class="setrow" href="#/terms">${sv("book")}<b>شروط الاستخدام</b></a>
       ${row("setreset", "trash", "مسح تقدّمي", "يحذف النقاط والشارات والمذكرات من هذا الجهاز")}</button>
     </div></div>`;
   $("#setreset").classList.add("danger");
+  $("#setchat").onclick = openChat;
   const nameEl = $("#setname");
   nameEl.oninput = () => { PREF.set("name", nameEl.value.slice(0, 24)); const v = nameEl.value.trim(); $("#setav").textContent = v ? v.charAt(0) : "؟"; };
   $("#setgrade").onchange = e => PREF.set("grade", e.target.value);
@@ -1619,6 +1621,7 @@ const IC = {
   vib: "M8 4h8v16H8zM3 9v6M21 9v6",
   refresh: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
   shield: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
+  chat: "M4 5h16v11H9l-5 4z",
   help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01",
   bell: "M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",
   user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",
