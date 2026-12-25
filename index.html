@@ -575,7 +575,7 @@ const LESSONS = [];
 const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
-<script src="sb.js?v=3" onerror="window.SB=null"></script>
+<script src="sb.js?v=4" onerror="window.SB=null"></script>
 <script src="bus-ui.js?v=5" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
@@ -592,11 +592,11 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/lifeskills.js?v=16648487e1"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
-<script src="exams.js?v=9" onerror="window.EXAMS=null"></script>
+<script src="exams.js?v=10" onerror="window.EXAMS=null"></script>
 <script src="lab-list.js?v=1"></script>
 <script src="lab.js?v=5" onerror="window.LAB=null"></script>
-<script src="ui.js?v=15" onerror="window.UI=null"></script>
-<script src="plus.js?v=1" onerror="window.PLUS=null"></script>
+<script src="ui.js?v=16" onerror="window.UI=null"></script>
+<script src="plus.js?v=2" onerror="window.PLUS=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -629,7 +629,6 @@ const subjOf = id => SUBJECTS.find(s => s.id === id) || {name: ""};
 const termName = t => t == 2 ? "الفصل الثاني" : "الفصل الأول";
 const LETTERS = ["أ", "ب", "ج", "د", "هـ"];
 let SETTINGS = window.SITE_SETTINGS || {};
-const EXAM_DATE_DEFAULT = "2026-12-25"; // بداية امتحانات الترم الأول لو لوحة التحكم مفيهاش تاريخ
 /* تحكم المشرف (settings/site): إخفاء صف/مادة/درس، أقسام، أزرار، إعلانات بميعاد ولجمهور معيّن */
 const OFF = {
   grade: g => !!g && (SETTINGS.offGrades || []).indexOf(g) >= 0,
@@ -838,13 +837,13 @@ function home(){
     window.PLUS && ["o", "spark", "كروت الحفظ", "كلمات ومصطلحات", "#/cards"],
     window.PLUS && ["p", "share", "تحدَّ صديقك", "عشرة أسئلة برابط", "#/duel"]
   ].filter(Boolean).map(t => `<a class="qtile ${t[0]}" href="${t[4]}">${sv(t[1])}<span><b>${t[2]}</b><small>${t[3]}</small></span></a>`).join("");
-  // عدّاد امتحانات الترم: التاريخ من لوحة التحكم، وإلا ميعاد الترم الأول الافتراضي
-  const ed = new Date((SETTINGS.examDate || EXAM_DATE_DEFAULT) + "T08:00:00");
+  // عدّاد الامتحانات: خطة الطالب، ثم جدول صفه، ثم التاريخ العام من لوحة التحكم. بلا تاريخ لا يظهر عدّاد
+  const ed = new Date((SETTINGS.examDate || "") + "T08:00:00");
   const days = isNaN(ed) ? -1 : Math.ceil((ed - Date.now()) / 864e5);
   const exG = myG ? "/" + esc(myG) : "";
-  const countdown = days > 0
-    ? `<a class="cdn" href="#/exams${exG}"><span class="cdd"><b>${ar(days)}</b><small>${days === 1 || days > 10 ? "يوم" : "أيام"}</small></span><span class="cdt"><b>${esc(SETTINGS.examLabel || "باقي على امتحانات الترم الأول")}</b><small>جرّب نموذج امتحان النهاردة</small></span><span aria-hidden="true">‹</span></a>`
-    : "";
+  const countdown = (window.PLUS && PLUS.examCard(myG)) || (days > 0
+    ? `<a class="cdn" href="#/exams${exG}"><span class="cdd"><b>${ar(days)}</b><small>${days === 1 || days > 10 ? "يوم" : "أيام"}</small></span><span class="cdt"><b>${esc(SETTINGS.examLabel || "باقي على الامتحانات")}</b><small>جرّب نموذج امتحان النهاردة</small></span><span aria-hidden="true">‹</span></a>`
+    : "");
   const nm = PF.name.trim();
   const hsub = myG ? (nm ? "أهلًا " + esc(nm) + " · " : "") + `<a href="#/welcome">${esc(gradeOf(myG).name.replace(/^الصف\s+/, ""))} ⌄</a>` : (nm ? "أهلًا " + esc(nm) : esc(SITE.tagline));
   view.innerHTML = `
@@ -1364,7 +1363,7 @@ function noticesView(){
 /* ---------- حسابات المدارس ---------- */
 const ACC_KEY = "mp_acc_v1";
 function accGet(){ try { if (!window.SB || !SB.has()) return null; return JSON.parse(localStorage.getItem(ACC_KEY) || "null"); } catch (e) { return null; } }
-function accSet(me){ try { if (me) localStorage.setItem(ACC_KEY, JSON.stringify({ role: me.role, name: me.display_name || me.username || "", school: me.school_name || "", ok: !!me.allowed })); else ["mp_school_logo", "mp_school_at", ACC_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
+function accSet(me){ try { if (me) localStorage.setItem(ACC_KEY, JSON.stringify({ role: me.role, name: me.display_name || me.username || "", school: me.school_name || "", ok: !!me.allowed })); else ["mp_school_logo", "mp_school_at", "mp_newpw", ACC_KEY].forEach(k => localStorage.removeItem(k)); } catch (e) {} }
 const ROLE_AR = { owner: "المالك", principal: "مديرة المدرسة", teacher: "معلم", driver: "راعي الباص" };
 /* انقطاع النت لا يُخرج صاحب الحساب: نعرض زر إعادة المحاولة */
 function netFail(title, again){
@@ -1390,6 +1389,7 @@ async function schoolView(){
     ${me.role === "principal" && me.allowed ? `<div id="pboard"></div><div class="nsh">حسابات مدرستك</div><div class="list" style="padding:0 14px">${team.length ? team.map(row).join("") : `<div class="empty">لا توجد حسابات بعد</div>`}</div>${team.filter(m => m.role === "driver").length > 1 ? `<button class="setrow dng" id="delall" type="button" style="margin-top:8px">${sv("trash")}<b>حذف كل حسابات الباصات<small>${ar(team.filter(m => m.role === "driver").length)} حساب</small></b></button>` : ""}
       <div class="nsh">إضافة حساب</div><div class="sc-in" id="addf"><select id="nrole"><option value="teacher">معلم</option><option value="driver">راعي الباص</option></select>
       <input id="nname" placeholder="الاسم (مثال: أ. سالم)" maxlength="40"><input id="nuser" dir="ltr" placeholder="اسم المستخدم (إنجليزي صغير)" autocapitalize="none" autocomplete="off"><input id="npass" dir="ltr" placeholder="كلمة المرور (٨ أحرف على الأقل)" autocomplete="off"><button class="cta" id="nadd" type="button">إضافة</button></div>
+      <div id="pbulk"></div>
       <div class="nsh">إضافة عدة باصات دفعة واحدة</div><div class="sc-in" id="bulkf"><p class="lead" style="font-size:.85rem;margin:0">تُنشأ حسابات باصات بأسماء مرقّمة وكلمات مرور عشوائية تظهر لك مرة واحدة.</p>
       <input id="bpre" dir="ltr" placeholder="بادئة اسم المستخدم (مثال: fayd_bus)" autocapitalize="none" autocomplete="off"><div style="display:flex;gap:8px"><input id="bst" type="number" min="1" value="1" aria-label="يبدأ من رقم" style="flex:1"><input id="bcnt" type="number" min="1" max="100" value="10" aria-label="عدد الباصات" style="flex:1"></div>
       <button class="cta" id="bgo" type="button">إنشاء الباصات</button><div id="bres" class="lead" style="font-size:.9rem"></div></div>` : ""}
@@ -1440,7 +1440,7 @@ function schoolLogin(err){
     <form class="sc-in" id="lf" autocomplete="on"><input id="lu" dir="ltr" placeholder="اسم المستخدم" aria-label="اسم المستخدم" autocapitalize="none" autocomplete="username" required><input id="lp" type="password" dir="ltr" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="current-password" required>
     ${err ? `<p class="sc-err" role="alert">${esc(err)}</p>` : ""}<button class="cta" type="submit" id="lb">دخول</button></form>
     <p class="lead" style="font-size:.85rem;margin-top:12px">لا تملك حسابًا؟ تواصل معنا للاشتراك. المنصة والدروس تبقى متاحة للجميع بلا حساب.</p></div>`;
-  $("#lf").onsubmit = async e => { e.preventDefault(); $("#lb").disabled = true; try { await SB.login($("#lu").value, $("#lp").value); try { const m = await SB.me(); accSet(m); if (m && m.role === "teacher") { localStorage.setItem("mp_role", "teacher"); localStorage.setItem("mp_welcomed", "1"); if (!PREF.load().name) PREF.set("name", String(m.display_name || "").slice(0, 24)); if (m.allowed) { const l = await SB.logo(); if (l) localStorage.setItem("mp_school_logo", JSON.stringify(l)); } } } catch (z) {} location.hash = "#/"; } catch (x) { schoolLogin(x.message); } };
+  $("#lf").onsubmit = async e => { e.preventDefault(); $("#lb").disabled = true; try { const pw = $("#lp").value; await SB.login($("#lu").value, pw); if (window.PLUS && PLUS.isTmp(pw)) localStorage.setItem("mp_newpw", "1"); else localStorage.removeItem("mp_newpw"); try { const m = await SB.me(); accSet(m); if (m && m.role === "teacher") { localStorage.setItem("mp_role", "teacher"); localStorage.setItem("mp_welcomed", "1"); if (!PREF.load().name) PREF.set("name", String(m.display_name || "").slice(0, 24)); if (m.allowed) { const l = await SB.logo(); if (l) localStorage.setItem("mp_school_logo", JSON.stringify(l)); } } } catch (z) {} location.hash = "#/"; } catch (x) { schoolLogin(x.message); } };
 }
 
 /* ---------- الإعدادات ---------- */
@@ -1488,7 +1488,7 @@ function settingsView(){
   };
   if ($("#setinstall")) $("#setinstall").onclick = installApp;
   $("#setreset").onclick = () => { if (confirm("سيُحذف تقدّمك من هذا الجهاز (النقاط والشارات والمذكرات وأسئلة المراجعة). هل أنت متأكد؟")) {
-    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
+    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); localStorage.removeItem("mp_plan"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
 }
 
 /* ---------- تثبيت المنصة على الشاشة الرئيسية ---------- */
@@ -1626,6 +1626,7 @@ const IC = {
   book: "M6 3h12v18l-6-4-6 4z",
   check: "M5 12l5 5 9-10",
   dash: "M6 12h12",
+  cal: "M5 5h14v15H5zM5 10h14M9 3v4M15 3v4M9 14h2M13 14h2",
   flag: "M6 3v18M6 4h12l-3 4 3 4H6",
   palm: "M12 22V10M12 10c0-3-2-5-5-6 0 3 2 5 5 6zM12 10c0-3 2-5 5-6 0 3-2 5-5 6zM12 15c-2-2-4-2-6-1 1 2 4 3 6 1zM12 15c2-2 4-2 6-1-1 2-4 3-6 1z",
   card: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3",

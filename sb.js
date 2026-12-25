@@ -59,19 +59,19 @@
     update: function (pathWithFilter, row) { return call("PATCH", pathWithFilter, row); },
     fn: async function (body) {
       var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
-      var r = await fetch(URL_ + "/functions/v1/manage-user", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      var r = await net(URL_ + "/functions/v1/manage-user", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify(body) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || j.error) throw new Error(msg(j, "تعذّر التنفيذ")); return j;
     },
     remove: async function (ids) {
       var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
-      var r = await fetch(URL_ + "/functions/v1/delete-user", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify({ user_ids: [].concat(ids) }) });
+      var r = await net(URL_ + "/functions/v1/delete-user", { method: "POST", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify({ user_ids: [].concat(ids) }) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok || j.error) throw new Error(msg(j, "تعذّر الحذف")); return j;
     },
     myPassword: async function (p) {
       var s = await session(); if (!s) throw new Error("انتهت الجلسة. سجّل الدخول من جديد");
-      var r = await fetch(URL_ + "/auth/v1/user", { method: "PUT", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify({ password: p }) });
+      var r = await net(URL_ + "/auth/v1/user", { method: "PUT", headers: { apikey: KEY, Authorization: "Bearer " + s.access, "Content-Type": "application/json" }, body: JSON.stringify({ password: p }) });
       var j = await r.json().catch(function () { return {}; });
       if (!r.ok) throw new Error(msg(j, "تعذّر تغيير كلمة المرور")); return true;
     }

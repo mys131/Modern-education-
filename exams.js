@@ -269,6 +269,7 @@
     }).join("");
     view.innerHTML = header("اختبارات الترم", "نماذج اختبارات نهاية الفصل لكل المواد، وتختار عدد الأسئلة والوقت بنفسك", "", "#/", termSeg(t, x => H(["exams", g, String(x)]))) +
       `<div class="ex-sec"><h2>الصف</h2><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["exams", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div></div>` +
+      (window.PLUS ? `<div class="ex-sec"><div class="ex-row2"><a class="ex-go line" href="${H(["dates", g, String(t)])}">جدول الامتحانات</a><a class="ex-go line" href="#/plan">خطة آخر ١٠ أيام</a></div></div>` : "") +
       `<div class="ex-sec"><h2>مواد ${esc(gradeOf(g).name)} · ${termName(t)}</h2>${subs.length ? `<div class="ex-grid">${cards}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`}</div>` +
       (subs.length > 1 ? `<div class="ex-sec"><a class="ex-wide dash" href="${H(["exams", g, String(t), "all"])}"><span class="ic2" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار شامل لكل المواد</b><small>أسئلة من كل مواد ${termName(t)}، يوريك أضعف مادة عندك قبل الامتحانات</small></span></a></div>` : "") +
       `<div style="height:24px"></div>`;

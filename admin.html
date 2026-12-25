@@ -681,6 +681,7 @@ function controls(){
   const opt = (v, t, cur) => `<option value="${esc(v)}"${String(cur == null ? "" : cur) === String(v) ? " selected" : ""}>${t}</option>`;
   const chip = (k, v, t, on) => `<button type="button" class="ch ${on ? "on" : ""}" data-${k}="${esc(v)}" ${dis}>${esc(t)}</button>`;
   const G = (typeof GRADES !== "undefined" ? GRADES : []), SB = (typeof SUBJECTS !== "undefined" ? SUBJECTS : []);
+  const etg = S.etG = S.etG || (G[0] || {}).id, ett = S.etT = S.etT || 1;
   const lab = t => `<p style="margin:14px 0 6px;font-weight:700">${t}</p>`;
   return `<div class="head"><div class="t"><h1>الأوامر والتحكم</h1><p>كل إجراء يُسجَّل في سجل النشاط ${canEdit()?"":"· دورك لا يسمح بالتعديل"}</p></div></div>
   <div class="grid2e" style="margin-top:0"><div class="cd"><h3>الموقع</h3><p class="s">تطبق خلال لحظات على كل الزوار</p>
@@ -715,6 +716,10 @@ function controls(){
     <div class="row" style="margin-top:8px"><label style="flex:1;font-size:.85rem">عدد الأسئلة<select class="fi" id="exC" ${dis}>${opt("","افتراضي (٤٠)",st.examCount)}${[20,40,60].map(n => opt(n, ar(n), st.examCount)).join("")}</select></label>
       <label style="flex:1;font-size:.85rem">الوقت<select class="fi" id="exT" ${dis}>${opt("","تلقائي (٣ دقائق للسؤال)",st.examTime)}${opt(0,"بدون وقت",st.examTime)}${[30,60,90,120,180].map(n => opt(n, ar(n) + " دقيقة", st.examTime)).join("")}</select></label></div>
     <div class="row" style="margin-top:8px"><button class="btn p" id="exSave" ${dis}>حفظ</button></div></div>
+  <div class="cd"><h3>جدول الامتحانات لكل صف</h3><p class="s">يظهر للطالب يوم بيوم، وعدّاد لكل مادة. سيب المادة فاضية لو مفيش امتحان.</p>
+    <div class="row"><select class="fi" id="etG" aria-label="الصف">${G.map(g => opt(g.id, g.name, S.etG)).join("")}</select><select class="fi" id="etT" aria-label="الفصل">${opt(1,"الفصل الأول",S.etT)}${opt(2,"الفصل الثاني",S.etT)}</select></div>
+    ${SB.filter(x => LESSONS.some(l => l.grade === etg && l.subject === x.id && l.term == ett)).map(x => `${lab(esc(x.name))}<input class="fi" type="date" data-et="${esc(x.id)}" value="${esc(((st.examTable||{})[etg+"-"+ett]||{})[x.id]||"")}" ${dis}>`).join("") || `<p class="s">مفيش دروس للصف ده في الفصل ده.</p>`}
+    <div class="row" style="margin-top:8px"><button class="btn p" id="etSave" ${dis}>حفظ الجدول</button></div></div>
   <div class="cd"><h3>تشجيع الطلاب</h3><p class="s">درس الأسبوع ونقاط مضاعفة</p>
     ${lab("درس الأسبوع (رابط الدرس)")}<div class="row"><input class="fi" id="fl" dir="ltr" placeholder="https://…/#/lesson/…" value="${esc(st.featured||"")}" ${dis}><button class="btn p" id="flSave" ${dis}>حفظ</button><button class="btn" id="flDel" ${dis}>إزالة</button></div>
     ${lab("نقاط مضاعفة لحد يوم")}<div class="row"><input class="fi" id="x2" type="date" value="${esc(st.x2Until||"")}" ${dis}><button class="btn p" data-set="x2Until" data-from="x2" ${dis}>حفظ</button><button class="btn" data-clear="x2Until" ${dis}>إيقاف</button></div>
@@ -887,6 +892,9 @@ function bind(){
     const og = [...document.querySelectorAll("[data-og].on")].map(x => x.dataset.og), oss = [...document.querySelectorAll("[data-os].on")].map(x => x.dataset.os);
     const ol = $("#ol").value.split(/\n+/).map(lid).filter(Boolean).slice(0, 300);
     setSetting({offGrades: og, offSubjects: oss, offLessons: ol, offMsg: $("#om").value.trim()}, "إخفاء محتوى: " + og.length + " صف، " + oss.length + " مادة، " + ol.length + " درس"); };
+  const etS = $("#etSave"), etK = () => { S.etG = $("#etG").value; S.etT = +$("#etT").value; };
+  if (etS) { $("#etG").onchange = $("#etT").onchange = () => { etK(); render(); };
+    etS.onclick = () => { etK(); const v = {}; document.querySelectorAll("[data-et]").forEach(i => { v[i.dataset.et] = i.value || ""; }); setSetting({examTable: {...(S.settings.examTable || {}), [S.etG + "-" + S.etT]: v}}, "جدول امتحانات " + gName(S.etG) + " · الفصل " + S.etT); }; }
   const exs = $("#exSave"); if (exs) exs.onclick = () => setSetting({examDate: $("#exD").value, examLabel: $("#exL").value.trim(), examCount: $("#exC").value ? +$("#exC").value : "", examTime: $("#exT").value === "" ? "" : +$("#exT").value}, "إعدادات امتحانات الترم");
   const fls = $("#flSave"); if (fls) fls.onclick = () => { const v = lid($("#fl").value); if (!v) return toast("الصق رابط الدرس"); setSetting({featured: v}, "درس الأسبوع: " + v); };
   const dcs = $("#dcSave"); if (dcs) dcs.onclick = () => { const v = Math.max(0, Math.round(+$("#dc").value || 0)); setSetting({dailyCap: v || ""}, "حد النقاط اليومي = " + (v || "بدون")); };
