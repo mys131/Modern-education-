@@ -25,6 +25,7 @@
 .u-sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .u-sh h2{margin:0;font-family:var(--f-display);font-size:1.12rem}
 .u-sh a,.u-sh span{font-size:.88rem;font-weight:700;color:var(--accent)}
+.u-sh a{padding:9px 0 9px 12px;margin:-9px 0 -9px -12px}
 .u-sh span{color:var(--muted);font-weight:400}
 .u-cont{display:block;background:var(--btn);color:#fff;border-radius:24px;padding:18px;position:relative;overflow:hidden}
 .u-cont small{display:block;font-size:.85rem;opacity:.9}
@@ -317,6 +318,12 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   .u-home{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 18px;align-items:start}
   .u-home > .u-sec{grid-column:1 / -1}
   .u-home > .u-sec.half{grid-column:auto}
+}
+/* تلفون بالعرض: القايمة كلها تبان */
+@media (min-width:700px) and (max-height:520px){
+  .tabnav{gap:4px;padding:8px;overflow-y:auto}
+  .tabnav .nbrand{display:none}
+  .tabnav a,.tabnav.n5 a{height:auto;flex:1 1 0;min-height:44px;max-height:68px}
 }
 @media (min-width:900px){
   .u-lgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:0 18px;align-items:start}

@@ -8,6 +8,18 @@
    device voice. Add ?narrdebug to a page's address to see what it is doing. */
 (function () {
   var me = document.currentScript;
+  // The stage keeps its shape but grows when a scene needs more room, so nothing is cut
+  // on tablets, on a phone turned sideways or on very small phones.
+  var fit = document.createElement('style');
+  fit.textContent =
+    '.stage{display:grid;grid-template-columns:minmax(0,1fr);height:auto}' +
+    '.stage>*{grid-area:1/1;min-width:0}.start{position:relative;inset:auto;grid-template-columns:minmax(0,1fr)}.start>*{max-width:100%}' +
+    '.bar{gap:min(3px,.3vw)}.seg{min-width:0}' +   // long summaries have over 130 parts
+    '@media (min-width:641px){.stage{aspect-ratio:auto}.stage::before{content:"";grid-area:1/1;padding-top:62.5%}.scene{position:relative;inset:auto}}' +
+    '@media (min-width:641px) and (max-height:480px){.stage{font-size:14px}.stage::before{padding-top:0;min-height:calc(100vh - 125px)}' +
+    '.top{padding:8px 14px}.top h1{font-size:1.25rem}.top .meta{display:none}.wrap{padding-top:8px;gap:8px}}';
+  // after the page's own <style>, which sits in the body
+  (me && me.parentNode || document.head).insertBefore(fit, me && me.parentNode ? me : null);
   var AUDIO = 'https://github.com/mys131/Modern-education-/releases/download/narration-audio-v1/';
   var base = (me && me.getAttribute('data-base')) || 'audio/';          // where the .json files are
   var audioBase = (me && me.getAttribute('data-audio')) || AUDIO;       // where the .mp3 files are

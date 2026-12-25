@@ -70,6 +70,7 @@
 .lb-card{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .lb-two{display:flex;flex-direction:column;gap:14px}
 @media (min-width:760px){.lb-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.lb-two>div{display:flex;flex-direction:column;gap:12px}}
+@media (min-width:760px){#lbBx{position:sticky;top:64px;z-index:3;box-shadow:0 0 0 8px var(--paper)}#lbBx svg{max-height:46vh}}
 @media (max-width:759px){.lb-two>div{display:contents}#lbBx{position:sticky;top:64px;z-index:3;box-shadow:0 0 0 8px var(--paper)}#lbBx svg{max-height:36vh}}
 .lb-link{display:flex;align-items:center;gap:12px;background:#14213d;color:#fff;border-radius:18px;padding:12px 16px;box-shadow:inset 0 0 0 1.5px var(--line)}
 .lb-link svg.g{width:28px;height:28px;color:#ffb02e}.lb-link span{flex:1;line-height:1.5}.lb-link b{display:block;font-family:var(--f-display)}`;
