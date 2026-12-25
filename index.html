@@ -569,6 +569,9 @@ const SUBJECTS = [
   { id: "mathadv",   name: "الرياضيات المتقدمة" },
   { id: "mathbasic", name: "الرياضيات الأساسية" },
   { id: "social",    name: "دراسات اجتماعية" },
+  { id: "sport", name: "الرياضة المدرسية" },
+  { id: "art", name: "الفنون التشكيلية" },
+  { id: "career", name: "مسارك المهني" },
   { id: "geotech", name: "الجغرافيا والتقنيات الحديثة" },
   { id: "envsci", name: "العلوم البيئية" },
   { id: "history", name: "العالم من حولي" },
@@ -595,11 +598,14 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/science.js?v=abfe85f465"></script>
 <script src="d/english.js?v=ff8e86fb7c"></script>
 <script src="d/lifeskills.js?v=16648487e1"></script>
+<script src="d/art.js?v=15962e04f0"></script>
+<script src="d/career.js?v=8b9993036e"></script>
 <script src="d/envsci.js?v=141cdfc251"></script>
 <script src="d/geotech.js?v=65dd5601e4"></script>
 <script src="d/history.js?v=0963df8dad"></script>
 <script src="d/mathadv.js?v=4350620743"></script>
 <script src="d/mathbasic.js?v=9da3cb6a71"></script>
+<script src="d/sport.js?v=d641975ffe"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
 <script src="exams.js?v=10" onerror="window.EXAMS=null"></script>
@@ -2046,6 +2052,9 @@ const SUBJ_UI = {
   mathadv:   { ic: "sigma",    bg: "#2457d6", fg: "#ffffff" },
   mathbasic: { ic: "sigma",    bg: "#cfe0ff", fg: "#14213d" },
   social:    { ic: "pin",      bg: "#e8eeff", fg: "#14213d" },
+  sport: { ic: "heart", bg: "#e9f8ee", fg: "#1f7a45" },
+  art: { ic: "spark", bg: "#fdeef6", fg: "#a8326e" },
+  career: { ic: "pin", bg: "#e8f1ff", fg: "#2457a6" },
   geotech: { ic: "pin", bg: "#ffe3c2", fg: "#4a2a00" },
   envsci: { ic: "leaf", bg: "#d3f3e0", fg: "#0b3a22" },
   history: { ic: "globe", bg: "#d9e9ff", fg: "#14213d" },
