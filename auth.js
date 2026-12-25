@@ -91,6 +91,10 @@
     a.concat(b).forEach(function (x) { var id = x && (x[key] != null ? x[key] : JSON.stringify(x)); if (!seen[id]) { seen[id] = 1; out.push(x); } });
     return out;
   }
+  function newest(a, b) {
+    var o = maxObj(a || {}, b || {}), ks = Object.keys(o).sort(function (p, q) { return o[q] - o[p]; }).slice(0, 300), r = {};
+    ks.forEach(function (k) { r[k] = o[k]; }); return r;
+  }
   function merge(L, C) {
     var o = {}, k;
     KEYS.forEach(function (k) {
@@ -104,8 +108,11 @@
         m.best = {};
         [y.best || {}, x.best || {}].forEach(function (bb) { for (var q in bb) { var p = m.best[q] || { s: 0, p: false }, at = Math.max(p.at || 0, bb[q].at || 0); m.best[q] = { s: Math.max(p.s || 0, bb[q].s || 0), p: !!(p.p || bb[q].p) }; if (at) m.best[q].at = at; } });
         m.opened = maxObj(x.opened || {}, y.opened || {});
-        m.notes = byId(x.notes || [], y.notes || [], "id");
-        m.wrong = byId(x.wrong || [], y.wrong || [], "ts").slice(-60);
+        // اللي اتمسح أو اتصلّح على أي جهاز ما يرجعش من النسخة التانية (del وfixed: الرقم ← الوقت)
+        var del = m.del = newest(x.del, y.del), fixed = m.fixed = newest(x.fixed, y.fixed);
+        m.notes = byId(x.notes || [], y.notes || [], "id").filter(function (n) { return !(n && n.id != null && del[n.id]); });
+        m.wrong = byId([].concat(x.wrong || [], y.wrong || []).sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); }), [], "id")   // نفس السؤال مرة واحدة: آخر غلطة
+          .filter(function (w) { return !(w && w.id != null && fixed[w.id] >= (w.ts || 0)); }).reverse().slice(-60);
         m.special = byId(x.special || [], y.special || [], "t");
         var wx = x.week || null, wy = y.week || null; m.week = wx && wy ? (wx.wk === wy.wk ? { wk: wx.wk, pts: Math.max(wx.pts || 0, wy.pts || 0) } : (wx.wk > wy.wk ? wx : wy)) : (wx || wy);
         var tx = x.today || null, ty = y.today || null; m.today = tx && ty ? (tx.day === ty.day ? { day: tx.day, pts: Math.max(tx.pts || 0, ty.pts || 0) } : (tx.day > ty.day ? tx : ty)) : (tx || ty);

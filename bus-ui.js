@@ -1,7 +1,7 @@
 /* واجهة الباص المدرسي: راعي الباص + المديرة. تُستعمل داخل أي صفحة: BusUI.mount(عنصر, حساب_المستخدم) */
 (function () {
   "use strict";
-  var CDN = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/";
+  var CDN = "vendor/leaflet/";
   var R = null, ME = null, GEO = null, TEAM = {}, ACTV = [];
   var timer = null, livet = null, tick = 0;
   var WID = null, WL = null, LASTSEND = 0, LASTPOS = null, DRV = { eta: null, trip: null, lat: null };
@@ -53,8 +53,8 @@
   function loadLeaflet() {
     if (window.L) return Promise.resolve(true);
     return new Promise(function (res) {
-      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = CDN + "leaflet.min.css"; document.head.appendChild(l);
-      var s = document.createElement("script"); s.src = CDN + "leaflet.min.js"; s.onload = function () { res(true); }; s.onerror = function () { res(false); }; document.head.appendChild(s);
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = CDN + "leaflet.css"; document.head.appendChild(l);
+      var s = document.createElement("script"); s.src = CDN + "leaflet.js"; s.onload = function () { res(true); }; s.onerror = function () { res(false); }; document.head.appendChild(s);
     });
   }
   async function loadGeo() { try { var g = await SB.get("school_geo?select=*&school_id=eq." + ME.school_id); GEO = g[0] || null; } catch (e) { GEO = null; } }
