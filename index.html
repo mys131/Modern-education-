@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.gstatic.com https://apis.google.com https://cdnjs.cloudflare.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https: wss://*.tawk.to; frame-src https://modern-platform-4b948.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://embed.tawk.to https://*.tawk.to https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.tawk.to; font-src 'self' data: https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; connect-src 'self' https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://lndadvmvyvzltbafkzwc.supabase.co https://router.project-osrm.org https://*.tawk.to wss://*.tawk.to; frame-src https://modern-platform-4b948.firebaseapp.com https://accounts.google.com https://www.youtube-nocookie.com https://*.tawk.to https://tawk.to; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://*.tawk.to">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2457d6">
 <title>المنصة الحديثة</title>
@@ -502,7 +502,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=5"></script>
+<script src="auth.js?v=6"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -575,7 +575,7 @@ const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
 <script src="sb.js?v=2" onerror="window.SB=null"></script>
-<script src="bus-ui.js?v=4" onerror="window.BusUI=null"></script>
+<script src="bus-ui.js?v=5" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
 <script src="d/arabic.js?v=f2bc31f886"></script>
@@ -1423,7 +1423,7 @@ async function busView(){
 }
 function schoolLogin(err){
   view.innerHTML = barHtml("حساب المدرسة") + `<div class="page"><p class="lead">ادخل باسم المستخدم وكلمة المرور اللذين أعطتك إياهما مدرستك.</p>
-    <form class="sc-in" id="lf" autocomplete="on"><input id="lu" dir="ltr" placeholder="اسم المستخدم" autocapitalize="none" autocomplete="username" required><input id="lp" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password" required>
+    <form class="sc-in" id="lf" autocomplete="on"><input id="lu" dir="ltr" placeholder="اسم المستخدم" aria-label="اسم المستخدم" autocapitalize="none" autocomplete="username" required><input id="lp" type="password" dir="ltr" placeholder="كلمة المرور" aria-label="كلمة المرور" autocomplete="current-password" required>
     ${err ? `<p class="sc-err" role="alert">${esc(err)}</p>` : ""}<button class="cta" type="submit" id="lb">دخول</button></form>
     <p class="lead" style="font-size:.85rem;margin-top:12px">لا تملك حسابًا؟ تواصل معنا للاشتراك. المنصة والدروس تبقى متاحة للجميع بلا حساب.</p></div>`;
   $("#lf").onsubmit = async e => { e.preventDefault(); $("#lb").disabled = true; try { await SB.login($("#lu").value, $("#lp").value); try { accSet(await SB.me()); } catch (z) {} location.hash = "#/"; } catch (x) { schoolLogin(x.message); } };
@@ -1664,7 +1664,8 @@ const PG = {
     try { j = JSON.parse(localStorage.getItem(PKEY)); } catch (e) {}
     j = j && typeof j === "object" ? j : {};
     this.d = { today: j.today || null, week: j.week || null, special: Array.isArray(j.special) ? j.special : [], pts: +j.pts || 0, days: Array.isArray(j.days) ? j.days : [], badges: j.badges || {}, best: j.best || {},
-      opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [] };
+      opened: j.opened || {}, notes: Array.isArray(j.notes) ? j.notes : [], last: j.last || null, lastLesson: j.lastLesson || "", goal: j.goal || null, wrong: Array.isArray(j.wrong) ? j.wrong : [],
+      del: j.del || {}, fixed: j.fixed || {} };   // مذكرات اتمسحت وأسئلة اتصلّحت: عشان ما ترجعش مع المزامنة
   },
   save(){ try { localStorage.setItem(PKEY, JSON.stringify(this.d)); } catch (e) {} },
   /* نقاط النهارده: مضاعفة لو المشرف مفعّلها، ومحدودة بحد يومي لو المشرف حطه */
@@ -1775,7 +1776,7 @@ const PG = {
   fix(q){
     const id = this.qid(q), n = this.d.wrong.length;
     this.d.wrong = this.d.wrong.filter(w => w.id !== id);
-    if (this.d.wrong.length !== n) { this.save(); return true; }
+    if (this.d.wrong.length !== n) { this.gone(this.d.fixed, id); this.save(); return true; }
     return false;
   },
   addNote(o){
@@ -1783,7 +1784,8 @@ const PG = {
       subject: o.subject || "", text: o.text, review: !!o.review, ts: Date.now() });
     this.touch(); const nb = this.earn(); this.save(); return nb;
   },
-  delNote(id){ this.d.notes = this.d.notes.filter(n => n.id !== id); this.save(); },
+  gone(o, id){ o[id] = Date.now(); const ks = Object.keys(o); if (ks.length > 300) ks.sort((a, b) => o[a] - o[b]).slice(0, ks.length - 300).forEach(k => delete o[k]); },
+  delNote(id){ this.gone(this.d.del, id); this.d.notes = this.d.notes.filter(n => n.id !== id); this.save(); },
   flip(id){ const n = this.d.notes.find(x => x.id === id); if (n) { n.review = !n.review; this.save(); } }
 };
 PG.load();
