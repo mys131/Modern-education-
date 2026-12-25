@@ -421,6 +421,7 @@
           <div class="ex-legend"><span><i style="background:var(--btn)"></i>اتحل</span><span><i style="background:var(--gold-soft);border:2px solid var(--gold);box-sizing:border-box"></i>للمراجعة</span><span><i style="background:var(--paper);border:1px solid var(--line);box-sizing:border-box"></i>لسه</span></div>
           <button class="ex-go line" id="exEnd">سلّم الاختبار</button></div>`;
       const B = document.getElementById("exBody");
+      if (window.PLUS) PLUS.listen(B.children[1], q, S.o.g);
       B.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { ans[i] = +b.dataset.k; paint(); });
       B.querySelectorAll("[data-v]").forEach(b => b.onclick = () => {
         const v = b.dataset.v === "1";
@@ -457,7 +458,7 @@
       }, 500);
     }
     function done(timeUp) {
-      if (finished) return; finished = true; stopTimer();
+      if (finished) return; finished = true; stopTimer(); if (window.PLUS) PLUS.hush();
       result(S, ans, Math.round((Date.now() - t0) / 1000), timeUp);
     }
     paint();
@@ -713,7 +714,7 @@
 
   /* ---------- الربط مع route() ---------- */
   window.EXAMS = {
-    unitsOf, lessonsOf,
+    unitsOf, lessonsOf, bank, rng, shuffle,
     route(p, a, b, c, d) {
       if (p === "exams") { if (a && b && c) examsSubject(a, +b, c); else examsHome(a, b); return true; }
       if (p === "summaries") { summariesHome(a, b, c, d); return true; }
