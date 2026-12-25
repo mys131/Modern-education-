@@ -61,6 +61,7 @@ const SUBJECTS = [
   { id: "mathadv",   name: "الرياضيات المتقدمة" },
   { id: "mathbasic", name: "الرياضيات الأساسية" },
   { id: "social",    name: "دراسات اجتماعية" },
+  { id: "geotech", name: "الجغرافيا والتقنيات الحديثة" },
   { id: "envsci", name: "العلوم البيئية" },
   { id: "history", name: "العالم من حولي" },
   { id: "ict",       name: "تقنية المعلومات" }
