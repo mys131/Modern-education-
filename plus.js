@@ -276,26 +276,26 @@
     show();
   }
 
-  /* ---------- شهادة إتمام المادة (الفصلان معًا) ---------- */
-  function certState(g, s) { const L = lessons(g, s), d = L.filter(isDone), sc = L.map(best).filter(x => x >= 0); return { n: L.length, d: d.length, left: L.filter(l => !isDone(l)), avg: sc.length ? Math.round(100 * sc.reduce((a, b) => a + b, 0) / sc.length) : -1, ok: L.length > 0 && d.length === L.length }; }
-  function cert(g, s) {
+  /* ---------- شهادة إتمام المادة، لكل فصل شهادة ---------- */
+  function certState(g, s, t) { const L = lessons(g, s, t), d = L.filter(isDone), sc = L.map(best).filter(x => x >= 0); return { n: L.length, d: d.length, left: L.filter(l => !isDone(l)), avg: sc.length ? Math.round(100 * sc.reduce((a, b) => a + b, 0) / sc.length) : -1, ok: L.length > 0 && d.length === L.length }; }
+  function cert(g, s, t) {
     const T = "شهادة إتمام المادة"; g = g || PREF.load().grade;
     if (!g || !liveG().some(x => x.id === g)) { page(T, empty("اختر صفك أولًا من «حسابي».")); return; }
-    if (!s || !okSub(g, s)) {
-      page(T, `<p class="mu">تظهر الشهادة عندما تكمل كل دروس المادة في الفصلين.</p><div class="px-box px-list">${subsOf(g).map(x => { const c = certState(g, x.id); return `<a class="px-li" href="#/cert/${esc(g)}/${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><small>${c.ok ? "شهادتك جاهزة" : "أكملت " + ar(c.d) + " من " + ar(c.n) + " درسًا"}</small><span class="px-m" style="display:block;margin-top:6px"><i style="width:${Math.round(100 * c.d / c.n)}%"></i></span></span>${c.ok ? sv("cup") : `<span aria-hidden="true">‹</span>`}</a>`; }).join("")}</div>`); return;
+    if (!s || !t || !okSub(g, s, t)) {
+      page(T, `<p class="mu">تظهر الشهادة عندما تكمل كل دروس المادة في الفصل الدراسي. لكل فصل شهادة.</p>${[1, 2].map(t => `<h2>${termName(t)}</h2><div class="px-box px-list">${subsOf(g).filter(x => okSub(g, x.id, t)).map(x => { const c = certState(g, x.id, t); return `<a class="px-li" href="#/cert/${esc(g)}/${esc(x.id)}/${t}"><span class="t"><b>${esc(x.name)}</b><small>${c.ok ? "شهادتك جاهزة" : "أكملت " + ar(c.d) + " من " + ar(c.n) + " درسًا"}</small><span class="px-m" style="display:block;margin-top:6px"><i style="width:${Math.round(100 * c.d / c.n)}%"></i></span></span>${c.ok ? sv("cup") : `<span aria-hidden="true">‹</span>`}</a>`; }).join("")}</div>`).join("")}`); return;
     }
-    const c = certState(g, s);
-    if (!c.ok) { page(T, `<div class="px-box"><b>${esc(subjOf(s).name)}: بقي ${ar(c.left.length)} درس</b><div class="px-m"><i style="width:${Math.round(100 * c.d / c.n)}%"></i></div><p class="mu">يكتمل الدرس بمشاهدة شرحه إلى النهاية، أو بدرجة ٦٠٪ في أحد أنشطته.</p></div><h2>الدروس الباقية</h2><div class="px-box px-list">${c.left.slice(0, 12).map(l => `<a class="px-li" href="#/lesson/${esc(l.id)}"><span class="t"><b>${esc(l.title)}</b><small>${termName(l.term)}</small></span><span aria-hidden="true">‹</span></a>`).join("")}</div>${c.left.length > 12 ? `<p class="mu">و${ar(c.left.length - 12)} درسًا آخر.</p>` : ""}`); return; }
+    const c = certState(g, s, t);
+    if (!c.ok) { page(T, `<div class="px-box"><b>${esc(subjOf(s).name)} · ${termName(t)}: بقي ${cnt("lessons", c.left.length)}</b><div class="px-m"><i style="width:${Math.round(100 * c.d / c.n)}%"></i></div><p class="mu">يكتمل الدرس بمشاهدة شرحه إلى النهاية، أو بدرجة ٦٠٪ في أحد أنشطته.</p></div><h2>الدروس الباقية</h2><div class="px-box px-list">${c.left.slice(0, 12).map(l => `<a class="px-li" href="#/lesson/${esc(l.id)}"><span class="t"><b>${esc(l.title)}</b></span><span aria-hidden="true">‹</span></a>`).join("")}</div>${c.left.length > 12 ? `<p class="mu">و${ar(c.left.length - 12)} درسًا آخر.</p>` : ""}`); return; }
     page(T, `<label class="f">الاسم على الشهادة<input type="text" id="pxNm" maxlength="40" autocomplete="off" placeholder="اكتب اسمك" value="${esc(PREF.load().name)}"></label><p class="mu">يُكتب الاسم على جهازك فقط، ولا يُرسل إلى أي مكان.</p>
-      <img id="pxIm" alt="شهادة إتمام مادة ${esc(subjOf(s).name)}" style="width:100%;border-radius:16px;box-shadow:0 0 0 1.5px var(--line)"><div class="px-row"><button class="px-b" id="pxSh">${sv("share")}أرسلها لأهلك</button><button class="px-b l" id="pxSv">حفظ كصورة</button></div>`);
+      <img id="pxIm" alt="شهادة إتمام مادة ${esc(subjOf(s).name)}، ${termName(t)}" style="width:100%;border-radius:16px;box-shadow:0 0 0 1.5px var(--line)"><div class="px-row"><button class="px-b" id="pxSh">${sv("share")}أرسلها لأهلك</button><button class="px-b l" id="pxSv">حفظ كصورة</button></div>`);
     let blob = null, tm = null;
-    const draw = async () => { blob = await certBlob(el("pxNm").value.trim(), g, s, c); const im = el("pxIm"); if (!im || !blob) return; if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); };
+    const draw = async () => { blob = await certBlob(el("pxNm").value.trim(), g, s, t, c); const im = el("pxIm"); if (!im || !blob) return; if (im.src) URL.revokeObjectURL(im.src); im.src = URL.createObjectURL(blob); };
     el("pxNm").oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (el("pxNm")) draw(); }, 350); }; draw();
     const save = () => { if (!blob) return; const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "shahada.png"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     el("pxSv").onclick = save;
     el("pxSh").onclick = async () => { if (!blob) return; const f = new File([blob], "shahada.png", { type: "image/png" }); try { if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: T }); else save(); } catch (e) { if (!e || e.name !== "AbortError") save(); } };
   }
-  async function certBlob(name, g, s, c) {
+  async function certBlob(name, g, s, t, c) {
     try { await Promise.all([document.fonts.load("900 60px Cairo", "شهادة"), document.fonts.load("700 40px Tajawal", "شهادة")]); } catch (e) {}
     const W = 1600, H = 1130, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const x = cv.getContext("2d");
     x.fillStyle = "#2457d6"; x.fillRect(0, 0, W, H); roundRect(x, 36, 36, W - 72, H - 72, 44); x.fillStyle = "#fffdf6"; x.fill();
@@ -307,7 +307,7 @@
     let z = 86; const nm = name || "...................."; x.font = "900 " + z + "px " + D; while (x.measureText(nm).width > W - 320 && z > 40) x.font = "900 " + (z -= 4) + "px " + D;
     mid(nm, 510, "900 " + z + "px " + D, "#2457d6");
     mid("أكمل/ت جميع دروس مادة", 610, "500 44px " + B, "#4a5878"); mid(subjOf(s).name + " · " + gradeOf(g).name, 710, "900 66px " + D);
-    mid(ar(c.n) + " درسًا في الفصلين" + (c.avg >= 0 ? "، ومتوسط أفضل نتائج الأنشطة " + ar(c.avg) + "٪" : ""), 800, "500 42px " + B);
+    mid(termName(t) + " · " + cnt("lessons", c.n) + (c.avg >= 0 ? "، ومتوسط أفضل نتائج الأنشطة " + ar(c.avg) + "٪" : ""), 800, "500 42px " + B);
     x.save(); x.translate(W / 2, 905); x.scale(4.4, 4.4); x.translate(-12, -12); x.fillStyle = "#ffb02e"; x.fill(new Path2D(STAR_PATH)); x.restore();
     x.textAlign = "right"; x.font = "500 34px " + B; x.fillStyle = "#4a5878"; x.fillText(ar(new Date().getDate()) + " / " + ar(new Date().getMonth() + 1) + " / " + ar(new Date().getFullYear()), W - 130, 1015);
     x.textAlign = "left"; x.direction = "ltr"; x.fillText(hostPath(), 130, 1015);
@@ -529,10 +529,10 @@
 
   /* ---------- روابط داخل الصفحات الأخرى ---------- */
   function subjectLinks(g, s, t) {
-    const c = certState(g, s), p = lsGet("mp_place", {})[[g, s, t].join("-")], l = p && p.l && byId(p.l);
-    return `<div class="px-two">${c.ok ? `<a class="w" href="#/cert/${esc(g)}/${esc(s)}">${sv("cup")}أكملت المادة! شهادتك جاهزة</a>` : ""}<a href="#/place/${esc(g)}/${esc(s)}/${t}">${sv("bars")}<span>حدّد مستواك${p ? `<br><small style="font-weight:400">آخر نتيجة ${ar(p.r)} من ${ar(p.n)}</small>` : ""}</span></a><a href="#/cards/${esc(g)}/${esc(s)}/${t}">${sv("book")}كروت الحفظ</a></div>`;
+    const c = certState(g, s, t), p = lsGet("mp_place", {})[[g, s, t].join("-")], l = p && p.l && byId(p.l);
+    return `<div class="px-two">${c.ok ? `<a class="w" href="#/cert/${esc(g)}/${esc(s)}/${t}">${sv("cup")}أكملت دروس ${termName(t)}! شهادتك جاهزة</a>` : ""}<a href="#/place/${esc(g)}/${esc(s)}/${t}">${sv("bars")}<span>حدّد مستواك${p ? `<br><small style="font-weight:400">آخر نتيجة ${ar(p.r)} من ${ar(p.n)}</small>` : ""}</span></a><a href="#/cards/${esc(g)}/${esc(s)}/${t}">${sv("book")}كروت الحفظ</a></div>`;
   }
-  const certHint = l => l && l.grade && l.subject && certState(l.grade, l.subject).ok ? `<a class="btn2 gold" href="#/cert/${esc(l.grade)}/${esc(l.subject)}">أكملت المادة! افتح شهادتك</a>` : "";
+  const certHint = l => l && l.grade && l.subject && certState(l.grade, l.subject, l.term).ok ? `<a class="btn2 gold" href="#/cert/${esc(l.grade)}/${esc(l.subject)}/${l.term}">أكملت دروس الفصل! افتح شهادتك</a>` : "";
 
   window.PLUS = {
     listen, hush, canRead, readOn, logoImg, school, subjectLinks, certHint, reviewed, principal, teacherHome, lastSet,
@@ -543,7 +543,7 @@
       const t = c == 2 ? 2 : 1;
       if (["place", "cards", "duel"].indexOf(p) >= 0 && (OFF.grade(a) || OFF.subj(b))) { offView("المحتوى ده متوقف مؤقتًا"); return true; }
       if (p === "home") { home(); return true; }
-      if (p === "place") place(a, b, t); else if (p === "cards") cards(a, b, t, d); else if (p === "cert") cert(a, b); else if (p === "duel") duel(a, b, t, d, e);
+      if (p === "place") place(a, b, t); else if (p === "cards") cards(a, b, t, d); else if (p === "cert") cert(a, b, c === "1" || c === "2" ? +c : 0); else if (p === "duel") duel(a, b, t, d, e);
       else if (p === "remind") remind(); else if (p === "t") tools(a, b, c); else if (p === "board") board(a, b); else if (p === "pack") pack(a); else if (p === "do") doPack(a, b); else if (p === "check") check(a);
       else return false;
       window.scrollTo(0, 0); return true;
