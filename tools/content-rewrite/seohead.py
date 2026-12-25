@@ -11,8 +11,8 @@ import collections, glob, html, json, os, re
 
 SITE = 'https://mys131.github.io/Modern-education-/'
 SUFFIX = ' | المنصة الحديثة'
-GRADE = dict(zip(['g%d' % i for i in range(1, 11)], 'الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر'.split()))
-SUBJ = {'math': 'الرياضيات', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية', 'islamic': 'التربية الإسلامية',
+GRADE = dict(zip(['g%d' % i for i in range(1, 13)], 'الأول الثاني الثالث الرابع الخامس السادس السابع الثامن التاسع العاشر الحادي_عشر الثاني_عشر'.replace('_', '\u00a0').split(' ')))
+SUBJ = {'math': 'الرياضيات', 'mathadv': 'الرياضيات المتقدمة', 'mathbasic': 'الرياضيات الأساسية', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية', 'islamic': 'التربية الإسلامية',
         'science': 'العلوم', 'ict': 'تقنية المعلومات', 'social': 'الدراسات الاجتماعية', 'lifeskills': 'المهارات الحياتية',
         'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء'}
 TERM = {'1': 'الفصل الأول', '2': 'الفصل الثاني'}
