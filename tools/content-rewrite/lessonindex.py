@@ -18,11 +18,11 @@ GRADE_NAME = {'g1': 'الصف الأول', 'g2': 'الصف الثاني', 'g3': 
               'g5': 'الصف الخامس', 'g6': 'الصف السادس', 'g7': 'الصف السابع', 'g8': 'الصف الثامن',
               'g9': 'الصف التاسع', 'g10': 'الصف العاشر',
               'g11': 'الصف الحادي عشر', 'g12': 'الصف الثاني عشر'}
-SUBJ = ['arabic', 'islamic', 'math', 'mathadv', 'mathbasic', 'science', 'english', 'social', 'ict', 'lifeskills',
+SUBJ = ['arabic', 'islamic', 'math', 'mathadv', 'mathbasic', 'science', 'english', 'social', 'history', 'ict', 'lifeskills',
         'physics', 'chemistry', 'biology']
 SUBJ_NAME = {'math': 'الرياضيات', 'mathadv': 'الرياضيات المتقدمة', 'mathbasic': 'الرياضيات الأساسية', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية',
              'islamic': 'التربية الإسلامية', 'science': 'العلوم', 'ict': 'تقنية المعلومات',
-             'social': 'الدراسات الاجتماعية', 'lifeskills': 'المهارات الحياتية',
+             'social': 'الدراسات الاجتماعية', 'history': 'العالم من حولي', 'lifeskills': 'المهارات الحياتية',
              'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء'}
 
 
