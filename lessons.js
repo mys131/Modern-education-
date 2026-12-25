@@ -58,6 +58,8 @@ const SUBJECTS = [
   { id: "physics",   name: "فيزياء" },
   { id: "chemistry", name: "كيمياء" },
   { id: "math",      name: "رياضيات" },
+  { id: "mathadv",   name: "الرياضيات المتقدمة" },
+  { id: "mathbasic", name: "الرياضيات الأساسية" },
   { id: "social",    name: "دراسات اجتماعية" },
   { id: "ict",       name: "تقنية المعلومات" }
 ];

@@ -13,13 +13,14 @@ Run it again whenever lessons are added or renamed.
 import glob, html, json, os, re
 
 SITE = 'https://mys131.github.io/Modern-education-/'
-GRADES = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10']
+GRADES = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6', 'g7', 'g8', 'g9', 'g10', 'g11', 'g12']
 GRADE_NAME = {'g1': 'الصف الأول', 'g2': 'الصف الثاني', 'g3': 'الصف الثالث', 'g4': 'الصف الرابع',
               'g5': 'الصف الخامس', 'g6': 'الصف السادس', 'g7': 'الصف السابع', 'g8': 'الصف الثامن',
-              'g9': 'الصف التاسع', 'g10': 'الصف العاشر'}
-SUBJ = ['arabic', 'islamic', 'math', 'science', 'english', 'social', 'ict', 'lifeskills',
+              'g9': 'الصف التاسع', 'g10': 'الصف العاشر',
+              'g11': 'الصف الحادي عشر', 'g12': 'الصف الثاني عشر'}
+SUBJ = ['arabic', 'islamic', 'math', 'mathadv', 'mathbasic', 'science', 'english', 'social', 'ict', 'lifeskills',
         'physics', 'chemistry', 'biology']
-SUBJ_NAME = {'math': 'الرياضيات', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية',
+SUBJ_NAME = {'math': 'الرياضيات', 'mathadv': 'الرياضيات المتقدمة', 'mathbasic': 'الرياضيات الأساسية', 'arabic': 'اللغة العربية', 'english': 'اللغة الإنجليزية',
              'islamic': 'التربية الإسلامية', 'science': 'العلوم', 'ict': 'تقنية المعلومات',
              'social': 'الدراسات الاجتماعية', 'lifeskills': 'المهارات الحياتية',
              'physics': 'الفيزياء', 'chemistry': 'الكيمياء', 'biology': 'الأحياء'}

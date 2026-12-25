@@ -566,6 +566,8 @@ const SUBJECTS = [
   { id: "physics",   name: "فيزياء" },
   { id: "chemistry", name: "كيمياء" },
   { id: "math",      name: "رياضيات" },
+  { id: "mathadv",   name: "الرياضيات المتقدمة" },
+  { id: "mathbasic", name: "الرياضيات الأساسية" },
   { id: "social",    name: "دراسات اجتماعية" },
   { id: "ict",       name: "تقنية المعلومات" },
   { id: "lifeskills", name: "المهارات الحياتية" }
@@ -590,6 +592,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/science.js?v=abfe85f465"></script>
 <script src="d/english.js?v=73fea36c68"></script>
 <script src="d/lifeskills.js?v=16648487e1"></script>
+<script src="d/mathadv.js?v=da7dcacdd6"></script>
+<script src="d/mathbasic.js?v=ee242023c7"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=3" onerror="window.SUMVID={}"></script>
 <script src="exams.js?v=10" onerror="window.EXAMS=null"></script>
@@ -2033,6 +2037,8 @@ const SUBJ_UI = {
   physics:   { ic: "orbit",    bg: "#ffb02e", fg: "#3b2600" },
   chemistry: { ic: "flask",    bg: "#ff8fb1", fg: "#4a0a22" },
   math:      { ic: "sigma",    bg: "#2457d6", fg: "#ffffff" },
+  mathadv:   { ic: "sigma",    bg: "#2457d6", fg: "#ffffff" },
+  mathbasic: { ic: "sigma",    bg: "#cfe0ff", fg: "#14213d" },
   social:    { ic: "pin",      bg: "#e8eeff", fg: "#14213d" },
   ict:       { ic: "monitor",  bg: "var(--ink)", fg: "var(--paper)" },
   lifeskills:{ ic: "heart",    bg: "#ffd9b8", fg: "#5a2a00" },
