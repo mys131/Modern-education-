@@ -79,14 +79,6 @@
     d.textContent = 'narration: ' + msg + (el ? ' | t=' + el.currentTime.toFixed(2) + ' rs=' + el.readyState : '');
   }
   function note() { var n = document.getElementById('sndnote'); if (n) n.hidden = true; }
-  // Recordings made with an AI voice say so under the video.
-  function aiNote() {
-    var n = document.getElementById('sndnote');
-    if (!n || !/narration-audio-muse/.test(audioBase) || document.getElementById('ainote')) return;
-    var p = document.createElement('p');
-    p.id = 'ainote'; p.className = n.className; p.textContent = '\u0627\u0644\u0635\u0648\u062a \u0645\u0648\u0644\u0651\u062f \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a.';
-    n.parentNode.insertBefore(p, n.nextSibling);
-  }
   function fail(why) { broken = true; N.has = false; cur = null; show('device voice (' + why + ')'); try { el && el.pause(); } catch (e) {} }
 
   function makeEl() {
@@ -106,7 +98,7 @@
   if (stem && window.fetch && window.Audio) {
     fetch(base + stem + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.c) { show('no recording for this page'); return; }
-      idx = j.c; N.has = true; note(); aiNote(); show('loading');
+      idx = j.c; N.has = true; note(); show('loading');
       makeEl();
       var w = waiting; waiting = [];
       w.forEach(function (f) { try { f(); } catch (e) {} });
