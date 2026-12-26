@@ -82,15 +82,17 @@
     return out;
   }
 
-  /* يختار count سؤال موزّعة على الوحدات بالتناسب. level: mixed | easy | hard */
-  function pick(pool, count, seed, level) {
+  /* يختار count سؤال موزّعة على الوحدات بالتناسب، وعلى دروس كل وحدة بالتناوب. level: mixed | easy | hard
+     even: نصيب متساوٍ لكل مجموعة (الاختبار الشامل: كل مجموعة مادة) */
+  function pick(pool, count, seed, level, even) {
     const essays = pool.filter(x => x.q.type === "essay"), obj = pool.filter(x => x.q.type !== "essay");
-    const nE = Math.min(essays.length, Math.round(Math.min(count, pool.length) * ESSAY_SHARE));
-    const a = pickFrom(obj, Math.min(count, pool.length) - nE, seed, level);
-    const b = pickFrom(essays, nE + Math.max(0, Math.min(count, pool.length) - nE - a.length), seed + "-e", level);
+    const nE = Math.min(essays.length, Math.round(Math.min(count, pool.length) * ESSAY_SHARE)), used = {};
+    const a = pickFrom(obj, Math.min(count, pool.length) - nE, seed, level, even, used);
+    const b = pickFrom(essays, nE + Math.max(0, Math.min(count, pool.length) - nE - a.length), seed + "-e", level, even, used);
     return a.concat(b);
   }
-  function pickFrom(pool, count, seed, level) {
+  const ansKey = x => x.q.type === "mcq" ? x.q.answer : x.q.type + x.q.answer;   // مكان الإجابة أو الحكم
+  function pickFrom(pool, count, seed, level, even, used) {
     if (count <= 0 || !pool.length) return [];
     const r = rng(seed);
     const byUnit = new Map();
@@ -103,17 +105,38 @@
     });
     const n = Math.min(count, pool.length), take = groups.map(() => 0);
     let left = n;
-    // توزيع متناسب، ثم نكمل الباقي بالتناوب
-    groups.forEach((gr, i) => { const k = Math.min(gr.length, Math.floor(n * gr.length / pool.length)); take[i] = k; left -= k; });
+    // توزيع متناسب، ثم نكمل الباقي بالتناوب (من مجموعة عشوائية في الاختبار الشامل)
+    groups.forEach((gr, i) => { const k = Math.min(gr.length, Math.floor(even ? n / groups.length : n * gr.length / pool.length)); take[i] = k; left -= k; });
+    const from = even ? Math.floor(r() * groups.length) : 0;
     for (let guard = 0; left > 0 && guard < 10000; guard++) {
-      const i = guard % groups.length;
+      const i = (guard + from) % groups.length;
       if (take[i] < groups[i].length) { take[i]++; left--; }
     }
-    const chosen = [];
-    groups.forEach((gr, i) => chosen.push(...gr.slice(0, take[i])));
-    // ترتيب ورقة الامتحان حسب نوع السؤال
+    // كل مرة سؤال من الدرس الأقل ظهورًا، والإجابة في المكان الأقل تكرارًا
+    const chosen = [], seen = {};
+    groups.forEach((gr, i) => {
+      const L = new Map();
+      gr.forEach(x => { if (!L.has(x.lid)) L.set(x.lid, []); L.get(x.lid).push(x); });
+      const ls = [...L.values()];
+      for (let k = 0; k < take[i]; k++) {
+        let c = null;
+        ls.forEach(a => { if (a.length && (!c || (used[a[0].lid] || 0) < (used[c[0].lid] || 0))) c = a; });
+        const top = order ? c.filter(x => x.lv === c[0].lv) : c;
+        let x = top[0];
+        top.forEach(y => { if (y.q.type === x.q.type && (seen[ansKey(y)] || 0) < (seen[ansKey(x)] || 0)) x = y; });
+        c.splice(c.indexOf(x), 1); chosen.push(x);
+        used[x.lid] = (used[x.lid] || 0) + 1; seen[ansKey(x)] = (seen[ansKey(x)] || 0) + 1;
+      }
+    });
+    // ترتيب ورقة الامتحان حسب نوع السؤال، من غير نفس الإجابة أكثر من مرتين متتاليتين
     shuffle(chosen, r);
     chosen.sort((a, b) => GOOD.indexOf(a.q.type) - GOOD.indexOf(b.q.type));
+    for (let i = 2; i < chosen.length; i++) {
+      const k = ansKey(chosen[i]);
+      if (chosen[i].q.type === "essay" || k !== ansKey(chosen[i - 1]) || k !== ansKey(chosen[i - 2])) continue;
+      const j = chosen.findIndex((x, m) => m > i && x.q.type === chosen[i].q.type && ansKey(x) !== k);
+      if (j > 0) { const x = chosen[i]; chosen[i] = chosen[j]; chosen[j] = x; }
+    }
     return chosen;
   }
 
@@ -376,7 +399,7 @@
         key = [o.g, o.s, o.t, "custom"].join("-");
       }
     }
-    const qs = pick(pool, count, seed, level);
+    const qs = pick(pool, count, seed, level, o.s === "all");
     if (!qs.length) { toast("لا توجد أسئلة كافية"); return; }
     if (qs.length < count) toast("المتاح " + ar(qs.length) + " سؤال فقط في الوحدات المختارة");
     track("exam_start", { level: o.g, kind: o.s, total: qs.length });
@@ -471,12 +494,12 @@
     if (q.type === "mcq") return qtx(q.options[a]);
     if (q.type === "tf") return a ? "صح" : "خطأ";
     const v = a.v === undefined ? "—" : a.v ? "صح" : "خطأ";
-    return v + (a.r !== undefined ? "، لأن " + qtx(rsn(q, a.r).replace(/^لأن\s*/, "")) : "");
+    return v + (a.r !== undefined ? "، " + qtx(rsn(q, a.r)) : "");
   }
   function rightText(q) {
     if (q.type === "mcq") return qtx(q.options[q.answer]);
     if (q.type === "tf") return q.answer ? "صح" : "خطأ";
-    return (q.answer ? "صح" : "خطأ") + "، لأن " + qtx(rsn(q, q.reason).replace(/^لأن\s*/, ""));
+    return (q.answer ? "صح" : "خطأ") + "، " + qtx(rsn(q, q.reason));
   }
 
   /* ---------- ٤) النتيجة ---------- */
