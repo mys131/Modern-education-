@@ -32,18 +32,22 @@
     document.head.appendChild(css);
     // Arabic words, a colon, then an English sentence: only the English part is turned.
     var MIX = /^([^A-Za-z]*[\u0621-\u064A][^:]*:\s*)(["(\u00AB_]*[A-Za-z][^\u0600-\u06FF]*)$/;
+    // A worked example that asks "is this sentence right?" about an English sentence, which may hold one Arabic word.
+    var ASK = /^([^A-Za-z]*[\u0621-\u064A][^A-Za-z]*\u061F\s*)(["(\u00AB_]*[A-Za-z].*)$/;
     var turn = function (e) {
       if (!e || e.children.length) return;
-      var t = e.textContent, m = t.match(MIX), en = /^[^\u0600-\u06FF]*[A-Za-z][^\u0600-\u06FF]*$/.test(t);
+      var t = e.textContent.replace(/^\u270E /, ''), pen = t !== e.textContent, m = t.match(ASK) || t.match(MIX),
+        en = /^[^\u0600-\u06FF]*[A-Za-z][^\u0600-\u06FF]*$/.test(t) || /^["A-Za-z][^\u0600-\u06FF]* means /.test(t);
       if (!m && !en) return;
       var w = document.createElement('span'), b = document.createElement('bdi');
       b.dir = 'ltr'; b.textContent = m ? m[2] : t;
+      if (pen) w.appendChild(document.createTextNode('\u270E '));
       if (m) w.appendChild(document.createTextNode(m[1]));
       w.appendChild(b); e.textContent = ''; e.appendChild(w);
     };
     var start = function () {
       var cap = document.getElementById('caption'), stage = document.getElementById('stage');
-      var run = function () { turn(cap); if (stage) [].forEach.call(stage.querySelectorAll('.qt'), turn); };
+      var run = function () { turn(cap); if (stage) [].forEach.call(stage.querySelectorAll('.qt,.callout,.sent,.line'), turn); };
       var o = new MutationObserver(run);
       if (cap) o.observe(cap, { childList: true });
       if (stage) o.observe(stage, { childList: true, subtree: true });
