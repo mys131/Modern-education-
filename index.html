@@ -614,7 +614,7 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/sport.js?v=d641975ffe"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=5" onerror="window.SUMVID={}"></script>
-<script src="exams.js?v=12" onerror="window.EXAMS=null"></script>
+<script src="exams.js?v=13" onerror="window.EXAMS=null"></script>
 <script src="lab-list.js?v=1"></script>
 <script src="lab.js?v=5" onerror="window.LAB=null"></script>
 <script src="ui.js?v=16" onerror="window.UI=null"></script>
@@ -629,7 +629,7 @@ const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp
 /* نص سؤال إنجليزي يتكتب من الشمال لليمين، عشان علامة ? والنقطة ييجوا في آخر الجملة.
    أي نص فيه عربي أو أرقام عربية يفضل زي ما هو، إلا جملة إنجليزي طويلة جواها كلمة عربي */
 const isEn = s => { const a = (s.match(/[\u0621-\u064A]/g) || []).length;
-  if (!/[A-Za-z]/.test(s) || /[\u0660-\u0669]/.test(s) || /(^|\s)(ثم|و|أو)[\sA-Za-z]/.test(s)) return false;
+  if (!/[A-Za-z]/.test(s) || (/[،؛]/.test(s) && s.indexOf("\u202D") >= 0) || /[\u0660-\u0669]/.test(s) || /(^|\s)(ثم|و|أو)[\sA-Za-z]/.test(s)) return false;
   return !a || (/^[^A-Za-z\u0621-\u064A]*[A-Za-z]/.test(s) && (s.match(/\b[a-z]{2,}\b/gi) || []).length >= 3 && s.match(/[A-Za-z]/g).length >= 2 * a); };
 const qtx = t => { const s = String(t == null ? "" : t); return isEn(s) ? `<bdi dir="ltr">${esc(s)}</bdi>` : esc(s); };
 /* سبب صح/خطأ يُعرض بلا كلمة «صحيح،/خطأ،» في أوله حتى لا يكشف الإجابة؛ والسبب الذي كان الكلمة وحدها يُعرض بصيغة محايدة */
@@ -1938,7 +1938,7 @@ function cardView(){
     <small>${esc(x.grade)} · ${esc(x.subject)}</small>
     <div class="rrow"><div class="rbadge"><b>${ar(x.score)}/${ar(x.total)}</b><span>${esc(x.level)}</span></div>
       <ul class="rlist"><li>${sv("star")}+${ar(x.gain)} نقطة</li><li>${sv("flame")}${esc(streakText(st))}</li><li>${sv("cup")}${esc(L.cur.name)}</li></ul></div>
-    <div class="rfoot"><span>المستوى ${ar(L.cur.n)} · ${ar(PG.d.pts)} نقطة</span><span dir="ltr">${esc(hostPath())}</span></div></div>
+    <div class="rfoot"><span>المستوى ${ar(L.cur.n)}، ${ar(PG.d.pts)} نقطة</span><span dir="ltr">${esc(hostPath())}</span></div></div>
     <div class="rbtns"><button class="p" id="cshare">مشاركة</button><button class="s" id="csave">حفظ كصورة</button></div></div>`;
   $("#cshare").onclick = () => cardShare(false);
   $("#csave").onclick = () => cardShare(true);
@@ -1976,7 +1976,7 @@ async function cardBlob(){
   g.textAlign = "right"; g.fillStyle = "#ffffff"; g.font = "700 46px " + F;
   g.fillText("+" + ar(x.gain) + " نقطة", R, 800); g.fillText(streakText(st), R, 890); g.fillText(L.cur.name, R, 980);
   g.fillStyle = "#33425f"; g.fillRect(130, 1140, W - 260, 3);
-  g.fillStyle = "#ffffff"; g.font = "500 38px " + F; g.fillText("المستوى " + ar(L.cur.n) + " · " + ar(PG.d.pts) + " نقطة", R, 1225);
+  g.fillStyle = "#ffffff"; g.font = "500 38px " + F; g.fillText("المستوى " + ar(L.cur.n) + "، " + ar(PG.d.pts) + " نقطة", R, 1225);
   g.textAlign = "left"; g.direction = "ltr"; g.fillStyle = "#cfd8f5"; g.font = "500 34px sans-serif"; g.fillText(hostPath(), 140, 1225);
   return await new Promise(r => c.toBlob(r, "image/png"));
 }

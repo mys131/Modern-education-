@@ -288,7 +288,7 @@
     const subs = subjectsOf(g, t);
     const cards = subs.map(s => {
       const u = SUBJ_UI[s.id] || SUBJ_UI._, ls = lessonsOf(g, s.id, t), un = unitsOf(g, s.id, t).length;
-      return `<a class="ex-card" style="background:${u.bg};color:${u.fg}" href="${H(["exams", g, String(t), s.id])}">${sv(u.ic)}<b>${esc(s.name)}</b><small>${MODELS ? ar(MODELS) + " نماذج" : ""} · ${ar(un)} ${un > 10 || un === 1 ? "وحدة" : "وحدات"} · ${ar(ls.length)} درس</small></a>`;
+      return `<a class="ex-card" style="background:${u.bg};color:${u.fg}" href="${H(["exams", g, String(t), s.id])}">${sv(u.ic)}<b>${esc(s.name)}</b><small>${MODELS ? ar(MODELS) + " نماذج" : ""}، ${ar(un)} ${un > 10 || un === 1 ? "وحدة" : "وحدات"}، ${ar(ls.length)} درس</small></a>`;
     }).join("");
     view.innerHTML = header("اختبارات الترم", "نماذج اختبارات نهاية الفصل لكل المواد، وتختار عدد الأسئلة والوقت بنفسك", "", "#/", termSeg(t, x => H(["exams", g, String(x)]))) +
       `<div class="ex-sec"><h2>الصف</h2><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["exams", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div></div>` +
@@ -341,7 +341,7 @@
       const key = [g, s, t, "m" + (k + 1)].join("-"), b = best[key];
       return `<button class="ex-wide" data-m="${k + 1}"><span class="ic2" style="background:${colors[k][0]};color:${colors[k][1]}">${ar(k + 1)}</span><span class="tx"><b>النموذج ${MODEL_NAMES[k]}${k === MODELS - 1 ? " · صعب" : ""}</b><small>${k === MODELS - 1 ? "أسئلة المستوى الصعب أولًا، للطالب المتفوق" : "كل الوحدات، بنفس توزيع ورقة الامتحان"}</small></span><span class="tag${b ? " ok" : ""}">${b ? ar(b.s) + " / " + ar(b.n) : "ابدأ"}</span></button>`;
     }).join("");
-    view.innerHTML = header(subjOf(s).name, gradeOf(g).name + " · " + termName(t) + " · " + ar(units.length) + " " + (units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"), "", H(["exams", g, String(t)])) +
+    view.innerHTML = header(subjOf(s).name, gradeOf(g).name + " · " + termName(t) + "، " + ar(units.length) + " " + (units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"), "", H(["exams", g, String(t)])) +
       `<div class="ex-sec">${setupBox(pool.length)}</div>` +
       `<div class="ex-sec"><h2>نماذج الاختبار</h2><p class="note">كل نموذج زي ورقة امتحان نهاية الفصل: أسئلة من كل الوحدات، والتصحيح في الآخر.</p>${models}</div>` +
       `<div class="ex-sec"><div class="ex-box"><h3>اعمل اختبارك بنفسك</h3><p class="note" style="margin-top:-6px">من بنك أسئلة الفصل: ${ar(pool.length)} سؤال. كل مرة أسئلة مختلفة.</p>
@@ -370,7 +370,7 @@
     const missing = subs.map(s => lessonsOf(g, s.id, t)[0]).filter(l => l && qMissing(l));
     if (missing.length) return loading("اختبار شامل", Promise.all(missing.map(l => loadQ(l))), () => examsAll(g, t));
     const pool = [].concat(...subs.map(s => bank(g, s.id, t)));
-    view.innerHTML = header("اختبار شامل لكل المواد", gradeOf(g).name + " · " + termName(t) + " · " + ar(subs.length) + " مواد", "", H(["exams", g, String(t)])) +
+    view.innerHTML = header("اختبار شامل لكل المواد", gradeOf(g).name + " · " + termName(t) + "، " + ar(subs.length) + " مواد", "", H(["exams", g, String(t)])) +
       `<div class="ex-sec">${setupBox(pool.length)}</div>
       <div class="ex-sec"><p class="note">الأسئلة بتتوزع على كل المواد بالتساوي تقريبًا، وفي الآخر تشوف درجتك في كل مادة.</p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
     wireSetup();
@@ -525,7 +525,7 @@
       const left = essays.filter(k => self[k] === undefined).length, deg = Math.round(360 * score / N);
       return `<span style="opacity:.92">${esc(S.title)}</span>
         <div class="ex-ring" style="background:conic-gradient(#ffb02e 0 ${deg}deg, rgba(255,255,255,.22) ${deg}deg 360deg)"><div><b>${ar(score)}</b><span>من ${ar(N)}</span></div></div>
-        <h1>${label} · ${ar(pct)}٪</h1><p>${ar(score)} صح · ${ar(N - score - left)} غلط${left ? " · " + ar(left) + " مقالي لسه ماقيّمتهوش" : ""} · ${timeUp ? "انتهى الوقت" : "خلصت في " + ar(Math.max(1, Math.round(secs / 60))) + " دقيقة"}</p>`;
+        <h1>${label}: ${ar(pct)}٪</h1><p>${ar(score)} صح، ${ar(N - score - left)} غلط${left ? "، " + ar(left) + " مقالي لسه ماقيّمتهوش" : ""}، ${timeUp ? "انتهى الوقت" : "خلصت في " + minutes(Math.max(1, Math.round(secs / 60)))}</p>`;
     }
     function groupsNow() {                          // الدرجة لكل وحدة (أو مادة في الاختبار الشامل)؛ المقالي يُحسب بعد تقييمه
       const groups = new Map();
@@ -572,7 +572,7 @@
     essays.forEach(k => { if (!String(ans[k] || "").trim()) self[k] = false; });
     const reward = save();
     const objWrong = qs.map((x, k) => ({ x, k })).filter(o => !isE(o.k) && !ok(o.k));
-    const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${qtx(o.x.q.q)}</b><span class="y">إجابتك: ${ansText(o.x.q, ans[o.k])}</span><span class="k">الصح: ${rightText(o.x.q)}</span>${o.x.q.why ? `<span class="w">${qtx(o.x.q.why)}</span>` : ""}</div>`;
+    const wrongHtml = o => `<div class="ex-wrong"><b>السؤال ${ar(o.k + 1)}: ${qtx(o.x.q.q)}</b><span class="y">إجابتك: ${ansText(o.x.q, ans[o.k])}</span><span class="k">الصح: ${rightText(o.x.q)}</span>${o.x.q.why && !(o.x.q.type === "tfr" && String(o.x.q.why).replace(RSN_PRE, "").trim() === rsn(o.x.q, o.x.q.reason).trim()) ? `<span class="w">${qtx(o.x.q.why)}</span>` : ""}</div>`;
     const G0 = groupsNow();
     view.innerHTML = `<div class="ex-res" id="exHead">${head()}</div>
       <div class="page" style="display:flex;flex-direction:column;gap:14px">
@@ -656,7 +656,7 @@
 
   /* فيديو الملخص: صفحة لكل وحدة، وصفحة للمادة كلها ("all") — القائمة في summary-videos.js */
   const sumVid = (g, t, s, n) => (window.SUMVID || {})[[g, t, s, n].join("/")];
-  const minutes = n => ar(n) + (n > 10 ? " دقيقة" : " دقائق");
+  const minutes = n => n === 1 ? "دقيقة" : n === 2 ? "دقيقتين" : ar(n) + (n > 10 ? " دقيقة" : " دقائق");
   const vidCard = (v, title, big) => `<a class="ex-wide ex-noprint"${big ? ` style="background:#ffb02e;color:#3b2600;box-shadow:none"` : ""} href="${esc(v[0])}"><span class="ic2" style="background:#2457d6;color:#fff">${sv("play")}</span><span class="tx"><b>${esc(title)}</b><small${big ? ` style="color:#3b2600"` : ""}>فيديو · حوالي ${minutes(v[1])} · مع أسئلة</small></span></a>`;
 
   function summariesHome(g, t, s, mode) {
@@ -684,7 +684,7 @@
       (s ? `<div class="ex-sec"><a class="ex-wide" style="background:#ffb02e;color:#3b2600;box-shadow:none" href="${H(["summary", g, String(t), s, "all"])}"><span class="ic2" style="background:rgba(255,255,255,.5)">${sv("openbook")}</span><span class="tx"><b>ملخص ${esc(subjOf(s).name)} ${esc(termName(t))} كامل</b><small style="color:#3b2600">${ar(units.length)} ${units.length > 10 || units.length === 1 ? "وحدة" : "وحدات"} في صفحة واحدة، تقدر تطبعها أو تحفظها PDF</small></span></a>
         <a class="ex-wide" href="${H(["summary", g, String(t), s, "night"])}"><span class="ic2" style="background:#14213d;color:#fff">${sv("moon")}</span><span class="tx"><b>مراجعة ليلة الامتحان</b><small>أهم النقاط بس، من كل الوحدات</small></span></a>
         <div class="ex-seg" style="background:var(--paper);box-shadow:inset 0 0 0 2px var(--line);margin-top:6px${hasVid ? ";grid-template-columns:1fr 1fr 1fr" : ""}" role="group" aria-label="نوع الملخص">${[["sum", hasVid ? "الملخص" : "ملخص الوحدات"]].concat(hasVid ? [["vid", "الفيديو"]] : [], [["map", hasVid ? "الخرائط" : "الخرائط الذهنية"]]).map(x => `<button class="${x[0] === mode ? "on" : ""}" style="${x[0] === mode ? "background:var(--btn);color:#fff" : "color:var(--ink)"}" aria-pressed="${x[0] === mode}" onclick="location.replace('${H(["summaries", g, String(t), s].concat(x[0] === "sum" ? [] : [x[0]]))}')">${x[1]}</button>`).join("")}</div>
-        ${mode === "vid" ? vidCard(sumVid(g, t, s, "all"), "ملخص المادة كلها، " + termName(t), true) + units.map(u => { const v = sumVid(g, t, s, u.n); return v ? vidCard(v, u.short || u.title) : ""; }).join("") : units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, (mode === "map" ? "map-" : "") + u.n])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"} · ${ar(u.lessons.reduce((a, l) => a + (l.notes ? l.notes.length : (l.nn || 0)), 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
+        ${mode === "vid" ? vidCard(sumVid(g, t, s, "all"), "ملخص المادة كلها، " + termName(t), true) + units.map(u => { const v = sumVid(g, t, s, u.n); return v ? vidCard(v, u.short || u.title) : ""; }).join("") : units.map((u, k) => `<a class="ex-wide" href="${H(["summary", g, String(t), s, (mode === "map" ? "map-" : "") + u.n])}"><span class="ic2" style="background:${ucol[k % 4][0]};color:${ucol[k % 4][1]}">${ar(u.n || k + 1)}</span><span class="tx"><b>${esc(u.short || u.title)}</b><small>${ar(u.lessons.length)} ${u.lessons.length > 10 || u.lessons.length === 1 ? "درس" : "دروس"}، ${ar(u.lessons.reduce((a, l) => a + (l.notes ? l.notes.length : (l.nn || 0)), 0))} نقطة</small></span><span class="chev" style="color:var(--muted);font-size:1.3rem">‹</span></a>`).join("")}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`) +
       `</div><div style="height:24px"></div>`;
     const qi = document.getElementById("exQ"), sr = document.getElementById("exSRes"), main = document.getElementById("exSMain");
     qi.oninput = () => {
