@@ -691,7 +691,7 @@
     const title = night ? "مراجعة ليلة الامتحان" : all ? "ملخص " + subjOf(s).name + " كامل" : "ملخص " + (u0.short || u0.title);
     document.title = title + " · " + SITE.name;
     const lessonCard = l => `<div class="ex-sum"><h3>${esc(l.title)}<a class="ex-noprint" href="#/lesson/${esc(l.id)}">افتح الدرس</a></h3>${realSummary(l) ? `<p>${esc(realSummary(l))}</p>` : ""}${(l.notes || []).length ? `<ul>${l.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>`;
-    const nightUnit = u => `<div class="ex-sum"><h3>${esc(u.short || u.title)}</h3><ul>${u.lessons.map(l => (l.notes || []).slice(0, 2)).flat().map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>`;
+    const nightUnit = u => `<div class="ex-sum"><h3>${esc(u.short || u.title)}</h3>${u.lessons.filter(l => (l.notes || []).length).map(l => `<p style="font-weight:700;color:var(--accent)">${esc(l.title)}</p><ul>${l.notes.slice(0, 2).map(n => `<li>${esc(n)}</li>`).join("")}</ul>`).join("")}</div>`;
     const body = night ? list.map(nightUnit).join("")
       : list.map(u => (all ? `<div class="ex-uh">${esc(u.title)}</div>` : "") + u.lessons.map(lessonCard).join("")).join("");
     const idx = units.indexOf(u0), nextU = !all && units[idx + 1];
