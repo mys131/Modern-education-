@@ -307,29 +307,29 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function ln(a,b,c,d,cls,t){ return '<line class="'+cls+'" data-t="'+t+'" x1="'+X(a)+'" y1="'+Y(b)+'" x2="'+X(c)+'" y2="'+Y(d)+'"/>'; }
 
   /* ---------- explanation ---------- */
-  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:46.5,
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:47.5,
     caps:[[0.0, "هيا نتعلّم درس «التوقع والتباين لتوزيع ذي الحدين»."], [6.5, "إذا كان X ~ ‭B(n, p)‬ فالقيمة المتوقعة ‭E(X) = np‬."], [14.5, "والتباين ‭Var(X) = np(١ − p) = npq‬، والانحراف المعياري ‭√(npq)‬."], [22.5, "ونجد n و p من القيمتين: ‭q = Var ÷ E‬، ثم ‭p = ١ − q‬، ثم ‭n = E ÷ p‬."], [36.5, "والتباين دائمًا أصغر من المتوقع لأن ‭q < ١‬."]],
     html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">التوقع والتباين لتوزيع ذي الحدين</div><div class=\"sent\" data-t=\"6.5\">إذا كان X ~ ‭B(n, p)‬ فالقيمة المتوقعة ‭E(X) = np‬.</div><div class=\"sent\" data-t=\"14.5\">والتباين ‭Var(X) = np(١ − p) = npq‬، والانحراف المعياري ‭√(npq)‬.</div><div class=\"sent\" data-t=\"22.5\">ونجد n و p من القيمتين: ‭q = Var ÷ E‬، ثم ‭p = ١ − q‬، ثم ‭n = E ÷ p‬.</div><div class=\"sent\" data-t=\"36.5\">والتباين دائمًا أصغر من المتوقع لأن ‭q &lt; ١‬.</div></div>"});
 
-  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:16,
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.0,
     caps:[[0.0, "‭E(X) = np‬."]],
     html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">‭E(X) = np‬.</div></div>"});
 
-  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:16,
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.0,
     caps:[[0.0, "‭Var(X) = np(١ − p)‬."]],
     html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">‭Var(X) = np(١ − p)‬.</div></div>"});
 
-  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:16,
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.0,
     caps:[[0.0, "‭q = Var(X)/E(X)‬."]],
     html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">‭q = Var(X)/E(X)‬.</div></div>"});
 
-  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:16,
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.0,
     caps:[[0.0, "التباين أكبر ما يكون عند ‭p = ٠٫٥‬."]],
     html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">التباين أكبر ما يكون عند ‭p = ٠٫٥‬.</div></div>"});
 
-  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:23.0,
-    caps:[[0.0, "مثال محلول: عدد مرات ظهور ٦ المتوقع في ٦٠ رمية نرد:"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: ١٠."], [17.0, "‭٦٠/٦‬."]],
-    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عدد مرات ظهور ٦ المتوقع في ٦٠ رمية نرد:</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: ١٠</div><div class=\"sent\" data-t=\"17.0\">‭٦٠/٦‬.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٦", kind:'lesson', dur:30.5,
+    caps:[[0.0, "مثال محلول: عدد مرات ظهور ٦ المتوقع في ٦٠ رمية نرد:"], [8.0, "فكّر قليلًا قبل أن نرى الحل."], [13.5, "الجواب: ١٠."], [17.0, "لأن احتمال ظهور ٦ في كل رمية ‭١/٦‬، فالمتوقع ‭np = ٦٠ × ١/٦ = ١٠‬."]],
+    html:head("٦","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">عدد مرات ظهور ٦ المتوقع في ٦٠ رمية نرد:</div><div class=\"callout rule\" data-t=\"13.5\">الجواب: ١٠</div><div class=\"sent\" data-t=\"17.0\">لأن احتمال ظهور ٦ في كل رمية ‭١/٦‬، فالمتوقع ‭np = ٦٠ × ١/٦ = ١٠‬.</div></div>"});
 
   S.push({title:"مثال محلول ٢", n:"٧", kind:'lesson', dur:28.0,
     caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ التباين في ‭B(n, p)‬ أصغر من المتوقع."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة صحيحة."], [18.5, "لأننا نضرب المتوقع في q الأصغر من ١"]],
@@ -343,17 +343,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     caps:[[0.0, "مثال محلول: X ~ ‭B(n, p)‬ و ‭E(X) = ١٢‬ و ‭Var(X) = ٣‬. قيمة p:"], [10.5, "فكّر قليلًا قبل أن نرى الحل."], [16.0, "الجواب: ٠٫٧٥."], [19.5, "‭q = ٣/١٢‬."]],
     html:head("٩","مثال محلول ٤")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">X ~ ‭B(n, p)‬ و ‭E(X) = ١٢‬ و ‭Var(X) = ٣‬. قيمة p:</div><div class=\"callout rule\" data-t=\"16.0\">الجواب: ٠٫٧٥</div><div class=\"sent\" data-t=\"19.5\">‭q = ٣/١٢‬.</div></div>"});
 
-  S.push({title:"مثال محلول ٥", n:"١٠", kind:'lesson', dur:30.0,
-    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ‭Var(X)‬ في ‭B(٢٠, p)‬ أكبر ما يكون عند ‭p = ٠٫٥‬."], [11.0, "فكّر قليلًا قبل أن نرى الحل."], [16.5, "الجواب: العبارة صحيحة."], [20.5, "لأن ‭p(١ − p)‬ أكبر قيمة لها ٠٫٢٥"]],
-    html:head("١٠","مثال محلول ٥")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ‭Var(X)‬ في ‭B(٢٠, p)‬ أكبر ما يكون عند ‭p = ٠٫٥‬.</div><div class=\"callout rule\" data-t=\"16.5\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"20.5\">لأن ‭p(١ − p)‬ أكبر قيمة لها ٠٫٢٥</div></div>"});
-
-  S.push({title:"جرّب بنفسك", n:"١١", kind:'lesson', dur:28.0,
+  S.push({title:"جرّب بنفسك", n:"١٠", kind:'lesson', dur:28.0,
     caps:[[0.0, "جرّب بنفسك."], [3.5, "X ~ ‭B(٢٠, ٠٫٣)‬. أوجد ‭E(X)‬ و ‭Var(X)‬."], [10.0, "أوجد n و p إذا كان ‭E = ٦‬ و ‭Var = ٤٫٢‬."]],
-    html:head("١١","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ X ~ ‭B(٢٠, ٠٫٣)‬. أوجد ‭E(X)‬ و ‭Var(X)‬.</div><div class=\"line\" data-t=\"10.0\">✎ أوجد n و p إذا كان ‭E = ٦‬ و ‭Var = ٤٫٢‬.</div></div>"});
+    html:head("١٠","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ X ~ ‭B(٢٠, ٠٫٣)‬. أوجد ‭E(X)‬ و ‭Var(X)‬.</div><div class=\"line\" data-t=\"10.0\">✎ أوجد n و p إذا كان ‭E = ٦‬ و ‭Var = ٤٫٢‬.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"١٢", kind:'lesson', dur:32.5,
+  S.push({title:"خلاصة الدرس", n:"١١", kind:'lesson', dur:32.5,
     caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "‭E(X) = np‬."], [8.5, "‭Var(X) = np(١ − p)‬."], [13.5, "‭q = Var(X)/E(X)‬."], [17.5, "التباين أكبر ما يكون عند ‭p = ٠٫٥‬."], [24.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
-    html:head("١٢","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• ‭E(X) = np‬.</div><div class=\"sent\" data-t=\"8.5\">• ‭Var(X) = np(١ − p)‬.</div><div class=\"sent\" data-t=\"13.5\">• ‭q = Var(X)/E(X)‬.</div><div class=\"sent\" data-t=\"17.5\">• التباين أكبر ما يكون عند ‭p = ٠٫٥‬.</div></div>"});
+    html:head("١١","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• ‭E(X) = np‬.</div><div class=\"sent\" data-t=\"8.5\">• ‭Var(X) = np(١ − p)‬.</div><div class=\"sent\" data-t=\"13.5\">• ‭q = Var(X)/E(X)‬.</div><div class=\"sent\" data-t=\"17.5\">• التباين أكبر ما يكون عند ‭p = ٠٫٥‬.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -404,11 +400,11 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   S.push(quiz(1,"X ~ ‭B(١٠, ٠٫٥)‬. ‭E(X)‬:",["٢٫٥", "٥", "٠٫٥"],1,[],8,
     qc("السؤال الأول: X ~ ‭B(١٠, ٠٫٥)‬. ‭E(X)‬:","الجواب الصحيح: ٥.")));
-  S.push(quiz(2,"X ~ ‭B(١٠٠, ٠٫٢)‬. ‭E(X)‬:",["٨٠", "٢٠", "١٦"],1,[],8,
+  S.push(quiz(2,"X ~ ‭B(١٠٠, ٠٫٢)‬. ‭E(X)‬:",["٨٠", "٢٠", "١٦"],1,["لأن المتوقع في توزيع ذي الحدين ‭E(X) = np = ١٠٠ × ٠٫٢ = ٢٠‬."],8,
     qc("السؤال الثاني: X ~ ‭B(١٠٠, ٠٫٢)‬. ‭E(X)‬:","الجواب الصحيح: ٢٠.")));
   S.push(quiz(3,"X ~ ‭B(١٠٠, ٠٫٢)‬. ‭Var(X)‬:",["١٦", "٢٠", "٨٠"],0,[],8,
     qc("السؤال الثالث: X ~ ‭B(١٠٠, ٠٫٢)‬. ‭Var(X)‬:","الجواب الصحيح: ١٦.")));
-  S.push(quiz(4,"X ~ ‭B(١٠٠, ٠٫٢)‬. الانحراف المعياري:",["١٦", "٤", "٨"],1,[],8,
+  S.push(quiz(4,"X ~ ‭B(١٠٠, ٠٫٢)‬. الانحراف المعياري:",["١٦", "٤", "٨"],1,["لأن التباين ‭npq = ١٠٠ × ٠٫٢ × ٠٫٨ = ١٦‬، والانحراف المعياري جذره ‭√١٦ = ٤‬."],8,
     qc("السؤال الرابع: X ~ ‭B(١٠٠, ٠٫٢)‬. الانحراف المعياري:","الجواب الصحيح: ٤.")));
 
   /* ---------- credits ---------- */
