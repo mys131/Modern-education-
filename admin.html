@@ -132,7 +132,7 @@
 /* بيانات الدروس من d/ (تتحمّل عند الحاجة) عشان أسماء الدروس والأسئلة */
 var QV = {}, QDATA = {};   // LESSONS و UNITS جايين من lessons.js
 function QADD(o){ Object.assign(QDATA, o); }
-const DSUBJ = ["arabic","islamic","english","science","biology","physics","chemistry","math","mathadv","mathbasic","social","geoecon","hadara","sport","art","career","geotech","envsci","history","ict","lifeskills"];
+const DSUBJ = ["arabic","islamic","english","science","biology","physics","chemistry","math","mathadv","mathbasic","social","englishskills","geoecon","hadara","sport","art","career","geotech","envsci","history","ict","lifeskills"];
 let _dP = null;
 function loadLessons(){ if (!_dP) _dP = Promise.all(DSUBJ.map(s => new Promise(r => { const e = document.createElement("script"); e.src = "d/" + s + ".js"; e.onload = r; e.onerror = r; document.head.appendChild(e); }))); return _dP; }
 const _qP = {};
