@@ -1,0 +1,24 @@
+# Temporary branch: puts the mp3 files added by the latest push on the release narration-audio-muse-v1.
+name: Muse voice upload
+on:
+  push:
+    branches: ['claude/muse-voice-upload']
+permissions:
+  contents: write
+concurrency: muse-voice-upload
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the mp3 files on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          REL=narration-audio-muse-v1
+          gh release view "$REL" >/dev/null 2>&1 || gh release create "$REL" --prerelease --target main \
+            --title "Summary narration audio, AI voice ($REL)" \
+            --notes "AI-generated narration for the summary videos. The pages load these files, so please don't delete them."
+          (cd files && sha256sum -c ../sums.txt)
+          gh release upload "$REL" files/*.mp3 --clobber
