@@ -14,6 +14,8 @@
   const UNIT_ORD = ["الأولى", "الثانية", "الثالثة", "الرابعة", "الخامسة", "السادسة", "السابعة", "الثامنة", "التاسعة", "العاشرة",
     "الحادية عشرة", "الثانية عشرة", "الثالثة عشرة", "الرابعة عشرة", "الخامسة عشرة", "السادسة عشرة", "السابعة عشرة", "الثامنة عشرة"];
   const GOOD = ["mcq", "tf", "tfr", "essay"];     // ترتيب ورقة الامتحان: اختيار من متعدد، صح وخطأ، صح وخطأ مع السبب، مقالي
+  /* صفوف يختار فيها الطالب مواده قبل الاختبار الشامل. كل قائمة: مواد يدرس الطالب واحدة منها فقط */
+  const CHOOSE = { g11: [["mathadv", "mathbasic"]] };
   const ESSAY_SHARE = 0.15;                      // نسبة الأسئلة المقالية في كل اختبار
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -294,7 +296,7 @@
       `<div class="ex-sec"><h2>الصف</h2><div class="ex-chips">${gs.map(x => `<button class="ex-chip${x.id === g ? " on" : ""}" aria-pressed="${x.id === g}" aria-label="${esc(x.name)}" onclick="location.hash='${H(["exams", x.id, String(t)])}'">${ar(gNum(x.id))}</button>`).join("")}</div></div>` +
       (window.PLUS ? `<div class="ex-sec"><div class="ex-row2"><a class="ex-go line" href="${H(["dates", g, String(t)])}">جدول الامتحانات</a><a class="ex-go line" href="#/plan">خطة آخر ١٠ أيام</a></div></div>` : "") +
       `<div class="ex-sec"><h2>مواد ${esc(gradeOf(g).name)} · ${termName(t)}</h2>${subs.length ? `<div class="ex-grid">${cards}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`}</div>` +
-      (subs.length > 1 ? `<div class="ex-sec"><a class="ex-wide dash" href="${H(["exams", g, String(t), "all"])}"><span class="ic2" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار شامل لكل المواد</b><small>أسئلة من كل مواد ${termName(t)}، يوريك أضعف مادة عندك قبل الامتحانات</small></span></a></div>` : "") +
+      (subs.length > 1 ? `<div class="ex-sec"><a class="ex-wide dash" href="${H(["exams", g, String(t), "all"])}"><span class="ic2" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار شامل لكل المواد</b><small>${CHOOSE[g] ? `تختار موادك في ${termName(t)}، ويوريك أضعف مادة عندك قبل الامتحانات` : `أسئلة من كل مواد ${termName(t)}، يوريك أضعف مادة عندك قبل الامتحانات`}</small></span></a></div>` : "") +
       `<div style="height:24px"></div>`;
   }
 
@@ -364,12 +366,14 @@
     document.getElementById("exCustom").onclick = () => start({ g, t, s, units: sel[0] === "all" ? null : sel.map(Number), level: lvl });
   }
 
-  /* الاختبار الشامل: كل مواد الصف في الفصل */
+  /* الاختبار الشامل: كل مواد الصف في الفصل، أو المواد التي يختارها الطالب في صفوف CHOOSE */
+  const mySubs = g => [].concat((pref().subs || {})[g] || []);
   function examsAll(g, t) {
     const subs = subjectsOf(g, t);
     const missing = subs.map(s => lessonsOf(g, s.id, t)[0]).filter(l => l && qMissing(l));
     if (missing.length) return loading("اختبار شامل", Promise.all(missing.map(l => loadQ(l))), () => examsAll(g, t));
     const pool = [].concat(...subs.map(s => bank(g, s.id, t)));
+    if (CHOOSE[g]) return examsChoose(g, t, subs, pool.length);
     view.innerHTML = header("اختبار شامل لكل المواد", gradeOf(g).name + " · " + termName(t) + "، " + ar(subs.length) + " مواد", "", H(["exams", g, String(t)])) +
       `<div class="ex-sec">${setupBox(pool.length)}</div>
       <div class="ex-sec"><p class="note">الأسئلة بتتوزع على كل المواد بالتساوي تقريبًا، وفي الآخر تشوف درجتك في كل مادة.</p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
@@ -377,12 +381,41 @@
     document.getElementById("exAll").onclick = () => start({ g, t, s: "all" });
   }
 
+  /* الطالب يختار المواد التي يدرسها، ونتذكر اختياره للمرة القادمة */
+  function examsChoose(g, t, subs, max) {
+    const pairs = CHOOSE[g].filter(a => a.every(id => subs.some(s => s.id === id)));
+    view.innerHTML = header("اختبار شامل", gradeOf(g).name + " · " + termName(t), "", H(["exams", g, String(t)])) +
+      `<div class="ex-sec"><div class="ex-box"><h3>اختار المواد اللي بتدرسها</h3>
+        <div class="ex-chips" id="exSubs" role="group" aria-label="المواد">${subs.map(s => `<button class="ex-chip" data-s="${s.id}">${esc(s.name)}</button>`).join("")}</div>
+        ${pairs.map(a => `<p class="note">${a.map(id => esc(subjOf(id).name)).join(" أو ")}: اختار واحدة بس.</p>`).join("")}</div></div>
+      <div class="ex-sec">${setupBox(max)}</div>
+      <div class="ex-sec"><p class="note" id="exSubsTxt" aria-live="polite"></p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
+    wireSetup();
+    const btns = [...view.querySelectorAll("[data-s]")];
+    const here = () => { const sel = mySubs(g); return subs.map(s => s.id).filter(id => sel.indexOf(id) >= 0); };
+    function paint() {
+      const sel = here();
+      btns.forEach(b => { const on = sel.indexOf(b.dataset.s) >= 0; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+      document.getElementById("exSubsTxt").textContent = !sel.length ? "اختار مادة واحدة على الأقل عشان تبدأ." : sel.length === 1 ? "كل الأسئلة هتكون من المادة اللي اخترتها." : "الأسئلة هتتوزع على المواد اللي اخترتها بالتساوي تقريبًا، وفي الآخر تشوف درجتك في كل مادة.";
+      const go = document.getElementById("exAll"); go.disabled = !sel.length; go.style.opacity = sel.length ? "" : ".45";
+    }
+    btns.forEach(b => b.onclick = () => {
+      const id = b.dataset.s, p = lsGet(EXPREF, {});
+      let sel = mySubs(g);
+      if (sel.indexOf(id) >= 0) sel = sel.filter(x => x !== id);
+      else { CHOOSE[g].forEach(a => { if (a.indexOf(id) >= 0) sel = sel.filter(x => a.indexOf(x) < 0); }); sel.push(id); }
+      p.subs = Object.assign({}, p.subs, { [g]: sel }); lsSet(EXPREF, p); paint();
+    });
+    document.getElementById("exAll").onclick = () => { const sel = here(); if (sel.length) start({ g, t, s: "all", subs: sel }); };
+    paint();
+  }
+
   /* ---------- ٣) تشغيل الاختبار ---------- */
   function start(o) {
     const p = pref(), count = p.count, minutes = timeFor(p, count);
     let pool, seed, title, level = o.level || "mixed", key;
     if (o.s === "all") {
-      const subs = subjectsOf(o.g, o.t);
+      const subs = subjectsOf(o.g, o.t).filter(s => !o.subs || o.subs.indexOf(s.id) >= 0);
       pool = [].concat(...subs.map(s => bank(o.g, s.id, o.t)));
       // كل مادة كأنها وحدة واحدة حتى يتوزع العدد على المواد
       pool = pool.map(x => Object.assign({}, x, { unit: 0, ut: subjOf(x.subject).name }));
@@ -511,7 +544,7 @@
     const essays = qs.map((x, k) => k).filter(isE);
     { const auto = qs.map((x, k) => k).filter(k => !isE(k)); track("exam_done", { level: S.o.g, kind: S.o.s, score: auto.filter(k => ok(k)).length, total: auto.length }); }
     try { qs.forEach((x, k) => { if (isE(k)) return; if (!ok(k)) PG.miss({ q: x.q, title: x.lt, subject: x.subject, lesson: x.lid, level: x.lv }); else PG.fix(x.q); }); } catch (e) {}
-    const subjName = S.o.s === "all" ? "كل المواد" : subjOf(S.o.s).name;
+    const subjName = S.o.s === "all" ? (S.o.subs ? "المواد المختارة" : "كل المواد") : subjOf(S.o.s).name;
 
     function save() {                              // تُستدعى أول مرة ثم بعد كل تقييم لسؤال مقالي
       const score = qs.filter((_, k) => ok(k)).length;
