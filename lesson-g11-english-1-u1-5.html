@@ -374,13 +374,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"A good greeting in an informal e-mail:",["Hi Ahmed,", "Attention: Manager", "To whom it may concern,"],0,[],8,
-    qc("السؤال الأول: A good greeting in an informal e-mail:","الجواب الصحيح: Hi Ahmed,.")));
-  S.push(quiz(2,"The line that says what the e-mail is about:",["signature", "attachment", "subject"],2,[],8,
+  S.push(quiz(1,"A good greeting in an informal e-mail:",["Hi Ahmed, how's life?", "Attention: the Manager,", "To whom it may concern,"],0,["لأن Hi مع الاسم الأول تحية ودية بين الأصدقاء، أما Dear Sir or Madam فتحية للرسائل الرسمية."],8,
+    qc("السؤال الأول: A good greeting in an informal e-mail:","الجواب الصحيح: Hi Ahmed, how's life?.")));
+  S.push(quiz(2,"The line that says what the e-mail is about:",["signature", "attachment", "subject"],2,["لأن خانة subject تلخص موضوع الرسالة في كلمات قليلة، فيعرفه القارئ قبل أن يفتحها."],8,
     qc("السؤال الثاني: The line that says what the e-mail is about:","الجواب الصحيح: subject.")));
-  S.push(quiz(3,"A file sent with an e-mail is an:",["inbox", "attachment", "envelope"],1,[],8,
+  S.push(quiz(3,"A file sent with an e-mail is an:",["inbox", "attachment", "envelope"],1,["لأن attachment ملف يرسل مع الرسالة كصورة أو مستند، أما inbox فصندوق الرسائل الواردة."],8,
     qc("السؤال الثالث: A file sent with an e-mail is an:","الجواب الصحيح: attachment.")));
-  S.push(quiz(4,"A good informal ending:",["Yours faithfully,", "Write back soon,", "The undersigned,"],1,[],8,
+  S.push(quiz(4,"A good informal ending:",["Yours faithfully,", "Write back soon,", "The undersigned,"],1,["لأن Write back soon تطلب الرد بود كما يفعل الأصدقاء، أما Yours faithfully فخاتمة رسمية."],8,
     qc("السؤال الرابع: A good informal ending:","الجواب الصحيح: Write back soon,.")));
 
   /* ---------- credits ---------- */

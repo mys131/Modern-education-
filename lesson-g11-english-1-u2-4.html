@@ -374,13 +374,13 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"Before you listen, you should:",["leave the room", "read the questions", "close the book"],1,[],8,
+  S.push(quiz(1,"Before you listen, you should:",["leave the room", "read the questions", "close the book"],1,["لأن قراءة الأسئلة أولًا تعرفك نوع المعلومة المطلوبة، فتركز عليها حين تسمعها."],8,
     qc("السؤال الأول: Before you listen, you should:","الجواب الصحيح: read the questions.")));
-  S.push(quiz(2,"A question that begins with \"How many\" needs a:",["number", "name", "place"],0,[],8,
+  S.push(quiz(2,"A question that begins with \"How many\" needs a:",["number", "name", "place"],0,["لأن How many تسأل عن العدد، أما الاسم فنسأل عنه بـ Who والمكان بـ Where والسبب بـ Why."],8,
     qc("السؤال الثاني: A question that begins with \"How many\" needs a:","الجواب الصحيح: number.")));
-  S.push(quiz(3,"While listening, write:",["every sentence", "long paragraphs", "key words"],2,[],8,
+  S.push(quiz(3,"While listening, write:",["every word", "paragraphs", "key words"],2,["لأن الكلام أسرع من الكتابة، فتكفي الكلمات المفتاحية لتذكر المعنى دون أن يفوتك ما بعدها."],8,
     qc("السؤال الثالث: While listening, write:","الجواب الصحيح: key words.")));
-  S.push(quiz(4,"___ did you grow up? In a village near Rustaq.",["How much", "Where", "Who"],1,[],8,
+  S.push(quiz(4,"___ did you grow up? In a village near Rustaq.",["How much", "Where", "Who"],1,["لأن الجواب In a village يذكر مكانًا، والأداة التي تسأل عن المكان هي Where لا When."],8,
     qc("السؤال الرابع: ___ did you grow up? In a village near Rustaq.","الجواب الصحيح: Where.")));
 
   /* ---------- credits ---------- */

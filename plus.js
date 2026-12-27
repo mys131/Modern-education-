@@ -255,7 +255,7 @@ details.px-box{display:block}details.px-box[open]>summary{margin-bottom:10px}
     const t = ls.map(l => [l.title].concat(l.notes || [], l.summary || "").join(" . ")).join(" . ");
     return VRE.filter(v => v[2].test(t)).map(v => ({ f: v[0], b: v[1], h: "", en: 1, k: "en|" + v[0] }));
   }
-  const needVocab = () => window.VOCAB ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vocab.js?v=1"; s.onload = res; s.onerror = () => { s.remove(); rej(); }; document.head.appendChild(s); });
+  const needVocab = () => window.VOCAB ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement("script"); s.src = "vocab.js?v=2"; s.onload = res; s.onerror = () => { s.remove(); rej(); }; document.head.appendChild(s); });
   function cards(g, s, t, un) {
     const T = "كروت الحفظ";
     if (!g || !okSub(g, s, t)) {
