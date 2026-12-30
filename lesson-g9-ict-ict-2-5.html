@@ -230,9 +230,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   <section aria-label="مشغّل الدرس">
     <div class="stage" id="stage">
       <div class="start" id="start">
-        <div class="eq" aria-hidden="true">استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random</div>
-        <h2>هيا نتقن درس «معالجة النصوص (Strings) والوحدات الجاهزة» خطوة بخطوة بأمثلة واضحة من منهج سلطنة عُمان!</h2>
-        <p>تعرّف مفاهيم درس معالجة النصوص (Strings) والوحدات الجاهزة بأمثلة واضحة ورسوم توضيحية، يليها ٤ أسئلة تفاعلية.</p>
+        <div class="eq" aria-hidden="true">معالجة النصوص (Strings) والوحدات الجاهزة</div>
+        <h2>هيا نتعلّم درس «معالجة النصوص (Strings) والوحدات الجاهزة» خطوة بخطوة.</h2>
+        <p>معالجة النصوص في بايثون: الفهرسة والتقطيع، دوال النصوص مثل upper و lower و replace و split، والطول، واستيراد الوحدات الجاهزة مثل math و random.</p>
         <button class="bigplay" id="bigplay" type="button">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           ابدأ الدرس
@@ -308,69 +308,49 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
 
   /* ---------- explanation ---------- */
 
-  S.push({title:"مقدمة من الواقع العُماني", n:"١", kind:'lesson', dur:30,
-    caps:[
-      [0,"هيا نتقن درس «معالجة النصوص (Strings) والوحدات الجاهزة» خطوة بخطوة بأمثلة واضحة من منهج سلطنة عُمان!"],
-      [10,"استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية."],
-      [20,"في هذا الدرس نتعلّم مفاهيم «معالجة النصوص (Strings) والوحدات الجاهزة» بأمثلة واضحة ورسوم توضيحية ممتعة."]
-    ],
-    html:head("١","معالجة النصوص (Strings) والوحدات الجاهزة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">استيراد مكتبة random</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة استخدام</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">معالجة النصوص Strings</text></svg><div class=\"callout\" data-t=\"0\">استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.</div></div>"});
+  S.push({title:"ماذا سنتعلّم؟", n:"١", kind:'lesson', dur:27.8,
+    caps:[[0.0, "هيا نتعلّم درس «معالجة النصوص (Strings) والوحدات الجاهزة»."], [6.5, "معالجة النصوص في بايثون: الفهرسة والتقطيع، دوال النصوص مثل upper و lower و replace و split."], [17.0, "والطول، واستيراد الوحدات الجاهزة مثل math و random."]],
+    html:head("١","ماذا سنتعلّم؟")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">معالجة النصوص (Strings) والوحدات الجاهزة</div><div class=\"sent\" data-t=\"6.5\">معالجة النصوص في بايثون: الفهرسة والتقطيع، دوال النصوص مثل upper و lower و replace و split.</div><div class=\"sent\" data-t=\"17.0\">والطول، واستيراد الوحدات الجاهزة مثل math و random.</div></div>"});
 
-  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:32,
-    caps:[
-      [0,"استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية."],
-      [11,"الإجابة الصحيحة: استيراد مكتبة توليد الأرقام والاختيارات العشوائية."],
-      [22,"مثال تطبيقي: استيراد مكتبة توليد الأرقام والاختيارات العشوائية."]
-    ],
-    html:head("٢","الفكرة الأولى — الفكرة الأولى")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الفكرة الأولى</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">استيراد مكتبة random</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الخلاصة المركّزة استخدام</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.</div></div>"});
+  S.push({title:"الفكرة الأولى", n:"٢", kind:'lesson', dur:17.2,
+    caps:[[0.0, "النص (String) سلسلة حروف بين علامتي تنصيص."], [6.0, "ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف."]],
+    html:head("٢","الفكرة الأولى")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">النص (String) سلسلة حروف بين علامتي تنصيص، ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف.</div></div>"});
 
-  S.push({title:"القاعدة والتطبيق", n:"٣", kind:'lesson', dur:32,
-    caps:[
-      [0,"الخلاصة المركّزة: استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random."],
-      [11,"التفسير الصحيح: استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.."],
-      [22,"انتبه للفرق: استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية. وليس عكس القاعدة تمامًا."]
-    ],
-    html:head("٣","القاعدة والتطبيق — تحليل وتفصيل")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">استيراد مكتبة random</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة استخدام</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">معالجة النصوص Strings</text></svg><div class=\"callout\" data-t=\"0\">التفسير الصحيح: استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية..</div></div>"});
+  S.push({title:"الفكرة الثانية", n:"٣", kind:'lesson', dur:17.2,
+    caps:[[0.0, "دوال النصوص: ⁦upper()⁩ و ⁦lower()⁩ و ⁦strip()⁩ و ⁦replace(a, b)⁩ و ⁦split()⁩ و ⁦find(x)⁩."]],
+    html:head("٣","الفكرة الثانية")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">دوال النصوص: ⁦upper()⁩ و ⁦lower()⁩ و ⁦strip()⁩ و ⁦replace(a, b)⁩ و ⁦split()⁩ و ⁦find(x)⁩.</div></div>"});
 
-  S.push({title:"التحليل والمثال", n:"٤", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقطة أساسية (١): ما وظيفة import random في برنامج بايثون؟ ← استيراد مكتبة توليد الأرقام والاختيارات العشوائية."],
-      [11,"النتيجة الدقيقة: استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random."],
-      [22,"يظهر ذلك عمليًا في استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random."]
-    ],
-    html:head("٤","التحليل والمثال — ربط بالواقع")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التحليل والمثال</text><rect x=\"300\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"415\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الفهم الصحيح</text><text x=\"415\" y=\"126\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">استيراد مكتبة random</text><circle cx=\"280\" cy=\"107\" r=\"18\" fill=\"var(--gold)\" stroke=\"var(--gold-edge)\" stroke-width=\"2\"/><text x=\"280\" y=\"113\" text-anchor=\"middle\" fill=\"var(--on-gold)\" font-size=\"14\" font-weight=\"700\">↔</text><rect x=\"30\" y=\"54\" width=\"230\" height=\"106\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--red)\" stroke-width=\"2\"/><text x=\"145\" y=\"96\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"15\" font-weight=\"700\">الخطأ الشائع</text><text x=\"145\" y=\"126\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\">الخلاصة المركّزة استخدام</text></svg><div class=\"callout\" data-t=\"0\">نقطة أساسية (١): ما وظيفة import random في برنامج بايثون؟ ← استيراد مكتبة توليد الأرقام والاختيارات العشوائية.</div></div>"});
+  S.push({title:"الفكرة الثالثة", n:"٤", kind:'lesson', dur:17.2,
+    caps:[[0.0, "⁦len(s)⁩ يعطي عدد الحروف."], [4.5, "و + لدمج النصوص، و * للتكرار: ⁦\"ha\" * 3 = \"hahaha\"⁩."]],
+    html:head("٤","الفكرة الثالثة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">⁦len(s)⁩ يعطي عدد الحروف، و + لدمج النصوص، و * للتكرار: ⁦\"ha\" * 3 = \"hahaha\"⁩.</div></div>"});
 
-  S.push({title:"التثبيت والفهم", n:"٥", kind:'lesson', dur:32,
-    caps:[
-      [0,"نقطة أساسية (٢): ما الفكرة الرئيسة في درس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.."],
-      [11,"نقطة أساسية (٢): ما الفكرة الرئيسة في درس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.."],
-      [22,"النتيجة الدقيقة: نقطة أساسية (٢): ما الفكرة الرئيسة في درس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية..."]
-    ],
-    html:head("٥","التثبيت والفهم — تطبيق ومقارنة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"30\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">التثبيت والفهم</text><line x1=\"95\" y1=\"78\" x2=\"465\" y2=\"78\" stroke=\"var(--line)\" stroke-width=\"3\"/><circle cx=\"465\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"465\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">١</text><rect x=\"409\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"465\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الفهم</text><circle cx=\"342\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"342\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٢</text><rect x=\"286\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"342\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحليل</text><circle cx=\"218\" cy=\"78\" r=\"20\" fill=\"var(--plum)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"218\" y=\"84\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">٣</text><rect x=\"162\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"218\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التطبيق</text><circle cx=\"95\" cy=\"78\" r=\"20\" fill=\"var(--green)\" stroke=\"var(--edge)\" stroke-width=\"2\"/><text x=\"95\" y=\"84\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"15\" font-weight=\"700\">٤</text><rect x=\"39\" y=\"110\" width=\"112\" height=\"44\" rx=\"10\" fill=\"var(--chip)\" stroke=\"var(--edge)\" stroke-width=\"1.5\"/><text x=\"95\" y=\"137\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">التحقق</text></svg><div class=\"callout\" data-t=\"0\">نقطة أساسية (٢): ما الفكرة الرئيسة في درس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية..</div></div>"});
+  S.push({title:"الفكرة الرابعة", n:"٥", kind:'lesson', dur:17.2,
+    caps:[[0.0, "الوحدات الجاهزة تُستورد بـ import: import math ثم ⁦math.sqrt(16)⁩."], [7.0, "و import random ثم ⁦random.randint(1, 6)⁩."]],
+    html:head("٥","الفكرة الرابعة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">الوحدات الجاهزة تُستورد بـ import: import math ثم ⁦math.sqrt(16)⁩، و import random ثم ⁦random.randint(1, 6)⁩.</div></div>"});
 
-  S.push({title:"الربط بالواقع", n:"٦", kind:'lesson', dur:32,
-    caps:[
-      [0,"تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random."],
-      [11,"تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random."],
-      [22,"تذكّر دائمًا: تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random.."]
-    ],
-    html:head("٦","الربط بالواقع — تعميق ومهارة")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">الربط بالواقع</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">استيراد مكتبة random</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">الضابط</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الخلاصة المركّزة استخدام</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">مثال واقعي</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout\" data-t=\"0\">تثبيت ومراجعة (٣): ما الخلاصة الصحيحة لدرس «معالجة النصوص (Strings) والوحدات الجاهزة»؟ ← استخدام دوال النصوص (len، upper، lower، split) واستيراد مكتبات مثل math و random.</div></div>"});
+  S.push({title:"الفكرة الخامسة", n:"٦", kind:'lesson', dur:17.2,
+    caps:[[0.0, "النصوص غير قابلة للتعديل (immutable)"], [5.0, "الدوال تعيد نصًا جديدًا ولا تغيّر الأصلي."]],
+    html:head("٦","الفكرة الخامسة")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">النصوص غير قابلة للتعديل (immutable)؛ الدوال تعيد نصًا جديدًا ولا تغيّر الأصلي.</div></div>"});
 
-  S.push({title:"تطبيقات وربط شامل", n:"٧", kind:'lesson', dur:32,
-    caps:[
-      [0,"استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية."],
-      [11,"أبرز محاور «معالجة النصوص (Strings) والوحدات الجاهزة»: الفكرة الأولى والقاعدة والتطبيق والتحليل والمثال."],
-      [22,"نعود للمثال الأول لنؤكد أن فهم معالجة النصوص (Strings) والوحدات الجاهزة يُتقن بالتدريب العملي."]
-    ],
-    html:head("٧","مراجعة منظّمة قبل الاختبار")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"52\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"108\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><line x1=\"280\" y1=\"94\" x2=\"452\" y2=\"138\" stroke=\"var(--line)\" stroke-width=\"2.5\" stroke-dasharray=\"5 4\"/><rect x=\"22\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">استيراد مكتبة random</text><rect x=\"366\" y=\"30\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"57\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">الخلاصة المركّزة استخدام</text><rect x=\"22\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"108\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ١</text><rect x=\"366\" y=\"116\" width=\"172\" height=\"44\" rx=\"12\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"452\" y=\"143\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"13\" font-weight=\"700\">نقطة أساسية ٢</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"60\" rx=\"18\" fill=\"var(--plum)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"100\" text-anchor=\"middle\" fill=\"var(--plum-ink)\" font-size=\"15\" font-weight=\"700\">معالجة النصوص Strings</text></svg><div class=\"callout\" data-t=\"0\">استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.</div></div>"});
+  S.push({title:"مثال محلول ١", n:"٧", kind:'lesson', dur:26.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ ⁦random.randint(1, 6)⁩ قد تعيد العدد 6."], [8.5, "فكّر قليلًا قبل أن نرى الحل."], [14.0, "الجواب: العبارة صحيحة."], [18.0, "لأن randint تشمل الحدين الأدنى والأعلى."]],
+    html:head("٧","مثال محلول ١")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ ⁦random.randint(1, 6)⁩ قد تعيد العدد 6.</div><div class=\"callout rule\" data-t=\"14.0\">الجواب: العبارة صحيحة</div><div class=\"sent\" data-t=\"18.0\">لأن randint تشمل الحدين الأدنى والأعلى.</div></div>"});
 
-  S.push({title:"خلاصة الدرس", n:"٨", kind:'lesson', dur:28,
-    caps:[
-      [0,"نعود إلى مثالنا الافتتاحي في درس «معالجة النصوص (Strings) والوحدات الجاهزة» لنربط القاعدة بالتطبيق العملي."],
-      [10,"استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية."],
-      [20,"الآن اختبر فهمك في الأسئلة الأربعة التالية!"]
-    ],
-    html:head("٨","خلاصة الدرس والعودة للمثال")+"<div class=\"body\"><svg data-t=\"3\" viewBox=\"0 0 560 185\" style=\"width:min(94%,27em);height:auto;direction:ltr;background:var(--surface);border:1px solid var(--edge);border-radius:12px\" aria-hidden=\"true\"><text x=\"280\" y=\"32\" text-anchor=\"middle\" fill=\"var(--plum)\" font-size=\"16\" font-weight=\"700\">خلاصة الدرس</text><rect x=\"370\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"450\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">المفهوم</text><text x=\"450\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">الفكرة الأولى</text><rect x=\"200\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--chip)\" stroke=\"var(--plum)\" stroke-width=\"2\"/><text x=\"280\" y=\"102\" text-anchor=\"middle\" fill=\"var(--ink)\" font-size=\"14\" font-weight=\"700\">القاعدة</text><text x=\"280\" y=\"128\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\">القاعدة والتطبيق</text><rect x=\"30\" y=\"64\" width=\"160\" height=\"88\" rx=\"14\" fill=\"var(--green)\" stroke=\"var(--green-edge)\" stroke-width=\"2\"/><text x=\"110\" y=\"102\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"14\" font-weight=\"700\">التطبيق</text><text x=\"110\" y=\"128\" text-anchor=\"middle\" fill=\"var(--on-green)\" font-size=\"13\">الربط بالواقع</text><line x1=\"362\" y1=\"108\" x2=\"342\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"342,102 332,108 342,114\" fill=\"var(--plum)\"/><line x1=\"218\" y1=\"108\" x2=\"198\" y2=\"108\" stroke=\"var(--plum)\" stroke-width=\"3\"/><polygon points=\"198,102 188,108 198,114\" fill=\"var(--plum)\"/></svg><div class=\"callout rule\" data-t=\"0\">استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.</div></div>"});
+  S.push({title:"مثال محلول ٢", n:"٨", kind:'lesson', dur:29.5,
+    caps:[[0.0, "مثال محلول: هل هذه العبارة صحيحة؟ الأمر ⁦s.upper()⁩ يغيّر النص الأصلي s مباشرة."], [9.0, "فكّر قليلًا قبل أن نرى الحل."], [14.5, "الجواب: العبارة خاطئة."], [18.5, "لأن النصوص غير قابلة للتعديل، والدالة تعيد نصًا جديدًا يجب تخزينه."]],
+    html:head("٨","مثال محلول ٢")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">هل هذه العبارة صحيحة؟ الأمر ⁦s.upper()⁩ يغيّر النص الأصلي s مباشرة.</div><div class=\"callout rule\" data-t=\"14.5\">الجواب: العبارة خاطئة</div><div class=\"sent\" data-t=\"18.5\">لأن النصوص غير قابلة للتعديل، والدالة تعيد نصًا جديدًا يجب تخزينه.</div></div>"});
+
+  S.push({title:"مثال محلول ٣", n:"٩", kind:'lesson', dur:28.5,
+    caps:[[0.0, "مثال محلول: ما ناتج ⁦\"a,b,c\".split(\",\")⁩؟"], [5.0, "فكّر قليلًا قبل أن نرى الحل."], [10.5, "الجواب: ⁦[\"a\", \"b\", \"c\"]⁩."], [15.0, "لأن split تقطع النص عند كل فاصلة وتضع الأجزاء في قائمة، والفواصل نفسها لا تظهر فيها."]],
+    html:head("٩","مثال محلول ٣")+"<div class=\"body\"><div class=\"callout\" data-t=\"0\">ما ناتج ⁦\"a,b,c\".split(\",\")⁩؟</div><div class=\"callout rule\" data-t=\"10.5\">الجواب: ⁦[\"a\", \"b\", \"c\"]⁩</div><div class=\"sent\" data-t=\"15.0\">لأن split تقطع النص عند كل فاصلة وتضع الأجزاء في قائمة، والفواصل نفسها لا تظهر فيها.</div></div>"});
+
+  S.push({title:"جرّب بنفسك", n:"١٠", kind:'lesson', dur:27.5,
+    caps:[[0.0, "جرّب بنفسك."], [3.5, "اكتب برنامجًا يطلب اسم المستخدم ويطبعه بالحروف الكبيرة وعدد حروفه."], [11.0, "اكتب برنامجًا يحاكي رمي حجر نرد 10 مرات باستخدام random."]],
+    html:head("١٠","جرّب بنفسك")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">جرّب بنفسك</div><div class=\"line\" data-t=\"3.5\">✎ اكتب برنامجًا يطلب اسم المستخدم ويطبعه بالحروف الكبيرة وعدد حروفه.</div><div class=\"line\" data-t=\"11.0\">✎ اكتب برنامجًا يحاكي رمي حجر نرد 10 مرات باستخدام random.</div></div>"});
+
+  S.push({title:"خلاصة الدرس", n:"١١", kind:'lesson', dur:62.0,
+    caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "النص (String) سلسلة حروف بين علامتي تنصيص، ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف."], [15.0, "دوال النصوص: ⁦upper()⁩ و ⁦lower()⁩ و ⁦strip()⁩ و ⁦replace(a, b)⁩ و ⁦split()⁩ و ⁦find(x)⁩."], [24.5, "⁦len(s)⁩ يعطي عدد الحروف، و + لدمج النصوص، و * للتكرار: ⁦\"ha\" * 3 = \"hahaha\"⁩."], [35.0, "الوحدات الجاهزة تُستورد بـ import: import math ثم ⁦math.sqrt(16)⁩، و import random ثم ⁦random.randint(1, 6)⁩."], [45.0, "النصوص غير قابلة للتعديل (immutable)؛ الدوال تعيد نصًا جديدًا ولا تغيّر الأصلي."], [53.5, "الآن أجب عن الأسئلة الأربعة التالية!"]],
+    html:head("١١","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• النص (String) سلسلة حروف بين علامتي تنصيص، ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف.</div><div class=\"sent\" data-t=\"15.0\">• دوال النصوص: ⁦upper()⁩ و ⁦lower()⁩ و ⁦strip()⁩ و ⁦replace(a, b)⁩ و ⁦split()⁩ و ⁦find(x)⁩.</div><div class=\"sent\" data-t=\"24.5\">• ⁦len(s)⁩ يعطي عدد الحروف، و + لدمج النصوص، و * للتكرار: ⁦\"ha\" * 3 = \"hahaha\"⁩.</div><div class=\"sent\" data-t=\"35.0\">• الوحدات الجاهزة تُستورد بـ import: import math ثم ⁦math.sqrt(16)⁩، و import random ثم ⁦random.randint(1, 6)⁩.</div><div class=\"sent\" data-t=\"45.0\">• النصوص غير قابلة للتعديل (immutable)؛ الدوال تعيد نصًا جديدًا ولا تغيّر الأصلي.</div></div>"});
 
   /* ---------- quiz ---------- */
   var N=10;
@@ -419,21 +399,21 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
   function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(quiz(1,"ما ناتج ⁦len(\"Oman\")⁩؟",["1", "4", "3"],1,["الإجابة الصحيحة: 4."],8,
+  S.push(quiz(1,"ما ناتج ⁦len(\"Oman\")⁩؟",["5", "4", "3", "1"],1,["لأن len تعدّ حروف النص، وكلمة Oman فيها أربعة حروف هي O و m و a و n."],8,
     qc("السؤال الأول: ما ناتج ⁦len(\"Oman\")⁩؟","الجواب الصحيح هو: 4.")));
 
-  S.push(quiz(2,"ما ناتج ⁦\"oman\".upper()⁩؟",["\"oman\"", "خطأ", "\"OMAN\""],2,["الإجابة الصحيحة: \"OMAN\"."],8,
-    qc("السؤال الثاني: ما ناتج ⁦\"oman\".upper()⁩؟","الجواب الصحيح هو: \"OMAN\".")));
+  S.push(quiz(2,"كيف تستورد وحدة الرياضيات؟",["using math", "include math", "get math", "import math"],3,["لأن import هي كلمة بايثون المخصصة لاستيراد الوحدات الجاهزة، ويأتي بعدها اسم الوحدة."],8,
+    qc("السؤال الثاني: كيف تستورد وحدة الرياضيات؟","الجواب الصحيح هو: import math.")));
 
-  S.push(quiz(3,"ما ناتج ⁦\"ha\" * 3⁩؟",["\"hahaha\"", "\"ha ha ha\"", "خطأ"],0,["الإجابة الصحيحة: \"hahaha\"."],8,
-    qc("السؤال الثالث: ما ناتج ⁦\"ha\" * 3⁩؟","الجواب الصحيح هو: \"hahaha\".")));
+  S.push(quiz(3,"ما ناتج ⁦\"Sohar\"[-1]⁩؟",["خطأ", "\"r\"", "\"a\"", "\"S\""],1,["لأن الفهرس -1 يشير إلى آخر حرف في النص، وآخر حرف في Sohar هو r."],8,
+    qc("السؤال الثالث: ما ناتج ⁦\"Sohar\"[-1]⁩؟","الجواب الصحيح هو: \"r\".")));
 
-  S.push(quiz(4,"ما ناتج ⁦\"  Salalah  \".strip()⁩؟",["\"  Salalah\"", "\"Salalah\"", "\"\""],1,["الإجابة الصحيحة: \"Salalah\"."],8,
-    qc("السؤال الرابع: ما ناتج ⁦\"  Salalah  \".strip()⁩؟","الجواب الصحيح هو: \"Salalah\".")));
+  S.push(quiz(4,"ما ناتج ⁦\"Nizwa Fort\"[0:5]⁩؟",["\"Nizwa \"", "\"Nizw\"", "\"Fort\"", "\"Nizwa\""],3,["لأن التقطيع يأخذ الحروف من الفهرس 0 إلى 4 ويتوقف قبل 5، وهو فهرس المسافة."],8,
+    qc("السؤال الرابع: ما ناتج ⁦\"Nizwa Fort\"[0:5]⁩؟","الجواب الصحيح هو: \"Nizwa\".")));
 
   /* ---------- credits ---------- */
   S.push({title:'اختر مستواك', n:'★', kind:'end', dur:14,
-    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية."]],
+    caps:[[0,"انتهى الشرح والأسئلة! اختر مستوى أنشطة التمايز الذي يناسبك: سهل أو متوسط أو صعب."],[7,"النص (String) سلسلة حروف بين علامتي تنصيص، ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف."]],
     html:head('★','اختر مستوى الأنشطة')+'<div class="body">'+
       '<div class="sent" data-t="0">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div>'+
       '<div class="lvls" data-t="0">'+
@@ -441,7 +421,7 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         '<a class="lvl" href="index.html#/run/lesson/g9-ict-1-u2-5/medium"><span class="st">★★</span><span>متوسط</span></a>'+
         '<a class="lvl" href="index.html#/run/lesson/g9-ict-1-u2-5/hard"><span class="st">★★★</span><span>صعب</span></a>'+
       '</div>'+
-      "<div class=\"callout rule\" data-t=\"7\">استيراد مكتبة random يتيح بناء ألعاب واختبارات بأسئلة عشوائية.</div>"+
+      "<div class=\"callout rule\" data-t=\"7\">النص (String) سلسلة حروف بين علامتي تنصيص، ويمكن فهرسته: ⁦s[0]⁩ أول حرف و ⁦s[-1]⁩ آخر حرف.</div>"+
       '<button class="btn" type="button" data-replay data-t="9">أعد الشرح من البداية</button></div>'});
 
   /* ---------- engine ---------- */
