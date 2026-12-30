@@ -15,6 +15,7 @@
       if (/[٠-٩٫٬ء-يπΔλθ′″\u0332\u0304\u200c!°]/.test(s[j] || "")) j++;
       else if ((s[j] === "√" || s[j] === "∛") && !(den && j > i)) j++;
       else if (s[j] === "(" && (j === i || !den || /[ء-ي′}√]/.test(p))) j = close(s, j, "(", ")") + 1;
+      else if (s[j] === "∣" && (j === i || !den) && s.indexOf("∣", j + 1) > 0) j = s.indexOf("∣", j + 1) + 1;
       else if (s[j] === "⟮") j = s.indexOf("⟯", j) + 1;
       if (!j) return -1;
       if (j > i) j = marks(s, j);
@@ -43,7 +44,7 @@
       if (c === "√" || c === "∛") {
         j = s[i + 1] === "(" ? close(s, i + 1, "(", ")") : -1;
         if (j > 0) { x = s.slice(i + 2, j); j++; } else { j = i + 1; while (j < s.length && /[٠-٩٫ء-يπ]/.test(s[j])) j++; x = s.slice(i + 1, j); }
-        o += (c === "∛" ? '<sup class="mi">٣</sup>' : "") + '<span class="mm">√</span><span class="mr">' + fmt(x) + "</span>"; i = j; continue;
+        o += (c === "∛" ? '<sup class="mi">٣</sup>' : "") + '<span class="mw"><span class="mm">√</span><span class="mr">' + fmt(x) + "</span></span>"; i = j; continue;
       }
       if (c === "⟮" && (j = s.indexOf("⟯", i)) > 0) { x = s.slice(i + 1, j).split("¦"); o += '<span class="mb">(</span><span class="mf mc"><span>' + fmt(x[0]) + "</span><span>" + fmt(x[1] || "") + '</span></span><span class="mb">)</span>'; i = j + 1; continue; }
       if (c === "∫" || c === "Σ") { o += '<span class="mm' + (c === "∫" ? " mn" : "") + '">' + c + "</span>"; i++; continue; }
@@ -53,16 +54,18 @@
       if (/[\/:]/.test(c)) { o += "\u200f" + c + "\u200f"; i++; continue; }
       o += esc(c); i++;
     }
-    return o;
+    return o.replace(/(جـ|[ء-ي])\u0332/g, '<span class="mu">$1</span>');
   }
-  var CSS = ".ma{unicode-bidi:isolate;direction:rtl;display:inline}.ma sup,.ma sub{font-size:.68em;line-height:0;display:inline-block;margin:0 .1em}.mm{display:inline-block;transform:scaleX(-1)}.mn{font-size:1.35em;vertical-align:-.12em}.mr{display:inline-block;line-height:1.2;border-top:.08em solid;padding:0 .15em}.mi{margin-left:-.35em!important}.mf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.4;margin:0 .15em;white-space:nowrap}.mf>span{display:block;padding:0 .15em}.mb{font-size:1.7em;font-weight:400;vertical-align:-.12em}.mc{margin:0}.mf:not(.mc)>span+span{border-top:.08em solid}.mx{display:inline-grid;vertical-align:middle;gap:0 .7em;text-align:center;border-inline:.1em solid;border-radius:.45em;padding:.1em .45em;margin:0 .2em;line-height:1.5}";
+  var CSS = ".ma{unicode-bidi:isolate;direction:rtl;display:inline}.ma sup,.ma sub{font-size:.68em;line-height:0;display:inline;unicode-bidi:isolate;margin:0 .1em}.mw,.ms{white-space:nowrap}.mu{text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.28em}.mm{display:inline-block;transform:scaleX(-1)}.mn{font-size:1.35em;vertical-align:-.12em}.mr{display:inline-block;line-height:1.2;border-top:.08em solid;padding:0 .15em}.mi{margin-left:-.35em!important}.mf{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.4;margin:0 .15em;white-space:nowrap}.mf>span{display:block;padding:0 .15em}.mb{font-size:1.7em;font-weight:400;vertical-align:-.12em}.mc{margin:0}.mf:not(.mc)>span+span{border-top:.08em solid}.mx{display:inline-grid;vertical-align:middle;gap:0 .7em;text-align:center;border-inline:.1em solid;border-radius:.45em;padding:.1em .45em;margin:0 .2em;line-height:1.5}";
   var RUN = /\u2067([^\u2067\u2069]*)(\u2069|$)/g;
-  function html(t) { return t.split(/(\u2067[^\u2067\u2069]*(?:\u2069|$))/).map(function (p) { return p[0] === A ? '<span class="ma" dir="rtl">' + fmt(p.replace(/[\u2067\u2069]/g, "")) + "</span>" : esc(p); }).join(""); }
+  // A short formula stays on one line
+  function run(x) { return '<span class="ma' + (x.replace(/[\^_{}\u0332\u200c]/g, "").length <= 24 ? " ms" : "") + '" dir="rtl">' + fmt(x) + "</span>"; }
+  function html(t) { return t.split(/(\u2067[^\u2067\u2069]*(?:\u2069|$))/).map(function (p) { return p[0] === A ? run(p.replace(/[\u2067\u2069]/g, "")) : esc(p); }).join(""); }
   var UP = { "٠": "⁰", "١": "¹", "٢": "²", "٣": "³", "٤": "⁴", "٥": "⁵", "٦": "⁶", "٧": "⁷", "٨": "⁸", "٩": "⁹", "−": "⁻", "+": "⁺" }, DN = { "٠": "₀", "١": "₁", "٢": "₂", "٣": "₃", "٤": "₄", "٥": "₅", "٦": "₆", "٧": "₇", "٨": "₈", "٩": "₉" };
   // Plain text (drawings, titles, copied text)
   function plain(t) {
     return String(t).replace(/([\^_])\{([^{}]*)\}/g, function (m, k, x) { var M = k === "^" ? UP : DN, r = "", i; for (i = 0; i < x.length; i++) { if (!M[x[i]]) return k === "^" ? "^" + (x.length > 1 ? "(" + x + ")" : x) : " " + x; r += M[x[i]]; } return r; })
-      .replace(/⟮(.*?)¦(.*?)⟯/g, "($1 فوق $2)").replace(/\u200c/g, " ").replace(/[\u2067\u2069]/g, "");
+      .replace(/⟮(.*?)¦(.*?)⟯/g, "($1 فوق $2)").replace(/\u200c/g, " ").replace(/[\u2067\u2069\u0332]/g, "");
   }
   // Words for the device voice
   function say(t) {
