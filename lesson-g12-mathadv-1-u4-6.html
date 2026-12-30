@@ -352,12 +352,12 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     caps:[[0.0, "لنتذكّر أهم ما تعلّمناه."], [4.5, "عند النقطة الحرجة ⁧د′(س) = ٠⁩، والمماس أفقي."], [11.0, "⁧د″(س) < ٠⁩: عظمى محلية. و ⁧د″(س) > ٠⁩: صغرى محلية."], [19.0, "إذا كانت ⁧د″(س) = ٠⁩ نفحص إشارة المشتقة الأولى قبل النقطة وبعدها."], [27.5, "في المسائل: كوّن دالة بمتغير واحد، ثم اشتق وساوِ بالصفر، ثم تحقق من النوع."], [37.0, "الآن أجب عن الأسئلة الأربعة التالية!"]],
     html:head("١١","خلاصة الدرس")+"<div class=\"body\"><div class=\"callout rule\" data-t=\"0\">أهم ما تعلّمناه</div><div class=\"sent\" data-t=\"4.5\">• عند النقطة الحرجة ⁧د′(س) = ٠⁩، والمماس أفقي.</div><div class=\"sent\" data-t=\"11.0\">• ⁧د″(س) &lt; ٠⁩: عظمى محلية. و ⁧د″(س) &gt; ٠⁩: صغرى محلية.</div><div class=\"sent\" data-t=\"19.0\">• إذا كانت ⁧د″(س) = ٠⁩ نفحص إشارة المشتقة الأولى قبل النقطة وبعدها.</div><div class=\"sent\" data-t=\"27.5\">• في المسائل: كوّن دالة بمتغير واحد، ثم اشتق وساوِ بالصفر، ثم تحقق من النوع.</div></div>"});
 
-  /* ---------- ⁧ف‌ع‌ت‌ع⁩ ---------- */
-  ⁧ع‌أ‌نق⁩ ⁧ن⁩=10;
-  function ⁧ف‌ع‌ت‌ع⁩(⁧ك⁩,qhtml,choices,⁧جـ‌ت⁩,lines,⁧نق‌هـ‌أ‌د⁩,⁧جـ‌أ‌ب‌ف⁩){
-    ⁧ع‌أ‌نق⁩ ⁧ف‌ت⁩=k-1;
-    return {title:'سؤال '+⁧أ‌نق(ك)⁩, ⁧ن⁩:'؟', ⁧ك‌ت‌ن‌د⁩:'⁧ف‌ع‌ت‌ع⁩', ⁧د‌ع‌نق⁩:⁧نق‌هـ‌أ‌د⁩+⁧ن⁩+9, ⁧نق‌هـ‌أ‌د⁩:⁧نق‌هـ‌أ‌د⁩, ⁧ن⁩:⁧ن⁩, ⁧ف⁩:⁧ف‌ت⁩, correct:⁧جـ‌ت⁩, ⁧جـ‌أ‌ب‌ف⁩:⁧جـ‌أ‌ب‌ف⁩,
-      ⁧ع‌ن‌مل⁩:'<div class="sh"><span class="n">؟</span><h2>سؤال '+⁧أ‌نق(ك)⁩+' من ٤</h2></div>'+
+  /* ---------- quiz ---------- */
+  var N=10;
+  function quiz(k,qhtml,choices,ci,lines,read,caps){
+    var qi=k-1;
+    return {title:'سؤال '+ar(k), n:'؟', kind:'quiz', dur:read+N+9, read:read, N:N, q:qi, correct:ci, caps:caps,
+      html:'<div class="sh"><span class="n">؟</span><h2>سؤال '+ar(k)+' من ٤</h2></div>'+
       '<div class="body">'+
         '<div class="qeq qt">'+qhtml+'</div>'+
         '<div class="qrow">'+curGrid+
@@ -383,23 +383,23 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
         st.timer.classList.toggle('hot',t>=sc.read&&rem>0&&rem<=3);
         if(t>=sc.read&&shown!==st.last&&shown<=3&&st.last!==undefined&&api.playing){ api.beep(shown===0?880:600, shown===0?0.35:0.12); }
         st.last=shown;
-        var over=t>=sc.read+sc.N, ⁧أ⁩=answers[sc.q];
-        ⁧د‌o‌نق⁩(⁧ع‌أ‌نق⁩ ⁧ت⁩=0;⁧ت⁩&lt;st.chs.length;⁧ت⁩++){
-          ⁧ع‌أ‌نق⁩ ⁧ب⁩=st.chs[⁧ت⁩];
+        var over=t>=sc.read+sc.N, a=answers[sc.q];
+        for(var i=0;i<st.chs.length;i++){
+          var b=st.chs[i];
           b.disabled=over;
-          b.className='⁧جـ‌ع⁩'+(⁧أ⁩===⁧ت⁩&amp;&amp;!⁧o‌ع‌هـ‌نق⁩?' ⁧ف‌هـ‌ل⁩':'')+(⁧o‌ع‌هـ‌نق⁩&amp;&amp;i===sc.correct?' right':'')+(⁧o‌ع‌هـ‌نق⁩&amp;&amp;a===⁧ت⁩&amp;&amp;i!==sc.correct?' wrong':'');
+          b.className='ch'+(a===i&&!over?' sel':'')+(over&&i===sc.correct?' right':'')+(over&&a===i&&i!==sc.correct?' wrong':'');
         }
-        ⁧ع‌أ‌نق⁩ ⁧م‌ف‌هـ⁩=⁧أ⁩===undefined?'لم تختر إجابة هذه المرة':(⁧أ⁩===sc.correct?'إجابتك صحيحة، أحسنت!':'إجابتك غير صحيحة، راجع الحل');
-        ⁧ع‌أ‌نق⁩ ⁧جـ‌ل‌ف⁩=⁧أ⁩===undefined?'⁧ن‌o‌ن‌هـ⁩':(⁧أ⁩===sc.correct?'⁧o‌ك⁩':'⁧ب‌أ‌د⁩');
-        ⁧ت‌د⁩(st.fb.textContent!==⁧م‌ف‌هـ⁩){ st.fb.textContent=msg; }
-        st.fb.className='⁧د‌ب⁩ '+cls;
-        ⁧ت‌د⁩(⁧o‌ع‌هـ‌نق⁩&amp;&amp;!st.done){ st.done=true; ⁧ت‌د⁩(api.playing){ api.beep(⁧أ⁩===sc.correct?880:300,0.25); } }
+        var msg=a===undefined?'لم تختر إجابة هذه المرة':(a===sc.correct?'إجابتك صحيحة، أحسنت!':'إجابتك غير صحيحة، راجع الحل');
+        var cls=a===undefined?'none':(a===sc.correct?'ok':'bad');
+        if(st.fb.textContent!==msg){ st.fb.textContent=msg; }
+        st.fb.className='fb '+cls;
+        if(over&&!st.done){ st.done=true; if(api.playing){ api.beep(a===sc.correct?880:300,0.25); } }
       }};
   }
-  function ⁧ف‌جـ⁩(⁧ن⁩,⁧أ⁩){ return [[0,⁧ن⁩],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+⁧أ⁩]]; }
+  function qc(t,a){ return [[0,t],[8,'اختر إجابتك. لديك عشر ثوانٍ!'],[18,'انتهى الوقت! '+a]]; }
   curGrid='';
 
-  S.push(⁧ف‌ع‌ت‌ع⁩(1,"عند النقطة الحرجة تكون:",["⁧د″(س) = ١⁩", "⁧د′(س) = ٠⁩", "⁧د(س) = ٠⁩"],1,[],8,
+  S.push(quiz(1,"عند النقطة الحرجة تكون:",["⁧د″(س) = ١⁩", "⁧د′(س) = ٠⁩", "⁧د(س) = ٠⁩"],1,[],8,
     qc("السؤال الأول: عند النقطة الحرجة تكون:","الجواب الصحيح: ⁧د′(س) = ٠⁩.")));
   S.push(quiz(2,"النقطة الحرجة لمنحنى ⁧ص = س^{٢} − ٤س + ٧⁩:",["⁧(٢، ٣)⁩", "⁧(٤، ٧)⁩", "⁧(−٢، ١٩)⁩"],0,[],8,
     qc("السؤال الثاني: النقطة الحرجة لمنحنى ⁧ص = س^{٢} − ٤س + ٧⁩:","الجواب الصحيح: ⁧(٢، ٣)⁩.")));
@@ -409,9 +409,9 @@ sup{font-size:.62em; line-height:0; vertical-align:super; margin-inline-start:.0
     qc("السؤال الرابع: المشتقة الثانية للدالة ⁧ص = س^{٣}⁩:","الجواب الصحيح: ⁧٦س⁩.")));
 
   /* ---------- credits ---------- */
-  S.push({title:'اختر مستواك', ⁧ن⁩:'★', ⁧ك‌ت‌ن‌د⁩:'⁧هـ‌ن‌د⁩', ⁧د‌ع‌نق⁩:12,
-    ⁧جـ‌أ‌ب‌ف⁩:[[0, "انتهى الشرح! اختر مستوى الأنشطة الذي يناسبك: سهل أو متوسط أو صعب."]],
-    ⁧ع‌ن‌مل⁩:⁧ع‌هـ‌أ‌د⁩('★','اختر مستوى الأنشطة')+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div><div class=\"lvls\" data-t=\"0\"><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/easy\"><span class=\"st\">★</span><span>سهل</span></a><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/medium\"><span class=\"st\">★★</span><span>متوسط</span></a><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/hard\"><span class=\"st\">★★★</span><span>صعب</span></a></div><button class=\"btn\" type=\"button\" data-replay data-t=\"7\">أعد الشرح من البداية</button></div>"});
+  S.push({title:'اختر مستواك', n:'★', kind:'end', dur:12,
+    caps:[[0, "انتهى الشرح! اختر مستوى الأنشطة الذي يناسبك: سهل أو متوسط أو صعب."]],
+    html:head('★','اختر مستوى الأنشطة')+"<div class=\"body\"><div class=\"sent\" data-t=\"0\">لكل مستوى أسئلة ووقت مختلف لكل سؤال</div><div class=\"lvls\" data-t=\"0\"><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/easy\"><span class=\"st\">★</span><span>سهل</span></a><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/medium\"><span class=\"st\">★★</span><span>متوسط</span></a><a class=\"lvl\" href=\"index.html#/run/lesson/g12-mathadv-1-u4-6/hard\"><span class=\"st\">★★★</span><span>صعب</span></a></div><button class=\"btn\" type=\"button\" data-replay data-t=\"7\">أعد الشرح من البداية</button></div>"});
 
   /* ---------- engine ---------- */
   var $=function(s){ return document.querySelector(s); };
