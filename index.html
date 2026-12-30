@@ -506,7 +506,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=7"></script>
+<script src="auth.js?v=8"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -618,10 +618,10 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <!-- data:end -->
 <script src="summary-videos.js?v=5" onerror="window.SUMVID={}"></script>
 <script src="math-ar.js?v=1"></script>
-<script src="exams.js?v=14" onerror="window.EXAMS=null"></script>
+<script src="exams.js?v=15" onerror="window.EXAMS=null"></script>
 <script src="lab-list.js?v=1"></script>
 <script src="lab.js?v=5" onerror="window.LAB=null"></script>
-<script src="ui.js?v=17" onerror="window.UI=null"></script>
+<script src="ui.js?v=18" onerror="window.UI=null"></script>
 <script src="plus.js?v=5" onerror="window.PLUS=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
@@ -1056,6 +1056,16 @@ function startTimer(seconds, onEnd){
   }, 100);
 }
 
+/* اختبار ما اكتملش: إجابات الطالب تتحفظ على جهازه بس (mp_run_v1)، وتتمسح لما يخلص أو بعد ٧ أيام.
+   المفتاح = نوع الاختبار ورقمه، و sig = بصمة الأسئلة: لو الأسئلة اتغيّرت بعد تحديث المنصة، المحفوظ يتجاهل */
+const RUN = {
+  K: "mp_run_v1",
+  all(){ let o = {}; try { o = JSON.parse(localStorage.getItem(this.K) || "{}") || {}; } catch (e) {} const old = Date.now() - 7 * 864e5; Object.keys(o).forEach(k => { if (!o[k] || !(o[k].at > old)) delete o[k]; }); return o; },
+  get(id){ return this.all()[id] || null; },
+  put(id, v){ const o = this.all(); delete o[id]; if (v) o[id] = Object.assign(v, { at: Date.now() }); const ks = Object.keys(o).sort((a, b) => o[b].at - o[a].at); ks.slice(8).forEach(k => delete o[k]);
+    try { if (Object.keys(o).length) localStorage.setItem(this.K, JSON.stringify(o)); else localStorage.removeItem(this.K); } catch (e) {} },
+  sig(L){ let h = 5381; const s = JSON.stringify(L.map(q => [q.q, q.type, q.options, q.reasons, q.answer, q.reason])); for (let i = 0; i < s.length; i++) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return L.length + "." + h.toString(36); }
+};
 function runSession(cfg){
   /* أسئلة أخفاها المشرف (عليها بلاغ لحد ما تتصلّح): نشيلها ونحتفظ برقمها الأصلي للبلاغات والإحصاءات */
   const LVK = cfg.kind === "test" ? "test" : (cfg.levelId || cfg.kind || "");
@@ -1064,11 +1074,15 @@ function runSession(cfg){
   const qs = OI.length ? OI.map(k => cfg.questions[k]) : cfg.questions;
   if (!OI.length) cfg.questions.forEach((_, k) => OI.push(k));
   let i = 0, score = 0, fixed = 0, res = [];
+  /* المراجعة وتحديد المستوى والتحدّي أسئلتها بتتغيّر كل مرة، فما بتتحفظش */
+  const RID = !cfg.review && /^(lesson|unit|test)$/.test(cfg.kind || "") && cfg.targetId ? cfg.kind + ":" + cfg.targetId + ":" + (cfg.levelId || "") : "", RSIG = RID ? RUN.sig(cfg.questions) : "";
+  const keep = () => { if (RID) RUN.put(RID, { sig: RSIG, r: res.map((v, k) => [OI[k], v ? 1 : 0]) }); };
   view.innerHTML = barHtml(cfg.title) + `<div class="page">${cfg.sub ? `<p class="lead">${esc(cfg.sub)}</p>` : ""}${cfg.printId ? `<div class="pills" style="margin-bottom:14px"><a class="pill" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}">ورقة عمل للطباعة أو PDF</a><a class="pill" href="#/print/${esc(cfg.printId)}/${esc(cfg.printLv || "all")}/key">الحل فقط</a></div>` : ""}<div class="qbar" id="qbar"></div><div id="qbox"></div></div>`;
   window.scrollTo(0, 0);
   const prog = () => { $("#qbar").innerHTML = qs.map((_, k) => `<i class="${res[k] === true ? "done rok" : res[k] === false ? "done rbad" : k < i ? "done" : k === i ? "cur" : ""}"></i>`).join(""); };
 
   function result(){
+    if (RID) RUN.put(RID, null);
     const pct = score / qs.length;
     { const w = res.map((v, k) => v === false ? OI[k] : -1).filter(k => k >= 0).join(","); track("quiz_done", { lesson: cfg.targetId, level: cfg.levelId, kind: cfg.kind, score, total: qs.length, msg: w ? ("w:" + w).slice(0, 120) : "" }); }
     const msg = pct === 1 ? "ممتاز، كل إجاباتك صحيحة!" : pct >= 0.6 ? "جيد، راجع الأسئلة التي أخطأت فيها." : "راجع الدرس وحاول مرة أخرى.";
@@ -1111,7 +1125,7 @@ function runSession(cfg){
 
     function finish(ok, msg){
       if (done) return;
-      done = true; stopTimer(); if (window.PLUS) PLUS.hush(); res[i] = !!ok; prog();
+      done = true; stopTimer(); if (window.PLUS) PLUS.hush(); res[i] = !!ok; keep(); prog();
       if (ok) { score++; SFX.ok(); vib(25); if (PG.fix(q)) fixed++; } else { SFX.bad(); vib([40, 50, 40]); }
       if (ok) {}
       else if (!cfg.noTrack) { try { PG.miss({ q, title: q._lt || cfg.sub || cfg.title, subject: cfg.subject, lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "" }); } catch (e) {} }
@@ -1221,6 +1235,18 @@ function runSession(cfg){
     }
     if (window.PLUS) PLUS.listen(body, q, cfg.grade || (byId(cfg.targetId) || {}).grade);
     if (secs) startTimer(secs, () => onTimeout());
+  }
+  const sv0 = RID ? RUN.get(RID) : null;
+  if (sv0 && sv0.sig === RSIG && Array.isArray(sv0.r)) {
+    const M = new Map(sv0.r); let n = 0; while (n < qs.length && M.has(OI[n])) n++;
+    if (n) {
+      stopTimer(); const all = n >= qs.length;
+      $("#qbox").innerHTML = `<div class="qcard" id="resume"><div class="qt">${all ? "أجبت عن كل الأسئلة، ولم تظهر نتيجتك بعد." : `إجاباتك محفوظة: أجبت عن ${ar(n)} من ${ar(qs.length)}.`}</div>
+        <button class="cta" id="rsGo" style="margin-top:14px">${all ? "عرض النتيجة" : "متابعة من السؤال " + ar(n + 1)}</button><div style="text-align:center"><button class="btn2" id="rsNew">البدء من جديد</button></div></div>`;
+      $("#rsGo").onclick = () => { for (let k = 0; k < n; k++) { res[k] = !!M.get(OI[k]); if (res[k]) score++; } i = n; show(); };
+      $("#rsNew").onclick = () => { RUN.put(RID, null); show(); };
+      return;
+    }
   }
   show();
 }
@@ -1518,7 +1544,7 @@ function settingsView(){
   };
   if ($("#setinstall")) $("#setinstall").onclick = installApp;
   $("#setreset").onclick = () => { if (confirm("سيُحذف تقدّمك من هذا الجهاز (النقاط والشارات والمذكرات وأسئلة المراجعة). هل أنت متأكد؟")) {
-    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); localStorage.removeItem("mp_plan"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
+    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); localStorage.removeItem("mp_plan"); localStorage.removeItem("mp_run_v1"); localStorage.removeItem("mp_exrun_v1"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
 }
 
 /* ---------- تثبيت المنصة على الشاشة الرئيسية ---------- */
@@ -1618,12 +1644,13 @@ function privacy(){
     <p>عند فتح المنصة يقرأ المتصفح إعدادات الموقع العامة (مثل وضع الصيانة والإعلانات) من خدمة Firebase التابعة لـ Google. هذه قراءة فقط ولا نرسل فيها أي بيانات عنك، لكن خوادم Google ترى عنوان الاتصال كأي موقع تفتحه.</p>
     <h2>الحساب بجوجل (اختياري)</h2>
     <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ صورتك، ولا نحفظ اسمك إلا مع بلاغ أو اقتراح ترسله. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يقدر يدخل، لكن لا نحفظ له أي شيء على النت (لا تقدّم ولا ربط جهاز) قبل أن يوافق وليّ أمره من حسابه بكود الربط، ويؤكّد الطالب من حسابه أن هذا وليّ أمره. تستطيع في أي وقت تسجيل الخروج، أو مسح حسابك وكل بياناتك من النت من «حسابي ← امسح بياناتي»، وهذا يمسح نسخة تقدّمك وربط الجهاز وربط وليّ الأمر والحساب نفسه من Firebase.</p>
+    <p>إذا أوقفت الإدارة حسابًا ثم مسح صاحبه بياناته، تُمسح بياناته كلها ويبقى رقم الحساب مع علامة الإيقاف فقط، حتى تفكّه الإدارة.</p>
     <h2>متابعة وليّ الأمر (اختياري)</h2>
     <p>إذا ربط الطالب حسابه بوليّ أمره بكود الربط ووافق على طلبه، يرى وليّ الأمر ملخص التقدّم فقط: الدروس والنتائج والمواد التي تحتاج مراجعة، من غير المذكرات ولا الاسم. ويعمل كود الربط ٧ أيام ثم يتغيّر. ونحفظ مع الطلب جزءًا من بريد وليّ الأمر (باقي حروفه مخفية) حتى يعرف الطالب صاحب الطلب. ويستطيع الطالب إلغاء المتابعة في أي وقت.</p>
     <h2>ربط الحساب بجهاز واحد</h2>
     <p>علشان الحساب ما يتشاركش، بنربط كل حساب بجهاز واحد: نحفظ مع الحساب بصمة لرقم عشوائي خاص بالجهاز (مش رقم الموبايل ولا أي بيانات منه) ونوعه بشكل عام (مثلًا «أندرويد · كروم»). تقدر تنقل حسابك لجهاز جديد مرة كل ٣٠ يوم.</p>
     <h2>ما الذي يُحفظ على جهازك؟</h2>
-    <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإعدادات المظهر والصوت. من غير حساب، تبقى هذه البيانات على جهازك ولا تُرسل إلينا. وإذا دخلت بحساب جوجل فنحفظ نسخة من تقدّمك ومذكراتك وصفّك على النت كما شرحنا في «الحساب بجوجل»، من غير اسمك. وتستطيع حذف ما على الجهاز من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
+    <p>يحفظ المتصفح في جهازك (التخزين المحلي) اسمك وصفّك إن كتبتهما، واختيارك «طالب» أو «معلّم» والمواد والصفوف التي تدرّسها، ونقاطك وشاراتك ومذكراتك، وأسئلة المراجعة، وموضع توقّفك في الدروس، وإجابات الاختبار الذي لم تُكمله (تُحذف عند إنهائه أو بعد ٧ أيام)، وإعدادات المظهر والصوت. من غير حساب، تبقى هذه البيانات على جهازك ولا تُرسل إلينا. وإذا دخلت بحساب جوجل فنحفظ نسخة من تقدّمك ومذكراتك وصفّك على النت كما شرحنا في «الحساب بجوجل»، من غير اسمك. وتستطيع حذف ما على الجهاز من «الإعدادات ← مسح تقدّمي» أو بمسح بيانات الموقع من المتصفح.</p>
     <p>«اسمع السؤال» يقرأ بصوت جهازك نفسه، والاسم على الشهادة يُكتب على جهازك فقط. ورابط «تحدَّ صديقك» يحمل رقم نتيجتك والمادة فقط، من غير اسم ولا حساب.</p>
     <h2>حسابات المدارس</h2>
     <p>يرى مدير المدرسة أسماء حسابات مدرسته وآخر مرة دخل فيها كل حساب، ولا يرى ما يفعله المعلّم في المنصة. ونحفظ شعار المدرسة إن رفعه المدير، ويراه أعضاء مدرسته فقط.</p>
