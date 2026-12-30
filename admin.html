@@ -103,6 +103,21 @@
   .sw::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:all .15s}
   .sw.on{background:var(--ok)}
   .sw.on::after{right:auto;left:3px}
+  .sw:disabled{opacity:.5}
+  .rt{display:inline-flex;align-items:center;gap:6px;padding:2px 11px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c);background:#fff;white-space:nowrap}.rt i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+  .pv{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:900;font-size:1.15rem;flex:none;line-height:1}
+  .gr{flex:1;min-width:0;overflow-wrap:anywhere}.who small,.rp small{display:block;color:var(--muted);font-size:.82rem;line-height:1.6}
+  .who{max-width:640px}.who h2{font-size:1.05rem;margin:20px 4px 8px}.who .cd{padding:14px 16px}
+  .ln,.rh{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;border:0;border-bottom:1px solid #eef2fd;background:none;text-align:right;font:inherit;color:inherit;min-height:56px}
+  .ln:last-of-type{border-bottom:0}.ln em,.rh em{font-style:normal;color:var(--muted);font-size:1.3rem;line-height:1}.ln[aria-checked="true"]{background:var(--bg);border-radius:14px;padding-inline:10px}
+  .dot{width:14px;height:14px;border-radius:50%;flex:none}.ck{color:var(--ok);font-weight:900;width:20px}.wf{width:100%;margin-top:12px}summary.wf{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+  .tp{display:flex;gap:12px;align-items:center;margin-bottom:14px}.tp h1{margin:0;font-size:1.5rem;line-height:1.4;overflow-wrap:anywhere}.tp p{margin:0;color:var(--muted);font-size:.9rem}
+  .bk{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px var(--line2);font-size:1.6rem;line-height:1}
+  .cls{display:flex;gap:12px;flex-wrap:wrap}.cls button{width:36px;height:36px;border:0;border-radius:50%}.cls [aria-checked="true"]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
+  .rps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:start}.rp .rh{border:0;padding:0}.rp p,.who .q{margin:8px 0 4px;font-weight:700;overflow-wrap:anywhere}
+  .qs{margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--bg);font-size:.88rem;overflow-wrap:anywhere}.ty{padding:2px 12px;border-radius:99px;font-size:.8rem;font-weight:700;background:#fff0e5;color:#a83a08}.ty.suggest{background:#e0f5f1;color:#0b5f57}
+  .ct{text-align:center}.ct .pv{width:76px;height:76px;font-size:2.1rem;margin:0 auto 6px}.nm{font-size:1.3rem}.st3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.st3 .cd{text-align:center;padding:10px 4px}.st3 b{font-size:1.25rem}.who .ct+.cd{margin-top:12px}
+  .kv b{text-align:left;overflow-wrap:anywhere}.wp{display:grid;grid-template-columns:76px 1fr 1fr;gap:8px}.wp .btn{padding-inline:8px;white-space:nowrap}a.btn{color:inherit;text-decoration:none}.wg{flex:1;color:#0d6b3d;box-shadow:inset 0 0 0 2px #138a50}.wo{flex:1;color:#8a4f00;box-shadow:inset 0 0 0 2px #b26a00}
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .row .fi{flex:1;min-width:160px}
   .ad{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #eef2fd}
@@ -144,7 +159,25 @@ const esc = t => String(t == null ? "" : t).replace(/[&<>"']/g, c => ({"&":"&amp
 const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 const CN = {EG:"مصر",SA:"السعودية",OM:"سلطنة عُمان",AE:"الإمارات",KW:"الكويت",QA:"قطر",BH:"البحرين",IQ:"العراق",JO:"الأردن",LB:"لبنان",SY:"سوريا",PS:"فلسطين",YE:"اليمن",SD:"السودان",LY:"ليبيا",TN:"تونس",DZ:"الجزائر",MA:"المغرب",XX:"دولة أخرى","?":"غير معروف"};
 const LV = {easy:"سهل",medium:"متوسط",hard:"صعب"};
-const ROLES = {owner:"مالك",editor:"محرر محتوى",viewer:"عرض فقط",stats:"إحصاءات فقط",reports:"بلاغات فقط"};
+/* الرتب: المؤسس ثابت بكل الصلاحيات، والتلاتة التانيين صلاحياتهم في مستندات roles والسيرفر بيطبّقها (firestore.rules) */
+const RANKS = { owner: { n: "المؤسس", c: "#d92d3a", d: "كل الصلاحيات، ولا يمكن تقليلها" },
+  gm: { n: "مدير عام", c: "#4a56e2", d: "كل شيء ما عدا المشرفين ورتبهم", p: { rep: true, done: true, data: true, pts: true, ban: true, stats: true, ann: true, set: true } },
+  content: { n: "مدير محتوى", c: "#138a50", d: "الإعلانات وإعدادات الموقع", p: { ann: true, set: true } },
+  rep: { n: "مشرف بلاغات", c: "#b26a00", d: "البلاغات والاقتراحات", p: { rep: true, done: true } } };
+const OLDR = { editor: "محرر محتوى", viewer: "عرض فقط", stats: "إحصاءات فقط", reports: "بلاغات فقط" };
+const PERMS = [["البلاغات", [["rep", "قراءة البلاغات والاقتراحات", "مع رسمة صاحبها واسمه وصفه"], ["done", "تعليم البلاغ «اتحل»", ""]]],
+  ["الطلاب", [["data", "فتح بيانات الطالب", "نقاطه وتقدّمه، وسجل الإدارة"], ["pts", "إضافة نقاط أو خصمها", "ورسالة أو شارة للطالب"], ["ban", "تجميد وحظر", "للحساب أو الجهاز"]]],
+  ["المنصة", [["stats", "الإحصاءات والزيارات", "من غير أسماء"], ["ann", "الإعلانات", "إعلان، ورسالة ترحيب، وإشعار مثبّت"], ["set", "إعدادات الموقع", "الصيانة، وإخفاء المحتوى، والامتحانات"]]]];
+/* صلاحية محتاجة صلاحية تانية معاها */
+const NEEDS = { done: "rep", pts: "data" };
+const RCOL = ["#d92d3a", "#4a56e2", "#138a50", "#b26a00", "#8a3fd1", "#0f8a94"];
+const AVS = ["🦁","🐼","🦊","🐬","🦉","🐢","🦋","🐪","🚀","⭐","🌙","⚽","🎨","📚"];
+const hexc = c => /^#[0-9a-f]{6}$/.test(c || "") ? c : "#4a5878";
+const rankOf = id => { const b = RANKS[id]; if (!b) return { n: OLDR[id] ? "رتبة قديمة: " + OLDR[id] : "من غير رتبة", c: "#7b88a8", d: "", p: {}, old: true }; const x = id !== "owner" && (S.ranks || {})[id] || {}; return { ...b, n: x.n || b.n, c: hexc(x.c || b.c), p: x.p || b.p || {} }; };
+const can = k => S.role === "owner" || !!(((S.ranks || {})[S.role] || {}).p || {})[k];
+const rtag = id => { const R = rankOf(id); return `<span class="rt" style="--c:${R.c}"><i></i>${esc(R.n)}</span>`; };
+const sav = (n, a, u) => { const L = ["#2457d6", "#8a3fd1", "#138a50", "#b2413a", "#0f7a86"], t = AVS.includes(a) ? a : String(n || "").trim().charAt(0) || "؟"; let h = 0; for (const c of String(u || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return `<span class="pv" style="background:${AVS.includes(a) ? "#e6edff" : u ? L[h % L.length] : "#7b88a8"}" aria-hidden="true">${esc(t)}</span>`; };
 const lessonTitle = id => { try { const l = (LESSONS||[]).find(x => x.id === id) || (typeof UNITS!=="undefined"?UNITS.find(x=>x.id===id):null); return l ? l.title : id; } catch(e){ return id; } };
 const cn = c => CN[c] || c || "غير معروف";
 const vname = sid => "زائر " + ar((parseInt(String(sid).slice(0,6),16) % 9000) + 1000);
@@ -155,11 +188,10 @@ const ago = d => { const s = Math.max(0,(Date.now()-d)/1000); return s<60?"ال�
 function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("on"); setTimeout(()=>t.classList.remove("on"),2200); }
 
 const S = { user:null, role:null, events:[], adminLog:[], admins:[], blocked:new Set(), settings:{}, tab:"overview", filter:"all", sel:null, err:"", db:null, auth:null };
-const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["reports","البلاغات والاقتراحات"],["points","النقاط والحسابات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الإدارة والصلاحيات"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
-const canEdit = () => S.role === "owner" || S.role === "editor";
-const canRep = () => canEdit() || S.role === "reports";
-/* أدوار محدودة: «إحصاءات فقط» تشوف الأرقام بس، و«بلاغات فقط» تشوف البلاغات والاقتراحات بس */
-const tabOk = t => S.role === "stats" ? ["overview", "insights"].includes(t) : S.role === "reports" ? t === "reports" : true;
+const TABS = [["overview","نظرة عامة"],["insights","إحصاءات"],["reports","البلاغات والاقتراحات"],["points","النقاط والحسابات"],["students","الطلاب"],["log","سجل النشاط"],["manage","الرتب والمشرفين"],["controls","الأوامر والتحكم"],["notices","الإشعارات"],["schools","المدارس"]];
+/* كل تبويب محتاج صلاحية. السيرفر هو اللي بيمنع فعلًا، وده بس علشان ما يظهرش اللي مش هيشتغل */
+const TABP = { overview: ["stats"], insights: ["stats"], reports: ["rep"], points: ["data"], students: ["stats"], log: ["stats", "data"], controls: ["set", "ann"], notices: ["ann"] };
+const tabOk = t => t === "manage" ? S.role === "owner" : t === "schools" ? can("set") && can("data") : (TABP[t] || []).some(can);
 const myTabs = () => TABS.filter(t => tabOk(t[0]));
 
 /* ---------- Firebase ---------- */
@@ -171,9 +203,8 @@ const ts = () => firebase.firestore.FieldValue.serverTimestamp();
    NOBY بيمسح خانة by القديمة مع كل حفظ */
 const NOBY = () => firebase.firestore.FieldValue.delete();
 async function scrubBy(){
-  if (!["owner","editor"].includes(S.role)) return;
-  try { if (S.settings && "by" in S.settings) { await S.db.doc("settings/site").update({by: NOBY()}); delete S.settings.by; } } catch (e) {}
-  for (const [id, d] of (S.blockInfo || new Map())) { if (d && "by" in d) { try { await S.db.collection("blocked").doc(id).update({by: NOBY()}); delete d.by; } catch (e) {} } }
+  if (can("set")) try { if (S.settings && "by" in S.settings) { await S.db.doc("settings/site").update({by: NOBY()}); delete S.settings.by; } } catch (e) {}
+  if (can("ban")) for (const [id, d] of (S.blockInfo || new Map())) { if (d && "by" in d) { try { await S.db.collection("blocked").doc(id).update({by: NOBY()}); delete d.by; } catch (e) {} } }
 }
 /* الحظر: until فارغ = دائم، وإلا ينتهي تلقائيًا في ذلك الوقت */
 const banUntil = d => d && d.until && d.until.toDate ? d.until.toDate() : null;
@@ -195,26 +226,36 @@ async function boot(){
     try {
       const d = await S.db.doc("admins/"+user.uid).get();
       if (!d.exists) { S.role = null; denied(); return; }
-      S.role = d.data().role || "viewer";
+      S.role = d.data().role || "";
+      await loadRanks();
+      if (!myTabs().length) { S.err = "حسابك مشرف، لكن رتبته لسه ما اتحددتش أو مقفول عنها كل الصلاحيات. اطلب من المؤسس يحدد رتبتك."; denied(); return; }
       await loadAll(); shell(); scrubBy();
       try { if (!sessionStorage.getItem("adm_in")) { sessionStorage.setItem("adm_in","1"); logAdmin("دخول"); } } catch(e){}
     } catch (e) { S.err = "تعذّر قراءة الصلاحيات. تأكد من نشر قواعد الأمان."; denied(); }
   });
 }
+async function loadRanks(){
+  S.ranks = {}; S.rankOff = false;
+  try { (await S.db.collection("roles").get()).docs.forEach(x => { if (RANKS[x.id] && x.id !== "owner") S.ranks[x.id] = x.data() || {}; }); }
+  catch (e) { S.rankOff = true; }   // القواعد الجديدة لسه ما اتنشرتش
+  if (S.role === "owner" && !S.rankOff) for (const id of ["gm", "content", "rep"]) if (!S.ranks[id]) { const o = { n: RANKS[id].n, c: RANKS[id].c, p: RANKS[id].p }; try { await S.db.collection("roles").doc(id).set({ ...o, t: ts() }); S.ranks[id] = o; } catch (e) { S.rankOff = true; } }
+}
 async function loadAll(){
   S.big = false;
   const q = async (c, n) => (await S.db.collection(c).orderBy("t","desc").limit(n).get()).docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; });
   const [ev, lg, st, bl] = await Promise.all([
-    q("events", 1000), q("adminLog", 100),
+    can("stats") ? q("events", 1000) : [], can("data") ? q("adminLog", 100) : [],
     S.db.doc("settings/site").get(), S.db.collection("blocked").get().catch(()=>({docs:[]}))
   ]);
   // البلاغات تُجلب وحدها حتى لا تضيع بين آخر ١٠٠٠ حدث (بلا orderBy لتجنّب الحاجة إلى فهرس مركّب)
-  const rp = await S.db.collection("events").where("type","==","report").limit(300).get().catch(() => ({docs:[]}));
+  const rp = !can("rep") && !can("stats") ? {docs:[]} : await S.db.collection("events").where("type","==","report").limit(300).get().catch(() => ({docs:[]}));
   S.reports = rp.docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d);
   // أنواع نادرة لكل واحد استعلام لوحده (اقتراحات، تقييمات، استطلاع، محاولات دخول اللوحة)
   const byType = async (type, n) => { try { return (await S.db.collection("events").where("type","==",type).limit(n).get()).docs.map(x => { const o = x.data(); o.id = x.id; o.d = o.t && o.t.toDate ? o.t.toDate() : new Date(); return o; }).sort((a, b) => b.d - a.d); } catch (e) { return []; } };
-  [S.sugg, S.rates, S.surveys, S.deniedEv, S.devEv] = await Promise.all([byType("suggest", 300), byType("rate", 2000), byType("survey", 2000), byType("admin_denied", 200), byType("dev_block", 500)]);
+  const st1 = (t, n) => can("stats") ? byType(t, n) : [];
+  [S.sugg, S.rates, S.surveys, S.deniedEv, S.devEv] = await Promise.all([can("rep") || can("stats") ? byType("suggest", 300) : [], st1("rate", 2000), st1("survey", 2000), st1("admin_denied", 200), st1("dev_block", 500)]);
   try { S.done = new Set((await S.db.collection("reportsDone").limit(2000).get()).docs.map(x => x.id)); } catch (e) { S.done = S.done || new Set(); }
+  S.snd = new Map(); if (can("rep")) try { (await S.db.collection("senders").orderBy("t", "desc").limit(700).get()).docs.forEach(x => S.snd.set(x.id, x.data() || {})); } catch (e) {}
   S.events = ev; S.adminLog = lg; S.settings = st.exists ? st.data() : {};
   S.blockInfo = new Map(bl.docs.map(x => [x.id, x.data() || {}]));
   S.blocked = new Set([...S.blockInfo].filter(([, d]) => banActive(d)).map(([id]) => id));
@@ -275,9 +316,9 @@ function shell(){
   root.innerHTML = `<div id="app"><aside>
     <div class="brand" style="padding:0 6px 18px">${LOGO}<div><div style="font-family:var(--f-d);font-weight:900;line-height:1.2">المنصة الحديثة</div><div style="font-size:.8rem;color:var(--muted)">لوحة المشرف</div></div></div>
     ${myTabs().map(t => `<button class="nv ${S.tab===t[0]?"on":""}" data-t="${t[0]}"><i></i>${t[1]}</button>`).join("")}
-    <div class="me"><span class="av">${esc((S.user.email||"?")[0].toUpperCase())}</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis" dir="ltr">${esc(S.user.email)}</div><div style="font-size:.78rem;color:var(--muted)">${ROLES[S.role]||S.role}</div></div><button class="btn" id="so" style="padding:6px 12px">خروج</button></div>
+    <div class="me"><span class="av">${esc((S.user.email||"?")[0].toUpperCase())}</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem;line-height:1.4;overflow:hidden;text-overflow:ellipsis" dir="ltr">${esc(S.user.email)}</div><div style="font-size:.78rem;color:var(--muted)">${rtag(S.role)}</div></div><button class="btn" id="so" style="padding:6px 12px">خروج</button></div>
   </aside><main id="main"></main></div>`;
-  document.querySelectorAll(".nv").forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; shell(); if (S.tab === "schools" && !SC.loaded && !SC.busy && window.SB && SB.has()) scLoad(); });
+  document.querySelectorAll(".nv").forEach(b => b.onclick = () => { S.tab = b.dataset.t; S.sel = null; S.who = S.rk = S.ad = null; shell(); window.scrollTo(0, 0); if (S.tab === "schools" && !SC.loaded && !SC.busy && window.SB && SB.has()) scLoad(); });
   $("#so").onclick = async () => { await logAdmin("خروج"); try { sessionStorage.removeItem("adm_in"); } catch(e){} S.auth.signOut(); };
   render();
 }
@@ -453,26 +494,59 @@ function surveyRows(row){
 /* ---------- البلاغات والاقتراحات ---------- */
 const AD = s => +String(s || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const repKey = e => { const m = /^q(\d+)$/.exec(e.kind || ""); return m && e.lesson ? e.lesson + "|" + (e.level || "") + "|" + m[1] : ""; };
+const evAll = () => [...(S.reports || []).filter(e => e.kind !== "review"), ...(S.sugg || [])].sort((a, b) => b.d - a.d);
+const lvName = v => v === "test" ? "اختبار الوحدة" : LV[v] || v || "";
+const sndSub = s => !s ? "بدون حساب" : (s.r === "teacher" ? "معلّم" : "طالب") + (s.g ? " · " + gName(s.g) : "");
+const sndName = (s, e) => !s ? vname(e.sid) : s.n || accName(s.u);
+const evSub = e => e.type === "suggest" ? "من صفحة «اقترح فكرة»" : lessonTitle(e.lesson) + (lvName(e.level) ? " · " + lvName(e.level) : "");
+/* رقم الجهاز بيتولد عشوائي (١٦ خانة). أي شكل تاني ممكن يكون مزوّر (مثلًا رقم حساب طالب تاني) فما نحظروش من هنا */
+const devSid = e => /^[0-9a-f]{16}$/.test(e.sid || "") ? e.sid : "";
+const banned = (e, s) => S.blocked.has(e.sid) || !!(s && S.blocked.has(s.u));
 function reportsTab(){
-  const showDone = !!S.repDone, R = (S.reports || []).filter(e => e.kind !== "review" && (showDone || !S.done.has(e.id))), G = {};
-  R.forEach(e => { const k = (e.lesson || "?") + "|" + (e.level || ""); (G[k] = G[k] || []).push(e); });
-  const groups = Object.entries(G).sort((a, b) => b[1].length - a[1].length), HQ = S.settings.hiddenQ || [], dis = canRep() ? "" : "disabled", ed = canEdit() ? "" : "disabled";
-  const lvName = v => v === "test" ? "اختبار الوحدة" : LV[v] || v || "";
-  const item = e => { const k = repKey(e), hid = k && HQ.includes(k), dn = S.done.has(e.id);
-    return `<div class="ad" style="align-items:flex-start${dn ? ";opacity:.55" : ""}"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem">${esc(e.path || "")}</div><div style="font-size:.85rem;margin-top:2px">${esc(e.msg || "")}</div><div style="font-size:.75rem;color:var(--muted)">${ago(e.d)} · ${vname(e.sid)}</div></div>
-      ${dn ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتحل</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتحل</button>`}${k ? (hid ? `<span class="tg" style="background:#ffd3de;color:#5a1030">مخفي</span>` : `<button class="btn d" data-rhide="${esc(k)}" ${ed}>إخفاء السؤال</button>`) : ""}</div>`; };
-  /* مراجعات المعلّمين: المالك أو المحرر يعتمد علامة «راجعها معلّم» على الدرس */
-  const RV = (S.reports || []).filter(e => e.kind === "review" && e.lesson && (showDone || !S.done.has(e.id))), OKR = S.settings.reviewed || [];
-  const S2 = (S.sugg || []).filter(e => showDone || !S.done.has(e.id));
-  return `<div class="head"><div class="t"><h1>البلاغات والاقتراحات</h1><p>${ar(R.length)} بلاغ ${showDone ? "" : "مفتوح"} · ${ar(S2.length)} اقتراح · «إخفاء السؤال» يشيله من عند الطلاب لحد ما يتصلّح</p></div><button class="btn" id="rf">تحديث</button><button class="btn ${showDone ? "p" : ""}" id="repDone">${showDone ? "إخفاء اللي اتحل" : "عرض اللي اتحل كمان"}</button></div>
-  <div class="grid2e" style="margin-top:0"><div class="cd"><h3>بلاغات الأسئلة حسب الدرس</h3><p class="s">الدروس اللي عليها بلاغات أكتر أولًا</p>
-    ${groups.length ? groups.map(([k, L]) => { const [lid, lv] = k.split("|"); return `<details style="margin-bottom:8px" ${groups.length <= 3 ? "open" : ""}><summary style="cursor:pointer;font-weight:700;padding:8px 0">${esc(lessonTitle(lid))} · ${esc(lvName(lv))} <span class="tg" style="background:#ff6a00;color:#fff">${ar(L.length)}</span></summary>${L.map(item).join("")}</details>`; }).join("") : `<div class="empty">مفيش بلاغات مفتوحة 🎉</div>`}</div>
-  <div class="cd"><h3>اقتراحات الطلاب والمعلّمين</h3><p class="s">من صفحة «اقترح فكرة»</p>
-    ${S2.length ? S2.map(e => `<div class="ad" style="align-items:flex-start${S.done.has(e.id) ? ";opacity:.55" : ""}"><div style="flex:1;min-width:0"><div style="font-size:.9rem">${esc(e.msg || "")}</div><div style="font-size:.75rem;color:var(--muted)">${ago(e.d)} · ${vname(e.sid)}</div></div>${S.done.has(e.id) ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتشاف</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتشاف</button>`}</div>`).join("") : `<div class="empty">مفيش اقتراحات جديدة</div>`}
-    <h3 style="margin-top:18px">مراجعات المعلّمين</h3><p class="s">أي حد يقدر يقول إنه معلّم، فاعتمد العلامة لو عارف مين اللي راجع. معتمد دلوقتي: ${ar(OKR.length)} درس</p>
-    ${RV.length ? RV.map(e => { const on = OKR.includes(e.lesson); return `<div class="ad" style="align-items:flex-start"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.9rem">${esc(lessonTitle(e.lesson))}</div><div style="font-size:.85rem">${esc(e.path || "")} · ${esc(e.msg || "")}</div><div style="font-size:.75rem;color:var(--muted)">${ago(e.d)} · ${vname(e.sid)}</div></div><button class="btn ${on ? "" : "p"}" data-rev="${esc(e.lesson)}" ${ed}>${on ? "شيل العلامة" : "اعتمد العلامة"}</button>${S.done.has(e.id) ? "" : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتشاف</button>`}</div>`; }).join("") : `<div class="empty">مفيش مراجعات جديدة</div>`}
-    <h3 style="margin-top:18px">أسئلة مخفية</h3><p class="s">${ar(HQ.length)} سؤال مخفي عن الطلاب</p>
-    ${HQ.length ? HQ.map(k => { const [lid, lv, i] = k.split("|"); return `<div class="ad"><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:.88rem">${esc(lessonTitle(lid))} · ${esc(lvName(lv))}</div><div style="font-size:.8rem;color:var(--muted)">السؤال ${ar(+i + 1)}</div></div><button class="btn" data-rshow="${esc(k)}" ${ed}>إظهار</button></div>`; }).join("") : `<div class="empty">مفيش أسئلة مخفية</div>`}</div></div>`;
+  if (S.who) return whoPage();
+  const f = S.repF || "all", A = evAll(), HQ = S.settings.hiddenQ || [], dis = can("done") ? "" : "disabled", ed = can("set") ? "" : "disabled", OKR = S.settings.reviewed || [];
+  const open = A.filter(e => !S.done.has(e.id)), RV = (S.reports || []).filter(e => e.kind === "review" && e.lesson && !S.done.has(e.id));
+  const N = { all: open, report: open.filter(e => e.type === "report"), suggest: open.filter(e => e.type === "suggest"), done: A.filter(e => S.done.has(e.id)), review: RV, hid: HQ };
+  const same = {}; N.report.forEach(e => { const k = repKey(e); if (k) same[k] = (same[k] || 0) + 1; });
+  const card = e => { const s = S.snd.get(e.id), k = e.type === "report" ? repKey(e) : "", hid = k && HQ.includes(k), dn = S.done.has(e.id);
+    return `<div class="cd rp"><button class="rh" data-who="${esc(e.id)}">${sav(s && s.n, s && s.a, s && s.u)}<span class="gr"><b>${esc(sndName(s, e))}</b><small>${esc(sndSub(s))}${banned(e, s) ? " · محظور" : ""}</small></span><span class="ty ${e.type}">${e.type === "report" ? "بلاغ" : "اقتراح"}</span><em aria-hidden="true">‹</em></button>
+      ${e.type === "report" && e.path ? `<div class="qs">${esc(e.path)}</div>` : ""}<p>${esc(e.msg || "")}</p><small>${esc(evSub(e))} · ${ago(e.d)}${k && same[k] > 1 ? ` · <b>${ar(same[k])} بلاغات على نفس السؤال</b>` : ""}</small>
+      <div class="row" style="margin-top:10px">${dn ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتحل</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${dis}>${e.type === "report" ? "اتحل" : "اتشاف"}</button>`}${k ? (hid ? `<span class="tg" style="background:#ffd3de;color:#5a1030">السؤال مخفي</span>` : `<button class="btn d" data-rhide="${esc(k)}" ${ed}>إخفاء السؤال</button>`) : ""}</div></div>`; };
+  const rev = e => { const on = OKR.includes(e.lesson), s = S.snd.get(e.id); return `<div class="cd rp"><button class="rh" data-who="${esc(e.id)}">${sav(s && s.n, s && s.a, s && s.u)}<span class="gr"><b>${esc(sndName(s, e))}</b><small>${esc(sndSub(s))}</small></span><em aria-hidden="true">‹</em></button><p>${esc(lessonTitle(e.lesson))}</p><small>${esc(e.path || "")} · ${esc(e.msg || "")} · ${ago(e.d)}</small>
+      <div class="row" style="margin-top:10px"><button class="btn ${on ? "" : "p"}" data-rev="${esc(e.lesson)}" ${ed}>${on ? "شيل العلامة" : "اعتمد العلامة"}</button><button class="btn" data-rdone="${esc(e.id)}" ${dis}>اتشاف</button></div></div>`; };
+  const hidq = k => { const [lid, lv, i] = k.split("|"); return `<div class="cd rp"><b>${esc(lessonTitle(lid))} · ${esc(lvName(lv))}</b><div class="row" style="margin-top:8px"><span class="gr">السؤال ${ar(+i + 1)}</span><button class="btn" data-rshow="${esc(k)}" ${ed}>إظهار</button></div></div>`; };
+  const L = N[f] || open, note = f === "review" ? "أي حد يقدر يقول إنه معلّم، فاعتمد علامة «راجعها معلّم» لو عارف مين اللي راجع. معتمد دلوقتي: " + ar(OKR.length) + " درس." : f === "hid" ? "أسئلة مخفية عن الطلاب لحد ما تتصلّح." : "اضغط على أي بلاغ لفتح صاحبه.";
+  return `<div class="head"><div class="t"><h1>البلاغات والاقتراحات</h1><p>${note}</p></div><button class="btn" id="rf">تحديث</button></div>
+  <div class="chips">${[["all", "الكل"], ["report", "بلاغات"], ["suggest", "اقتراحات"], ["done", "اتحلّت"], ["review", "مراجعات المعلّمين"], ["hid", "أسئلة مخفية"]].map(x => `<button class="ch ${f === x[0] ? "on" : ""}" data-rf="${x[0]}">${x[1]} ${N[x[0]].length ? ar(N[x[0]].length) : ""}</button>`).join("")}</div>
+  <div class="rps">${L.length ? L.slice(0, 200).map(f === "review" ? rev : f === "hid" ? hidq : card).join("") : `<div class="cd"><div class="empty">${f === "all" || f === "report" ? "مفيش بلاغات مفتوحة 🎉" : "مفيش حاجة هنا"}</div></div>`}</div>`;
+}
+/* ---------- صاحب البلاغ: بياناته حسب صلاحيات الرتبة، ومعاها أزرار التحكم ---------- */
+async function openWho(id){
+  const e = [...(S.reports || []), ...(S.sugg || [])].find(x => x.id === id); if (!e) return;
+  const s = S.snd.get(id) || null, W = S.who = { e, s, busy: !!s && can("data") }; render(); window.scrollTo(0, 0);
+  if (!W.busy) return;
+  try { const [d, l] = await Promise.all([S.db.collection("users").doc(s.u).get(), S.db.collection("users").doc(s.u).collection("lock").doc("dev").get().catch(() => null)]);
+    W.u = d.exists ? mkUser(d) : null; W.dev = l && l.exists ? l.data().n : ""; } catch (x) { W.err = 1; }
+  W.busy = false; if (S.who === W) render();
+}
+function whoPage(){
+  const { e, s, u, busy, err, dev } = S.who, kv = (a, b) => `<div class="kv"><span>${a}</span><b>${b}</b></div>`, ids = [s && s.u, devSid(e)].filter(Boolean), bn = ids.filter(x => S.blocked.has(x));
+  const mine = s ? [...S.snd].filter(([, x]) => x.u === s.u).map(([id]) => id) : [], dn = mine.filter(id => S.done.has(id)).length, k = e.type === "report" ? repKey(e) : "", ed = can("pts") && u ? "" : "disabled", eb = can("ban") ? "" : "disabled";
+  return `<div class="tp"><button class="bk" id="whoBk" aria-label="رجوع">›</button><div><h1>صاحب ${e.type === "report" ? "البلاغ" : "الاقتراح"}</h1><p>البيانات تظهر حسب رتبتك</p></div></div><div class="who">
+  <div class="cd ct">${sav(s && s.n, s && s.a, s && s.u)}<b class="nm">${esc(sndName(s, e))}</b><small>${esc(sndSub(s))}</small></div>
+  ${!s ? `<div class="cd"><p class="s" style="margin:0">أرسله من غير حساب، أو من حساب لا نعرض صاحبه (مثل طالب أقل من ١٨ سنة لم يوافق وليّ أمره بعد)، أو قبل إضافة أسماء المرسلين.</p></div>`
+    : !can("data") ? `<div class="cd"><p class="s" style="margin:0">نقاطه وتقدّمه يفتحها من معه صلاحية «فتح بيانات الطالب».</p></div>`
+    : busy ? `<div class="cd"><div class="empty">جارٍ التحميل…</div></div>`
+    : !u ? `<div class="cd"><div class="empty">${err ? "تعذّر تحميل بيانات الحساب" : "الحساب مش موجود (صاحبه مسح بياناته)"}</div></div>`
+    : `<div class="st3"><div class="cd"><b>${ar(u.pts)}</b><small>نقطة</small></div><div class="cd"><b>${ar(u.streak)}</b><small>أيام متتالية</small></div><div class="cd"><b>${ar(u.opened)}</b><small>دروس مفتوحة</small></div></div>
+  <div class="cd">${kv("آخر حفظ على النت", u.at ? fmtFull(u.at) : "—")}${kv("الشارات", ar(u.badges))}${kv("أسئلة للمراجعة", ar(u.wrong))}${kv("موافقة وليّ الأمر", u.g ? "موافق" : "—")}${kv("حالة الحساب", S.blocked.has(s.u) ? "محظور" : u.raw.frozen ? "متجمّد" : "نشط")}${sus(u) ? kv("تنبيه", "نقاط كتير في وقت قليل") : ""}</div>`}
+  <h2>الجهاز</h2><div class="cd">${s ? kv("رقم الحساب", ar(accNo(s.u))) : ""}${kv("رقم الجهاز", `<bdi dir="ltr">${esc(e.sid || "")}</bdi>`)}${kv("نوع الجهاز", (e.dev === "mobile" ? "هاتف" : "كمبيوتر") + " · " + esc(e.br || ""))}${dev ? kv("الجهاز المربوط", esc(dev)) : ""}${kv("البلد", esc(cn(e.country)))}${s ? kv("ما أرسله", ar(mine.length) + (dn ? " · اتحل منها " + ar(dn) : "")) : ""}</div>
+  <h2>${e.type === "report" ? "البلاغ" : "الاقتراح"}</h2><div class="cd">${e.path ? `<div class="qs">${esc(e.path)}</div>` : ""}<p class="q">${esc(e.msg || "")}</p><small>${esc(evSub(e))} · ${fmtFull(e.d)}</small>
+    <div class="row" style="margin-top:12px">${e.lesson && LESSONS.some(l => l.id === e.lesson) ? `<a class="btn" target="_blank" rel="noopener" href="./index.html#/lesson/${encodeURIComponent(e.lesson)}">فتح الدرس</a>` : ""}${S.done.has(e.id) ? `<span class="tg" style="background:#d7f5e4;color:#0b3a22">اتحل</span>` : `<button class="btn" data-rdone="${esc(e.id)}" ${can("done") ? "" : "disabled"}>اتحل</button>`}${k && !(S.settings.hiddenQ || []).includes(k) ? `<button class="btn d" data-rhide="${esc(k)}" ${can("set") ? "" : "disabled"}>إخفاء السؤال</button>` : ""}</div></div>
+  ${can("pts") || can("ban") ? `<h2>التحكم</h2><div class="cd">
+    ${s && can("pts") ? `<div class="wp"><input class="fi" id="wN" type="number" inputmode="numeric" min="1" max="1000" value="10" aria-label="عدد النقاط" ${ed}><button class="btn wg" data-wpts="1" ${ed}>إضافة نقاط</button><button class="btn wo" data-wpts="-1" ${ed}>خصم نقاط</button></div>` : ""}
+    ${s && can("ban") && (u || !can("data")) ? `<button class="btn wf" id="wFr" ${eb}>${u ? (u.raw.frozen ? "فكّ التجميد" : "تجميد مؤقت (يذاكر بس ما يتحفظش حاجة)") : "تجميد مؤقت"}</button>` : ""}
+    ${can("ban") ? (bn.length ? `<p class="s" style="margin:12px 0 6px">${esc(banText(S.blockInfo.get(bn[0])))}</p><button class="btn wf" id="wUn">إلغاء الحظر</button>` : `<div class="row" style="margin-top:12px">${banForm("w", eb)}</div><button class="btn d wf" id="wBn" ${ids.length ? "" : "disabled"}>${!ids.length ? "رقم الجهاز غير صالح" : s ? (ids.length > 1 ? "حظر الحساب والجهاز" : "حظر الحساب") : "حظر الجهاز"}</button>`) : ""}</div>` : ""}</div>`;
 }
 /* يكتب نص السؤال جنب رقمه بعد تحميل ملف الأسئلة */
 async function fillQ(){
@@ -495,16 +569,21 @@ const accNo = uid => String(parseInt(String(uid).replace(/[^0-9a-f]/gi, "").slic
 const accName = uid => "حساب " + ar(accNo(uid));
 async function loadUsers(){
   const snap = await S.db.collection("users").limit(1000).get();
-  S.users = snap.docs.map(x => { const o = x.data() || {}, d = o.d || {}, p = pj(d.mp_progress_v1, {}), pr = pj(d.mp_prefs_v1, {});
+  S.users = snap.docs.map(mkUser).sort((a, b) => b.pts - a.pts);
+}
+const mkUser = x => { const o = x.data() || {}, d = o.d || {}, p = pj(d.mp_progress_v1, {}), pr = pj(d.mp_prefs_v1, {});
     return { uid: x.id, raw: o, p, pts: +p.pts || 0, streak: streakOf(p.days), wrong: (p.wrong || []).length, notes: (p.notes || []).length,
-      opened: Object.keys(p.opened || {}).length, wk: wkPts(p), badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; })
-    .sort((a, b) => b.pts - a.pts);
+      opened: Object.keys(p.opened || {}).length, wk: wkPts(p), badges: Object.keys(p.badges || {}).length, grade: pr.grade || "", role: d.mp_role === "teacher" ? "teacher" : "student", at: o.at ? new Date(o.at) : null, g: !!o.g }; };
+/* بعد أي تعديل: صفحة صاحب البلاغ بتحدّث حسابه هو بس، وصفحة الحسابات بتحدّث الكل */
+async function reUsers(uid){
+  if (S.tab !== "reports") return loadUsers();
+  const d = await S.db.collection("users").doc(uid).get(); S.users = null; if (S.who && S.who.s && S.who.s.u === uid) S.who.u = d.exists ? mkUser(d) : null;
 }
 /* حساب مشكوك فيه: نقاط كتير مع أيام أو دروس قليلة */
 const sus = u => (u.pts >= 300 && (u.p.days || []).length <= 1) || (u.opened > 0 && u.pts / u.opened > 80) || (u.pts >= 200 && !u.opened);
 function points(){
   if (!S.users) return `<div class="head"><div class="t"><h1>النقاط والحسابات</h1><p>حسابات جوجل فقط</p></div></div><div class="cd"><div class="empty">${S.usersErr ? esc(S.usersErr) : "جارٍ التحميل…"}</div></div>`;
-  const U = S.pweek ? S.users.slice().sort((a, b) => b.wk - a.wk) : S.users, sel = U.find(u => u.uid === S.usel) || null, ed = canEdit() ? "" : "disabled";
+  const U = S.pweek ? S.users.slice().sort((a, b) => b.wk - a.wk) : S.users, sel = U.find(u => u.uid === S.usel) || null, ed = can("pts") ? "" : "disabled", eb = can("ban") ? "" : "disabled";
   const stu = U.filter(u => u.role === "student");
   const rows = U.length ? `<div class="tw"><table><thead><tr><th>#</th><th>الحساب</th><th>النوع</th><th>الصف</th><th>${S.pweek ? "نقاط الأسبوع" : "النقاط"}</th><th>السلسلة</th><th>دروس</th><th>أخطاء</th><th>آخر حفظ</th></tr></thead><tbody>${U.map((u, i) =>
     `<tr class="cl ${u.uid === S.usel ? "sel" : ""}" data-uid="${esc(u.uid)}"><td>${ar(i + 1)}</td><td>${accName(u.uid)}</td><td>${u.role === "teacher" ? "معلّم" : "طالب"}</td><td>${esc(u.grade ? gName(u.grade) : "—")}</td><td><b>${ar(S.pweek ? u.wk : u.pts)}</b>${S.blocked.has(u.uid) ? ' <span class="tg" style="background:#ffd3de;color:#5a1030">محظور</span>' : u.raw.frozen ? ' <span class="tg" style="background:#c9d6fb;color:#14213d">متجمّد</span>' : ""}${sus(u) ? ' <span title="نقاط كتير في وقت قليل" style="color:#c02f3a">⚠️</span>' : ""}</td><td>${ar(u.streak)} يوم</td><td>${ar(u.opened)}</td><td>${ar(u.wrong)}</td><td>${u.at ? ago(u.at) : "—"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد حسابات بعد</div>`;
@@ -518,7 +597,7 @@ function points(){
     <div class="row"><input class="fi" id="uStr" type="number" min="0" max="365" value="${sel.streak}" ${ed} aria-label="السلسلة"><button class="btn p" data-uact="streak" ${ed}>حفظ</button></div>
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">مسح</p>
     <div class="row"><button class="btn" data-uact="wrong" ${ed}>مسح الأخطاء المحفوظة</button><button class="btn" data-uact="badges" ${ed}>مسح الشارات</button></div>
-    <div class="row" style="margin-top:6px"><button class="btn" data-uact="reset" ${ed} style="color:#c02f3a">تصفير كل التقدّم</button><button class="btn" data-uact="del" ${ed} style="color:#c02f3a">حذف بيانات الحساب</button></div>
+    <div class="row" style="margin-top:6px"><button class="btn" data-uact="reset" ${ed} style="color:#c02f3a">تصفير كل التقدّم</button><button class="btn" data-uact="del" ${eb} style="color:#c02f3a">حذف بيانات الحساب</button></div>
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">شارة خاصة</p>
     <div class="row"><input class="fi" id="uSp" maxlength="30" placeholder="مثلًا: بطل الأسبوع" ${ed}><button class="btn p" data-uact="special" ${ed}>منح</button></div>
     ${(sel.p.special || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px">${sel.p.special.map(x => `<span class="tg" style="background:#ffe9bd;color:#4a3000">🏅 ${esc(x.t)}</span>`).join("")}<button class="btn" style="padding:4px 10px;font-size:.78rem" data-uact="special0" ${ed}>مسحها</button></div>` : ""}
@@ -528,10 +607,10 @@ function points(){
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">الجهاز المربوط</p>
     ${(() => { const L = (S.ulock || {})[sel.uid]; if (L === undefined) { setTimeout(() => loadLock(sel.uid), 0); return `<div class="note">جارٍ التحميل…</div>`; }
       if (!L) return `<div class="note">لسه ما اتربطش بجهاز (هيتربط أول ما يدخل).</div>`;
-      return `<div class="kv"><span>${esc(L.n || "جهاز")}</span><span>من ${L.at ? fmtFull(L.at) : "—"}</span></div><div class="row" style="margin-top:6px"><button class="btn" data-uact="unbind" ${ed}>فكّ ربط الجهاز</button></div><p class="note" style="margin-top:4px">بعد الفك، أول جهاز يدخل بالحساب يتربط بيه.</p>`; })()}
+      return `<div class="kv"><span>${esc(L.n || "جهاز")}</span><span>من ${L.at ? fmtFull(L.at) : "—"}</span></div><div class="row" style="margin-top:6px"><button class="btn" data-uact="unbind" ${eb}>فكّ ربط الجهاز</button></div><p class="note" style="margin-top:4px">بعد الفك، أول جهاز يدخل بالحساب يتربط بيه.</p>`; })()}
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">إيقاف الحساب</p>
-    <div class="row"><button class="btn" data-uact="freeze" ${ed}>${sel.raw.frozen ? "فكّ التجميد" : "تجميد (يفضل يذاكر بس ما يتحفظش حاجة)"}</button></div>
-    <div class="row" style="margin-top:6px">${S.blocked.has(sel.uid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.uid)))}</span><button class="btn" data-unblock="${esc(sel.uid)}" ${ed}>إلغاء الحظر</button>` : `${banForm("u", ed)}<button class="btn d" data-blocku="${esc(sel.uid)}" ${ed}>حظر الحساب</button>`}</div>
+    <div class="row"><button class="btn" data-uact="freeze" ${eb}>${sel.raw.frozen ? "فكّ التجميد" : "تجميد (يفضل يذاكر بس ما يتحفظش حاجة)"}</button></div>
+    <div class="row" style="margin-top:6px">${S.blocked.has(sel.uid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.uid)))}</span><button class="btn" data-unblock="${esc(sel.uid)}" ${eb}>إلغاء الحظر</button>` : `${banForm("u", eb)}<button class="btn d" data-blocku="${esc(sel.uid)}" ${eb}>حظر الحساب</button>`}</div>
     <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">نشاطه</p>
     <div class="kv"><span>آخر حفظ على النت</span><span>${sel.at ? fmtFull(sel.at) : "—"}</span></div><div class="kv"><span>أيام مذاكرة</span><span>${ar((sel.p.days || []).length)}</span></div>
     ${Object.entries(sel.p.best || {}).slice(-12).reverse().map(([k, b]) => { const [lid, lv] = k.replace(/^test:/, "").split(":"); return `<div class="kv"><span style="font-size:.82rem">${esc(lessonTitle(lid))}${lv ? " · " + (LV[lv] || esc(lv)) : " · اختبار"}</span><span>${ar(b.s || 0)}${b.p ? " ✓" : ""}</span></div>`; }).join("") || `<div class="empty">لا أنشطة بعد</div>`}
@@ -556,7 +635,7 @@ async function loadLock(uid){
   if (S.tab === "points" && S.usel === uid) render();
 }
 /* كتابة إجبارية: نسخة السحابة تكسب عند الطالب، ونحافظ على التجميد والرسالة */
-const userBody = (u, d) => { const b = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) b.g = true; if (u.raw.frozen) b.frozen = true; if (u.raw.msg) b.msg = u.raw.msg; return b; };
+const userBody = (u, d) => { const b = { v: 1, d, at: Date.now(), force: true, t: ts() }; if (u.raw.g) b.g = true; if ("frozen" in u.raw) b.frozen = u.raw.frozen; if (u.raw.msg) b.msg = u.raw.msg; return b; };
 async function groupPts(g, n){
   const L = (S.users || []).filter(u => u.role === "student" && u.grade === g); if (!L.length) return toast("مفيش حسابات طلاب في الصف ده");
   if (!confirm("إضافة " + ar(n) + " نقطة لـ " + ar(L.length) + " حساب في " + gName(g) + "؟")) return;
@@ -565,11 +644,11 @@ async function groupPts(g, n){
   await logAdmin("نقاط لصف كامل", gName(g) + " · +" + n + " · " + ok + " حساب"); toast("اتضافت لـ " + ar(ok) + " حساب"); await loadUsers(); render();
 }
 async function userAct(act, n){
-  const u = S.users.find(x => x.uid === S.usel); if (!u) return;
+  const u = S.tab === "reports" ? S.who && S.who.u : S.users.find(x => x.uid === S.usel); if (!u) return;
   const p = JSON.parse(JSON.stringify(u.p || {})), d = Object.assign({}, u.raw.d || {});
   let what = "";
   const prev = JSON.stringify(u.raw), undo = { k: "user", uid: u.uid, v: prev };
-  const upd = async (patch, label) => { try { await S.db.collection("users").doc(u.uid).update(patch); await logAdmin(label, accName(u.uid), undo); toast("تم"); await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); };
+  const upd = async (patch, label) => { try { await S.db.collection("users").doc(u.uid).update(patch); await logAdmin(label, accName(u.uid), undo); toast("تم"); await reUsers(u.uid); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); };
   if (act === "unbind") { const L = (S.ulock || {})[u.uid]; if (!L || !confirm("فكّ ربط الحساب ده من جهازه؟ أول جهاز يدخل بيه بعد كده هيتربط بيه.")) return;
     try { const b = S.db.batch(); b.delete(S.db.collection("users").doc(u.uid).collection("lock").doc("dev")); if (L.h) b.delete(S.db.collection("devices").doc(L.h)); await b.commit();
       delete S.ulock[u.uid]; await logAdmin("فكّ ربط جهاز", accName(u.uid) + " · " + (L.n || "")); toast("تم فكّ الربط"); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
@@ -591,7 +670,7 @@ async function userAct(act, n){
   d.mp_progress_v1 = JSON.stringify(p);
   const body = userBody(u, d);
   try { await S.db.collection("users").doc(u.uid).set(body); await logAdmin("تعديل حساب", accName(u.uid) + " · " + what, undo); toast("تم الحفظ");
-    await loadUsers(); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
+    await reUsers(u.uid); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
   render();
 }
 /* ---------- التبويبات ---------- */
@@ -642,48 +721,70 @@ function students(){
       <div style="margin-top:10px"><div class="kv"><span>الدولة</span><span>${esc(cn(sel.country))}</span></div><div class="kv"><span>المنطقة الزمنية</span><span dir="ltr">${esc(sel.tz||"—")}</span></div><div class="kv"><span>الجهاز</span><span>${sel.dev==="mobile"?"موبايل":"كمبيوتر"} · ${esc(sel.br||"")}</span></div><div class="kv"><span>أول زيارة</span><span>${fmtFull(sel.first)}</span></div><div class="kv"><span>أيام الزيارة</span><span>${ar(sel.days.size)}</span></div><div class="kv"><span>المعرّف</span><span dir="ltr" style="font-size:.75rem">${esc(sel.sid)}</span></div></div>
       <p style="margin:14px 0 6px;font-weight:700;font-size:.9rem">أفضل نتيجة في كل نشاط</p>
       ${Object.values(best).length ? Object.values(best).map(b => `<div style="font-size:.82rem;color:var(--muted);display:flex;justify-content:space-between"><span>${esc(lessonTitle(b.lesson))} · ${b.kind==="test"?"اختبار":LV[b.level]||""}</span><span>${ar(b.score)} / ${ar(b.total)}</span></div><div class="pb"><i style="width:${Math.round(b.score/b.total*100)}%;background:${b.score/b.total>=.6?"var(--mint)":"var(--orange)"}"></i></div>`).join("") : `<div class="note">لم يُكمل أي نشاط بعد</div>`}
-      <div class="row" style="margin-top:12px">${S.blocked.has(sel.sid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.sid)))}</span><button class="btn" data-unblock="${esc(sel.sid)}" ${canEdit()?"":"disabled"}>إلغاء الحظر</button>` : `${banForm("s", canEdit()?"":"disabled")}<button class="btn d" data-block="${esc(sel.sid)}" ${canEdit()?"":"disabled"}>حظر هذا الجهاز</button>`}</div>
-      <p class="note">لا نخزّن الـ IP أو الاسم. المعرّف عشوائي ويخص هذا المتصفح فقط.</p></div>`;
+      <div class="row" style="margin-top:12px">${S.blocked.has(sel.sid) ? `<span style="font-size:.85rem;color:var(--muted);flex:1 1 100%">${esc(banText(S.blockInfo.get(sel.sid)))}</span><button class="btn" data-unblock="${esc(sel.sid)}" ${can("ban")?"":"disabled"}>إلغاء الحظر</button>` : `${banForm("s", can("ban")?"":"disabled")}<button class="btn d" data-block="${esc(sel.sid)}" ${can("ban")?"":"disabled"}>حظر هذا الجهاز</button>`}</div>
+      <p class="note">لا نخزّن الـ IP. المعرّف عشوائي ويخص هذا المتصفح فقط.</p></div>`;
   }
   return `<div class="head"><div class="t"><h1>الطلاب</h1><p>${ar(list.length)} زائرًا في آخر الأحداث المحمّلة</p></div><button class="btn" id="rf">تحديث</button></div><div class="split"><div class="cd">${rows}</div>${side}</div>`;
 }
 const FILTERS = [["all","الكل"],["view","زيارات"],["lesson_open","دروس"],["quiz_done","إجابات"],["welcome_done","زوار جدد"],["signup","حسابات"],["exam_done","اختبارات الترم"],["error","أخطاء"],["report","بلاغات الأسئلة"],["suggest","اقتراحات"],["admin","إجراءات الإدارة"]];
 function logTab(){
-  let body;
+  let body; const F = FILTERS.filter(f => can(f[0] === "admin" ? "data" : "stats")); if (!F.some(f => f[0] === S.filter)) S.filter = F[0][0];
   if (S.filter === "admin") {
-    body = S.adminLog.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>المشرف</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${S.adminLog.map(a => `<tr><td>${fmtFull(a.d)}</td><td dir="ltr" style="text-align:right">${esc(a.by)}</td><td><span class="tg" style="background:#ffe9bd;color:#4a3000">${esc(a.action)}</span></td><td>${esc(a.detail)}${a.undo && a.id && canEdit() ? ` <button class="btn" style="padding:4px 10px;font-size:.78rem" data-undo="${esc(a.id)}">تراجع</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد إجراءات إدارة مسجلة</div>`;
+    body = S.adminLog.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>المشرف</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody>${S.adminLog.map(a => `<tr><td>${fmtFull(a.d)}</td><td dir="ltr" style="text-align:right">${esc(a.by)}</td><td><span class="tg" style="background:#ffe9bd;color:#4a3000">${esc(a.action)}</span></td><td>${esc(a.detail)}${a.undo && a.id && (a.undo.k === "user" ? can("pts") && can("ban") : can("set")) ? ` <button class="btn" style="padding:4px 10px;font-size:.78rem" data-undo="${esc(a.id)}">تراجع</button>` : ""}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد إجراءات إدارة مسجلة</div>`;
   } else {
     const ev = (S.filter === "report" ? (S.reports || []) : S.filter === "suggest" ? (S.sugg || []) : S.events.filter(e => S.filter === "all" || e.type === S.filter)).slice(0, 300);
     body = ev.length ? `<div class="tw"><table><thead><tr><th>الوقت</th><th>الحدث</th><th>الطالب</th><th>الموقع</th><th>الجهاز</th></tr></thead><tbody>${ev.map(e => `<tr><td>${fmtFull(e.d)}</td><td><span class="dt" style="display:inline-block;background:${COLOR[e.type]||"#999"};margin-inline-end:8px"></span>${esc(describe(e))}</td><td>${vname(e.sid)}</td><td>${esc(cn(e.country))}</td><td>${e.dev==="mobile"?"موبايل":"كمبيوتر"}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty">لا توجد أحداث</div>`;
   }
   return `<div class="head"><div class="t"><h1>سجل النشاط</h1><p>يعرض أحدث ٣٠٠ حدث</p></div><button class="btn" id="rf">تحديث</button><button class="btn p" id="csv">تصدير CSV</button></div>
-  <div class="chips">${FILTERS.map(f => `<button class="ch ${S.filter===f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div><div class="cd">${body}</div>`;
+  <div class="chips">${F.map(f => `<button class="ch ${S.filter===f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")}</div><div class="cd">${body}</div>`;
 }
+const admName = a => a.uid === S.user.uid ? (a.name || "أنت") + (a.name ? " (أنت)" : "") : a.name || a.email || a.uid;
 function manage(){
-  const adm = S.role === "owner" ? (S.admins.length ? S.admins.map(a => `<div class="ad"><span class="av">${esc((a.email||"?")[0].toUpperCase())}</span><div style="flex:1;min-width:0"><div style="font-weight:700" dir="ltr">${esc(a.email||a.uid)}</div><div style="font-size:.75rem;color:var(--muted)" dir="ltr">${esc(a.uid)}</div></div><select class="fi" style="width:auto;flex:none" data-role="${esc(a.uid)}" ${a.uid===S.user.uid?"disabled":""}>${Object.entries(ROLES).map(([k,v]) => `<option value="${k}" ${a.role===k?"selected":""}>${v}</option>`).join("")}</select></div>`).join("") : `<div class="empty">لا يوجد مشرفون</div>`) : `<div class="empty">قائمة المشرفين يراها المالك فقط</div>`;
-  return `<div class="head"><div class="t"><h1>الإدارة والصلاحيات</h1><p>دورك الحالي: ${ROLES[S.role]||S.role}</p></div></div>
-  <div class="grid2e" style="margin-top:0"><div class="cd"><h3>المشرفون</h3><p class="s">من يدخل اللوحة وماذا يستطيع</p>${adm}
-    ${S.role==="owner" ? `<p style="margin:16px 0 6px;font-weight:700">إضافة مشرف</p><p class="note" style="margin:0 0 8px">أنشئ حسابه أولًا من Firebase ← Authentication ← Add user، ثم انسخ الـ UID هنا.</p>
-      <div class="row"><input class="fi" id="nu" dir="ltr" placeholder="UID"><input class="fi" id="ne" dir="ltr" placeholder="البريد"><select class="fi" id="nr" style="flex:none;width:auto"><option value="editor">محرر محتوى</option><option value="viewer">عرض فقط</option><option value="stats">إحصاءات فقط</option><option value="reports">بلاغات فقط</option></select><button class="btn p" id="na">إضافة</button></div>` : ""}</div>
-  <div class="cd"><h3>الصلاحيات</h3><p class="s">ما يستطيع كل دور</p>
-    <div class="kv"><span><span class="tg" style="background:#14213d;color:#fff">مالك</span></span><span>كل شيء + إدارة المشرفين</span></div>
-    <div class="kv"><span><span class="tg" style="background:#d7f5e4;color:#0b3a22">محرر محتوى</span></span><span>الأوامر والحظر والإعلانات</span></div>
-    <div class="kv"><span><span class="tg" style="background:#ffe9bd;color:#4a3000">عرض فقط</span></span><span>مشاهدة الإحصاءات والسجل</span></div>
-    <div class="kv"><span><span class="tg" style="background:#c9d6fb;color:#14213d">إحصاءات فقط</span></span><span>نظرة عامة وإحصاءات بس</span></div>
-    <div class="kv"><span><span class="tg" style="background:#ffd3de;color:#5a1030">بلاغات فقط</span></span><span>البلاغات والاقتراحات ويعلّم «اتحل»</span></div>
-    <h3 style="margin-top:18px">الأمان</h3><p class="note" style="margin-top:4px">القواعد في الخادم تمنع أي شخص غير مشرف من قراءة السجل، مهما فتح الصفحة. كل دخول وإجراء يُسجَّل باسم صاحبه.</p></div></div>
-  ${S.role==="owner" ? `<div class="cd" style="margin-top:14px"><h3>تنظيف سجل الزيارات</h3><p class="s">كل زيارة جديدة تتمسح لوحدها بعد ٩٠ يوم (لو قاعدة TTL متفعّلة في Firebase). الزر ده يمسح الزيارات الأقدم من ٩٠ يوم اللي اتسجلت قبل كده، وكل محاولات الدخول المرفوضة المسجلة (القديمة منها كان فيها إيميل).</p>
-    <button class="btn p" id="cleanOld">امسح الزيارات الأقدم من ٩٠ يوم</button> <span class="note" id="cleanMsg"></span></div>` : ""}`;
+  if (S.role !== "owner") return "";
+  if (S.rk) return rankPage(S.rk);
+  if (S.ad) { const a = S.admins.find(x => x.uid === S.ad); if (a) return adminPage(a); }
+  const sel = `<select class="fi" id="nr" aria-label="الرتبة">${["gm", "content", "rep"].map(k => `<option value="${k}"${k === "rep" ? " selected" : ""}>${esc(rankOf(k).n)}</option>`).join("")}</select>`, old = S.admins.filter(a => rankOf(a.role).old).length;
+  return `<div class="head"><div class="t"><h1>الرتب والمشرفين</h1><p>مين يقدر يعمل إيه. السيرفر بيطبّق الصلاحيات مش الصفحة بس.</p></div></div><div class="who">
+  ${S.rankOff ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>القواعد الجديدة لسه ما اتنشرتش في Firebase.</b><div class="s" style="margin:4px 0 0">الرتب مش هتتحفظ لحد ما تتنشر.</div></div>` : ""}
+  ${old ? `<div class="cd" style="background:#fff4e5;margin-bottom:14px"><b>${ar(old)} مشرف برتبة قديمة.</b><div class="s" style="margin:4px 0 0">مش هيقدر يعمل حاجة لحد ما تضغط عليه وتختار له رتبة جديدة.</div></div>` : ""}
+  <h2>المشرفين</h2><div class="cd">${S.admins.map(a => `<button class="ln" data-ad="${esc(a.uid)}">${sav(admName(a), "", a.uid)}<b class="gr">${esc(admName(a))}</b>${rtag(a.role)}<em aria-hidden="true">‹</em></button>`).join("")}
+    <details style="margin-top:12px"><summary class="btn p wf">+ إضافة مشرف</summary><p class="note">١) افتح Firebase ← Authentication ← Add user وأنشئ حسابه.<br>٢) انسخ الـ UID بتاعه والصقه هنا.</p>
+      <label class="fl" for="nm">الاسم</label><input class="fi" id="nm" maxlength="30"><label class="fl" for="ne">البريد</label><input class="fi" id="ne" dir="ltr" inputmode="email"><label class="fl" for="nu">UID</label><input class="fi" id="nu" dir="ltr"><label class="fl" for="nr">الرتبة</label>${sel}<button class="btn p wf" id="na">إضافة</button></details></div>
+  <h2>الرتب</h2><div class="cd">${Object.keys(RANKS).map(k => { const R = rankOf(k), n = S.admins.filter(a => a.role === k).length; return `<button class="ln" data-rk="${k}"><i class="dot" style="background:${R.c}"></i><span class="gr"><b style="color:${R.c}">${esc(R.n)}</b><small>${esc(k === "owner" ? R.d : permText(R.p))}</small></span><small>${n ? ar(n) : ""}</small><em aria-hidden="true">‹</em></button>`; }).join("")}</div>
+  ${S.role==="owner" ? `<h2>تنظيف سجل الزيارات</h2><div class="cd"><p class="s">كل زيارة جديدة تتمسح لوحدها بعد ٩٠ يوم (لو قاعدة TTL متفعّلة في Firebase). الزر ده يمسح الزيارات الأقدم من ٩٠ يوم اللي اتسجلت قبل كده، وكل محاولات الدخول المرفوضة المسجلة (القديمة منها كان فيها إيميل).</p>
+    <button class="btn p" id="cleanOld">امسح الزيارات الأقدم من ٩٠ يوم</button> <span class="note" id="cleanMsg"></span></div>` : ""}</div>`;
+}
+const SHORT = { rep: "البلاغات", done: "", data: "بيانات الطلاب", pts: "النقاط", ban: "الحظر", stats: "الإحصاءات", ann: "الإعلانات", set: "إعدادات الموقع" };
+const permText = p => { const L = Object.keys(SHORT).filter(k => p[k] && SHORT[k]); return L.length === 7 ? "كل شيء ما عدا المشرفين ورتبهم" : L.map(k => SHORT[k]).join("، ") || "كل الصلاحيات مقفولة"; };
+function rankPage(id){
+  const R = rankOf(id), own = id === "owner", dis = own || S.rankOff ? "disabled" : "";
+  const row = (k, t, d, on, x) => `<div class="cm"><div class="x"><b>${t}</b>${d ? `<small>${d}</small>` : ""}</div><button class="sw ${on ? "on" : ""}" role="switch" aria-checked="${on}" aria-label="${t}" data-pm="${k}" ${x || dis}></button></div>`;
+  return `<div class="tp"><button class="bk" id="rkBk" aria-label="رجوع">›</button><div><h1 style="color:${R.c}">${esc(R.n)}</h1><p>${own ? "صلاحيات المؤسس ثابتة عشان ما تقفلش على نفسك" : "اضغط لفتح الصلاحية أو قفلها. الحفظ تلقائي."}</p></div></div><div class="who">
+  ${own ? "" : `<div class="cd"><label class="fl" for="rkN" style="margin-top:0">اسم الرتبة</label><div class="row"><input class="fi" id="rkN" maxlength="30" value="${esc(R.n)}" ${dis}><button class="btn p" id="rkS" ${dis}>حفظ</button></div><p class="fl">لونها</p><div class="cls" role="radiogroup" aria-label="لون الرتبة">${RCOL.map((c, i) => `<button role="radio" aria-checked="${c === R.c}" aria-label="لون ${ar(i + 1)}" data-rc="${c}" style="background:${c}" ${dis}></button>`).join("")}</div></div>`}
+  ${PERMS.map(([g, L]) => `<h2>${g}</h2><div class="cd">${L.map(([k, t, d]) => row(k, t, d, own || !!R.p[k])).join("")}${g === "المنصة" ? row("adm", "إدارة المشرفين والرتب", "للمؤسس فقط", own, "disabled") : ""}</div>`).join("")}</div>`;
+}
+function adminPage(a){
+  const me = a.uid === S.user.uid, ow = a.role === "owner";
+  return `<div class="tp"><button class="bk" id="adBk" aria-label="رجوع">›</button><div><h1>${esc(admName(a))}</h1><p dir="ltr" style="text-align:right;overflow-wrap:anywhere">${esc(a.email || a.uid)}</p></div></div><div class="who">
+  <div class="cd"><label class="fl" for="adN" style="margin-top:0">الاسم</label><div class="row"><input class="fi" id="adN" maxlength="30" value="${esc(a.name || "")}"><button class="btn p" id="adS">حفظ</button></div></div>
+  <h2>الرتبة</h2><div class="cd">${ow ? `<div class="ln">${rtag("owner")}<span class="gr"></span></div><p class="note">رتبة المؤسس ما بتتغيّرش من هنا.</p>` : `${rankOf(a.role).old ? `<p class="s">${esc(rankOf(a.role).n)}. اختار له رتبة جديدة:</p>` : ""}<div role="radiogroup" aria-label="الرتبة">${["gm", "content", "rep"].map(k => { const R = rankOf(k); return `<button class="ln" role="radio" aria-checked="${a.role === k}" data-setrk="${k}" ${S.rankOff ? "disabled" : ""}><i class="dot" style="background:${R.c}"></i><span class="gr"><b style="color:${R.c}">${esc(R.n)}</b><small>${esc(permText(R.p))}</small></span><span class="ck" aria-hidden="true">${a.role === k ? "✓" : ""}</span></button>`; }).join("")}</div>`}</div>
+  ${me || ow ? "" : `<button class="btn d wf" id="adX">إزالة المشرف</button>`}</div>`;
+}
+async function saveRank(id, patch, what){
+  const R = rankOf(id), o = { n: R.n, c: R.c, p: { ...R.p }, ...patch };
+  try { await S.db.collection("roles").doc(id).set({ ...o, t: ts() }); S.ranks[id] = o; await logAdmin("تعديل رتبة", R.n + " · " + what); toast("تم الحفظ"); }
+  catch (e) { toast("تعذّر الحفظ. اتأكد إن القواعد الجديدة منشورة."); }
+  render();
 }
 function controls(){
-  const st = S.settings, dis = canEdit() ? "" : "disabled";
+  const st = S.settings, dis = can("set") ? "" : "disabled", da = can("ann") || can("set") ? "" : "disabled", db = can("ban") ? "" : "disabled";
   const sw = (k, t, d) => `<div class="cm"><div class="x"><b>${t}</b><small>${d}</small></div><button class="sw ${st[k]?"on":""}" role="switch" aria-checked="${!!st[k]}" aria-label="${t}" data-sw="${k}" ${dis}></button></div>`;
   const opt = (v, t, cur) => `<option value="${esc(v)}"${String(cur == null ? "" : cur) === String(v) ? " selected" : ""}>${t}</option>`;
   const chip = (k, v, t, on) => `<button type="button" class="ch ${on ? "on" : ""}" data-${k}="${esc(v)}" ${dis}>${esc(t)}</button>`;
   const G = (typeof GRADES !== "undefined" ? GRADES : []), SB = (typeof SUBJECTS !== "undefined" ? SUBJECTS : []);
   const etg = S.etG = S.etG || (G[0] || {}).id, ett = S.etT = S.etT || 1;
   const lab = t => `<p style="margin:14px 0 6px;font-weight:700">${t}</p>`;
-  return `<div class="head"><div class="t"><h1>الأوامر والتحكم</h1><p>كل إجراء يُسجَّل في سجل النشاط ${canEdit()?"":"· دورك لا يسمح بالتعديل"}</p></div></div>
+  return `<div class="head"><div class="t"><h1>الأوامر والتحكم</h1><p>كل إجراء يُسجَّل في سجل النشاط ${can("set")?"":"· رتبتك تعدّل الإعلانات بس"}</p></div></div>
   <div class="grid2e" style="margin-top:0"><div class="cd"><h3>الموقع</h3><p class="s">تطبق خلال لحظات على كل الزوار</p>
     ${sw("maintenance","وضع الصيانة","يعرض للطلاب رسالة «نعود قريبًا»")}${sw("hideDiff","إخفاء أنشطة التمايز","تبقى الدروس متاحة")}
     ${sw("hideExams","إخفاء اختبارات الترم","الصفحة تعرض «متوقفة مؤقتًا»")}${sw("hideSummaries","إخفاء الملخصات","الصفحة تعرض «متوقفة مؤقتًا»")}
@@ -691,19 +792,19 @@ function controls(){
     ${sw("prepOff","إيقاف قسم التحضيرات","يختفي من عند المعلّمين")}</div>
   <div class="cd"><h3>الطلاب</h3><p class="s">حظر جهاز مسيء أو تصدير البيانات</p>
     <p style="margin:0 0 6px;font-weight:700">حظر بمعرّف الجهاز</p>
-    <div class="row"><input class="fi" id="bs" dir="ltr" placeholder="المعرّف من صفحة الطالب" ${dis}>${banForm("g", dis)}<button class="btn d" id="bb" ${dis}>حظر</button></div>
+    <div class="row"><input class="fi" id="bs" dir="ltr" placeholder="المعرّف من صفحة الطالب" ${db}>${banForm("g", db)}<button class="btn d" id="bb" ${db}>حظر</button></div>
     <p class="note">المحظورون الآن: ${ar(S.blocked.size)}. لإلغاء الحظر افتح الطالب من تبويب «الطلاب».</p>
-    <div class="row" style="margin-top:14px"><button class="btn" id="csv">تصدير السجل CSV</button></div></div></div>
+    <div class="row" style="margin-top:14px">${can("stats") ? `<button class="btn" id="csv">تصدير السجل CSV</button>` : ""}</div></div></div>
   <div class="grid2e"><div class="cd"><h3>إعلان أعلى الموقع</h3><p class="s">لجمهور معيّن ولمدة محددة</p>
-    <div class="row"><input class="fi" id="an" maxlength="140" placeholder="اكتب رسالة تظهر أعلى الموقع" value="${esc(st.announcement||"")}" ${dis}></div>
-    <div class="row" style="margin-top:8px"><select class="fi" id="anT" ${dis} aria-label="لمين">${opt("","للكل",st.annTarget)}${opt("student","للطلاب بس",st.annTarget)}${opt("teacher","للمعلّمين بس",st.annTarget)}${G.map(g => opt(g.id, esc(g.name) + " بس", st.annTarget)).join("")}</select>
-      <select class="fi" id="anY" ${dis} aria-label="النوع">${opt("info","عادي (أصفر)",st.annType)}${opt("warn","مهم (أحمر)",st.annType)}${opt("eid","تهنئة (أخضر)",st.annType)}</select></div>
-    <div class="row" style="margin-top:8px"><label style="flex:1;font-size:.85rem">من<input class="fi" id="anF" type="date" value="${esc(st.annFrom||"")}" ${dis}></label><label style="flex:1;font-size:.85rem">لحد<input class="fi" id="anU" type="date" value="${esc(st.annTo||"")}" ${dis}></label></div>
-    <div class="row" style="margin-top:8px"><button class="btn o" id="ap" ${dis}>نشر</button><button class="btn" id="ac" ${dis}>إزالة</button></div>
-    ${lab("رسالة ترحيب في الرئيسية")}<div class="row"><input class="fi" id="hm" maxlength="160" placeholder="مثلًا: بالتوفيق في الامتحانات!" value="${esc(st.homeMsg||"")}" ${dis}><button class="btn p" data-set="homeMsg" data-from="hm" ${dis}>حفظ</button></div>
-    ${lab("إشعار مثبّت في الرئيسية (لحد ما الطالب يقفله)")}<input class="fi" id="pt" maxlength="80" placeholder="العنوان" value="${esc(st.pinTitle||"")}" ${dis}>
-    <textarea class="fi" id="pb" maxlength="300" rows="2" style="margin-top:6px" placeholder="التفاصيل (اختياري)" ${dis}>${esc(st.pinBody||"")}</textarea>
-    <div class="row" style="margin-top:8px"><button class="btn p" id="pinPub" ${dis}>تثبيت</button><button class="btn" id="pinDel" ${dis}>إزالة</button></div></div>
+    <div class="row"><input class="fi" id="an" maxlength="140" placeholder="اكتب رسالة تظهر أعلى الموقع" value="${esc(st.announcement||"")}" ${da}></div>
+    <div class="row" style="margin-top:8px"><select class="fi" id="anT" ${da} aria-label="لمين">${opt("","للكل",st.annTarget)}${opt("student","للطلاب بس",st.annTarget)}${opt("teacher","للمعلّمين بس",st.annTarget)}${G.map(g => opt(g.id, esc(g.name) + " بس", st.annTarget)).join("")}</select>
+      <select class="fi" id="anY" ${da} aria-label="النوع">${opt("info","عادي (أصفر)",st.annType)}${opt("warn","مهم (أحمر)",st.annType)}${opt("eid","تهنئة (أخضر)",st.annType)}</select></div>
+    <div class="row" style="margin-top:8px"><label style="flex:1;font-size:.85rem">من<input class="fi" id="anF" type="date" value="${esc(st.annFrom||"")}" ${da}></label><label style="flex:1;font-size:.85rem">لحد<input class="fi" id="anU" type="date" value="${esc(st.annTo||"")}" ${da}></label></div>
+    <div class="row" style="margin-top:8px"><button class="btn o" id="ap" ${da}>نشر</button><button class="btn" id="ac" ${da}>إزالة</button></div>
+    ${lab("رسالة ترحيب في الرئيسية")}<div class="row"><input class="fi" id="hm" maxlength="160" placeholder="مثلًا: بالتوفيق في الامتحانات!" value="${esc(st.homeMsg||"")}" ${da}><button class="btn p" data-set="homeMsg" data-from="hm" ${da}>حفظ</button></div>
+    ${lab("إشعار مثبّت في الرئيسية (لحد ما الطالب يقفله)")}<input class="fi" id="pt" maxlength="80" placeholder="العنوان" value="${esc(st.pinTitle||"")}" ${da}>
+    <textarea class="fi" id="pb" maxlength="300" rows="2" style="margin-top:6px" placeholder="التفاصيل (اختياري)" ${da}>${esc(st.pinBody||"")}</textarea>
+    <div class="row" style="margin-top:8px"><button class="btn p" id="pinPub" ${da}>تثبيت</button><button class="btn" id="pinDel" ${da}>إزالة</button></div></div>
   <div class="cd"><h3>إخفاء محتوى مؤقتًا</h3><p class="s">وقت تصليح المحتوى. الطالب يشوف «متوقف مؤقتًا».</p>
     ${lab("صفوف")}<div class="chips" style="margin:0">${G.map(g => chip("og", g.id, g.name.replace(/^الصف\s+/, ""), (st.offGrades||[]).includes(g.id))).join("")}</div>
     ${lab("مواد")}<div class="chips" style="margin:0">${SB.map(x => chip("os", x.id, x.name, (st.offSubjects||[]).includes(x.id))).join("")}</div>
@@ -746,7 +847,7 @@ function nlSave(){ try { localStorage.setItem("adm_notices", JSON.stringify(NL))
 function nlOut(){ return "window.NOTICES = " + JSON.stringify(NL, null, 2) + ";\n"; }
 function noticesTab(){
   if (!NL) NL = nlLoad() || [];
-  const dis = canEdit() ? "" : "disabled";
+  const dis = can("ann") ? "" : "disabled";
   return `<div class="head"><div class="t"><h1>الإشعارات</h1><p>تظهر للطلاب في الجرس داخل المنصة</p></div></div>
   <div class="grid2e" style="margin-top:0"><div class="cd"><h3>إشعار جديد</h3><p class="s">اكتب الإشعار ثم أضفه إلى القائمة</p>
     <label class="fl" for="nt_t">العنوان</label><input class="fi" id="nt_t" maxlength="80" ${dis}>
@@ -789,7 +890,7 @@ function schoolsTab(){
     <label class="fl" for="sc_u">اسم المستخدم</label><input class="fi" id="sc_u" dir="ltr" autocapitalize="none" autocomplete="off">
     <label class="fl" for="sc_p">كلمة المرور</label><input class="fi" id="sc_p" type="password" dir="ltr" autocomplete="off">
     ${SC.err ? `<p class="err" role="alert">${esc(SC.err)}</p>` : ""}<button class="btn p big" id="sc_in">دخول</button></div>`;
-  const dis = canEdit() ? "" : "disabled";
+  const dis = can("set") ? "" : "disabled";
   const rows = SC.schools.length ? SC.schools.map(sc => { const p = SC.pr.find(x => x.school_id === sc.id);
     return `<div class="ad"><div style="flex:1;min-width:0"><div style="font-weight:700">${esc(sc.name)} ${sc.active ? "" : `<span class="tg" style="background:#ffd3de;color:#5a1030">موقوفة</span>`}</div>
     <div style="font-size:.8rem;color:var(--muted)">المديرة: <span dir="ltr">${esc(p ? p.username : "—")}</span> · ${sc.starts ? esc(sc.starts) : "—"} إلى ${sc.ends ? esc(sc.ends) : "—"}</div></div>
@@ -857,7 +958,6 @@ function bind(){
   on("[data-pw]", b => b.onclick = () => { S.pweek = b.dataset.pw === "1"; render(); });
   const gp = $("#gpGo"); if (gp) gp.onclick = () => { const n = Math.max(1, Math.min(1000, Math.round(+$("#gpN").value || 0))); groupPts($("#gpG").value, n); };
   on("[data-undo]", b => b.onclick = () => undoAct(b.dataset.undo));
-  const rd = $("#repDone"); if (rd) rd.onclick = () => { S.repDone = !S.repDone; render(); };
   on("[data-rdone]", b => b.onclick = async () => { const id = b.dataset.rdone; b.disabled = true;
     try { await S.db.collection("reportsDone").doc(id).set({ t: ts(), by: S.user.email }); S.done.add(id); await logAdmin("بلاغ/اقتراح اتحل", id); } catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); } render(); });
   on("[data-rhide]", b => b.onclick = () => { const k = b.dataset.rhide; if (!confirm("إخفاء السؤال ده عن كل الطلاب لحد ما تظهّره تاني؟")) return; const [lid, , i] = k.split("|");
@@ -903,13 +1003,13 @@ function bind(){
   const pd = $("#pinDel"); if (pd) pd.onclick = () => setSetting({pinTitle: "", pinBody: "", pinId: ""}, "إزالة الإشعار المثبّت");
   const ac = $("#ac"); if (ac) ac.onclick = () => setSetting({announcement:""}, "إزالة الإعلان");
   const doBlock = async (sid, yes, k) => {
-    if (!sid) return toast("اكتب المعرّف");
+    const ids = [].concat(sid || []); if (!ids.length) return toast("اكتب المعرّف");
     const days = yes ? +(($("#bd" + k) || {}).value || 0) : 0;
     const reason = yes ? (($("#br" + k) || {}).value || "").trim().slice(0, 140) : "";
     const data = {t:ts(), reason, until: days ? firebase.firestore.Timestamp.fromDate(new Date(Date.now() + days * 864e5)) : null};
-    try { const r = S.db.collection("blocked").doc(sid); yes ? await r.set(data) : await r.delete();
-      if (yes) { S.blocked.add(sid); S.blockInfo.set(sid, Object.assign({}, data, {until: data.until})); } else { S.blocked.delete(sid); S.blockInfo.delete(sid); }
-      await logAdmin(yes ? "حظر جهاز" : "إلغاء حظر", sid + (yes ? " · " + (days ? days + " يوم" : "دائم") + (reason ? " · " + reason : "") : ""));
+    try { for (const id of ids) { const r = S.db.collection("blocked").doc(id); yes ? await r.set(data) : await r.delete();
+        if (yes) { S.blocked.add(id); S.blockInfo.set(id, Object.assign({}, data, {until: data.until})); } else { S.blocked.delete(id); S.blockInfo.delete(id); } }
+      await logAdmin(yes ? (ids.length > 1 ? "حظر حساب وجهاز" : "حظر") : "إلغاء حظر", ids.join(" + ") + (yes ? " · " + (days ? days + " يوم" : "دائم") + (reason ? " · " + reason : "") : ""));
       toast(yes ? (days ? "تم الحظر لمدة " + ar(days) + " يوم" : "تم الحظر الدائم") : "تم إلغاء الحظر"); }
     catch (e) { toast("تعذّر التنفيذ: ليست لديك صلاحية"); }
     render();
@@ -918,7 +1018,29 @@ function bind(){
   on("[data-unblock]", b => b.onclick = () => doBlock(b.dataset.unblock, false));
   on("[data-blocku]", b => b.onclick = () => { if (confirm("حظر الحساب ده؟ مش هيقدر يستخدم المنصة وهو داخل بيه.")) doBlock(b.dataset.blocku, true, "u"); });
   const bb = $("#bb"); if (bb) bb.onclick = () => { const v = $("#bs").value.trim(); if (v && confirm("تأكيد الحظر؟")) doBlock(v, true, "g"); };
-  on("[data-role]", s => s.onchange = async () => { try { await S.db.doc("admins/"+s.dataset.role).update({role:s.value}); const a = S.admins.find(x => x.uid === s.dataset.role); if (a) a.role = s.value; await logAdmin("تغيير دور", (a&&a.email||s.dataset.role)+" → "+s.value); toast("تم تغيير الدور"); } catch(e){ toast("تعذّر التنفيذ"); } });
+  /* الرتب والمشرفين */
+  const go = f => { f(); render(); window.scrollTo(0, 0); };
+  on("[data-rk]", b => b.onclick = () => go(() => S.rk = b.dataset.rk)); on("[data-ad]", b => b.onclick = () => go(() => S.ad = b.dataset.ad));
+  for (const [i, f] of [["#rkBk", () => S.rk = null], ["#adBk", () => S.ad = null], ["#whoBk", () => S.who = null]]) { const x = $(i); if (x) x.onclick = () => go(f); }
+  on("[data-pm]", b => b.onclick = () => { const id = S.rk, k = b.dataset.pm, p = { ...rankOf(id).p }, v = !p[k], t = (PERMS.flatMap(g => g[1]).find(x => x[0] === k) || [])[1];
+    if (v && ["data", "ban"].includes(k) && !confirm("تفتح «" + t + "» لكل اللي رتبتهم «" + rankOf(id).n + "»؟")) return;
+    p[k] = v; if (v && NEEDS[k]) p[NEEDS[k]] = true; if (!v) Object.keys(NEEDS).forEach(x => { if (NEEDS[x] === k) p[x] = false; });
+    saveRank(id, { p }, (v ? "فتح: " : "قفل: ") + t); });
+  on("[data-rc]", b => b.onclick = () => saveRank(S.rk, { c: b.dataset.rc }, "اللون"));
+  { const b = $("#rkS"); if (b) b.onclick = () => { const v = $("#rkN").value.trim().slice(0, 30); if (!v) return toast("اكتب اسم الرتبة"); saveRank(S.rk, { n: v }, "الاسم = " + v); }; }
+  const adUp = async (patch, act, det) => { const a = S.admins.find(x => x.uid === S.ad); try { await S.db.collection("admins").doc(a.uid).update(patch); Object.assign(a, patch); await logAdmin(act, admName(a) + " · " + det); toast("تم الحفظ"); } catch (e) { toast("تعذّر التنفيذ"); } render(); };
+  on("[data-setrk]", b => b.onclick = () => { const a = S.admins.find(x => x.uid === S.ad), k = b.dataset.setrk; if (a.role === k || !confirm("رتبة «" + admName(a) + "» تبقى «" + rankOf(k).n + "»؟")) return; adUp({ role: k }, "تغيير رتبة", rankOf(k).n); });
+  { const b = $("#adS"); if (b) b.onclick = () => adUp({ name: $("#adN").value.trim().slice(0, 30) }, "تغيير اسم مشرف", ""); }
+  { const b = $("#adX"); if (b) b.onclick = async () => { const a = S.admins.find(x => x.uid === S.ad); if (!confirm("إزالة «" + admName(a) + "» من المشرفين؟ مش هيقدر يدخل اللوحة.")) return;
+    try { await S.db.collection("admins").doc(a.uid).delete(); S.admins = S.admins.filter(x => x !== a); S.ad = null; await logAdmin("إزالة مشرف", a.email || a.uid); toast("تمت الإزالة"); } catch (e) { toast("تعذّر التنفيذ"); } render(); }; }
+  /* البلاغات وصاحب البلاغ */
+  on("[data-rf]", b => b.onclick = () => go(() => S.repF = b.dataset.rf)); on("[data-who]", b => b.onclick = () => openWho(b.dataset.who));
+  on("[data-wpts]", b => b.onclick = () => { const n = Math.max(1, Math.min(1000, Math.round(+$("#wN").value || 0))), m = +b.dataset.wpts; if (!confirm((m > 0 ? "إضافة " : "خصم ") + ar(n) + " نقطة؟")) return; on("[data-wpts]", x => x.disabled = true); userAct("add", n * m); });
+  { const W = S.who, ids = W ? [W.s && W.s.u, devSid(W.e)].filter(Boolean) : [], fr = $("#wFr"), bn = $("#wBn"), un = $("#wUn");
+    if (fr) fr.onclick = async () => { if (W.u) return userAct("freeze"); if (!confirm("تجميد الحساب؟ تقدّمه مش هيتحفظ على النت لحد ما يتفك.")) return;
+      try { await S.db.collection("users").doc(W.s.u).update({ frozen: true }); await logAdmin("تجميد حساب", accName(W.s.u)); toast("تم"); } catch (e) { toast("تعذّر التنفيذ"); } };
+    if (bn) bn.onclick = () => { if (confirm(W.s ? "حظر الحساب والجهاز؟ مش هيقدر يستخدم المنصة." : "حظر الجهاز؟ لو في مكان مشترك هيتمنع كل اللي بيستخدمه.")) doBlock(ids, true, "w"); };
+    if (un) un.onclick = () => doBlock(ids.filter(x => S.blocked.has(x)), false); }
   const co = $("#cleanOld"); if (co) co.onclick = async () => {
     if (S.role !== "owner") return;
     if (!confirm("مسح كل الزيارات الأقدم من ٩٠ يوم، وكل محاولات الدخول المرفوضة المسجلة؟ لا يمكن التراجع.")) return;
@@ -928,15 +1050,16 @@ function bind(){
     try {
       await sweep(S.db.collection("events").where("t", "<", new Date(Date.now() - 90 * 864e5)));
       await sweep(S.db.collection("events").where("type", "==", "admin_denied"));
+      await sweep(S.db.collection("senders").where("t", "<", new Date(Date.now() - 90 * 864e5)));
       await logAdmin("تنظيف سجل الزيارات", "اتمسح " + n + " سطر");
       say(n ? "خلاص، اتمسح " + ar(n) + " سطر." : "مفيش حاجة قديمة تتمسح."); toast("تم التنظيف");
     } catch (e) { say("وقف بعد " + ar(n) + " سطر. لو الحد اليومي خلص كمّل بكرة، أو اتأكد إن القواعد الجديدة منشورة."); }
     co.disabled = false;
   };
   const na = $("#na"); if (na) na.onclick = async () => {
-    const uid = $("#nu").value.trim(), email = $("#ne").value.trim(), role = $("#nr").value;
+    const uid = $("#nu").value.trim(), email = $("#ne").value.trim(), role = $("#nr").value, name = $("#nm").value.trim().slice(0, 30);
     if (!uid || !email) return toast("أكمل UID والبريد");
-    try { await S.db.doc("admins/"+uid).set({email, role, t: ts()}); S.admins.push({uid,email,role}); await logAdmin("إضافة مشرف", email+" ("+role+")"); toast("تمت الإضافة"); render(); } catch(e){ toast("تعذّر التنفيذ"); }
+    try { await S.db.doc("admins/"+uid).set({email, name, role, t: ts()}); S.admins.push({uid,email,name,role}); await logAdmin("إضافة مشرف", email+" ("+rankOf(role).n+")"); toast("تمت الإضافة"); render(); } catch(e){ toast("تعذّر التنفيذ"); }
   };
 }
 function exportCsv(){

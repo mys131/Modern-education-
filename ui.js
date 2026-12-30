@@ -517,10 +517,12 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     document.title = "اقترح فكرة · " + SITE.name;
     const ok = window.mpCanTrack && mpConsentState() === "yes";
     view.innerHTML = `<div class="u-wel"><div class="steps"><div></div><a href="#/account">رجوع</a></div>
-      <div style="display:flex;flex-direction:column;gap:6px"><h1>اقترح فكرة</h1><p>عندك فكرة تخلّي المنصة أحسن؟ أو درس ناقص؟ اكتبها هنا. ما تكتبش اسمك أو رقمك.</p></div>
+      <div style="display:flex;flex-direction:column;gap:6px"><h1>اقترح فكرة</h1><p>عندك فكرة تخلّي المنصة أحسن؟ أو درس ناقص؟ اكتبها هنا. ما تكتبش رقمك أو بيانات شخصية.</p></div>
       ${ok ? `<textarea id="sgT" maxlength="120" rows="4" style="border-radius:16px;border:2px solid var(--line);padding:12px 14px;font:inherit;background:var(--surface);color:var(--ink)" placeholder="اكتب فكرتك (١٢٠ حرف بالكتير)"></textarea>
+      <p id="sgW" style="margin:0;font-size:.88rem;color:var(--muted)"></p>
       <div style="flex:1"></div><button class="u-btn" id="sgGo">ابعت</button>` : `<div class="u-tbox">عشان نستقبل اقتراحك لازم توافق على الإحصاءات الأول. تقدر تغيّر رأيك من «الإعدادات».</div>`}</div>`;
     const go = document.getElementById("sgGo"); if (!go) return;
+    mpWhoNote("سيصل اقتراحك").then(t => { const w = document.getElementById("sgW"); if (w) w.textContent = t; });
     go.onclick = () => { const t = document.getElementById("sgT").value.trim(); if (t.length < 3) { toast("اكتب فكرتك الأول"); return; }
       go.disabled = true; window.mpSend("suggest", { msg: t }).then(() => { toast("شكرًا! وصل اقتراحك 💙"); location.hash = "#/account"; }, () => { go.disabled = false; toast("تعذّر الإرسال. جرّب تاني."); }); };
   }

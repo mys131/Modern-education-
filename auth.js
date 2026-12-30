@@ -296,8 +296,13 @@
     return pre.then(function () {
       return fs().collection("devices").where("u", "==", uid).get();
     }).then(function (q) {
+      // اسمه المكتوب مع بلاغاته واقتراحاته يتمسح كمان (البلاغ نفسه يفضل من غير اسم)
+      return fs().collection("senders").where("u", "==", uid).get().then(function (s) { return q.docs.concat(s.docs); }, function (e) { if (e && e.code === "permission-denied") return q.docs; throw e; });   // قواعد قديمة: مفيش أسماء محفوظة أصلًا
+    }).then(function (docs) {
+      return docs.slice(400).reduce(function (p, d) { return p.then(function () { return d.ref.delete(); }); }, Promise.resolve()).then(function () { return docs.slice(0, 400); });
+    }).then(function (docs) {
       var b = fs().batch();
-      q.docs.forEach(function (d) { b.delete(d.ref); });
+      docs.forEach(function (d) { b.delete(d.ref); });
       b.delete(lockRef()); b.delete(docRef().collection("proof").doc("p")); b.delete(docRef());
       return b.commit();
     }).then(function () { return u.delete(); }).then(function () {
@@ -343,6 +348,17 @@
       return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return wipeAll(u); });
     },
     sync: sync,
+    /* صاحب البلاغ أو الاقتراح: اسمه ورسمته وصفه اللي كتبهم في الإعدادات (من غير إيميل).
+       null = يتبعت من غير اسم: مش داخل بحساب، أو ولي أمر، أو أقل من ١٨ سنة ولسه ولي أمره ما وافقش */
+    sender: function () {
+      if (!window.ACC.on() || !st.user || isG() || !age()) return Promise.resolve(null);
+      var uid = st.user.uid;
+      return consentOk().then(function (ok) {
+        if (!ok || !st.user || st.user.uid !== uid) return null;
+        var p = J(ls.get("mp_prefs_v1"), {});
+        return { u: uid, n: String(p.name || "").trim().slice(0, 24), a: String(p.av || "").slice(0, 8), g: String(p.grade || "").slice(0, 4), r: ls.get("mp_role") === "teacher" ? "teacher" : "student" };
+      }, function () { return null; });
+    },
     moveHere: moveHere,
     dev: function () { return DEV; }
   };

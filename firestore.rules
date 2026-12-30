@@ -6,6 +6,8 @@
 //   ٣) مدة حفظ الزيارات ٩٠ يوم: خانة exp في الإحصاءات، والمالك بس يقدر يمسح الزيارات
 //   ٤) الخصوصية (١٩ ديسمبر ٢٠٢٦): «امسح بياناتي» يمسح قفل الجهاز والأجهزة كمان، ولي الأمر ما يشوفش حاجة إلا بعد ما الطالب يوافق
 //      على طلبه، وإيميل المشرف ما يتكتبش في إعدادات الموقع ولا في مستندات الحظر (الاتنين الكل يقدر يقراهم)
+//   ٥) الرتب (٣٠ ديسمبر ٢٠٢٦): كل رتبة ليها صلاحياتها في roles، وبيانات الطلاب ما يقراهاش غير اللي رتبته تسمح،
+//      وقسم senders = صاحب البلاغ أو الاقتراح (الاسم والصف بس، ومن غير إيميل ولا IP)
 // لو كنت غيّرت حاجة في القواعد بنفسك بعد ١٥ ديسمبر، قارنها قبل ما تمسح.
 rules_version = '2';
 service cloud.firestore {
@@ -15,9 +17,13 @@ service cloud.firestore {
     function adminDoc() { return get(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function isAdmin()  { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
     function role()     { return adminDoc().data.role; }
-    function canEdit()  { return isAdmin() && role() in ['owner', 'editor']; }
     function isOwner()  { return isAdmin() && role() == 'owner'; }
-    function canReports() { return isAdmin() && role() in ['owner', 'editor', 'reports']; }
+    // صلاحية واحدة من صلاحيات الرتبة. المؤسس عنده الكل، واللي رتبته مش موجودة في roles ما عندوش حاجة
+    function can(p) {
+      return isAdmin() && (role() == 'owner'
+        || (exists(/databases/$(database)/documents/roles/$(role()))
+            && get(/databases/$(database)/documents/roles/$(role())).data.p.get(p, false) == true));
+    }
     function lim(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
 
     // الأحداث: أي زائر يكتب حدثًا بصيغة محددة فقط، والقراءة للمشرفين فقط
@@ -37,41 +43,82 @@ service cloud.firestore {
         && lim(request.resource.data, 'br', 20)
         && (!('score' in request.resource.data) || (request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 100))
         && (!('total' in request.resource.data) || (request.resource.data.total is int && request.resource.data.total >= 0 && request.resource.data.total <= 100));
-      allow read: if isAdmin();
+      // الإحصاءات: كل الأحداث (من غير أسماء). «بلاغات»: البلاغات والاقتراحات بس
+      allow read: if can('stats') || (can('rep') && resource.data.type in ['report', 'suggest']);
       allow update: if false;
       allow delete: if isOwner();   // زر «امسح الزيارات الأقدم من ٩٠ يوم» في لوحة الإدارة
     }
 
-    // إعدادات الموقع: الجميع يقرأ، المالك والمحرر يعدلان، ومن غير إيميل المشرف (خانة by) لأن الكل يقدر يقراها
+    // صاحب البلاغ أو الاقتراح: بيتكتب مع البلاغ في نفس الحفظ، وبنفس رقمه، ومن صاحب الحساب نفسه بس
+    match /senders/{id} {
+      allow read: if can('rep') || (signedIn() && resource.data.u == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['u', 'n', 'a', 'g', 'r', 't', 'exp'])
+        && request.resource.data.keys().hasAll(['u', 'n', 'a', 'g', 'r', 't', 'exp'])
+        && request.resource.data.u == request.auth.uid
+        && request.resource.data.n is string && request.resource.data.n.size() <= 24
+        && request.resource.data.a is string && request.resource.data.a.size() <= 8
+        && request.resource.data.g is string && request.resource.data.g.size() <= 4
+        && request.resource.data.r in ['student', 'teacher']
+        && request.resource.data.t == request.time
+        && request.resource.data.exp is timestamp && request.resource.data.exp <= request.time + duration.value(91, 'd')
+        && !exists(/databases/$(database)/documents/blocked/$(request.auth.uid))
+        && getAfter(/databases/$(database)/documents/events/$(id)).data.t == request.time
+        && getAfter(/databases/$(database)/documents/events/$(id)).data.type in ['report', 'suggest'];
+      allow update: if false;
+      allow delete: if isOwner() || (signedIn() && resource.data.u == request.auth.uid);   // «امسح بياناتي»
+    }
+
+    // إعدادات الموقع: الجميع يقرأ، والتعديل لصلاحية «إعدادات»، وصلاحية «الإعلانات» تغيّر الإعلانات بس، ومن غير إيميل المشرف (خانة by) لأن الكل يقدر يقراها
     match /settings/{doc} {
       allow read: if true;
-      allow create, update: if canEdit() && !('by' in request.resource.data);
-      allow delete: if canEdit();
+      allow create: if can('set') && !('by' in request.resource.data);
+      allow update: if !('by' in request.resource.data) && (can('set') || (can('ann')
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['announcement', 'annTarget', 'annType', 'annFrom', 'annTo',
+             'homeMsg', 'pinTitle', 'pinBody', 'pinId', 'updated', 'by'])));
+      allow delete: if can('set');
     }
 
     // الأجهزة المحظورة: الجهاز يقرأ مستنده فقط، والمشرفون يقرؤون الكل
     match /blocked/{sid} {
       allow get: if true;
-      allow list: if isAdmin();
-      allow create, update: if canEdit() && !('by' in request.resource.data);   // المحظور بيقرا مستنده، فمن غير إيميل المشرف
-      allow delete: if canEdit();
+      allow list: if can('ban') || can('data') || can('rep') || can('stats');
+      allow create, update: if can('ban') && !('by' in request.resource.data);   // المحظور بيقرا مستنده، فمن غير إيميل المشرف
+      allow delete: if can('ban');
     }
 
     // المشرفون: كل مشرف يقرأ مستنده، والمالك يدير الباقي
     match /admins/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isOwner());
       allow list: if isOwner();
-      allow write: if isOwner();
+      // المؤسس ما يقدرش يشيل نفسه أو ينزّل رتبته بالغلط، ورتبة المؤسس ما بتتدّيش من الصفحة
+      allow create: if isOwner() && request.resource.data.role != 'owner';
+      allow update: if isOwner() && (uid == request.auth.uid ? request.resource.data.role == 'owner'
+        : (request.resource.data.role != 'owner' || resource.data.role == 'owner'));
+      allow delete: if isOwner() && uid != request.auth.uid;
+    }
+
+    // الرتب وصلاحياتها: المؤسس بس يغيّرها
+    match /roles/{id} {
+      allow read: if isAdmin();
+      allow create, update: if isOwner() && id in ['gm', 'content', 'rep']
+        && request.resource.data.keys().hasOnly(['n', 'c', 'p', 't'])
+        && request.resource.data.n is string && request.resource.data.n.size() > 0 && request.resource.data.n.size() <= 30
+        && request.resource.data.c is string && request.resource.data.c.matches('^#[0-9a-f]{6}$')
+        && request.resource.data.p is map
+        && request.resource.data.p.keys().hasOnly(['rep', 'done', 'data', 'pts', 'ban', 'stats', 'ann', 'set']);
+      allow delete: if false;
     }
 
     // سجل إجراءات الإدارة: يُضاف فقط ولا يُعدّل ولا يُحذف
+    // فيه نسخ قديمة من حسابات الطلاب (علشان «تراجع»)، فما يقراهوش غير اللي يقدر يفتح بيانات الطلاب
     match /adminLog/{id} {
-      allow read: if isAdmin();
+      allow read: if can('data');
       allow create: if isAdmin() && request.resource.data.by == request.auth.token.email;
       allow update, delete: if false;
     }
 
-    // حساب الطالب أو المعلّم: صاحبه يقرأ ويكتب مستنده بس، والمشرفون يشوفون، والمالك والمحرر يعدّلون النقاط
+    // حساب الطالب أو المعلّم: صاحبه يقرأ ويكتب مستنده بس، والباقي حسب صلاحيات الرتبة (فتح البيانات، النقاط، التجميد والحظر)
     match /users/{uid} {
       function mine()  { return signedIn() && request.auth.uid == uid; }
       function shape() { return request.resource.data.keys().hasOnly(['v','d','at','g','t','force','msg','frozen']); }
@@ -90,18 +137,22 @@ service cloud.firestore {
           && request.resource.data.at == request.time && lim(request.resource.data, 'n', 40)
           && getAfter(/databases/$(database)/documents/devices/$(request.resource.data.h)).data.u == request.auth.uid;
       }
-      allow read: if mine() || isAdmin();
+      function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
+      allow read: if mine() || can('data');
       allow create: if mine() && shape() && !exists(/databases/$(database)/documents/blocked/$(uid)) && devOk();
-      allow update: if ((mine() && free() && devOk()) || canEdit()) && shape();
-      allow delete: if mine() || canEdit();
+      allow update: if ((mine() && free() && devOk()) 
+          || (can('data') && can('pts') && changed().hasOnly(['v', 'd', 'at', 't', 'force', 'msg']))
+          || (can('ban') && changed().hasOnly(['frozen']))
+          || (can('data') && can('pts') && can('ban'))) && shape();
+      allow delete: if mine() || (can('data') && can('ban'));
 
       // الجهاز المربوط: يتنقل لجهاز جديد مرة كل ٣٠ يوم، والمشرف بس يفكّه
       match /lock/{d} {
-        allow read: if mine() || isAdmin();
+        allow read: if mine() || can('data');
         allow create: if mine() && d == 'dev' && lockShape();
         allow update: if mine() && d == 'dev' && lockShape() && request.time > resource.data.at + duration.value(30, 'd');
         // «امسح بياناتي»: صاحب الحساب يمسح القفل بس في نفس الحفظ اللي بيمسح فيه حسابه
-        allow delete: if canEdit() || (mine() && !existsAfter(/databases/$(database)/documents/users/$(uid)));
+        allow delete: if can('ban') || (mine() && !existsAfter(/databases/$(database)/documents/users/$(uid)));
       }
       // الإثبات: محدش يقدر يقراه
       match /proof/{p} {
@@ -116,19 +167,19 @@ service cloud.firestore {
     match /devices/{h} {
       allow get: if signedIn();
       // صاحب الحساب يشوف أجهزته ويمسحها مع حسابه («امسح بياناتي»)
-      allow list: if isAdmin() || (signedIn() && resource.data.u == request.auth.uid);
+      allow list: if can('data') || (signedIn() && resource.data.u == request.auth.uid);
       allow delete: if signedIn() && resource.data.u == request.auth.uid
         && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid));
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['u','at'])
         && request.resource.data.u == request.auth.uid && request.resource.data.at == request.time;
       allow update: if false;
-      allow delete: if canEdit();
+      allow delete: if can('ban');
     }
 
-    // البلاغات والاقتراحات اللي اتحلّت: المشرفون يشوفون، والمالك والمحرر و«بلاغات فقط» يعلّمون
+    // البلاغات والاقتراحات اللي اتحلّت
     match /reportsDone/{id} {
-      allow read: if isAdmin();
-      allow write: if canReports();
+      allow read: if can('rep') || can('stats');
+      allow write: if can('done');
     }
 
     // ===== بداية: متابعة ولي الأمر =====

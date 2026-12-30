@@ -469,6 +469,9 @@
   .set-card{display:flex;align-items:center;gap:14px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--line);border-radius:22px;padding:16px;margin-top:6px}
   .set-av{flex:none;width:60px;height:60px;border-radius:50%;background:var(--btn);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.5rem}
   .set-card input,.set-card select{width:100%;font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+  .avs{display:flex;gap:6px;overflow-x:auto;padding:12px 2px 6px}
+  .avs button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line);font-size:1.35rem;font-weight:800;line-height:1;cursor:pointer}
+  .avs [aria-checked="true"]{box-shadow:inset 0 0 0 3px var(--btn)}
   .set-card .f{display:grid;gap:8px;flex:1;min-width:0}
   .setrow{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 16px;background:var(--surface);color:var(--ink);border:0;border-bottom:1px solid var(--line);font:inherit;text-align:start;cursor:pointer;text-decoration:none}
   .setrow:last-child{border-bottom:0}.setrow svg.g{width:22px;height:22px;flex:none;stroke:var(--accent);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -503,7 +506,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=6"></script>
+<script src="auth.js?v=7"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -617,8 +620,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="exams.js?v=14" onerror="window.EXAMS=null"></script>
 <script src="lab-list.js?v=1"></script>
 <script src="lab.js?v=5" onerror="window.LAB=null"></script>
-<script src="ui.js?v=16" onerror="window.UI=null"></script>
-<script src="plus.js?v=3" onerror="window.PLUS=null"></script>
+<script src="ui.js?v=17" onerror="window.UI=null"></script>
+<script src="plus.js?v=4" onerror="window.PLUS=null"></script>
 <script src="guardian.js?v=6"></script>
 <script>
 if (typeof window.track !== "function") window.track = function () {};
@@ -1116,13 +1119,14 @@ function runSession(cfg){
         <button class="cta" id="nxt" style="margin-top:14px">${last ? "عرض النتيجة" : "التالي"}</button>
         <button type="button" id="rep" style="display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:.85rem;cursor:pointer">بلّغ عن خطأ في هذا السؤال</button>`;
       $("#nxt").onclick = () => { i++; show(); window.scrollTo(0, 0); };
-      $("#rep").onclick = () => {
+      $("#rep").onclick = async () => {
         if (!window.mpCanTrack) { alert("لا يمكن إرسال البلاغ من هذا المتصفح لأن خاصية «عدم التتبّع» مفعّلة. أرسل ملاحظتك من نافذة الدردشة."); return; }
         if (!window.mpConsentState || mpConsentState() !== "yes") {
           if (confirm("لإرسال البلاغ نحتاج موافقتك على الإحصاءات المجهولة. هل تريد فتح سياسة الخصوصية لتغيير اختيارك؟")) location.hash = "#/privacy";
           return;
         }
-        const note = prompt("ما الخطأ في هذا السؤال؟ اكتب باختصار (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
+        const who = await mpWhoNote("سيصل بلاغك"); if (!$("#rep")) return;
+        const note = prompt((who ? who + "\n\n" : "") + "ما الخطأ في هذا السؤال؟ اكتب باختصار (مثل: الإجابة الصحيحة خاطئة، خطأ إملائي، السؤال غير واضح)");
         if (note === null) return;
         const r = $("#rep"); r.disabled = true; r.textContent = "جارٍ إرسال البلاغ…";
         mpReport({ lesson: q._lid || cfg.targetId || "", level: q._lv || cfg.levelId || cfg.kind || "", kind: q._lid ? "" : "q" + OI[i], path: "س" + ar(i + 1) + ": " + q.q, msg: note.trim() || "بدون تفاصيل" })
@@ -1472,10 +1476,11 @@ function settingsView(){
   const nm = P.name.trim(), initial = nm ? nm.charAt(0) : "؟";
   const row = (id, ic, title, sub) => `<button class="setrow" id="${id}" type="button">${sv(ic)}<b>${title}${sub ? `<small>${sub}</small>` : ""}</b>`;
   view.innerHTML = `<div class="bar patterned"><h2>الإعدادات</h2></div><div class="page">
-    <div class="set-card"><span class="set-av" id="setav" aria-hidden="true">${esc(initial)}</span>
+    <div class="set-card"><span class="set-av" id="setav" aria-hidden="true">${esc(P.av || initial)}</span>
       <div class="f"><input id="setname" maxlength="24" autocomplete="off" placeholder="اسمك (اختياري)" aria-label="اسمك" value="${esc(P.name)}">
       <select id="setgrade" aria-label="صفك"><option value="">اختر صفك</option>${GRADES.map(g => `<option value="${esc(g.id)}"${g.id === P.grade ? " selected" : ""}>${esc(g.name)}</option>`).join("")}</select></div></div>
-    <p class="lead" style="font-size:.85rem;margin:8px 4px 0">يُحفظ اسمك وصفك في هذا الجهاز فقط.</p>
+    <div class="avs" role="radiogroup" aria-label="رسمتك">${["", ...AVS].map(a => `<button type="button" role="radio" aria-checked="${(P.av || "") === a}" data-av="${a}" aria-label="${a ? "رسمة " + a : "أول حرف من اسمك"}">${a || "أ"}</button>`).join("")}</div>
+    <p class="lead" style="font-size:.85rem;margin:8px 4px 0">يُحفظ اسمك في هذا الجهاز فقط، ولا يصل إلى إدارة المنصة إلا مع بلاغ أو اقتراح ترسله وأنت داخل بحسابك.</p>
     <div class="list" style="margin-top:16px">
       ${row("setsnd", "vol", "الصوت", "نغمة البداية وأصوات الإجابة")}<span class="sw${P.sound ? " on" : ""}" role="switch" aria-checked="${P.sound}" aria-hidden="true"></span></button>
       ${row("setvib", "vib", "الاهتزاز", "عند الإجابة (على الهواتف التي تدعمه)")}<span class="sw${P.vib ? " on" : ""}" role="switch" aria-checked="${P.vib}" aria-hidden="true"></span></button>
@@ -1494,7 +1499,9 @@ function settingsView(){
   $("#setreset").classList.add("danger");
   $("#setchat").onclick = openChat;
   const nameEl = $("#setname");
-  nameEl.oninput = () => { PREF.set("name", nameEl.value.slice(0, 24)); const v = nameEl.value.trim(); $("#setav").textContent = v ? v.charAt(0) : "؟"; };
+  const setAv = () => { const v = nameEl.value.trim(); $("#setav").textContent = PREF.load().av || (v ? v.charAt(0) : "؟"); };
+  $$("[data-av]").forEach(b => b.onclick = () => { PREF.set("av", b.dataset.av || undefined); $$("[data-av]").forEach(x => x.setAttribute("aria-checked", x === b)); setAv(); });
+  nameEl.oninput = () => { PREF.set("name", nameEl.value.slice(0, 24)); setAv(); };
   $("#setgrade").onchange = e => PREF.set("grade", e.target.value);
   const tog = (id, key, after) => { $(id).onclick = () => { const v = !PREF.load()[key]; PREF.set(key, v);
     const sw = $(id + " .sw"); sw.classList.toggle("on", v); sw.setAttribute("aria-checked", v); if (after) after(v); }; };
@@ -1588,17 +1595,19 @@ function privacy(){
     <p class="lead">نحترم خصوصيتك، خصوصًا أن كثيرًا من مستخدمي المنصة طلاب. هذه الصفحة تشرح ما نسجّله وما لا نسجّله.</p>
     <h2>ما الذي نسجّله؟</h2>
     <ul>
-      <li>معرّف عشوائي يخص متصفحك فقط، لا يرتبط باسمك.</li>
+      <li>معرّف عشوائي يخص متصفحك فقط. لا يرتبط باسمك إلا إذا أرسلت بلاغًا أو اقتراحًا وأنت داخل بحسابك (انظر «البلاغات والاقتراحات» أدناه).</li>
       <li>الصفحات والدروس التي تفتحها (مع صف الدرس ومادته)، وبداية ونهاية الشرح المتحرك.</li>
       <li>كلمات البحث القصيرة التي تكتبها (حتى ٤٠ حرفًا) لمعرفة ما لا يجده الطلاب. لا تكتب اسمك أو بيانات شخصية في البحث.</li>
       <li>أرقام الأسئلة التي أخطأت فيها داخل النشاط (لمعرفة الأسئلة الصعبة)، وتثبيت المنصة كتطبيق.</li>
       <li>صفّك واختيارك «طالب» أو «معلّم» عند أول دخول، وإنشاء حساب جوجل إن أنشأته (بدون الإيميل).</li>
       <li>نتائج أنشطة التمايز والاختبارات (الدرجة وعدد الأسئلة).</li>
-      <li>مراجعة المعلّم لأسئلة درس إن أرسلها: عدد الأسئلة السليمة، ونص المشكلة التي كتبها. لا يُرسل معها اسمه.</li>
+      <li>مراجعة المعلّم لأسئلة درس إن أرسلها: عدد الأسئلة السليمة، ونص المشكلة التي كتبها.</li>
       <li>ما ترسله بنفسك فقط: تقييم الدرس بالنجوم، وإجابتك على استطلاع الرأي، ونص «اقترح فكرة» أو بلاغ السؤال (حتى ١٢٠ حرفًا). لا تكتب فيها اسمك أو بيانات شخصية.</li>
       <li>نوع الجهاز (موبايل أو كمبيوتر) ونوع المتصفح.</li>
       <li>الدولة بشكل تقريبي، مأخوذة من المنطقة الزمنية لجهازك.</li>
     </ul>
+    <h2>البلاغات والاقتراحات</h2>
+    <p>إذا أرسلت بلاغًا أو اقتراحًا أو مراجعة أسئلة وأنت داخل بحساب جوجل، يصل معه إلى إدارة المنصة الاسم والرسمة والصف كما كتبتها في الإعدادات، ورقم حسابك، ومعرّف متصفحك. نستخدم ذلك للرد عليك ومنع الإساءة، ولا يراه إلا من تسمح له إدارة المنصة. لا يصل بريدك ولا صورتك من جوجل ولا عنوان IP. ومن غير حساب، أو إذا كان عمرك أقل من ١٨ سنة ولم يوافق وليّ أمرك بعد، يصل من غير اسم. وعند مسح بياناتك من صفحة «حسابي» نمسح اسمك من كل ما أرسلته.</p>
     <h2>كم نحتفظ بها؟</h2>
     <p>نحتفظ بكل سجل من هذه السجلات نحو ٩٠ يومًا، ثم يمسحه المسؤول عن المنصة. أما نسخة التقدّم في الحساب فتبقى حتى تمسحها أنت.</p>
     <h2>موافقتك</h2>
@@ -1607,7 +1616,7 @@ function privacy(){
     <h2>إعدادات الموقع</h2>
     <p>عند فتح المنصة يقرأ المتصفح إعدادات الموقع العامة (مثل وضع الصيانة والإعلانات) من خدمة Firebase التابعة لـ Google. هذه قراءة فقط ولا نرسل فيها أي بيانات عنك، لكن خوادم Google ترى عنوان الاتصال كأي موقع تفتحه.</p>
     <h2>الحساب بجوجل (اختياري)</h2>
-    <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ اسمك ولا صورتك. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يقدر يدخل، لكن لا نحفظ له أي شيء على النت (لا تقدّم ولا ربط جهاز) قبل أن يوافق وليّ أمره من حسابه بكود الربط، ويؤكّد الطالب من حسابه أن هذا وليّ أمره. تستطيع في أي وقت تسجيل الخروج، أو مسح حسابك وكل بياناتك من النت من «حسابي ← امسح بياناتي»، وهذا يمسح نسخة تقدّمك وربط الجهاز وربط وليّ الأمر والحساب نفسه من Firebase.</p>
+    <p>تقدر تستخدم المنصة كلها من غير حساب. لو اخترت «الدخول بحساب جوجل»، تستخدم المنصة خدمة Firebase من Google لتسجيل الدخول، وتحفظ نسخة من تقدّمك (الدروس التي فتحتها، والنقاط والشارات، والأسئلة التي أخطأت فيها، ومذكراتك، وصفّك أو المواد التي تدرّسها) مرتبطة برقم حسابك فقط، حتى تجدها على أي جهاز. لا نحفظ صورتك، ولا نحفظ اسمك إلا مع بلاغ أو اقتراح ترسله. بريدك الإلكتروني تحتفظ به Google لأنه وسيلة الدخول. تُخزَّن البيانات على خوادم Google خارج سلطنة عُمان. للطالب الأقل من ١٨ سنة: يقدر يدخل، لكن لا نحفظ له أي شيء على النت (لا تقدّم ولا ربط جهاز) قبل أن يوافق وليّ أمره من حسابه بكود الربط، ويؤكّد الطالب من حسابه أن هذا وليّ أمره. تستطيع في أي وقت تسجيل الخروج، أو مسح حسابك وكل بياناتك من النت من «حسابي ← امسح بياناتي»، وهذا يمسح نسخة تقدّمك وربط الجهاز وربط وليّ الأمر والحساب نفسه من Firebase.</p>
     <h2>متابعة وليّ الأمر (اختياري)</h2>
     <p>إذا ربط الطالب حسابه بوليّ أمره بكود الربط ووافق على طلبه، يرى وليّ الأمر ملخص التقدّم فقط: الدروس والنتائج والمواد التي تحتاج مراجعة، من غير المذكرات ولا الاسم. ويعمل كود الربط ٧ أيام ثم يتغيّر. ونحفظ مع الطلب جزءًا من بريد وليّ الأمر (باقي حروفه مخفية) حتى يعرف الطالب صاحب الطلب. ويستطيع الطالب إلغاء المتابعة في أي وقت.</p>
     <h2>ربط الحساب بجهاز واحد</h2>
@@ -1619,7 +1628,7 @@ function privacy(){
     <p>يرى مدير المدرسة أسماء حسابات مدرسته وآخر مرة دخل فيها كل حساب، ولا يرى ما يفعله المعلّم في المنصة. ونحفظ شعار المدرسة إن رفعه المدير، ويراه أعضاء مدرسته فقط.</p>
     <h2>ما الذي لا نسجّله؟</h2>
     <ul>
-      <li>لا نطلب رقم هاتفك ولا صورتك ولا موقعك. واسمك، إن كتبته، يبقى على جهازك.</li>
+      <li>لا نطلب رقم هاتفك ولا صورتك ولا موقعك. واسمك، إن كتبته، يبقى على جهازك إلا إذا أرسلت بلاغًا أو اقتراحًا بحسابك.</li>
       <li>لا نطلب بريدك لاستخدام الدروس. البريد يُستخدم فقط إذا اخترت الدخول بحساب جوجل أو ربط وليّ الأمر.</li>
       <li>لا نخزّن عنوان IP الخاص بك.</li>
       <li>لا نبيع بياناتك. ولا يرى ملخص تقدّمك أحد غيرك إلا وليّ الأمر الذي وافقت عليه بنفسك.</li>
@@ -1993,10 +2002,12 @@ async function cardShare(save){
 }
 
 /* ---------- المظهر: تلقائي / فاتح / غامق ---------- */
+/* رسمات يختار منها الطالب بدل صورته (نفس القائمة في admin.html) */
+const AVS = ["🦁","🐼","🦊","🐬","🦉","🐢","🦋","🐪","🚀","⭐","🌙","⚽","🎨","📚"];
 const PREF = {
   d: null,
   load(){ if (this.d) return this.d; let j = {}; try { j = JSON.parse(localStorage.getItem("mp_prefs_v1") || "{}") || {}; } catch (e) {}
-    this.d = { sound: j.sound !== false, vib: j.vib !== false, name: String(j.name || "").slice(0, 24), grade: j.grade || "" }; if (typeof j.read === "boolean") this.d.read = j.read; return this.d; },
+    this.d = { sound: j.sound !== false, vib: j.vib !== false, name: String(j.name || "").slice(0, 24), grade: j.grade || "" }; if (typeof j.read === "boolean") this.d.read = j.read; if (AVS.includes(j.av)) this.d.av = j.av; return this.d; },
   set(k, v){ this.load()[k] = v; try { localStorage.setItem("mp_prefs_v1", JSON.stringify(this.d)); } catch (e) {} }
 };
 const SFX = {
