@@ -45,6 +45,50 @@
   if (!RET) ls.set("mp_wipe", null);
   /* ولي الأمر: يدخل بجوجل بس، من غير نسخة تقدّم ولا قفل الجهاز الواحد (الصفحة بتاعته في guardian.js) */
   function isG() { return ls.get("mp_role") === "guardian"; }
+  /* جوجل بترفض الدخول من المتصفح اللي جوه التطبيقات (إنستجرام، سناب، تيك توك…): نفتح الموقع في المتصفح العادي على صفحة الدخول.
+     بيرجع اسم التطبيق، أو "" لو المتصفح عادي (أو الموقع متثبّت على الشاشة). */
+  function inApp() {
+    var u = navigator.userAgent || "", m = [[/Instagram/i, "إنستجرام"], [/Snapchat/i, "سناب شات"], [/musical_ly|BytedanceWebview|TikTok|trill_/i, "تيك توك"], [/FBAN|FBAV|FB_IAB|Messenger/i, "فيسبوك"],
+      [/Twitter/i, "إكس (تويتر)"], [/Telegram/i, "تيليجرام"], [/LinkedInApp/i, "لينكدإن"], [/\bLine\//i, "لاين"]];
+    for (var i = 0; i < m.length; i++) if (m[i][0].test(u)) return m[i][1];
+    if (/Android/.test(u) && /; wv\)/.test(u)) return "التطبيق";
+    if (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone) return "التطبيق";
+    return "";
+  }
+  /* جاي من جوه تطبيق (?go=login أو ?go=guardian): نكمّل على نفس الصفحة */
+  (function () {
+    var g = /[?&]go=(login|guardian)(?:&|$)/.exec(location.search); if (!g) return;
+    if (g[1] === "guardian" && !ls.get("mp_role")) { ls.set("mp_role", "guardian"); ls.set("mp_welcomed", "1"); }
+    try { history.replaceState(null, "", location.pathname + "#/" + g[1]); } catch (e) { location.hash = "#/" + g[1]; }
+  })();
+  function inAppBox() {
+    var app = inApp(), old = document.getElementById("mpInApp"); if (old) old.remove(); if (!app) return;
+    var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u), v = /OS (\d+)_/.exec(u), br = ios ? "Safari" : "Chrome";
+    var url = location.origin + location.pathname.replace(/index\.html$/, "") + "?go=" + (isG() || /^#\/guardian/.test(location.hash) ? "guardian" : "login");
+    /* أندرويد: intent يفتح المتصفح الأساسي. آيفون ١٧ وأحدث: x-safari. الأقدم: الخطوات بإيده */
+    var jump = ios ? (v && +v[1] >= 17 ? "x-safari-" + url : "") : /Android/.test(u) ? "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" : "";
+    var o = document.createElement("div"); o.id = "mpInApp"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-labelledby", "iaT");
+    o.style.cssText = "position:fixed;inset:0;z-index:9996;background:#f4f7ff;color:#14213d;overflow:auto;display:grid;place-items:center;text-align:center;padding:24px;font-family:Tajawal,sans-serif";
+    var btn = "display:block;box-sizing:border-box;width:100%;font:700 16px Tajawal,sans-serif;padding:12px 22px;border-radius:999px;border:2px solid #2457d6;margin:8px 0;cursor:pointer;text-decoration:none;";
+    o.innerHTML = '<div style="max-width:420px;width:100%"><h1 id="iaT" tabindex="-1" style="font-family:Cairo,Tajawal,sans-serif;font-weight:900;margin:0 0 8px;font-size:1.5rem;outline:0">افتح المنصة في ' + br + '</h1>' +
+      '<p style="margin:0 0 12px;color:#4a5878;line-height:1.9">إنت فاتح المنصة من جوه ' + app + '، وجوجل ما بتسمحش بالدخول من هنا. افتحها في المتصفح وادخل عادي.</p>' +
+      (jump ? '<a id="iaGo" style="' + btn + 'background:#2457d6;color:#fff">افتح في ' + br + '</a>' : '') +
+      '<div style="text-align:start;background:#fff;border:2px solid #d5def5;border-radius:18px;padding:14px 18px;margin:12px 0;line-height:1.9"><b>' + (jump ? "لو الزرار ما فتحش:" : "اعمل كده:") + '</b><ol style="margin:4px 0 0;padding-inline-start:22px;list-style:arabic-indic"><li>اضغط على النقط ⋯ أو علامة المشاركة في الشاشة.</li><li>اختار «فتح في المتصفح» أو «فتح في ' + br + '».</li></ol>أو انسخ الرابط والصقه في ' + br + '.</div>' +
+      '<button type="button" id="iaCp" style="' + btn + 'background:#fff;color:#2457d6">انسخ الرابط</button><p id="iaMsg" role="status" dir="auto" style="margin:0;color:#4a5878;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"></p>' +
+      (ls.get("mp_progress_v1") ? '<p style="margin:8px 0;color:#4a5878;font-size:.95rem;line-height:1.8">اللي ذاكرته من هنا محفوظ جوه ' + app + ' بس، ومش هيظهر في ' + br + '.</p>' : '') +
+      '<button type="button" id="iaX" style="margin-top:8px;border:0;background:none;color:#4a5878;font:500 15px Tajawal,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px">كمّل هنا من غير حساب</button></div>';
+    document.body.appendChild(o);
+    var id = function (x) { return document.getElementById(x); };
+    if (jump) id("iaGo").href = jump;
+    id("iaCp").onclick = function () {
+      var no = function () { id("iaMsg").textContent = url; };   // النسخ ممنوع هنا: نعرض الرابط يتنسخ بإيده
+      try { navigator.clipboard.writeText(url).then(function () { id("iaMsg").textContent = "اتنسخ الرابط. الصقه في " + br + "."; }, no); } catch (e) { no(); }
+    };
+    var close = function () { o.remove(); window.removeEventListener("hashchange", close); };
+    id("iaX").onclick = close; window.addEventListener("hashchange", close);
+    o.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    id("iaT").focus();
+  }
   /* العمر والموافقة: الطالب الأقل من ١٨ سنة يدخل عادي، بس تقدّمه يفضل على جهازه لحد ما ولي أمره يوافق من حسابه بكود الربط،
      والطالب نفسه يأكّد إن ده فعلًا ولي أمره (guardian.js). قبل كده ما بنحفظش أي حاجة عنه على النت (لا تقدّم ولا ربط جهاز).
      mp_age = "a" (١٨ أو أكتر) أو "k" (أقل من ١٨). mp_gok = {u, t} آخر مرة اتأكدنا فيها إن فيه ولي أمر موافق. */
@@ -321,7 +365,10 @@
     /* نحمّل كود الدخول أول ما صفحة الدخول تفتح: نافذة جوجل لازم تتفتح في نفس لحظة الضغطة، وإلا الموبايل يمنعها */
     prepare: function () { return loadAuth().catch(function () {}); },
     ready: function () { return !!AUTH; },
+    inApp: inApp,
+    inAppBox: inAppBox,
     signIn: function (back) {
+      if (inApp()) { inAppBox(); var ne = new Error("in-app browser"); ne.code = "inapp"; return Promise.reject(ne); }
       function go(a) {
         var p = new firebase.auth.GoogleAuthProvider(); p.setCustomParameters({ prompt: "select_account" });
         return a.signInWithPopup(p).catch(function (e) {
@@ -348,6 +395,7 @@
       if (!st.user || !u) return Promise.reject(new Error("no user"));
       var t = Date.parse((u.metadata && u.metadata.lastSignInTime) || "") || 0;
       if (Date.now() - t < 4 * 6e4) return wipeAll(u);
+      if (inApp()) { inAppBox(); return Promise.resolve("away"); }
       if (GCID) { ls.set("mp_wipe", u.uid); window.ACC.signIn("#/account"); return Promise.resolve("away"); }
       return u.reauthenticateWithPopup(new firebase.auth.GoogleAuthProvider()).then(function () { return wipeAll(u); });
     },
