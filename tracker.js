@@ -4,6 +4,11 @@
   window.mpCanTrack = false;   // false: no Firebase config or «عدم التتبّع» is on, so nothing can be sent
   window.mpReport = function () { return Promise.reject(new Error("tracking off")); };
   window.mpSend = function () { return Promise.reject(new Error("tracking off")); };
+  /* مين هيظهر للإدارة مع البلاغ، والجملة اللي نقولها له قبل الإرسال */
+  window.mpWho = function () { return window.ACC && window.ACC.sender ? window.ACC.sender().catch(function () { return null; }) : Promise.resolve(null); };
+  window.mpWhoNote = function (what) {
+    return window.mpWho().then(function (w) { return !w ? "" : what + (w.n ? " باسمك «" + w.n + "»" : " برقم حسابك") + (w.g ? " وصفك" : "") + " إلى إدارة المنصة."; });
+  };
   var cfg = window.FIREBASE_CONFIG;
   if (!cfg || !/^AIza/.test(cfg.apiKey || "")) return;
   /* إعدادات الموقع (صيانة، إعلانات، إخفاء محتوى) لكل الزوار: قراءة بس من غير ما نبعت أي بيانات عن الزائر */
@@ -97,22 +102,31 @@
       return db.collection("events").add(ev);
     }).catch(function () {});
   };
+  /* البلاغ والاقتراح: لو الطالب داخل بحسابه نحفظ معاه صاحبه (senders بنفس رقم البلاغ، ويقراه بس اللي بيرد على البلاغات).
+     لو القواعد رفضت (نسخة قديمة أو حساب محظور) يوصل من غير اسم */
+  function save(db, ev, as) {
+    var ref = db.collection("events").doc();
+    if (!as) return ref.set(ev);
+    var b = db.batch(); b.set(ref, ev);
+    b.set(db.collection("senders").doc(ref.id), { u: as.u, n: as.n, a: as.a, g: as.g, r: as.r, t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP() });
+    return b.commit().catch(function (e) { if (e && e.code === "permission-denied") return ref.set(ev); throw e; });
+  }
   /* بلاغ عن سؤال: يُرجع وعدًا يفشل إن لم يُحفظ، حتى لا نشكر الطالب على بلاغ لم يصل */
   window.mpReport = function (data) {
-    return dbp.then(function (db) {
-      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+    return Promise.all([dbp, window.mpWho()]).then(function (r) {
+      var db = r[0], ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: "report", sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
       ["path", "lesson", "level", "msg"].forEach(function (k) { if (data && data[k] != null) ev[k] = String(data[k]).slice(0, k === "level" ? 20 : 120); });
       if (data && data.kind) ev.kind = String(data.kind).slice(0, 20);
-      return db.collection("events").add(ev);
+      return save(db, ev, r[1]);
     });
   };
   /* إرسال يرجّع وعد (اقتراح، تقييم درس، استبيان) عشان نقول للطالب «وصل» بس لو وصل فعلًا */
   window.mpSend = function (type, data) {
-    return dbp.then(function (db) {
-      var ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
+    return Promise.all([dbp, type === "suggest" ? window.mpWho() : null]).then(function (r) {
+      var db = r[0], ev = { t: firebase.firestore.FieldValue.serverTimestamp(), exp: EXP(), type: type, sid: SID, tz: tz.slice(0, 40), country: country, dev: dev, br: br };
       ["path", "lesson", "level", "kind", "msg"].forEach(function (k) { if (data && data[k] != null && data[k] !== "") ev[k] = String(data[k]).slice(0, k === "kind" || k === "level" ? 20 : 120); });
       if (data && typeof data.score === "number") ev.score = Math.max(0, Math.min(100, Math.round(data.score)));
-      return db.collection("events").add(ev);
+      return save(db, ev, r[1]);
     });
   };
   window.addEventListener("error", function (e) { window.track("error", { msg: e.message }); });

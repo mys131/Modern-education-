@@ -505,7 +505,8 @@ details.px-box{display:block}details.px-box[open]>summary{margin-bottom:10px}
     el("pxGo").onclick = async e => {
       if (!window.mpCanTrack || !window.mpConsentState || mpConsentState() !== "yes") { if (confirm("لإرسال المراجعة نحتاج موافقتك على الإحصاءات المجهولة. هل تريد فتح سياسة الخصوصية لتغيير اختيارك؟")) location.hash = "#/privacy"; return; }
       const bad = Q.filter(x => R[x.k] !== 1); if (bad.some(x => String(R[x.k]).trim().length < 3)) { toast("اكتب المشكلة عند كل سؤال علّمته"); return; }
-      const bt = e.currentTarget; bt.disabled = true; bt.textContent = "جارٍ الإرسال…";
+      const bt = e.currentTarget, who = await mpWhoNote("ستصل مراجعتك"); if (who && !confirm(who)) return;
+      bt.disabled = true; bt.textContent = "جارٍ الإرسال…";
       try {
         R.sentQ = R.sentQ || {};                                        // ما وصل لا يُرسل مرة ثانية لو انقطع النت في النص
         for (const x of bad) { if (R.sentQ[x.k] === R[x.k]) continue; await mpReport({ lesson: id, level: x.lv, kind: "q" + x.i, path: "س" + ar(x.i + 1) + ": " + x.q.q, msg: "معلّم: " + R[x.k] }); R.sentQ[x.k] = R[x.k]; keep(); }
