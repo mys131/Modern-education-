@@ -146,7 +146,7 @@ details.px-box{display:block}details.px-box[open]>summary{margin-bottom:10px}
   const SY = window.speechSynthesis;
   const voice = l => { try { return (SY.getVoices() || []).find(v => v.localService !== false && String(v.lang).toLowerCase().replace("_", "-").split("-")[0] === l) || null; } catch (e) { return null; } };
   const hush = () => { try { if (SY) SY.cancel(); } catch (e) {} document.querySelectorAll(".px-say.on").forEach(b => b.classList.remove("on")); };
-  const spoken = t => String(t).replace(/[\u202A-\u202E\u2066-\u2069]/g, "").replace(/[_ـ]{2,}|\.{4,}|…+/g, " فراغ ").replace(/×/g, " في ").replace(/÷/g, " على ").replace(/=/g, " يساوي ").replace(/(\d|[٠-٩]|\s)[-−–](?=\s?[\d٠-٩])/g, "$1 ناقص ").replace(/\+/g, " زائد ").replace(/</g, " أصغر من ").replace(/>/g, " أكبر من ").replace(/[«»"()\[\]{}|]/g, " ");
+  const spoken = t => String(window.MATHAR ? MATHAR.say(t) : t).replace(/[\u202A-\u202E\u2066-\u2069]/g, "").replace(/[_ـ]{2,}|\.{4,}|…+/g, " فراغ ").replace(/×/g, " في ").replace(/÷/g, " على ").replace(/=/g, " يساوي ").replace(/(\d|[٠-٩]|\s)[-−–](?=\s?[\d٠-٩])/g, "$1 ناقص ").replace(/\+/g, " زائد ").replace(/</g, " أصغر من ").replace(/>/g, " أكبر من ").replace(/[«»"()\[\]{}|]/g, " ");
   const spokenEn = t => String(t).replace(/_{2,}|\.{4,}|…+/g, " blank ").replace(/[«»()\[\]]/g, " ");
   const readOn = g => { const p = PREF.load().read; return p === true || p === false ? p : ["g1", "g2", "g3", "g4"].indexOf(g || PREF.load().grade) >= 0; };
   let gen = 0;
