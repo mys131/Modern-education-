@@ -544,7 +544,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     if (o) o.onclick = () => ACC.signOut().then(() => { toast("خرجت. تقدّمك لسه على الجهاز ده"); account(); }, () => toast("تعذّر الخروج. جرّب تاني."));
     if (d) d.onclick = () => { if (!confirm("نمسح حسابك وكل بياناتك اللي على النت؟ ده يشمل نسخة تقدّمك، وربط الجهاز، وربط ولي الأمر، وحسابك نفسه. اللي على الجهاز ده هيفضل. ممكن نطلب منك تختار حساب جوجل تاني عشان نتأكد إنه إنت. لا يمكن التراجع.")) return;
       d.disabled = true;
-      ACC.wipe().then(r => { if (r === "away") return; toast("اتمسح حسابك وكل بياناتك من النت"); account(); }, () => { d.disabled = false; toast("تعذّر المسح. جرّب تاني."); }); };
+      ACC.wipe().then(r => { if (r === "away") return; toast(r === "frozen" ? "اتمسحت بياناتك من النت. حسابك لسه موقوف لحد ما الإدارة تفكّه." : "اتمسح حسابك وكل بياناتك من النت"); account(); }, () => { d.disabled = false; toast("تعذّر المسح. جرّب تاني."); }); };
   }
   window.onAccChange = () => { if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "login" && ACC.on()) { location.replace("#/account"); return; } if ((location.hash || "").replace(/^#\/?/, "").split("/")[0] === "account" && document.querySelector(".u-acc")) { const c = document.querySelector(".u-acc"); c.outerHTML = accCard(); accBind(); } };
 
