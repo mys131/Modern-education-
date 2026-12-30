@@ -79,7 +79,10 @@
   function draw(n) {
     var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|TITLE)$/i.test(p.nodeName)) return;
     if (p.namespaceURI !== "http://www.w3.org/1999/xhtml" || p.nodeName === "OPTION") { n.nodeValue = plain(n.nodeValue); return; }
-    var t = document.createElement("template"); t.innerHTML = html(n.nodeValue); p.replaceChild(t.content, n);
+    var t = document.createElement("template"); t.innerHTML = html(n.nodeValue);
+    // In a flex or grid box (the video's caption) the words and the formula stay one piece of text
+    if (t.content.childNodes.length > 1 && /flex|grid/.test(getComputedStyle(p).display)) { var o = document.createElement("span"); o.appendChild(t.content); p.replaceChild(o, n); return; }
+    p.replaceChild(t.content, n);
   }
   function walk(r) {
     if (r.nodeType === 3) { if (r.nodeValue.indexOf(A) >= 0) draw(r); return; }
