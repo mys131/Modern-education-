@@ -19,6 +19,10 @@
   const ESSAY_SHARE = 0.15;                      // نسبة الأسئلة المقالية في كل اختبار
   const lsGet = (k, d) => { try { return JSON.parse(localStorage.getItem(k) || "null") || d; } catch (e) { return d; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  /* اختبار ما اكتملش: إجاباته ووقته على جهاز الطالب بس، لحد ما يسلّمه أو ٧ أيام. الوقت بيقف والصفحة مقفولة */
+  const RUNKEY = "mp_exrun_v1";
+  const runs = () => { const o = lsGet(RUNKEY, {}), old = Date.now() - 7 * 864e5; Object.keys(o).forEach(k => { if (!o[k] || !(o[k].at > old) || !o[k].o || !Array.isArray(o[k].qk)) delete o[k]; }); return o; };
+  const putRun = (k, v) => { const o = runs(); delete o[k]; if (v) o[k] = v; Object.keys(o).sort((a, b) => o[b].at - o[a].at).slice(4).forEach(x => delete o[x]); if (Object.keys(o).length) lsSet(RUNKEY, o); else try { localStorage.removeItem(RUNKEY); } catch (e) {} };
   const gNum = gid => +String(gid).replace(/\D/g, "");
   const H = s => "#/" + s.map(encodeURIComponent).join("/");
 
@@ -298,6 +302,7 @@
       `<div class="ex-sec"><h2>مواد ${esc(gradeOf(g).name)} · ${termName(t)}</h2>${subs.length ? `<div class="ex-grid">${cards}</div>` : `<div class="empty">لا توجد دروس لهذا الفصل بعد.</div>`}</div>` +
       (subs.length > 1 ? `<div class="ex-sec"><a class="ex-wide dash" href="${H(["exams", g, String(t), "all"])}"><span class="ic2" style="background:var(--gold-soft);color:var(--on-gold)">${sv("flag")}</span><span class="tx"><b>اختبار شامل لكل المواد</b><small>${CHOOSE[g] ? `تختار موادك في ${termName(t)}، ويوريك أضعف مادة عندك قبل الامتحانات` : `أسئلة من كل مواد ${termName(t)}، يوريك أضعف مادة عندك قبل الامتحانات`}</small></span></a></div>` : "") +
       `<div style="height:24px"></div>`;
+    resumeCard();
   }
 
   /* اختيار عدد الأسئلة والوقت (مشترك بين صفحة المادة والاختبار الشامل) */
@@ -351,7 +356,7 @@
         <div class="ex-lbl">المستوى</div><div class="ex-chips" id="exLevel"><button class="ex-chip" data-l="easy">سهل</button><button class="ex-chip on" data-l="mixed">مختلط</button><button class="ex-chip" data-l="hard">صعب</button></div>
         <button class="ex-go" id="exCustom">ابدأ الاختبار</button></div></div>` +
       `<div class="ex-sec ex-noprint"><div class="ex-grid"><a class="ex-wide" href="${H(["summaries", g, String(t), s])}"><span class="tx"><b>ملخص المادة</b><small>راجع قبل الاختبار</small></span></a><a class="ex-wide" href="#/tests/list/${esc(g)}/${esc(s)}/${t}"><span class="tx"><b>اختبارات الوحدات</b><small>اختبار لكل وحدة</small></span></a></div></div><div style="height:24px"></div>`;
-    wireSetup();
+    wireSetup(); resumeCard(g, t, s);
     view.querySelectorAll("[data-m]").forEach(b => b.onclick = () => start({ g, t, s, model: +b.dataset.m }));
     let sel = ["all"], lvl = "mixed";
     const ub = [...view.querySelectorAll("[data-u]")];
@@ -377,7 +382,7 @@
     view.innerHTML = header("اختبار شامل لكل المواد", gradeOf(g).name + " · " + termName(t) + "، " + ar(subs.length) + " مواد", "", H(["exams", g, String(t)])) +
       `<div class="ex-sec">${setupBox(pool.length)}</div>
       <div class="ex-sec"><p class="note">الأسئلة بتتوزع على كل المواد بالتساوي تقريبًا، وفي الآخر تشوف درجتك في كل مادة.</p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
-    wireSetup();
+    wireSetup(); resumeCard(g, t, "all");
     document.getElementById("exAll").onclick = () => start({ g, t, s: "all" });
   }
 
@@ -390,7 +395,7 @@
         ${pairs.map(a => `<p class="note">${a.map(id => esc(subjOf(id).name)).join(" أو ")}: اختار واحدة بس.</p>`).join("")}</div></div>
       <div class="ex-sec">${setupBox(max)}</div>
       <div class="ex-sec"><p class="note" id="exSubsTxt" aria-live="polite"></p><button class="ex-go" id="exAll">ابدأ الاختبار</button></div><div style="height:24px"></div>`;
-    wireSetup();
+    wireSetup(); resumeCard(g, t, "all");
     const btns = [...view.querySelectorAll("[data-s]")];
     const here = () => { const sel = mySubs(g); return subs.map(s => s.id).filter(id => sel.indexOf(id) >= 0); };
     function paint() {
@@ -439,21 +444,50 @@
     run({ o, qs, title, minutes, key, back: location.hash });
   }
 
-  function run(S) {
+  /* كارت «كمّل اختبارك»: في صفحة الاختبارات (آخر اختبار)، وفي صفحة المادة (اختبار نفس المادة) */
+  function resumeCard(g, t, s) {
+    const R = runs(), k = Object.keys(R).filter(k => !s || (R[k].o.g === g && +R[k].o.t === +t && R[k].o.s === s)).sort((a, b) => R[b].at - R[a].at)[0];
+    if (!k) return;
+    const r = R[k], n = r.n || 0, left = r.minutes ? Math.max(0, Math.ceil(r.minutes - r.used / 60000)) : 0, d = document.createElement("div");
+    d.className = "ex-sec"; d.id = "exResume";
+    d.innerHTML = `<div class="ex-box" style="box-shadow:inset 0 0 0 2px var(--gold)"><h3>عندك اختبار ماكملش</h3><p class="note" style="margin:0">${esc(r.title)} · ${esc(gradeOf(r.o.g).name)}<br>حلّيت ${ar(n)} من ${ar(r.qk.length)}${left ? "، والباقي من الوقت حوالي " + ar(left) + " دقيقة" : ""}.</p><div class="ex-row2"><button class="ex-go" id="exRes">كمّل الاختبار</button><button class="ex-go line" id="exDrop">امسحه</button></div></div>`;
+    const first = view.querySelector(".ex-sec, .page"); if (first) first.before(d); else view.appendChild(d);
+    document.getElementById("exDrop").onclick = () => { if (confirm("تمسح إجابات الاختبار ده؟")) { putRun(k, null); d.remove(); } };
+    document.getElementById("exRes").onclick = e => {
+      const b = e.currentTarget, h = location.hash; b.disabled = true; b.textContent = "جارٍ التحميل…";
+      const subs = [...new Set(r.qk.map(x => x[0]))];
+      Promise.all(subs.map(x => loadSubject(r.o.g, x, r.o.t))).then(() => {
+        if (location.hash !== h || !document.body.contains(b)) return;
+        const M = new Map(); subs.forEach(x => bank(r.o.g, x, r.o.t).forEach(q => M.set(q.key, r.o.s === "all" ? Object.assign(q, { unit: 0, ut: subjOf(q.subject).name }) : q)));
+        const qs = r.qk.map(x => M.get(x[1]));
+        if (qs.some(x => !x) || RUN.sig(qs.map(x => x.q)) !== r.sig) { putRun(k, null); d.remove(); toast("أسئلة الاختبار ده اتغيّرت بعد تحديث المنصة. ابدأ اختبار جديد."); return; }
+        run({ o: r.o, qs, title: r.title, minutes: r.minutes, key: k, back: r.back }, r);
+      }, () => { b.disabled = false; b.textContent = "كمّل الاختبار"; toast("تعذّر تحميل الأسئلة. تحقّق من الاتصال."); });
+    };
+  }
+
+  function run(S, R) {
     css();
     const qs = S.qs, N = qs.length;
     const ans = new Array(N).fill(null), flag = new Array(N).fill(false);
     let i = 0, finished = false;
-    const t0 = Date.now(), total = S.minutes * 60000;
+    if (R) { qs.forEach((_, k) => { if (R.ans[k] != null) ans[k] = R.ans[k]; flag[k] = !!(R.flag || [])[k]; }); i = Math.max(0, Math.min(N - 1, R.i || 0)); }
+    const t0 = Date.now() - (R ? R.used || 0 : 0), total = S.minutes * 60000, sig = RUN.sig(qs.map(x => x.q)), qk = qs.map(x => [x.subject, x.key]);
     stopTimer();
     window.scrollTo(0, 0);
     view.innerHTML = `<div class="ex-run-top"><div class="r1"><button class="x" id="exX" aria-label="إنهاء الاختبار">✕</button><div class="mid"><b>${esc(S.title)}</b><small id="exPos"></small></div>${S.minutes ? `<div class="ex-clock" id="exClock" role="timer" aria-label="الوقت المتبقي">${fmtTime(S.minutes * 60)}</div>` : ""}</div><div class="ex-bar"><i id="exProg" style="width:0"></i></div></div>
       <div class="page" style="display:flex;flex-direction:column;gap:14px" id="exBody"></div>`;
     const answered = k => ans[k] !== null && (qs[k].q.type === "essay" ? !!String(ans[k]).trim() : qs[k].q.type !== "tfr" || (ans[k].v !== undefined && ans[k].r !== undefined));
     const nAnswered = () => ans.filter((_, k) => answered(k)).length;
+    let kept = 0;
+    const live = () => !finished && !!top && document.body.contains(top), top = document.getElementById("exX");
+    const keep = () => { if (!live() || !ans.some(a => a !== null)) return; kept = Date.now(); putRun(S.key, { o: S.o, title: S.title, minutes: S.minutes, back: S.back, qk, sig, ans, flag, i, n: nAnswered(), used: Date.now() - t0, at: Date.now() }); };
+    const hid = () => { if (!live()) { document.removeEventListener("visibilitychange", hid); return; } if (document.visibilityState === "hidden") keep(); };
+    document.addEventListener("visibilitychange", hid);
 
     function paint() {
       const x = qs[i], q = x.q;
+      keep();
       document.getElementById("exPos").textContent = "السؤال " + ar(i + 1) + " من " + ar(N);
       document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%";
       const a = ans[i];
@@ -486,8 +520,9 @@
         paint();
       });
       const tx = document.getElementById("exTxt");
+      if (tx) tx.onblur = keep;
       if (tx) tx.oninput = () => {
-        const was = answered(i); ans[i] = tx.value || null;
+        const was = answered(i); ans[i] = tx.value || null; if (Date.now() - kept > 1500) keep();
         if (was !== answered(i)) { const nb = B.querySelector(`[data-n="${i}"]`); if (nb) nb.classList.toggle("a", answered(i)); document.getElementById("exProg").style.width = (100 * nAnswered() / N) + "%"; }
       };
       B.querySelectorAll("[data-r]").forEach(b => b.onclick = () => { ans[i] = Object.assign({}, ans[i] || {}, { r: +b.dataset.r }); paint(); });
@@ -504,18 +539,19 @@
       if (left && !confirm("فيه " + ar(left) + " سؤال لسه ماحلّيتهوش. تسلّم الاختبار؟")) return;
       done(false);
     }
-    document.getElementById("exX").onclick = () => { if (confirm("تخرج من الاختبار؟ إجاباتك مش هتتحفظ.")) { stopTimer(); location.hash = S.back; route(); } };
+    document.getElementById("exX").onclick = () => { if (confirm(ans.some(a => a !== null) ? "تخرج من الاختبار؟ إجاباتك محفوظة على جهازك، وتقدر تكمّله خلال ٧ أيام." : "تخرج من الاختبار؟")) { keep(); stopTimer(); location.hash = S.back; route(); } };
     if (S.minutes) {
       const clock = document.getElementById("exClock");
       timerHandle = setInterval(() => {
         const rem = Math.max(0, total - (Date.now() - t0));
         clock.textContent = fmtTime(Math.ceil(rem / 1000));
         clock.classList.toggle("hot", rem <= 60000);
+        if (Date.now() - kept > 15000) keep();
         if (rem <= 0) { stopTimer(); toast("انتهى الوقت"); done(true); }
       }, 500);
     }
     function done(timeUp) {
-      if (finished) return; finished = true; stopTimer(); if (window.PLUS) PLUS.hush();
+      if (finished) return; finished = true; putRun(S.key, null); stopTimer(); if (window.PLUS) PLUS.hush();
       result(S, ans, Math.round((Date.now() - t0) / 1000), timeUp);
     }
     paint();
@@ -761,6 +797,7 @@
         <div class="ex-row2 ex-noprint">${nextU ? `<a class="ex-go" href="${H(["summary", g, String(t), s, String(nextU.n)])}">الوحدة التالية</a>` : ""}<a class="ex-go line" href="${H(["summaries", g, String(t), s])}">كل الملخصات</a></div>
       </div>`;
     const tr = document.getElementById("exTry");
+    if (tr) resumeCard(g, t, s);
     if (tr) tr.onclick = () => {
       const go = () => { const p = pref(); if (!all) { p.count = 20; lsSet(EXPREF, p); } start({ g, t, s, units: all ? null : [u0.n], level: "mixed" }); };
       const ls = lessonsOf(g, s, t);

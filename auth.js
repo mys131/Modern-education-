@@ -290,10 +290,12 @@
     return busy;
   }
 
+  /* الحساب المتجمّد: بياناته تتمسح زي أي حساب، بس بتفضل علامة التجميد (رقم الحساب بس) فما يرجعش يشتغل غير لما الإدارة تفكّه. بيرجّع "frozen" */
   /* المسح الكامل: ربط ولي الأمر (من الناحيتين) → الأجهزة المربوطة بالحساب + قفل الجهاز + الإثبات + نسخة التقدّم → الحساب نفسه */
   function wipeAll(u) {
-    var uid = u.uid, pre = window.GUARD && window.GUARD.cleanup ? window.GUARD.cleanup() : Promise.resolve();
-    return pre.then(function () {
+    var uid = u.uid, frozen = false, pre = window.GUARD && window.GUARD.cleanup ? window.GUARD.cleanup() : Promise.resolve();
+    return pre.then(function () { return docRef().get(); }).then(function (d) {
+      frozen = d.exists && (d.data() || {}).frozen === true;
       return fs().collection("devices").where("u", "==", uid).get();
     }).then(function (q) {
       // اسمه المكتوب مع بلاغاته واقتراحاته يتمسح كمان (البلاغ نفسه يفضل من غير اسم)
@@ -303,11 +305,13 @@
     }).then(function (docs) {
       var b = fs().batch();
       docs.forEach(function (d) { b.delete(d.ref); });
-      b.delete(lockRef()); b.delete(docRef().collection("proof").doc("p")); b.delete(docRef());
+      b.delete(lockRef()); b.delete(docRef().collection("proof").doc("p"));
+      if (frozen) b.set(docRef(), { v: 1, at: Date.now(), frozen: true }); else b.delete(docRef());
       return b.commit();
-    }).then(function () { return u.delete(); }).then(function () {
+    }).then(function () { return frozen ? AUTH.signOut() : u.delete(); }).then(function () {
       ["mp_wipe", "mp_gok", "mp_guard", "mp_link", "mp_sum_h", SYNC].forEach(function (k) { ls.set(k, null); });
       DEV = null; hideLock(); hideAge();
+      return frozen ? "frozen" : "";
     });
   }
 
@@ -372,7 +376,7 @@
     if (W && RET.ok) loadAuth().then(function (a) { return new Promise(function (res) { var un = a.onAuthStateChanged(function (u) { un(); res(u); }); }); }).then(function (u) {
       if (!u || u.uid !== W) { var e = new Error("mismatch"); e.code = "auth/user-mismatch"; throw e; }
       return u.reauthenticateWithCredential(firebase.auth.GoogleAuthProvider.credential(RET.token)).then(function () { return wipeAll(u); });
-    }).then(function () { tell("اتمسح حسابك وكل بياناتك من النت. اللي على الجهاز ده لسه موجود."); }, function (e) {
+    }).then(function (r) { tell(r === "frozen" ? "اتمسحت بياناتك من النت. حسابك لسه موقوف لحد ما الإدارة تفكّه." : "اتمسح حسابك وكل بياناتك من النت. اللي على الجهاز ده لسه موجود."); }, function (e) {
       ls.set("mp_wipe", null); sync();
       tell(e && e.code === "auth/user-mismatch" ? "اخترت حساب جوجل غير الحساب اللي داخل بيه، فما مسحناش حاجة." : "تعذّر المسح. جرّب تاني.");
     });

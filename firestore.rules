@@ -8,6 +8,7 @@
 //      على طلبه، وإيميل المشرف ما يتكتبش في إعدادات الموقع ولا في مستندات الحظر (الاتنين الكل يقدر يقراهم)
 //   ٥) الرتب (٣٠ ديسمبر ٢٠٢٦): كل رتبة ليها صلاحياتها في roles، وبيانات الطلاب ما يقراهاش غير اللي رتبته تسمح،
 //      وقسم senders = صاحب البلاغ أو الاقتراح (الاسم والصف بس، ومن غير إيميل ولا IP)
+//   ٦) (٣١ ديسمبر ٢٠٢٦): الحساب المتجمّد يقدر يمسح بياناته، بس علامة التجميد تفضل لحد ما المشرف يفكّها
 // لو كنت غيّرت حاجة في القواعد بنفسك بعد ١٥ ديسمبر، قارنها قبل ما تمسح.
 rules_version = '2';
 service cloud.firestore {
@@ -23,6 +24,12 @@ service cloud.firestore {
       return isAdmin() && (role() == 'owner'
         || (exists(/databases/$(database)/documents/roles/$(role()))
             && get(/databases/$(database)/documents/roles/$(role())).data.p.get(p, false) == true));
+    }
+    // مستند متجمّد فاضي: صاحبه مسح بياناته وفضلت علامة التجميد بس
+    function blank(d) { return d.get('frozen', false) == true && d.keys().hasOnly(['v', 'at', 't', 'frozen']); }
+    // الحساب اتمسح (أو بقى متجمّد فاضي) في نفس الحفظ
+    function gone(uid) {
+      return !existsAfter(/databases/$(database)/documents/users/$(uid)) || blank(getAfter(/databases/$(database)/documents/users/$(uid)).data);
     }
     function lim(d, k, n) { return !(k in d) || (d[k] is string && d[k].size() <= n); }
 
@@ -140,11 +147,13 @@ service cloud.firestore {
       function changed() { return request.resource.data.diff(resource.data).affectedKeys(); }
       allow read: if mine() || can('data');
       allow create: if mine() && shape() && !exists(/databases/$(database)/documents/blocked/$(uid)) && devOk();
-      allow update: if ((mine() && free() && devOk()) 
+      allow update: if ((mine() && free() && devOk())
+          || (mine() && resource.data.get('frozen', false) == true && blank(request.resource.data))   // المتجمّد: «امسح بياناتي» بس
           || (can('data') && can('pts') && changed().hasOnly(['v', 'd', 'at', 't', 'force', 'msg']))
           || (can('ban') && changed().hasOnly(['frozen']))
           || (can('data') && can('pts') && can('ban'))) && shape();
-      allow delete: if mine() || (can('data') && can('ban'));
+      // المتجمّد ما يمسحش المستند نفسه، علشان ما يعملوش من جديد من غير تجميد
+      allow delete: if (mine() && (resource == null || resource.data.get('frozen', false) != true)) || (can('data') && can('ban'));
 
       // الجهاز المربوط: يتنقل لجهاز جديد مرة كل ٣٠ يوم، والمشرف بس يفكّه
       match /lock/{d} {
@@ -152,7 +161,7 @@ service cloud.firestore {
         allow create: if mine() && d == 'dev' && lockShape();
         allow update: if mine() && d == 'dev' && lockShape() && request.time > resource.data.at + duration.value(30, 'd');
         // «امسح بياناتي»: صاحب الحساب يمسح القفل بس في نفس الحفظ اللي بيمسح فيه حسابه
-        allow delete: if can('ban') || (mine() && !existsAfter(/databases/$(database)/documents/users/$(uid)));
+        allow delete: if can('ban') || (mine() && gone(uid));
       }
       // الإثبات: محدش يقدر يقراه
       match /proof/{p} {
@@ -169,7 +178,7 @@ service cloud.firestore {
       // صاحب الحساب يشوف أجهزته ويمسحها مع حسابه («امسح بياناتي»)
       allow list: if can('data') || (signedIn() && resource.data.u == request.auth.uid);
       allow delete: if signedIn() && resource.data.u == request.auth.uid
-        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid));
+        && gone(request.auth.uid);
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['u','at'])
         && request.resource.data.u == request.auth.uid && request.resource.data.at == request.time;
       allow update: if false;
