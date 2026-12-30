@@ -475,7 +475,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       else if (s.status === "consent") toast("دخلت. ابعت كود الربط لولي أمرك عشان نحفظ تقدّمك على النت");
       else toast("تمام! تقدّمك بقى محفوظ على النت");
       after();
-    }, e => { btn.disabled = false; toast(LOGIN_ERR[e && e.code] || "تعذّر الدخول. جرّب تاني."); });
+    }, e => { btn.disabled = false; if (e && e.code === "inapp") return; toast(LOGIN_ERR[e && e.code] || "تعذّر الدخول. جرّب تاني."); });
   }
   function login() {
     document.title = "احفظ تقدّمك · " + SITE.name;
@@ -493,6 +493,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
       ${gBtn("lgGo")}
       <div style="flex:1"></div>
       <a class="u-btn u-btn2" href="#/" id="lgSkip">كمّل من غير حساب</a></div>`;
+    if (ACC.inAppBox) ACC.inAppBox();   // جوه إنستجرام وسناب وتيك توك: جوجل بترفض، فنقوله من الأول
     const go = document.getElementById("lgGo");
     go.onclick = () => {
       const a = document.querySelector('input[name="lgA"]:checked');
