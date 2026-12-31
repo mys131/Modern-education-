@@ -53,7 +53,7 @@
   var tz = ""; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
   var country = TZ[tz] || (tz ? "XX" : "?");
   var ua = navigator.userAgent || "";
-  var dev = /Mobi|Android|iPhone|iPad/i.test(ua) ? "mobile" : "desktop";
+  var dev = /Mobi|Android|iPhone|iPad/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1) ? "mobile" : "desktop";
   var br = /Edg\//.test(ua) ? "Edge" : /SamsungBrowser/.test(ua) ? "Samsung" : /Chrome\//.test(ua) ? "Chrome" : /Firefox\//.test(ua) ? "Firefox" : /Safari\//.test(ua) ? "Safari" : "Other";
 
   function sid() {
