@@ -24,6 +24,11 @@
   var base = (me && me.getAttribute('data-base')) || 'audio/';          // where the .json files are
   var audioBase = (me && me.getAttribute('data-audio')) || AUDIO;       // where the .mp3 files are
   var stem = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
+  // Maths, grades 1-4: drawings of maths tools behind the scenes.
+  if (/^(lesson|summary)-g[1-4]-math/.test(stem)) {
+    var mb = document.createElement('script');
+    mb.src = 'mathbg.js'; document.head.appendChild(mb);
+  }
   // English lessons: a question or choice that starts in English reads left to right,
   // so its ? or . sits at the end of the sentence (the page itself is right to left).
   if (/english|-eng-/.test(stem)) {
