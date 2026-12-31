@@ -95,8 +95,24 @@
     view.innerHTML = barHtml("المختبر") + `<div class="page lb">
       <div class="lb-chips" role="group" aria-label="اختر نوع التجارب">${chips.map(c => `<button type="button" data-f="${c[0]}" class="${c[0] === filter ? "on" : ""}" aria-pressed="${c[0] === filter}">${c[1]}</button>`).join("")}</div>
       ${top ? `<a class="lb-hero" href="#/lab/${top.id}"><i>${top.pic}</i><span><b>${top.t}</b><span class="go">${started(top.id) ? "أكمل التجربة" : "ابدأ التجربة"}</span></span></a>` : `<div class="empty">تجارب هذه المادة قريبًا. اختر «الكل» لترى بقية التجارب.</div>`}
-      ${show.length > 1 ? `<h3>كل التجارب (${ar(show.length)})</h3><div class="lb-gr">${show.filter(e => e !== top).map(e => `<a class="lb-cd" href="#/lab/${e.id}">${doneOf(e.id) ? `<span class="dn" title="أكملتها">✓</span>` : ""}<i>${e.pic}</i><b>${e.t}</b></a>`).join("")}</div>` : ""}</div>`;
+      ${show.length > 1 ? `<h3>كل التجارب (${ar(show.length)})</h3><div class="lb-gr">${show.filter(e => e !== top).map(e => `<a class="lb-cd" href="#/lab/${e.id}">${doneOf(e.id) ? `<span class="dn" title="أكملتها">✓</span>` : ""}<i>${e.pic}</i><b>${e.t}</b></a>`).join("")}</div>` : ""}
+      <button type="button" class="lb-btn ln" id="lbIn">شاهد دخول المختبر</button></div>`;
+    $id("lbIn").onclick = () => enter(true);
     view.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { filter = b.dataset.f; labHome(); UI.navMount("home"); });
+  }
+
+  /* ---------- دخول المختبر (lab/enter.js): مرة في اليوم عند فتح القائمة، ومتى شاء الطالب من الزر ---------- */
+  const day = () => { const d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+  function enter(force) {
+    if (!force) {
+      try { if (localStorage.getItem("mp_labin") === day()) return; } catch (e) { return; }
+      if (matchMedia("(prefers-reduced-motion:reduce)").matches || (navigator.connection && navigator.connection.saveData) || navigator.onLine === false) return;
+      if (window.mpConsentState && mpConsentState() === "ask") return;      // نافذة الموافقة ظاهرة الآن
+    }
+    const h = location.hash, bad = () => { if (force) toast("تعذّر التحميل. تحقّق من اتصالك بالإنترنت."); };
+    const run = () => { if (location.hash === h) LABENTER(ok => { if (!ok) return bad(); try { localStorage.setItem("mp_labin", day()); } catch (e) {} }); };
+    if (window.LABENTER) return run();
+    const e = document.createElement("script"); e.src = "lab/enter.js?v=1"; e.onload = run; e.onerror = () => { e.remove(); bad(); }; document.head.appendChild(e);
   }
 
   /* ---------- أدوات الرسم المتاحة لكل تجربة ---------- */
@@ -378,7 +394,7 @@
     add(id, x) { x.h = Object.assign({ N: digits(x), U: unit(x) }, H); x.h.T = (a, b, t, o) => { t = String(t); if (t.indexOf("\u2066") < 0) t = t.replace(NU, "\u2066$&\u2069"); return H.T(a, b, x.en ? t : t.replace(/\d/g, d => ar(d)), o); }; if (typeof x.tray === "function") x.tray = x.tray(x.h); EXP[id] = x; },
     route(p, a, b) {
       if (p !== "lab") return false;
-      if (!a || !meta(a)) { labHome(); return true; }
+      if (!a || !meta(a)) { labHome(); enter(); return true; }
       open(a, b); return true;
     },
     /* زر «جرّب في المختبر» في صفحة الدرس */
