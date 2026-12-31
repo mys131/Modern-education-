@@ -297,6 +297,7 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
 /* شاشات أكبر: قايمة على الجنب */
 @media (min-width:700px){
   body:has(.tabnav){padding-inline-start:96px}
+  body.hasnav{padding-inline-start:96px}
   .tabnav{top:0;bottom:0;right:0;left:auto;width:96px;height:auto;max-width:none;margin:0;border-radius:0;border-width:0 0 0 1.5px;box-shadow:none;background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;padding:18px 8px}
   .tabnav.n5{max-width:none}
   .tabnav a{height:68px;flex:none;font-size:.75rem;border-radius:16px}
@@ -304,10 +305,12 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
   .tabnav .nbrand{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--btn);color:#fff;margin:0 auto 12px}
   .tabnav .nbrand svg.g{width:24px;height:24px}
   body:has(.tabnav) #shell{padding-bottom:40px}
+  body.hasnav #shell{padding-bottom:40px}
   .u-dock{max-width:780px}
 }
 @media (min-width:1100px){
   body:has(.tabnav){padding-inline-start:240px}
+  body.hasnav{padding-inline-start:240px}
   .tabnav{width:240px;padding:22px 16px}
   .tabnav a{height:50px;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 14px;font-size:.98rem}
   .tabnav.n5 a{font-size:.98rem}
@@ -364,6 +367,12 @@ mark.u-hl{background:var(--gold-soft);color:inherit;border-radius:4px;padding:0 
     return "new";
   }
   const lvStars = (l, lv) => { const b = PG.d.best["lesson:" + l.id + ":" + lv], n = lvCount(l, lv); if (!b || !n) return 0; const p = b.s / n; return p >= 1 ? 3 : p >= 0.8 ? 2 : p >= 0.5 ? 1 : 0; };
+
+  /* متصفحات قديمة من غير :has (سفاري قبل ١٥٫٤): نفس المسافة للقايمة الجانبية عن طريق كلاس */
+  if (!(window.CSS && CSS.supports && CSS.supports("selector(:has(a))"))) {
+    const mark = () => document.body.classList.toggle("hasnav", !!document.querySelector(".tabnav"));
+    new MutationObserver(mark).observe(document.body, { childList: true, subtree: true }); mark();
+  }
 
   /* ---------- شريط التنقل ---------- */
   function navMount(active) {

@@ -47,12 +47,13 @@
   function isG() { return ls.get("mp_role") === "guardian"; }
   /* جوجل بترفض الدخول من المتصفح اللي جوه التطبيقات (إنستجرام، سناب، تيك توك…): نفتح الموقع في المتصفح العادي على صفحة الدخول.
      بيرجع اسم التطبيق، أو "" لو المتصفح عادي (أو الموقع متثبّت على الشاشة). */
+  function isPad() { return navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1; }   // الآيباد بيعرّف نفسه إنه ماك
   function inApp() {
     var u = navigator.userAgent || "", m = [[/Instagram/i, "إنستجرام"], [/Snapchat/i, "سناب شات"], [/musical_ly|BytedanceWebview|TikTok|trill_/i, "تيك توك"], [/FBAN|FBAV|FB_IAB|Messenger/i, "فيسبوك"],
       [/Twitter/i, "إكس (تويتر)"], [/Telegram/i, "تيليجرام"], [/LinkedInApp/i, "لينكدإن"], [/\bLine\//i, "لاين"]];
     for (var i = 0; i < m.length; i++) if (m[i][0].test(u)) return m[i][1];
     if (/Android/.test(u) && /; wv\)/.test(u)) return "التطبيق";
-    if (/iPhone|iPad|iPod/.test(u) && !/Safari\//.test(u) && !navigator.standalone) return "التطبيق";
+    if ((/iPhone|iPad|iPod/.test(u) || isPad()) && !/Safari\//.test(u) && !navigator.standalone) return "التطبيق";
     return "";
   }
   /* جاي من جوه تطبيق (?go=login أو ?go=guardian): نكمّل على نفس الصفحة */
@@ -63,7 +64,7 @@
   })();
   function inAppBox() {
     var app = inApp(), old = document.getElementById("mpInApp"); if (old) old.remove(); if (!app) return;
-    var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u), v = /OS (\d+)_/.exec(u), br = ios ? "Safari" : "Chrome";
+    var u = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(u) || isPad(), v = /(?:iPhone|CPU) OS (\d+)_/.exec(u), br = ios ? "Safari" : "Chrome";
     var url = location.origin + location.pathname.replace(/index\.html$/, "") + "?go=" + (isG() || /^#\/guardian/.test(location.hash) ? "guardian" : "login");
     /* أندرويد: intent يفتح المتصفح الأساسي. آيفون ١٧ وأحدث: x-safari. الأقدم: الخطوات بإيده */
     var jump = ios ? (v && +v[1] >= 17 ? "x-safari-" + url : "") : /Android/.test(u) ? "intent://" + url.replace(/^https?:\/\//, "") + "#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end" : "";
@@ -213,7 +214,7 @@
   var MOVE_DAYS = 30, DAY = 864e5;
   function devId() { var v = ls.get("mp_dev_id"); if (!v || v.length < 16) { v = rnd() + rnd(); ls.set("mp_dev_id", v); } return v; }
   function sha(t) { return crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return ("0" + x.toString(16)).slice(-2); }).join(""); }); }
-  function devName() { var u = navigator.userAgent || "", os = /iPhone|iPad/.test(u) ? "آيفون" : /Android/.test(u) ? "أندرويد" : /Windows/.test(u) ? "ويندوز" : /Mac/.test(u) ? "ماك" : "جهاز";
+  function devName() { var u = navigator.userAgent || "", os = /iPad/.test(u) || isPad() ? "آيباد" : /iPhone/.test(u) ? "آيفون" : /Android/.test(u) ? "أندرويد" : /Windows/.test(u) ? "ويندوز" : /Mac/.test(u) ? "ماك" : "جهاز";
     var br = /SamsungBrowser/.test(u) ? "سامسونج" : /Edg\//.test(u) ? "إيدج" : /Firefox|FxiOS/.test(u) ? "فايرفوكس" : /CriOS|Chrome/.test(u) ? "كروم" : /Safari/.test(u) ? "سفاري" : ""; return (os + (br ? " · " + br : "")).slice(0, 30); }
   var DEV = null;   // {ok:true} أو {other:true} أو {locked:true, days, n}
   function fs() { return firebase.firestore(); }
