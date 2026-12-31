@@ -31,12 +31,18 @@
   var base = (me && me.getAttribute('data-base')) || 'audio/';          // where the .json files are
   var audioBase = (me && me.getAttribute('data-audio')) || AUDIO;       // where the .mp3 files are
   var stem = (location.pathname.split('/').pop() || '').replace(/\.html?$/i, '');
-  // Maths: drawings behind the scenes, one set per group of grades (1-4, 5-9, 10-12).
-  // Old grade 9 pages have no grade in their name, only in the title.
-  var mg = /^(?:lesson|summary)-g(\d+)-math/.exec(stem);
-  mg = mg ? +mg[1] : /— الرياضيات، الصف التاسع/.test(document.title) ? 9 : 0;
-  if (mg) {
-    document.documentElement.setAttribute('data-mbg', mg);
+  // Drawings behind the scenes: one set per subject and group of grades (1-4, 5-9, 10-12).
+  // The grade and subject come from the file name; some old pages of grades 4 and 9 have them only in the title.
+  var BGS = { arabic: 'arabic', english: 'english', eng: 'english', englishskills: 'english', science: 'science', sci: 'science', social: 'social', history: 'social', islamic: 'islamic', isl: 'islamic', hadara: 'islamic',
+    ict: 'ict', lifeskills: 'lifeskills', career: 'lifeskills', biology: 'biology', bio: 'biology', chemistry: 'chemistry', chem: 'chemistry', physics: 'physics', phy: 'physics',
+    math: 'math', mathadv: 'math', mathbasic: 'math', geoecon: 'geo', geotech: 'geo', envsci: 'envsci', art: 'art', sport: 'sport' };
+  var BGT = { 'الرياضيات': 'math', 'اللغة العربية': 'arabic', 'اللغة الإنجليزية': 'english', 'الأحياء': 'biology', 'الكيمياء': 'chemistry', 'الفيزياء': 'physics', 'العلوم': 'science',
+    'التربية الإسلامية': 'islamic', 'الدراسات الاجتماعية': 'social', 'تقنية المعلومات': 'ict', 'المهارات الحياتية': 'lifeskills' };
+  var bg = /^(?:lesson|summary)-g(\d+)-([a-z]+)/.exec(stem), bt = /— ([^—،|]+)، الصف (الرابع|التاسع)/.exec(document.title);
+  bg = bg && BGS[bg[2]] ? [bg[1], BGS[bg[2]]] : bt ? [bt[2] === 'الرابع' ? '4' : '9', BGT[bt[1].trim()]] : [];
+  if (bg[1]) {
+    document.documentElement.setAttribute('data-mbg', bg[0]);
+    document.documentElement.setAttribute('data-mbs', bg[1]);
     var mb = document.createElement('script');
     mb.src = 'mathbg.js'; document.head.appendChild(mb);
   }

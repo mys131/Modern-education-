@@ -1,4 +1,5 @@
-/* رسومات خلفية فيديوهات الرياضيات. يحمّله narration.js في صفحات الرياضيات فقط.
+/* رسومات خلفية الفيديوهات. يحمّله narration.js ويكتب على <html>: data-mbg (الصف) وdata-mbs (المادة).
+   رسومات الرياضيات هنا، وباقي المواد في bg/1.js (الصفوف ١–٤) وbg/5.js (٥–٩) وbg/10.js (١٠–١٢).
    كل رسمة تختفي (أو تصغر) في المشهد الذي يحتاج مكانها، فلا تقع خلف الشرح أو الأسئلة. */
 (function () {
   var st = document.getElementById('stage');
@@ -6,7 +7,7 @@
   var I = 'var(--mbi)';
   function r(k, f) { for (var s = '', i = 0; i < k; i++) s += f(i); return s; }
   function g(s) { return '<g fill="none" stroke="var(--mbi)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + s + '</g>'; }
-  function P(d, f, x) { return '<path d="' + d + '" style="fill:' + (f || 'none') + '" ' + (x || '') + '/>'; }
+  function P(d, f, x) { return '<path d="' + d + '" ' + (/style=/.test(x || '') ? '' : 'style="fill:' + (f || 'none') + '" ') + (x || '') + '/>'; }
   function X(s, x, y, z, c) { return '<text x="' + x + '" y="' + y + '" text-anchor="middle" direction="ltr" stroke="none" font-family="Cairo,Tahoma,sans-serif" font-weight="800" font-size="' + z + '" style="fill:' + (c || I) + '">' + s + '</text>'; }
   var D = { // كل رسمة في مربع 100×100
   comp:g(P('M50 14v-9')+'<circle cx="50" cy="22" r="8" fill="#ffc93c"/>'+P('M46 29L26 88l3-1 23-56z','#9ad7f5')+P('M54 29l17 47-7 3-15-48z','#ff9d86')+P('M71 76l5 14-9-11z','#ffd98a')+P('M28 86Q52 99 76 90',0,'stroke-dasharray="4 6"')),
@@ -65,11 +66,13 @@
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #stage{--mbi:#c3cee6;background:var(--stage)}:root:not([data-theme="light"]) #mbg svg.on{opacity:.5}}' +
     '@media (prefers-reduced-motion:reduce){#mbg svg{transition:none}}';
   document.head.appendChild(css);
-  var box = document.createElement('div');
+  var box = document.createElement('div'), pics = [];
   box.id = 'mbg'; box.setAttribute('aria-hidden', 'true');
-  box.innerHTML = SET.map(function (k, i) { return '<svg viewBox="0 0 100 100" style="' + spot(i) + '">' + D[k] + '</svg>'; }).join('');
   st.insertBefore(box, st.firstChild);
-  var pics = [].slice.call(box.children);
+  function fill() {
+    box.innerHTML = SET.map(function (k, i) { return '<svg viewBox="0 0 100 100" style="' + spot(i) + '">' + D[k] + '</svg>'; }).join('');
+    pics = [].slice.call(box.children);
+  }
 
   // أماكن الشرح في المشهد الظاهر، ومعها ما سيظهر بعد قليل (مكانه محجوز من البداية)
   function busy() {
@@ -112,5 +115,31 @@
   new MutationObserver(function (l) { if (l.some(real)) soon(); }).observe(st, { attributes: true, attributeFilter: ['hidden'], childList: true, subtree: true });
   if (window.ResizeObserver) new ResizeObserver(soon).observe(st); else addEventListener('resize', soon);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
-  soon();
+
+  // رسومات باقي المواد: سطر لكل رسمة «اسم|أشكال»، وشرح الحروف في أول bg/1.js
+  var COL = { y: '#ffd34f', o: '#ffb067', r: '#ff7a86', p: '#ffb3cd', b: '#8fd3f4', B: '#5fa8f5', g: '#7fdca8', G: '#3f9d74', v: '#b9b4ff', w: '#fff', c: '#ffe9c7', t: '#c98f5e', s: '#d5dbe8', k: '#3d4a66', K: '#2f3444', n: 'none' };
+  function draw(s) {
+    return g(s.split(';').map(function (q) {
+      var a = q.trim().split(' '), k = a[0], f = function (c) { return 'style="fill:' + COL[c] + '"'; }, d = function (n) { return a.slice(n).join(' '); };
+      if (k === 'C') return '<circle cx="' + a[1] + '" cy="' + a[2] + '" r="' + a[3] + '" ' + f(a[4]) + '/>';
+      if (k === 'E') return '<ellipse cx="' + a[1] + '" cy="' + a[2] + '" rx="' + a[3] + '" ry="' + a[4] + '" ' + f(a[5]) + '/>';
+      if (k === 'R') return '<rect x="' + a[1] + '" y="' + a[2] + '" width="' + a[3] + '" height="' + a[4] + '" rx="' + a[5] + '" ' + f(a[6]) + '/>';
+      if (k === 'P') return P(d(2), COL[a[1]]);
+      if (k === 'L') return P(d(1));
+      if (k === 'W') return P(d(2), 0, 'stroke-width="' + a[1] + '"');
+      if (k === 'K') return P(d(3), 0, 'style="fill:none;stroke:' + COL[a[1]] + '" stroke-width="' + a[2] + '"');
+      return X(d(5), a[1], a[2], a[3], a[4] === 'k' ? 0 : COL[a[4]]);
+    }).join(''));
+  }
+  var SUB = document.documentElement.getAttribute('data-mbs');
+  if (!SUB || SUB === 'math') { fill(); soon(); return; }
+  window.MBG = function (sets, lines) {
+    if (!sets[SUB]) return;
+    SET = sets[SUB].split(' '); D = {};
+    lines.trim().split('\n').forEach(function (l) { var i = l.indexOf('|'), n = l.slice(0, i); if (SET.indexOf(n) >= 0) D[n] = draw(l.slice(i + 1)); });
+    fill(); soon();
+  };
+  var js = document.createElement('script');
+  js.src = 'bg/' + (GR > 9 ? 10 : GR > 4 ? 5 : 1) + '.js';
+  document.head.appendChild(js);
 })();
