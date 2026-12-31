@@ -1,7 +1,7 @@
 /* رسومات المواد، الصفوف ١–٤. الشرح في mathbg.js: C دائرة، E بيضاوي، R مستطيل، P شكل ملوّن، L خط، W خط سميك، K خط ملوّن، T نص. */
 MBG({
-arabic:'alif book bub pencil abc ba story harak note ear star quill',
-english:'aA abcE hello book dict cat apple note sun star pencil fish',
+arabic:'alif book bub pencil abc ba story harak note ear kalima quill',
+english:'aA abcE hello book dict cat apple note yesno onetwo pencil fish',
 science:'plant magn mag drop sun leaf bfly bat cloud ice frog egg',
 social:'fort dhow palm globe comp1 burner house camel coin flagpole market mount1',
 islamic:'mosque lamp mus rug misb cres kaaba ewer dates coins star8 dome',
@@ -18,7 +18,6 @@ story|R 20 8 62 84 6 v;L M32 8v84;P y M57 28l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9
 harak|R 14 14 72 72 36 c;T 50 62 46 k بَ
 note|R 18 8 64 84 6 w;K r 2.5 M32 8v84;L M38 26h36M38 40h36M38 54h36M38 68h22
 ear|P c M34 74Q24 54 26 36Q30 10 54 12Q76 16 72 42Q70 54 60 60Q54 66 54 76Q50 90 38 84z;L M40 40Q42 26 54 28Q62 32 58 42Q48 46 50 56M82 30q6 12 0 26M90 22q10 20 0 42
-star|P y M50 10l12 26 28 4-20 20 5 28-25-13-25 13 5-28-20-20 28-4z
 quill|P b M84 10Q42 16 30 62Q66 58 84 10z;L M74 24L22 86;P v M12 78h24v14H12z
 aA|R 8 16 84 68 12 b;T 50 64 44 w Aa
 abcE|R 29 6 42 42 8 y;R 52 51 42 42 8 g;R 6 51 42 42 8 p;T 50 38 30 k A;T 73 83 30 k B;T 27 83 30 k C
@@ -87,4 +86,7 @@ helmet|P y M12 66Q14 22 50 22Q86 22 88 66z;R 6 66 88 10 4 o;L M50 22v44M34 28q-6
 bed|L M8 22v64M92 50v36;R 8 54 84 18 3 b;R 14 42 22 12 5 w;P y M74 10a13 13 0 1010 20A11 11 0 0174 10z
 mount1|C 74 24 13 y;P g M4 86L34 34l20 30 14-20 28 42z;P w M34 34l-10 17 7-3 5 6 6-6 5 3z
 tbrush|P b M10 80L62 28l10 10L20 90q-6 4-10 0t0-10z;P w M56 22L72 6l22 22-16 16z;L M64 14l22 22M60 18l22 22M68 10l22 22
+kalima|R 4 30 28 40 6 g;R 36 30 28 40 6 y;R 68 30 28 40 6 p;T 82 57 20 k د;T 50 57 20 k ا;T 18 57 20 k ر;L M30 84h40
+yesno|P g M6 12h54q6 0 6 6v22q0 6-6 6H30L16 58V46H6z;P r M94 48H46q-6 0-6 6v22q0 6 6 6h28l12 12V82h8z;T 35 36 19 k Yes;T 67 72 19 k No
+onetwo|R 8 12 84 76 10 y;T 50 37 19 k one;T 50 59 19 r two;T 50 81 19 k three
 `);

@@ -1,7 +1,7 @@
 /* رسومات المواد، الصفوف ١٠–١٢ */
 MBG({
 arabic:'bayt taf nahw plume diwan pages lens10 stage10 bal10 inkpot wordcl column10',
-english:'essay speech gram press trans globe10 idea10 film podium10 thes books10 debate',
+english:'essay speech gram press trans globe10 phon film degree thes books10 debate',
 islamic:'arcade manus astrol girih minaret lantern10 dome10 qalam scales10 path cres10 gate',
 social:'atlas parl ship10 scrl pop chart10 bridge10 handsh old10 law10 satel city10',
 ict:'binary flow term serv ai10 secu webp wire branch10 vr phone10 key10',
@@ -34,7 +34,6 @@ trans|R 4 10 50 50 7 B;R 46 40 50 50 7 o;T 29 46 30 w A;T 71 76 32 w ض
 globe10|C 50 46 34 g;P b M30 24q18-10 26 2q-2 14-14 16q-14-2-12-18zM54 50q16-8 24 0q-2 18-14 20q-12-6-10-20z;L M14 46a36 36 0 0072 0M50 82v8M30 92h40
 idea10|P y M36 60Q18 46 26 26Q36 10 50 10T74 26Q82 46 64 60z;R 38 62 24 14 3 s;L M42 82h16M8 34h8M84 34h8M18 8l6 6M82 8l-6 6
 film|R 8 34 84 52 4 k;P w M8 34L88 12l4 12-78 22z;L M24 30l8 9M44 24l8 9M64 18l8 9;P w M42 50l20 12-20 12z
-podium10|R 36 40 28 50 2 y;R 8 56 28 34 2 s;R 64 64 28 26 2 o;T 50 66 20 k 1;T 22 80 18 k 2;T 78 84 16 k 3;P y M50 10l5 10 11 2-8 8 2 10-10-5-10 5 2-10-8-8 11-2z
 thes|R 16 12 68 76 4 v;R 24 12 60 76 3 v;T 54 48 13 w WORDS;T 54 64 11 w A – Z;L M24 12v76
 books10|R 12 14 14 72 2 G;R 26 22 14 64 2 r;R 40 10 18 76 2 B;R 58 26 12 60 2 y;P o M72 30l14-4 12 58-14 4z;L M12 28h14M40 24h18
 debate|C 24 30 12 b;P b M6 80q0-32 18-32t18 32z;C 76 30 12 o;P o M58 80q0-32 18-32t18 32z;W 4 M42 24h14M44 36h14
@@ -167,4 +166,6 @@ heartb|P r M50 88Q8 58 12 34Q22 10 50 32Q78 10 88 34Q92 58 50 88z;K w 4 M16 50h2
 medal10|P B M30 6h40L56 40H44z;C 50 64 26 y;C 50 64 18 o;T 50 73 26 k ١
 podiumA|R 36 40 28 50 2 y;R 8 56 28 34 2 s;R 64 64 28 26 2 o;T 50 66 20 k ١;T 22 80 18 k ٢;T 78 84 16 k ٣;P y M50 10l5 10 11 2-8 8 2 10-10-5-10 5 2-10-8-8 11-2z
 beaker|P w M18 14h60l-4 6v66q0 6-6 6H28q-6 0-6-6V20z;P b M22 48q14-8 26 0t26 0v38q0 6-6 6H28q-6 0-6-6z;L M60 30h12M64 40h8M62 62h10M64 74h8;C 36 66 4 w;C 46 78 3 w
+degree|R 4 60 28 30 2 s;R 36 42 28 48 2 o;R 68 22 28 68 2 y;T 18 54 11 k good;T 50 36 11 k better;T 82 16 11 k best
+phon|R 6 22 88 56 12 g;T 50 61 32 k /θ/
 `);

@@ -1,7 +1,7 @@
 /* رسومات المواد، الصفوف ٥–٩ */
 MBG({
 arabic:'irab ink shelf lines quote tree5 maqal mic5 hamza scroll feather root',
-english:'the pen5 globeE quoteE tense books5 mail head5 news flash abcline ukcup',
+english:'the pen5 globeE quoteE tense books5 mail head5 news flash abcline wh5',
 science:'micro volc atom5 circ5 bulb5 flask lungs solar food5 thermo skel prism5',
 social:'map5 compass dam tower khan ship5 census column mount oil temple5 trade',
 islamic:'arch lamp5 rehal geom minar cres5 scale5 well scroll5 zakat calig cave',
@@ -34,7 +34,6 @@ head5|L M18 58V46a32 32 0 0164 0v12;R 10 54 18 30 7 r;R 72 54 18 30 7 r
 news|R 10 14 70 74 3 w;P s M80 30h10v50q0 8-10 8z;T 45 34 18 k NEWS;R 18 44 26 22 2 b;L M50 48h22M50 58h22M18 74h54
 flash|R 26 8 62 44 6 b;R 14 28 62 44 6 y;T 45 58 22 k word;L M26 82h40
 abcline|T 50 38 30 r A B;T 50 74 30 B C D;L M8 46h84M8 82h84
-ukcup|P w M18 36h52v30q0 18-26 18T18 66z;L M70 44h10q8 0 8 10t-14 12M34 28q-6-8 0-18M52 28q-6-8 0-18;L M10 90h68
 micro|P v M40 10l16-5 14 40-16 5z;L M62 50Q84 60 70 82;R 20 82 62 9 3 B;W 5 M24 66h30;P s M52 48l12-4 3 8-12 4z
 volc|P t M8 88L38 36h24l30 52z;P r M38 36h24l6 20-8-4-4 16-8-14-8 8z;P o M50 30Q34 20 44 8Q50 18 58 6Q66 22 50 30z
 atom5|E 50 50 42 15 n;L M71 86.400A42 15 60 1 1 29 13.600A42 15 60 1 1 71 86.400M29 86.400A42 15 120 1 1 71 13.600A42 15 120 1 1 29 86.400;C 50 50 8 r;C 92 50 4.500 b;C 29 14 4.500 g;C 29 86 4.500 y
@@ -123,4 +122,5 @@ gauge|P w M8 72a42 42 0 0184 0z;L M16 52l8 4M34 34l5 8M66 34l-5 8M84 52l-8 4;K r
 ramp|P y M8 82h84V34z;P b M44 38l22-13 11 20-22 12z;W 3 M36 36l26-15M52 20l11 1-6 9
 spring|W 4 M26 8h48;L M50 8v8l-16 6 32 8-32 8 32 8-32 8 16 6v8;R 34 68 32 24 3 g;T 50 85 15 k 5 N
 rocket5|P w M50 4Q74 26 68 66H32Q26 26 50 4z;P r M32 46L16 72l16-4zM68 46l16 26-16-4z;C 50 34 8 b;P o M40 68h20L50 94z
+wh5|R 8 10 84 24 6 y;R 8 38 84 24 6 p;R 8 66 84 24 6 b;T 50 28 16 k What?;T 50 56 16 k Where?;T 50 84 16 k When?
 `);
