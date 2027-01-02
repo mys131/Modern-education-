@@ -70,17 +70,27 @@
   function shell(title, inner) { return '<h2 style="font-size:1.25rem;margin:0 0 10px">' + title + "</h2>" + inner; }
 
   /* ---------------- راعي الباص ---------------- */
+  function openTrip() { return SB.get("trips?select=*&driver_id=eq." + ME.user_id + "&ended_at=is.null&order=started_at.desc&limit=1").then(function (t) { return t[0] || null; }); }
   async function driver() {
-    stopAll(); await loadGeo();
     var trip = null, evs = [];
     try {
-      var t = await SB.get("trips?select=*&driver_id=eq." + ME.user_id + "&ended_at=is.null&order=started_at.desc&limit=1"); trip = t[0] || null;
+      trip = await openTrip();
       if (trip) evs = await SB.get("bus_events?select=*&trip_id=eq." + trip.id + "&order=at.desc");
-    } catch (e) { toast(e.message); }
+    } catch (e) {
+      if (!R) return;
+      // لم نعرف هل توجد رحلة جارية: لا نعرض «رحلة جديدة» أبدًا، فتُفتح رحلة ثانية فوق الأولى
+      if (DRV.trip && q('[data-r="end"]')) { toast("تعذّر تحديث السجل. الرحلة ما زالت جارية"); return; }
+      stopAll();
+      R.innerHTML = shell("أهلًا " + esc(ME.display_name || ME.username), '<div class="c"><h2>تعذّر الاتصال</h2><p class="m">لم نتمكن من معرفة رحلتك الحالية. سنحاول من جديد تلقائيًا.</p><button data-r="re">حاول الآن</button></div>');
+      q('[data-r="re"]').onclick = function () { this.disabled = true; driver(); };
+      timer = setInterval(function () { if (!q('[data-r="re"]')) return stopAll(); driver(); }, 15000);
+      return;
+    }
+    stopAll(); await loadGeo(); if (!R) return;
     if (!trip) {
       untrack(); DRV = { eta: null, trip: null };
       R.innerHTML = shell("أهلًا " + esc(ME.display_name || ME.username), '<div class="c"><h2>رحلة جديدة</h2><p class="m">اختر اتجاه الرحلة ثم ابدأ.</p><select data-r="dir" aria-label="الاتجاه"><option value="to_school">' + DIR.to_school + '</option><option value="to_home">' + DIR.to_home + '</option></select><button class="o" data-r="go">بدء الرحلة</button></div>');
-      q('[data-r="go"]').onclick = async function () { this.disabled = true; try { await SB.insert("trips", { school_id: ME.school_id, driver_id: ME.user_id, direction: q('[data-r="dir"]').value }); driver(); } catch (e) { toast(e.message); this.disabled = false; } };
+      q('[data-r="go"]').onclick = async function () { this.disabled = true; try { if (await openTrip()) { toast("لديك رحلة جارية بالفعل"); driver(); return; } await SB.insert("trips", { school_id: ME.school_id, driver_id: ME.user_id, direction: q('[data-r="dir"]').value }); driver(); } catch (e) { toast(e.message); this.disabled = false; } };
       return;
     }
     DRV.trip = trip;

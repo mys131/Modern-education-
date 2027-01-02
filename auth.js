@@ -354,7 +354,7 @@
       if (frozen) b.set(docRef(), { v: 1, at: Date.now(), frozen: true }); else b.delete(docRef());
       return b.commit();
     }).then(function () { return frozen ? AUTH.signOut() : u.delete(); }).then(function () {
-      ["mp_wipe", "mp_gok", "mp_guard", "mp_link", "mp_sum_h", SYNC].forEach(function (k) { ls.set(k, null); });
+      ["mp_wipe", "mp_gok", "mp_guard", "mp_link", "mp_sum_h", "mp_undo", SYNC].forEach(function (k) { ls.set(k, null); });
       DEV = null; hideLock(); hideAge();
       return frozen ? "frozen" : "";
     });
