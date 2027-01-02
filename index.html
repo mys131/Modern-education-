@@ -514,7 +514,7 @@
 <div id="toast"></div>
 
 <script src="firebase-config.js"></script>
-<script src="auth.js?v=10"></script>
+<script src="auth.js?v=11"></script>
 <script src="tracker.js"></script>
 <script>
 // =====================================================
@@ -598,20 +598,20 @@ const UNITS = [];
 const QV = {};  // question-file versions, filled by d/<subject>.js
 </script>
 <script src="sb.js?v=4" onerror="window.SB=null"></script>
-<script src="bus-ui.js?v=5" onerror="window.BusUI=null"></script>
+<script src="bus-ui.js?v=6" onerror="window.BusUI=null"></script>
 <script src="notices.js?v=1" onerror="window.NOTICES=window.NOTICES||[]"></script>
 <!-- data:start -->
 <script src="d/arabic.js?v=d24ef59274"></script>
-<script src="d/math.js?v=a765df6e3c"></script>
+<script src="d/math.js?v=cc0cbb388f"></script>
 <script src="d/biology.js?v=852203e017"></script>
 <script src="d/physics.js?v=8056685c9e"></script>
 <script src="d/chemistry.js?v=6d01dd565d"></script>
-<script src="d/ict.js?v=7d8a369aef"></script>
-<script src="d/social.js?v=597b37a725"></script>
-<script src="d/islamic.js?v=6d96f63544"></script>
-<script src="d/science.js?v=2821f558a1"></script>
+<script src="d/ict.js?v=aa4ad8a95e"></script>
+<script src="d/social.js?v=dbac6c88d3"></script>
+<script src="d/islamic.js?v=b6fee0fbc2"></script>
+<script src="d/science.js?v=693064a07b"></script>
 <script src="d/english.js?v=523872315f"></script>
-<script src="d/lifeskills.js?v=28af1eabf1"></script>
+<script src="d/lifeskills.js?v=cd3922ddea"></script>
 <script src="d/art.js?v=d885256ccb"></script>
 <script src="d/career.js?v=55d3183a3c"></script>
 <script src="d/englishskills.js?v=12b35574ce"></script>
@@ -620,8 +620,8 @@ const QV = {};  // question-file versions, filled by d/<subject>.js
 <script src="d/geotech.js?v=059629c79a"></script>
 <script src="d/hadara.js?v=5e2d04fa4a"></script>
 <script src="d/history.js?v=e918c5d27d"></script>
-<script src="d/mathadv.js?v=d3a3b8b9a6"></script>
-<script src="d/mathbasic.js?v=c1ff20b0f1"></script>
+<script src="d/mathadv.js?v=597d115fd4"></script>
+<script src="d/mathbasic.js?v=ed0cc781cb"></script>
 <script src="d/sport.js?v=150c5b0514"></script>
 <!-- data:end -->
 <script src="summary-videos.js?v=5" onerror="window.SUMVID={}"></script>
@@ -1529,7 +1529,8 @@ function settingsView(){
       <a class="setrow" href="#/faq">${sv("help")}<b>الأسئلة الشائعة</b></a>
       <a class="setrow" href="#/privacy">${sv("shield")}<b>سياسة الخصوصية</b></a>
       <a class="setrow" href="#/terms">${sv("book")}<b>شروط الاستخدام</b></a>
-      ${row("setreset", "trash", "مسح تقدّمي", "يحذف النقاط والشارات والمذكرات من هذا الجهاز")}</button>
+      ${row("setreset", "trash", "مسح تقدّمي", "يحذف النقاط والشارات والمذكرات من هذا الجهاز ومن حسابك")}</button>
+      ${undoGet() ? row("setundo", "refresh", "استرجاع ما مسحته", "متاح خلال ٢٤ ساعة من المسح") + "</button>" : ""}
     </div></div>`;
   $("#setreset").classList.add("danger");
   $("#setchat").onclick = openChat;
@@ -1551,9 +1552,19 @@ function settingsView(){
     setTimeout(() => location.reload(), 300);
   };
   if ($("#setinstall")) $("#setinstall").onclick = installApp;
-  $("#setreset").onclick = () => { if (confirm("سيُحذف تقدّمك من هذا الجهاز (النقاط والشارات والمذكرات وأسئلة المراجعة). هل أنت متأكد؟")) {
-    try { localStorage.removeItem(PKEY); localStorage.removeItem("mp_pos_v1"); localStorage.removeItem("mp_plan"); localStorage.removeItem("mp_run_v1"); localStorage.removeItem("mp_exrun_v1"); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
+  $("#setreset").onclick = () => { const on = window.ACC && ACC.state().user;
+    if (confirm("سيُحذف تقدّمك من هذا الجهاز" + (on ? " ومن النسخة المحفوظة في حسابك على الإنترنت" : "") + " (النقاط والشارات والمذكرات وأسئلة المراجعة). يمكنك استرجاعه من هذه الصفحة خلال ٢٤ ساعة. هل أنت متأكد؟")) {
+    try { const v = {}; WIPE_KEYS.forEach(k => { const x = localStorage.getItem(k); if (x !== null) v[k] = x; localStorage.removeItem(k); });
+      if (v[PKEY]) localStorage.setItem("mp_undo", JSON.stringify({ at: Date.now(), u: on ? on.uid : "", v })); } catch (e) {} toast("تم مسح تقدّمك"); setTimeout(() => location.reload(), 600); } };
+  if ($("#setundo")) $("#setundo").onclick = () => { const o = undoGet(); if (!o) return settingsView();
+    if (localStorage.getItem(PKEY) && !confirm("سيعود تقدّمك كما كان قبل المسح، ويحلّ محل ما حللته بعده. هل تريد المتابعة؟")) return;
+    try { WIPE_KEYS.forEach(k => { if (typeof o.v[k] === "string") localStorage.setItem(k, o.v[k]); else localStorage.removeItem(k); }); localStorage.removeItem("mp_undo"); } catch (e) {} toast("عاد تقدّمك كما كان"); setTimeout(() => location.reload(), 600); };
 }
+/* نسخة ما مُسح بزر «مسح تقدّمي»: على الجهاز فقط ولمدة ٢٤ ساعة، ولا تظهر لحساب آخر */
+const WIPE_KEYS = ["mp_progress_v1", "mp_pos_v1", "mp_plan", "mp_run_v1", "mp_exrun_v1"];
+function undoGet(){ try { const o = JSON.parse(localStorage.getItem("mp_undo") || "null"); if (!o || !o.v) return null;
+  if (Date.now() - o.at > 864e5) { localStorage.removeItem("mp_undo"); return null; }
+  const u = window.ACC && ACC.state().user; return o.u && u && u.uid !== o.u ? null : o; } catch (e) { return null; } }
 
 /* ---------- تثبيت المنصة على الشاشة الرئيسية ---------- */
 let installEvt = null;
@@ -2220,7 +2231,14 @@ try {
   view.innerHTML = '<div style="padding:28px;text-align:center;color:#ffb02e;font-family:sans-serif"><h3>حدث خطأ في تحميل البيانات</h3><p style="direction:ltr;color:#ff9aa5">' + esc(err && err.message ? err.message : err) + '</p></div>';
 }
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  window.addEventListener("load", () => {
+    const first = !navigator.serviceWorker.controller;
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+    // أول زيارة: ما نزل قبل أن يعمل الحافظ نطلب منه حفظه، فتفتح المنصة بلا إنترنت من بعدها
+    if (first) navigator.serviceWorker.ready.then(r => setTimeout(() => { const o = location.origin;
+      const L = performance.getEntriesByType("resource").map(e => e.name).filter(u => u.startsWith(o) && !/\.(mp4|mp3|webm)(\?|$)/.test(u));
+      if (r.active) r.active.postMessage({ keep: [...new Set([location.href.split("#")[0], ...L])].slice(0, 120) }); }, 1500)).catch(() => {});
+  });
 }
 </script>
 

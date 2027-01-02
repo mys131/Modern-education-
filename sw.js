@@ -16,6 +16,15 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// أول زيارة: الصفحة ترسل قائمة ما نزّلته قبل أن يعمل هذا الملف، فنحفظه (من ذاكرة المتصفح غالبًا، بلا تنزيل جديد)
+self.addEventListener("message", (event) => {
+  const list = event.data && Array.isArray(event.data.keep) ? event.data.keep.slice(0, 120) : [];
+  const own = list.filter((u) => { try { return new URL(u).origin === self.location.origin; } catch (e) { return false; } });
+  if (!own.length) return;
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => Promise.all(own.map((u) =>
+    cache.match(u).then((hit) => hit || fetch(u).then((res) => { if (res.ok && res.type === "basic") return cache.put(u, res); })).catch(() => {})))));
+});
+
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
